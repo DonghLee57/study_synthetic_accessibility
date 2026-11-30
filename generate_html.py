@@ -53,11 +53,15 @@ from neb_html_section import (
 )
 
 
-def _encode_schematic_data_uri(image_path: str, quality: int = 88) -> str:
+def _encode_schematic_data_uri(image_path: str, quality: int = 78, max_width: int = 1240) -> str:
     """Encode a static schematic image as a compact inline JPEG data URI."""
     with Image.open(image_path) as img:
+        rgb = img.convert("RGB")
+        if rgb.width > max_width:
+            new_h = int(round(rgb.height * (max_width / rgb.width)))
+            rgb = rgb.resize((max_width, new_h), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
-        img.convert("RGB").save(buf, format="JPEG", quality=quality, optimize=True)
+        rgb.save(buf, format="JPEG", quality=quality, optimize=True)
     b64 = base64.b64encode(buf.getvalue()).decode("ascii")
     return f"data:image/jpeg;base64,{b64}"
 
@@ -145,6 +149,12 @@ def build_full_report_html() -> str:
         "<!-- INTRO_PLACEHOLDER -->": intro_html,
         "<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->": _encode_schematic_data_uri(
             os.path.join("docs", "architecture", "br_sascore_schematic.png")
+        ),
+        "<!-- BR_SASCORE_TRACK1_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "br_sascore_track1_reasons.png")
+        ),
+        "<!-- SA_MODELS_LINEAGE_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "sa_models_lineage_dropout.png")
         ),
         "__NEB_TRAJECTORY_JSON_PLACEHOLDER__": neb_trajectory_json,
     }

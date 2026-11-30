@@ -984,7 +984,272 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
 
     dataset_sankey_html = _build_dataset_sankey_svg()
 
+    def _build_umlip_ensemble_sankey_svg() -> str:
+        """Build 3-column proportional Sankey SVG + per-class summary table for 4-uMLIP ensemble (198)."""
+        ens_path = os.path.join("database", "external", "umlip_ensemble_198.json")
+        if not os.path.exists(ens_path):
+            return ""
+        with open(ens_path, "r", encoding="utf-8") as fh:
+            ens_records = json.load(fh).get("records", {})
+
+        pat_ids = {str(r.get("id")) for r in patent_exp_records}
+        src_counts = {
+            "src_core": 0,
+            "src_al": 0,
+            "src_inh": 0,
+            "src_pat": 0,
+            "src_neg": 0,
+        }
+        cls_conf = {
+            "cls_prec": {"High": 0, "Medium": 0, "Low (DFT Flag)": 0},
+            "cls_inh": {"High": 0, "Medium": 0, "Low (DFT Flag)": 0},
+            "cls_pat": {"High": 0, "Medium": 0, "Low (DFT Flag)": 0},
+            "cls_neg": {"High": 0, "Medium": 0, "Low (DFT Flag)": 0},
+        }
+
+        for mid, er in ens_records.items():
+            conf = er.get("confidence_grade", "Medium")
+            if conf not in ("High", "Medium", "Low (DFT Flag)"):
+                conf = "Medium"
+            if mid in _u_by_id:
+                ur = _u_by_id[mid]
+                grp = str(ur.get("group", ""))
+                lbl = ur.get("label")
+                if lbl == 0:
+                    src_counts["src_neg"] += 1
+                    cls_conf["cls_neg"][conf] += 1
+                elif "Inhibitor" in grp or str(ur.get("target_type", "")) == "Inhibitor":
+                    src_counts["src_inh"] += 1
+                    cls_conf["cls_inh"][conf] += 1
+                elif "Audited" in grp:
+                    src_counts["src_core"] += 1
+                    cls_conf["cls_prec"][conf] += 1
+                else:
+                    src_counts["src_al"] += 1
+                    cls_conf["cls_prec"][conf] += 1
+            elif mid in pat_ids or er.get("source_set") == "patent_38":
+                src_counts["src_pat"] += 1
+                cls_conf["cls_pat"][conf] += 1
+
+        n_tot = sum(src_counts.values())
+        if n_tot == 0:
+            return ""
+
+        n_prec = sum(cls_conf["cls_prec"].values())
+        n_inh = sum(cls_conf["cls_inh"].values())
+        n_pat = sum(cls_conf["cls_pat"].values())
+        n_neg = sum(cls_conf["cls_neg"].values())
+
+        n_high = sum(v["High"] for v in cls_conf.values())
+        n_med = sum(v["Medium"] for v in cls_conf.values())
+        n_low = sum(v["Low (DFT Flag)"] for v in cls_conf.values())
+
+        scale = 1.22
+        bar_w = 14.0
+        x0, x1, x2 = 218.0, 476.0, 728.0
+
+        def _layout_col(items, x_pos, y_start=58.0, gap=14.0):
+            pos = {}
+            y = y_start
+            for key, val, color, title in items:
+                h = max(14.0, val * scale)
+                pos[key] = {
+                    "x": x_pos,
+                    "y": y,
+                    "h": h,
+                    "val": val,
+                    "color": color,
+                    "title": title,
+                    "in_off": y,
+                    "out_off": y,
+                }
+                y += h + gap
+            return pos
+
+        c0 = _layout_col(
+            [
+                ("src_core", src_counts["src_core"], "#0284c7", "핵심 양산 문헌 DB"),
+                ("src_al", src_counts["src_al"], "#06b6d4", "AtomicLimits 오픈 DB"),
+                ("src_inh", src_counts["src_inh"], "#3b82f6", "AS-ALD 인히비터 DB"),
+                ("src_pat", src_counts["src_pat"], "#f59e0b", "5극 특허·문헌 확장 DB"),
+                ("src_neg", src_counts["src_neg"], "#ef4444", "6대 실패 대조군 DB"),
+            ],
+            x0,
+            y_start=58.0,
+            gap=14.0,
+        )
+        c1 = _layout_col(
+            [
+                ("cls_prec", n_prec, "#0f766e", "반도체 프리커서"),
+                ("cls_inh", n_inh, "#2563eb", "선택적 증착 인히비터"),
+                ("cls_pat", n_pat, "#d97706", "특허·문헌 확장 후보"),
+                ("cls_neg", n_neg, "#dc2626", "합성 불가 대조군"),
+            ],
+            x1,
+            y_start=62.0,
+            gap=18.0,
+        )
+        c2 = _layout_col(
+            [
+                ("out_high", n_high, "#16a34a", f"High · 즉시 확정 ({n_high}종, {n_high / n_tot * 100:.1f}%)"),
+                ("out_med", n_med, "#d97706", f"Medium · 선택 검토 ({n_med}종, {n_med / n_tot * 100:.1f}%)"),
+                ("out_low", n_low, "#dc2626", f"Low · 정밀 DFT ({n_low}종, {n_low / n_tot * 100:.1f}%)"),
+            ],
+            x2,
+            y_start=72.0,
+            gap=26.0,
+        )
+
+        flows = [
+            (c0["src_core"], c1["cls_prec"], src_counts["src_core"], "#0284c7", f"핵심 양산 문헌 DB → 반도체 프리커서: {src_counts['src_core']}종"),
+            (c0["src_al"], c1["cls_prec"], src_counts["src_al"], "#06b6d4", f"AtomicLimits 오픈 DB → 반도체 프리커서: {src_counts['src_al']}종"),
+            (c0["src_inh"], c1["cls_inh"], src_counts["src_inh"], "#3b82f6", f"AS-ALD 인히비터 DB → 선택적 증착 인히비터: {src_counts['src_inh']}종"),
+            (c0["src_pat"], c1["cls_pat"], src_counts["src_pat"], "#f59e0b", f"5극 특허·문헌 확장 DB → 특허·문헌 확장 후보: {src_counts['src_pat']}종"),
+            (c0["src_neg"], c1["cls_neg"], src_counts["src_neg"], "#ef4444", f"6대 실패 대조군 DB → 합성 불가 대조군: {src_counts['src_neg']}종"),
+        ]
+
+        class_meta = [
+            ("cls_prec", "반도체 프리커서"),
+            ("cls_inh", "선택적 증착 인히비터"),
+            ("cls_pat", "특허·문헌 확장 후보"),
+            ("cls_neg", "합성 불가 대조군"),
+        ]
+        conf_meta = [
+            ("High", "out_high", "#16a34a", "High (즉시 확정)"),
+            ("Medium", "out_med", "#d97706", "Medium (선택 검토)"),
+            ("Low (DFT Flag)", "out_low", "#dc2626", "Low (정밀 DFT 연계)"),
+        ]
+        for ck, cname in class_meta:
+            for conf_key, out_key, col_hex, clabel in conf_meta:
+                v = cls_conf[ck][conf_key]
+                if v > 0:
+                    flows.append(
+                        (c1[ck], c2[out_key], v, col_hex, f"{cname} → {clabel}: {v}종")
+                    )
+
+        ribbon_svg = []
+        for src, dst, val, color, tip in flows:
+            dy = val * scale
+            y0a = src["out_off"]
+            y0b = y0a + dy
+            y1a = dst["in_off"]
+            y1b = y1a + dy
+            src["out_off"] = y0b
+            dst["in_off"] = y1b
+            sx = src["x"] + bar_w
+            dx = dst["x"]
+            mx = 0.5 * (sx + dx)
+            d_path = (
+                f"M {sx:.1f},{y0a:.1f} "
+                f"C {mx:.1f},{y0a:.1f} {mx:.1f},{y1a:.1f} {dx:.1f},{y1a:.1f} "
+                f"L {dx:.1f},{y1b:.1f} "
+                f"C {mx:.1f},{y1b:.1f} {mx:.1f},{y0b:.1f} {sx:.1f},{y0b:.1f} Z"
+            )
+            ribbon_svg.append(
+                f'<path d="{d_path}" fill="{color}" class="sankey-flow"><title>{tip}</title></path>'
+            )
+            # Show numeric count label in strictly non-overlapping zones:
+            # Col 1->2 has no crossings (center at mx); Col 2->3 places count cleanly near destination bar (dx - 16)
+            if dy >= 11.0:
+                if abs(src["x"] - x0) < 1.0:
+                    lx = mx
+                    ly = 0.25 * (y0a + y0b + y1a + y1b) + 3.5
+                    anchor = "middle"
+                else:
+                    lx = dx - 14.0
+                    ly = 0.5 * (y1a + y1b) + 3.5
+                    anchor = "end"
+                ribbon_svg.append(
+                    f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-size="10.0" font-weight="800" fill="#0f172a" style="pointer-events:none;">{val}</text>'
+                )
+
+        nodes_svg = []
+        for d in c0.values():
+            ym = d["y"] + d["h"] * 0.5
+            nodes_svg.append(
+                f'<rect x="{d["x"]:.1f}" y="{d["y"]:.1f}" width="{bar_w}" height="{d["h"]:.1f}" rx="2" fill="{d["color"]}"><title>{d["title"]} ({d["val"]}종)</title></rect>'
+                f'<text x="{d["x"] - 10:.1f}" y="{ym + 4:.1f}" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f172a">{d["title"]} ({d["val"]})</text>'
+            )
+
+        for d in c1.values():
+            ym = d["y"] + d["h"] * 0.5
+            bw = 152
+            bx = d["x"] + 7 - bw * 0.5
+            nodes_svg.append(
+                f'<rect x="{d["x"]:.1f}" y="{d["y"]:.1f}" width="{bar_w}" height="{d["h"]:.1f}" rx="2" fill="{d["color"]}"><title>{d["title"]} ({d["val"]}종)</title></rect>'
+                f'<rect x="{bx:.1f}" y="{ym - 12:.1f}" width="{bw}" height="24" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="1" />'
+                f'<text x="{d["x"] + 7:.1f}" y="{ym + 4:.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f172a">{d["title"]} ({d["val"]})</text>'
+            )
+
+        for d in c2.values():
+            ym = d["y"] + d["h"] * 0.5
+            nodes_svg.append(
+                f'<rect x="{d["x"]:.1f}" y="{d["y"]:.1f}" width="{bar_w}" height="{d["h"]:.1f}" rx="2" fill="{d["color"]}"><title>{d["title"]}</title></rect>'
+                f'<text x="{d["x"] + bar_w + 10:.1f}" y="{ym + 4:.1f}" text-anchor="start" font-size="11.2" font-weight="800" fill="#0f172a">{d["title"]}</text>'
+            )
+
+        headers_svg = (
+            f'<text x="{x0 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">1. 사용된 원본 DB ({n_tot}종)</text>'
+            f'<text x="{x1 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">2. 최종 DB 클래스 ({n_tot}종)</text>'
+            f'<text x="{x2 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7c3aed">3. 4종 MLIP 앙상블 결과 ({n_tot}종)</text>'
+            f'<line x1="18" y1="38" x2="942" y2="38" stroke="#e2e8f0" stroke-width="1" />'
+        )
+
+        # Compact per-class summary table beneath the Sankey
+        rows_html = []
+        for ck, cname in class_meta:
+            tot_c = sum(cls_conf[ck].values())
+            hi = cls_conf[ck]["High"]
+            md = cls_conf[ck]["Medium"]
+            lo = cls_conf[ck]["Low (DFT Flag)"]
+            rows_html.append(
+                f'<tr>'
+                f'<td><strong>{cname}</strong></td>'
+                f'<td style="text-align:center; font-weight:700;">{tot_c}종</td>'
+                f'<td style="text-align:center; color:#15803d; font-weight:700;">{hi}종 ({hi / tot_c * 100:.1f}%)</td>'
+                f'<td style="text-align:center; color:#b45309; font-weight:700;">{md}종 ({md / tot_c * 100:.1f}%)</td>'
+                f'<td style="text-align:center; color:#b91c1c; font-weight:700;">{lo}종 ({lo / tot_c * 100:.1f}%)</td>'
+                f'</tr>'
+            )
+        rows_html.append(
+            f'<tr style="background:#f8fafc; font-weight:800;">'
+            f'<td>전체 합계</td>'
+            f'<td style="text-align:center;">{n_tot}종</td>'
+            f'<td style="text-align:center; color:#15803d;">{n_high}종 ({n_high / n_tot * 100:.1f}%)</td>'
+            f'<td style="text-align:center; color:#b45309;">{n_med}종 ({n_med / n_tot * 100:.1f}%)</td>'
+            f'<td style="text-align:center; color:#b91c1c;">{n_low}종 ({n_low / n_tot * 100:.1f}%)</td>'
+            f'</tr>'
+        )
+
+        return f"""
+              <div style="margin-bottom:14px;">
+                <svg viewBox="0 0 960 390" style="width:100%; height:auto; display:block; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                  {headers_svg}
+                  {''.join(ribbon_svg)}
+                  {''.join(nodes_svg)}
+                </svg>
+              </div>
+              <div class="table-responsive">
+                <table style="font-size:0.83rem;">
+                  <thead>
+                    <tr style="background:#f1f5f9;">
+                      <th style="width:28%;">최종 DB 클래스</th>
+                      <th style="width:14%; text-align:center;">총 수량</th>
+                      <th style="width:19%; text-align:center;">High (즉시 확정)</th>
+                      <th style="width:19%; text-align:center;">Medium (선택 검토)</th>
+                      <th style="width:20%; text-align:center;">Low (정밀 DFT 연계)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {''.join(rows_html)}
+                  </tbody>
+                </table>
+              </div>"""
+
+    umlip_ensemble_sankey_html = _build_umlip_ensemble_sankey_svg()
+
     return {
         "<!-- DB_EXPLORER_DATA_PLACEHOLDER -->": db_explorer_payload_json,
         "<!-- DATASET_SANKEY_PLACEHOLDER -->": dataset_sankey_html,
+        "<!-- UMLIP_ENSEMBLE_SANKEY_PLACEHOLDER -->": umlip_ensemble_sankey_html,
     }
