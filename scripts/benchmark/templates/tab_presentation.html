@@ -101,28 +101,28 @@
               <span class="badge badge-1g" style="margin-bottom:6px;">1세대 &bull; 부분구조 빈도 통계</span>
               <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">SAScore &middot; SYBA</div>
               <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                분자를 국소 부분구조 조각으로 분해하여 대규모 유기 카탈로그 내 출현 빈도를 조회합니다. 유기 사전에 없는 금속 배위 조각은 모두 희귀 구조로 감점됩니다.
+                유기 카탈로그에 없는 금속&ndash;리간드 조각이 미등재 감점을 받아 <code>SAScore</code>는 핵심 27종 중 <strong>92.6%(25/27)</strong>를 기각하고 102종 통과율이 <strong>2.0%</strong>에 그쳤으며, <code>SYBA</code>는 <code>Cp</code> 고리 점수가 붕괴했습니다.
               </p>
             </div>
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #7c3aed; border-radius:8px; padding:14px;">
               <span class="badge badge-2g" style="margin-bottom:6px;">2세대 &bull; 반응·역합성 대리 ML 모델</span>
-              <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">SCScore &middot; RAscore &middot; RetroGNN</div>
+              <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">SCScore &middot; RAscore &middot; RetroGNN &middot; MPScore</div>
               <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                반응 전후 복잡도 순서나 역합성 탐색 성공 여부를 ML 모델로 근사합니다. 결합 해리 에너지를 반영하지 못해 단순 알킬 치환기만 보고 불안정 금속 알킬을 통과시킵니다.
+                결합 해리 에너지(BDE) 물리가 부재하여 <code>RAscore</code>&middot;<code>SCScore</code>는 불안정 알킬 대조군(<code>TiEt4</code>, <code>ZrMe4</code>)을 <strong>90.0%</strong> 오탐 통과시켰으며, <code>MPScore</code>는 금속 도메인 커버리지가 <strong>0%</strong>였습니다.
               </p>
             </div>
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #059669; border-radius:8px; padding:14px;">
               <span class="badge badge-3g" style="margin-bottom:6px;">3세대 &bull; 그래프 학습 및 시약·반응 분리</span>
               <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">GASA &middot; DFRscore &middot; BR-SAScore</div>
               <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                분자 그래프 문맥을 학습하거나 상용 시약과 반응 결합을 분리 평가합니다. 그래프 신경망 계열은 전이금속 원소를 누락하거나 단일 기타 노드로 축약하는 결함이 나타납니다.
+                <code>GASA</code>는 8개 금속(<strong>52.0%</strong>, 53/102)을 영벡터로 소실시켰고, <code>DFRscore</code>는 금속 <strong>100%</strong>를 단일 <code>ELSE</code> 노드로 축약했습니다. <code>BR-SAScore</code>도 완제품 금속 결합(<code>-6.0</code>)은 <strong>18.6%</strong> 통과에 머무르나 리간드 분리로 해소 가능합니다.
               </p>
             </div>
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #d97706; border-radius:8px; padding:14px;">
               <span class="badge badge-4g" style="margin-bottom:6px;">4세대 &bull; 합성 경로 생성 모델</span>
               <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">RxnFlow &middot; SynFormer &middot; ReaSyn</div>
               <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                단일 점수 대신 출발 시약과 다단계 반응 경로를 직접 구성합니다. 그러나 내장된 반응 규칙이 유기 반응으로만 구성되어 금속 착물 코어 경로는 도출되지 않습니다.
+                출발 시약과 다단계 합성 경로를 직접 생성하지만, 내장된 <strong>72~115개</strong> 유기 반응 템플릿 중 금속 배위 규칙이 <strong>0건</strong>이어서 유기금속 코어 경로 생성률이 <strong>0.0%</strong>에 머물렀습니다.
               </p>
             </div>
           </div>
