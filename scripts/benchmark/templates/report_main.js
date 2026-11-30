@@ -417,17 +417,20 @@
       const btnIntro = document.getElementById('btn-tab-intro');
       const btnStoryline = document.getElementById('btn-tab-storyline');
       const btnTechnical = document.getElementById('btn-tab-technical');
+      const btnPresentation = document.getElementById('btn-tab-presentation');
       const btnDatabase = document.getElementById('btn-tab-database');
       const btnBrtheory = document.getElementById('btn-tab-brtheory');
       const btnGlossary = document.getElementById('btn-tab-glossary');
       const btnVerification = document.getElementById('btn-tab-verification');
       const contentIntro = document.getElementById('tab-content-intro');
+      const contentPresentation = document.getElementById('tab-content-presentation');
       const contentStoryline = document.getElementById('tab-content-storyline');
       const contentTechnical = document.getElementById('tab-content-technical');
       const contentDatabase = document.getElementById('tab-content-database');
       const contentBrtheory = document.getElementById('tab-content-brtheory');
       const contentGlossary = document.getElementById('tab-content-glossary');
       const contentVerification = document.getElementById('tab-content-verification');
+      const tocPresentation = document.getElementById('toc-presentation');
       const tocStoryline = document.getElementById('toc-storyline');
       const tocTechnical = document.getElementById('toc-technical');
       const tocDatabase = document.getElementById('toc-database');
@@ -436,9 +439,9 @@
 
       if (!btnStoryline || !btnTechnical) return;
 
-      [btnIntro, btnStoryline, btnTechnical, btnDatabase, btnBrtheory, btnGlossary, btnVerification].forEach(b => b && b.classList.remove('active'));
-      [contentIntro, contentStoryline, contentTechnical, contentDatabase, contentBrtheory, contentGlossary, contentVerification].forEach(c => { if (c) c.style.display = 'none'; });
-      [tocStoryline, tocTechnical, tocBrtheory].forEach(t => { if (t) t.style.display = 'none'; });
+      [btnIntro, btnPresentation, btnStoryline, btnTechnical, btnDatabase, btnBrtheory, btnGlossary, btnVerification].forEach(b => b && b.classList.remove('active'));
+      [contentIntro, contentPresentation, contentStoryline, contentTechnical, contentDatabase, contentBrtheory, contentGlossary, contentVerification].forEach(c => { if (c) c.style.display = 'none'; });
+      [tocPresentation, tocStoryline, tocTechnical, tocBrtheory].forEach(t => { if (t) t.style.display = 'none'; });
       if (tocSidebar) tocSidebar.style.display = (tabName === 'glossary' || tabName === 'intro' || tabName === 'database' || tabName === 'verification') ? 'none' : '';
 
       const skipScrollTop = opts && opts.skipScrollTop;
@@ -449,6 +452,14 @@
         if (!skipScrollTop) window.scrollTo(0, 0);
         requestAnimationFrame(() => {
           renderKatexInContainer('intro', contentIntro);
+        });
+      } else if (tabName === 'presentation') {
+        if (btnPresentation) btnPresentation.classList.add('active');
+        if (contentPresentation) contentPresentation.style.display = 'block';
+        if (tocPresentation) tocPresentation.style.display = 'block';
+        if (!skipScrollTop) window.scrollTo(0, 0);
+        requestAnimationFrame(() => {
+          renderKatexInContainer('presentation', contentPresentation);
         });
       } else if (tabName === 'storyline') {
         btnStoryline.classList.add('active');
@@ -1436,10 +1447,12 @@
     function initScrollSpy() {
       const progressBadge = document.getElementById('tocProgress');
       const brtProgressBadge = document.getElementById('brtTocProgress');
+      const presProgressBadge = document.getElementById('presTocProgress');
       let scrollSpyTicking = false;
       let lastActiveId = null;
       let lastBadgeText = '';
       let lastBrtBadgeText = '';
+      let lastPresBadgeText = '';
 
       function updateScrollSpy() {
         scrollSpyTicking = false;
@@ -1447,20 +1460,26 @@
         if (dbContainer && dbContainer.style.display !== 'none') return;
 
         const scrollPos = window.scrollY + 140;
+        const presentationContainer = document.getElementById('tab-content-presentation');
         const storylineContainer = document.getElementById('tab-content-storyline');
         const brtheoryContainer = document.getElementById('tab-content-brtheory');
+        const isPresentation = presentationContainer && presentationContainer.style.display !== 'none';
         const isStoryline = storylineContainer && storylineContainer.style.display !== 'none';
         const isBrtheory = brtheoryContainer && brtheoryContainer.style.display !== 'none';
 
-        const activeContainer = isStoryline
-          ? storylineContainer
-          : (isBrtheory ? brtheoryContainer : document.getElementById('tab-content-technical'));
+        const activeContainer = isPresentation
+          ? presentationContainer
+          : (isStoryline
+            ? storylineContainer
+            : (isBrtheory ? brtheoryContainer : document.getElementById('tab-content-technical')));
         if (!activeContainer) return;
 
         const sections = activeContainer.querySelectorAll('section[id]');
-        const activeToc = isStoryline
-          ? document.getElementById('toc-storyline')
-          : (isBrtheory ? document.getElementById('toc-brtheory') : document.getElementById('toc-technical'));
+        const activeToc = isPresentation
+          ? document.getElementById('toc-presentation')
+          : (isStoryline
+            ? document.getElementById('toc-storyline')
+            : (isBrtheory ? document.getElementById('toc-brtheory') : document.getElementById('toc-technical')));
         if (!activeToc || sections.length === 0) return;
 
         let currentIndex = 0;
@@ -1483,13 +1502,19 @@
           }
         }
 
-        if (isBrtheory && brtProgressBadge) {
+        if (isPresentation && presProgressBadge) {
+          const nextPres = 'Sec ' + (currentIndex + 1) + '/' + sections.length;
+          if (nextPres !== lastPresBadgeText) {
+            lastPresBadgeText = nextPres;
+            presProgressBadge.textContent = nextPres;
+          }
+        } else if (isBrtheory && brtProgressBadge) {
           const nextBrt = 'Sec ' + (currentIndex + 1) + '/' + sections.length;
           if (nextBrt !== lastBrtBadgeText) {
             lastBrtBadgeText = nextBrt;
             brtProgressBadge.textContent = nextBrt;
           }
-        } else if (progressBadge && !isStoryline && !isBrtheory) {
+        } else if (progressBadge && !isStoryline && !isBrtheory && !isPresentation) {
           const nextBadge = 'Sec ' + (currentIndex + 1) + '/' + sections.length;
           if (nextBadge !== lastBadgeText) {
             lastBadgeText = nextBadge;

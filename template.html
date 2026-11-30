@@ -67,6 +67,9 @@
       <button type="button" class="view-mode-btn active" id="btn-tab-intro" onclick="switchViewTab('intro')">
         소개
       </button>
+      <button type="button" class="view-mode-btn" id="btn-tab-presentation" onclick="switchViewTab('presentation')">
+        발표
+      </button>
       <button type="button" class="view-mode-btn" id="btn-tab-storyline" onclick="switchViewTab('storyline')">
         요약
       </button>
@@ -86,7 +89,7 @@
         문헌·출처 검증
       </button>
       <div style="margin-left:auto; font-size:0.8rem; color:#64748b; font-weight:500;">
-        열람 목적에 따라 소개, 요약, SA 모델, 반도체 확장 리포트, DB 탐색, 용어 사전, 문헌·출처 검증 뷰를 전환할 수 있습니다.
+        열람 목적에 따라 소개, 발표, 요약, SA 모델, 반도체 확장 리포트, DB 탐색, 용어 사전, 문헌·출처 검증 뷰를 전환할 수 있습니다.
       </div>
     </div>
   </nav>
@@ -96,6 +99,26 @@
 
     <!-- Left Sticky Sidebar TOC -->
     <aside class="toc-sidebar" aria-label="보고서 목차" style="display:none;">
+      <!-- Presentation TOC (6 Seminar Sections) -->
+      <div id="toc-presentation" style="display:none;">
+        <div class="toc-header">
+          <span>발표 목차 (세미나용)</span>
+          <span class="toc-progress" id="presTocProgress">Sec 1/6</span>
+        </div>
+        <ul class="toc-list">
+          <li><a href="#pres-sec1" class="toc-link active" data-target="pres-sec1">1. 반도체 SA 평가 필요성과 도메인</a></li>
+          <li><a href="#pres-sec2" class="toc-link" data-target="pres-sec2">2. 기존 SA 모델 계보와 적용 한계</a></li>
+          <li><a href="#pres-sec3" class="toc-link" data-target="pres-sec3">3. SAPIS: BR-SAScore + MLIP 결합</a></li>
+          <li><a href="#pres-sec4" class="toc-link" data-target="pres-sec4">4. 반도체 전용 DB 및 통합 검증</a></li>
+          <li><a href="#pres-sec5" class="toc-link" data-target="pres-sec5">5. 4종 MLIP 앙상블과 DFT 연계</a></li>
+          <li><a href="#pres-sec6" class="toc-link" data-target="pres-sec6">6. 향후 외삽 계획 및 결론</a></li>
+        </ul>
+        <div class="toc-sub-actions">
+          <button type="button" class="btn-toc-utility" onclick="switchViewTab('database')">DB 탐색 시연 열기</button>
+          <button type="button" class="btn-toc-utility" onclick="switchViewTab('glossary')">용어 사전 열기</button>
+        </div>
+      </div>
+
       <!-- Storyline TOC -->
       <div id="toc-storyline" style="display:none;">
         <div class="toc-header">
@@ -172,6 +195,13 @@
 
     <!-- Main Content -->
     <main class="main-content">
+
+      <!-- ===================================================================== -->
+      <!-- TAB: SEMINAR PRESENTATION OVERVIEW (발표 뷰)                           -->
+      <!-- ===================================================================== -->
+      <div id="tab-content-presentation" style="display:none;">
+        <!-- TAB_PRESENTATION_SHELL_PLACEHOLDER -->
+      </div> <!-- end #tab-content-presentation -->
 
       <!-- ===================================================================== -->
       <!-- TAB 1: EXECUTIVE STORYLINE GUIDE (요약 뷰)                             -->

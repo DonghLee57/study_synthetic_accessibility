@@ -1,0 +1,475 @@
+      <!-- Presentation Overview Banner -->
+      <div class="card" style="margin-bottom:24px; background:linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%); border:1px solid #bae6fd; padding:24px 26px;">
+        <div style="display:inline-flex; align-items:center; gap:8px; background:#0284c7; color:#fff; padding:4px 12px; border-radius:20px; font-size:0.78rem; font-weight:700; margin-bottom:10px;">
+          Seminar Overview &bull; SAPIS
+        </div>
+        <h2 style="margin:0 0 10px 0; font-size:1.58rem; font-weight:800; color:#0f172a; line-height:1.35;">
+          반도체 프리커서용 합성 가능성 평가 모델: 기존 SA 모델의 한계와 MLIP&middot;DFT 물리 계산 결합
+        </h2>
+        <p style="margin:0 0 16px 0; font-size:0.92rem; color:#334155; line-height:1.7;">
+          의약화학용 유기 분자 데이터를 기반으로 개발된 기존 합성 가능성 평가 모델(SA 모델)은 금속 배위 결합과 공정 열안정성이 지배하는 반도체 박막 증착용 프리커서에 그대로 적용하는 데 뚜렷한 한계가 존재합니다. 본 발표 자료는 이러한 기존 SA 모델의 도메인 한계를 실측으로 규명하고, 유기 리간드 화학 정보학 평가에 범용 기계학습 원자간 포텐셜(MLIP) 및 밀도범함수 이론(DFT) 기반 3차원 분자 특성 계산을 결합한 통합 합성 가능성 평가 모델(<strong>SAPIS</strong>)의 설계 원리, 반도체 전용 데이터베이스 구축, 그리고 앙상블 신뢰도 검증 결과를 체계적으로 소개합니다.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="#pres-sec1" class="btn-pdf" style="text-decoration:none;">1. 연구 배경과 도메인 특성 &darr;</a>
+          <a href="#pres-sec2" class="btn-pdf" style="text-decoration:none;">2. 기존 SA 모델의 한계 실측 &darr;</a>
+          <a href="#pres-sec3" class="btn-pdf" style="text-decoration:none;">3. SAPIS: BR-SAScore + MLIP 결합 &darr;</a>
+          <a href="#pres-sec4" class="btn-pdf" style="text-decoration:none;">4. 반도체 전용 DB 및 검증 &darr;</a>
+          <a href="#pres-sec5" class="btn-pdf" style="text-decoration:none;">5. 4종 MLIP 앙상블과 DFT 연계 &darr;</a>
+          <a href="#pres-sec6" class="btn-pdf" style="text-decoration:none;">6. 외삽 검증 계획 및 결론 &darr;</a>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 1: PROBLEM STATEMENT & SEMICONDUCTOR PRECURSOR DOMAIN         -->
+      <!-- ===================================================================== -->
+      <section id="pres-sec1">
+        <div class="section-header">
+          <div class="section-tag">Section 01 &bull; Research Background &amp; Domain Characteristics</div>
+          <h2 class="section-title">1. 반도체 프리커서용 합성 가능성 평가의 필요성과 도메인 특성</h2>
+          <p class="section-desc">
+            분자 생성 ML 모델이 대규모 신소재 후보를 제안하더라도 실제 실험실 합성과 증착 공정 투입이 불가능하면 실용적 가치를 지니기 어렵습니다. 반도체 프리커서는 일반 유기 의약품과 결합 양식 및 공정 요건이 근본적으로 다릅니다.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card" style="border-top:3px solid #64748b;">
+            <h3 class="card-title" style="margin-bottom:8px;">의약화학용 유기 분자 도메인</h3>
+            <ul style="margin:0; padding-left:18px; font-size:0.87rem; color:#334155; line-height:1.72;">
+              <li>탄소, 질소, 산소, 황 등 비금속 원소 사이의 안정적인 공유 결합 골격으로 구성됩니다.</li>
+              <li>수백만~수억 건 규모의 공개 화합물 카탈로그와 특허 유기 반응 기록이 광범위하게 축적되어 있습니다.</li>
+              <li>실온·용액 상태에서의 화학적 존재 가능성과 유기 합성 단계 수가 주요 평가 기준입니다.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top:3px solid #0284c7; background:#f8fbff;">
+            <h3 class="card-title" style="margin-bottom:8px;">반도체 박막 증착용 프리커서 및 표면 차단제 도메인</h3>
+            <ul style="margin:0; padding-left:18px; font-size:0.87rem; color:#334155; line-height:1.72;">
+              <li>하프늄(<code>Hf</code>), 지르코늄(<code>Zr</code>), 티타늄(<code>Ti</code>), 루테늄(<code>Ru</code>), 규소(<code>Si</code>) 등 중심 원자에 유기 리간드가 배위된 민감한 유기금속 및 주족 화합물입니다.</li>
+              <li>초미세 웨이퍼 표면에 원자층 단위로 박막을 증착하기 위해 분자 자체가 기체 상태로 기화되어 기판까지 도달해야 합니다.</li>
+              <li>유기 리간드 자체의 합성 난이도뿐만 아니라, 중심 금속과 결합한 뒤의 열역학적 생존 안정성과 단량체 기화성을 함께 충족해야 합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">공정 투입 가능한 반도체 프리커서의 3대 필수 요건</h3>
+          <div class="grid-3">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-top:3px solid #2563eb; border-radius:8px; padding:14px;">
+              <div style="font-size:0.76rem; font-weight:800; color:#1d4ed8; margin-bottom:4px;">요건 1 &bull; 화학적 합성성</div>
+              <div style="font-weight:700; color:#0f172a; margin-bottom:6px;">시약 조달 및 리간드 합성 가능성</div>
+              <p style="margin:0; font-size:0.83rem; color:#475569; line-height:1.6;">
+                중심 금속을 감싸는 유기 리간드가 상용 시약이나 검증된 합성 반응으로 확보 가능해야 하며, 금속 출발물질과의 착물화 반응이 열역학적으로 타당해야 합니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-top:3px solid #0d9488; border-radius:8px; padding:14px;">
+              <div style="font-size:0.76rem; font-weight:800; color:#0f766e; margin-bottom:4px;">요건 2 &bull; 기화성 및 단량체 유지</div>
+              <div style="font-weight:700; color:#0f172a; margin-bottom:6px;">입체 차폐에 의한 응집·고분자화 억제</div>
+              <p style="margin:0; font-size:0.83rem; color:#475569; line-height:1.6;">
+                리간드가 중심 금속 주변을 입체적으로 적절히 보호하지 못하면 분자 간 회합이 일어나 이합체나 고체 응집체로 변질되며 증기압을 상실합니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-top:3px solid #d97706; border-radius:8px; padding:14px;">
+              <div style="font-size:0.76rem; font-weight:800; color:#b45309; margin-bottom:4px;">요건 3 &bull; 열역학적·저장 안정성</div>
+              <div style="font-weight:700; color:#0f172a; margin-bottom:6px;">증착 온도 이전의 조기 분해 방지</div>
+              <p style="margin:0; font-size:0.83rem; color:#475569; line-height:1.6;">
+                금속&ndash;리간드 결합 세기가 지나치게 약하거나 상온에서 자발 분해가 일어나는 분자는 저장 용기와 공급 배관 내부에서 변질되어 공정 안전과 박막 품질을 저해합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 2: EXISTING SA MODELS & EMPIRICAL DOUBLE FAILURE              -->
+      <!-- ===================================================================== -->
+      <section id="pres-sec2">
+        <div class="section-header">
+          <div class="section-tag">Section 02 &bull; Existing SA Model Landscape &amp; Empirical Diagnosis</div>
+          <h2 class="section-title">2. 기존 SA 모델의 발전 계보와 반도체 도메인 적용 한계</h2>
+          <p class="section-desc">
+            합성 가능성 평가 모델은 1세대 통계 기반에서 4세대 경로 생성 기반까지 발전했으나, 모두 유기 의약품 데이터를 전제로 구축되어 반도체 프리커서 입력 시 이중 오류가 발생합니다.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h3 class="card-title" style="margin-bottom:12px;">1~4세대 SA 모델 체계 요약 및 반도체 적용 제약</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; border-radius:8px; padding:14px;">
+              <span class="badge badge-1g" style="margin-bottom:6px;">1세대 &bull; 부분구조 빈도 통계</span>
+              <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">SAScore &middot; SYBA</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                분자를 국소 부분구조 조각으로 분해하여 대규모 유기 카탈로그 내 출현 빈도를 조회합니다. 유기 사전에 없는 금속 배위 조각은 모두 희귀 구조로 감점됩니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #7c3aed; border-radius:8px; padding:14px;">
+              <span class="badge badge-2g" style="margin-bottom:6px;">2세대 &bull; 반응·역합성 대리 ML 모델</span>
+              <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">SCScore &middot; RAscore &middot; RetroGNN</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                반응 전후 복잡도 순서나 역합성 탐색 성공 여부를 ML 모델로 근사합니다. 결합 해리 에너지를 반영하지 못해 단순 알킬 치환기만 보고 불안정 금속 알킬을 통과시킵니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #059669; border-radius:8px; padding:14px;">
+              <span class="badge badge-3g" style="margin-bottom:6px;">3세대 &bull; 그래프 학습 및 시약·반응 분리</span>
+              <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">GASA &middot; DFRscore &middot; BR-SAScore</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                분자 그래프 문맥을 학습하거나 상용 시약과 반응 결합을 분리 평가합니다. 그래프 신경망 계열은 전이금속 원소를 누락하거나 단일 기타 노드로 축약하는 결함이 나타납니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #d97706; border-radius:8px; padding:14px;">
+              <span class="badge badge-4g" style="margin-bottom:6px;">4세대 &bull; 합성 경로 생성 모델</span>
+              <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">RxnFlow &middot; SynFormer &middot; ReaSyn</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                단일 점수 대신 출발 시약과 다단계 반응 경로를 직접 구성합니다. 그러나 내장된 반응 규칙이 유기 반응으로만 구성되어 금속 착물 코어 경로는 도출되지 않습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">18종 오픈소스 SA 모델 실측에서 관측된 이중 오류</h3>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:16px;">
+              <div style="font-size:0.78rem; font-weight:800; color:#b45309; margin-bottom:4px;">유형 1 &bull; 정상 양산 프리커서의 과도한 기각 (False Negative)</div>
+              <div style="font-size:1.75rem; font-weight:900; color:#b45309; font-family:'JetBrains Mono', monospace; margin-bottom:6px;">92.6% 기각</div>
+              <p style="margin:0; font-size:0.85rem; color:#334155; line-height:1.65;">
+                실제 반도체 양산 공정에서 사용되는 핵심 프리커서 27종 가운데 <strong>25종</strong>을 대표 지표인 <code>SAScore</code>가 합성 불가능으로 기각했습니다. 확장 프리커서 102종 기준으로는 통과율이 <strong>2.0%(2/102)</strong>에 불과했습니다.
+              </p>
+            </div>
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:16px;">
+              <div style="font-size:0.78rem; font-weight:800; color:#b91c1c; margin-bottom:4px;">유형 2 &bull; 불안정·위험 대조군의 오탐 통과 (False Positive)</div>
+              <div style="font-size:1.75rem; font-weight:900; color:#b91c1c; font-family:'JetBrains Mono', monospace; margin-bottom:6px;">90.0% 통과</div>
+              <p style="margin:0; font-size:0.85rem; color:#334155; line-height:1.65;">
+                상온 폭발성인 <code>ZrMe4</code>나 즉각 열분해되는 <code>TiEt4</code> 같은 합성·공정 불가 대조군을 <code>RAscore</code>와 <code>SCScore</code>는 <strong>90.0%</strong> 비율로 합성 가능 판정했습니다. 흔한 알킬 치환기 정보만 반영하고 중심 금속 결합의 열역학 불안정성을 식별하지 못했기 때문입니다.
+              </p>
+            </div>
+          </div>
+          <div style="background:#f8fafc; border-left:4px solid #dc2626; border-radius:0 6px 6px 0; padding:12px 16px; font-size:0.84rem; color:#334155; line-height:1.65;">
+            <strong>원소 인코딩 및 반응 규칙 한계:</strong>
+            그래프 신경망 모델인 <code>GASA</code>는 반도체 금속 8원소(102종 중 53종)의 원자 특성을 영벡터로 소실시켰고, <code>DFRscore</code>는 모든 중심 금속을 동일한 단일 미지 노드(<code>ELSE</code>)로 통합했습니다. 또한 4세대 경로 생성 모델(<code>RxnFlow</code>, <code>SynFormer</code>, <code>BioNeMo ReaSyn</code>)은 내장 반응 템플릿에 금속 배위 규칙이 <strong>0건</strong>이어서 유기금속 코어 경로를 생성하지 못했습니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 3: SAPIS SOLUTION - BR-SASCORE + SEVENNET-0                   -->
+      <!-- ===================================================================== -->
+      <section id="pres-sec3">
+        <div class="section-header">
+          <div class="section-tag">Section 03 &bull; Proposed Architecture (SAPIS)</div>
+          <h2 class="section-title">3. 핵심 해법 (SAPIS): BR-SAScore 선정과 SevenNet-0 물리 결합</h2>
+          <p class="section-desc">
+            단일 SA 모델의 한계를 해소하기 위해, 유기 리간드의 화학적 합성 난이도는 <code>BR-SAScore</code> 기반 화학 정보학 트랙이 담당하고, 금속 착체의 생존·기화 안정성은 <code>SevenNet-0</code> MLIP 기반 3차원 물리 특성 계산이 담당하는 2-Track 구조를 설계했습니다.
+          </p>
+        </div>
+
+        <!-- BR-SAScore Non-ML Dictionary Lookup Schematic -->
+        <div class="card" style="margin-bottom:18px; border-top:3px solid #0d9488;">
+          <h3 class="card-title" style="margin-bottom:10px;">BR-SAScore 작동 원리: 비-ML 해시 사전 조회 기반 스코어링 구조</h3>
+          <p style="font-size:0.86rem; color:#475569; line-height:1.65; margin:0 0 14px 0;">
+            <code>BR-SAScore</code>는 별도의 신경망이나 결정 트리 아키텍처를 학습시키는 ML 모델이 아니라, 대규모 상용 시약과 특허 반응 데이터로부터 미리 구축한 <strong>해시 사전 조회(Dictionary Lookup)와 위상 복잡도 감점</strong>을 결합한 결정론적 스코어링 체계입니다.
+          </p>
+          <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px; text-align:center;">
+            <img src="<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->" alt="BR-SAScore Offline Dictionary Construction and 5-Stage Hash Lookup Workflow Schematic" style="width:100%; max-width:960px; height:auto; display:block; margin:0 auto; border-radius:6px;">
+          </div>
+          <div class="grid-3">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #0d9488; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:0.76rem; font-weight:800; color:#0f766e; margin-bottom:4px;">상단 &bull; 오프라인 사전 구축 (1회)</div>
+              <p style="margin:0; font-size:0.81rem; color:#334155; line-height:1.62;">
+                시판 시약 카탈로그(<code>eMolecules</code> 2.31억 종)의 <code>B-Score</code> 사전과 특허 반응(<code>USPTO</code> 100만 건)의 <code>R-Score</code> 사전을 미리 집계한 뒤, 조각마다 둘 중 유리한 최댓값을 취해 <strong>331,332개 키의 통합 해시 사전</strong>으로 저장합니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #0284c7; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:0.76rem; font-weight:800; color:#0369a1; margin-bottom:4px;">하단 1~3단계 &bull; 조각 조회 및 병목 선별</div>
+              <p style="margin:0; font-size:0.81rem; color:#334155; line-height:1.62;">
+                입력 분자에서 반경 2의 Morgan 조각을 추출해 통합 사전에서 점수를 조회합니다. 흔한 조각(<code>Score &ge; 0</code>)은 평균에서 제외하고 합성의 병목이 되는 음수 조각(<code>Score &lt; 0</code>)만 선별하므로 알킬 치환기에 의한 난이도 희석이 일어나지 않습니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #d97706; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:0.76rem; font-weight:800; color:#b45309; margin-bottom:4px;">하단 4~5단계 &bull; 복잡도 반영 및 반도체 시사점</div>
+              <p style="margin:0; font-size:0.81rem; color:#334155; line-height:1.62;">
+                병목 조각 평균에서 위상 복잡도 감점을 빼고 <code>1.0~10.0</code> 구간으로 정규화합니다. 유기 사전에 없는 금속&ndash;리간드 조각은 일괄 <code>-6.0</code>을 받으므로, 금속 중심을 분리한 프로리간드에만 적용하고 금속 결합 안정성은 MLIP로 보완하는 구조가 필요합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why BR-SAScore -->
+        <div class="card" style="margin-bottom:18px; border-top:3px solid #2563eb;">
+          <h3 class="card-title" style="margin-bottom:10px;">Track 1 베이스 모델로 BR-SAScore를 선정한 4가지 근거</h3>
+          <p style="font-size:0.86rem; color:#475569; line-height:1.65; margin:0 0 12px 0;">
+            <code>SAPIS</code>에서 Track 1의 역할은 완제품 금속 착물의 열역학 안정성을 추정하는 것이 아니라, <strong>금속 중심에서 분리한 유기 프로리간드와 공유결합 실란·인히비터의 실제 시약 조달 가능성과 유기 합성 난이도를 정량화하는 것</strong>입니다.
+          </p>
+          <div class="grid-2">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:13px 15px;">
+              <div style="font-weight:700; color:#1e40af; font-size:0.9rem; margin-bottom:4px;">1. 상용 시약과 합성 반응의 분리 인식</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                원조 <code>SAScore</code>는 의약품 빈도 편향으로 기초 시판 시약 29종 중 69%를 기각하는 반면, <code>BR-SAScore</code>는 상용 시약 카탈로그와 특허 반응 사전을 분리 조회하여 시판 시약의 <strong>96.6%(28/29)</strong>를 정확히 판별합니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:13px 15px;">
+              <div style="font-weight:700; color:#1e40af; font-size:0.9rem; margin-bottom:4px;">2. 벌키 알킬 치환기에 의한 병목 희석 방지</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                반도체 리간드는 기화성 확보를 위해 메틸·에틸·이소프로필 사슬이 다수 결합됩니다. <code>BR-SAScore</code>는 흔한 알킬 조각을 제외하고 난해한 음수 병목 조각만 평균하여 핵심 골격의 난이도 희석을 방지합니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:13px 15px;">
+              <div style="font-weight:700; color:#1e40af; font-size:0.9rem; margin-bottom:4px;">3. 비유기 원소 무결성과 재학습 없는 사전 확장</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                규소·주족 원소가 포함되어도 신경망 계열처럼 원소 특성이 소실되지 않으며, 가중치 재학습 없이 상용 시약 조각만 국소 보정하여 기존 점수 왜곡 0건으로 도메인을 확장할 수 있습니다.
+              </p>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:13px 15px;">
+              <div style="font-weight:700; color:#1e40af; font-size:0.9rem; margin-bottom:4px;">4. 원자별 시약·반응 원인 분해와 호변이성질체 보완</div>
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
+                특정 원자 환경이 상용 시약 부재 때문인지 반응 전례 부족 때문인지 분리 진단할 수 있으며, <code>Hacac</code> 같은 소분자 호변이성질체 감점 편향은 원조 <code>SAScore</code>와의 최솟값 결합으로 보완합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vanilla BR-SAScore vs SAPIS (Pro-ligand + SevenNet-0) -->
+        <div class="card" style="border-top:3px solid #0d9488;">
+          <h3 class="card-title" style="margin-bottom:12px;">바닐라 BR-SAScore 단독 적용 대비 SevenNet-0 결합(SAPIS) 성능 개선</h3>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:16px;">
+              <div style="font-size:0.78rem; font-weight:800; color:#b91c1c; margin-bottom:6px;">단독 적용 &bull; 바닐라 BR-SAScore</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.84rem; color:#334155; line-height:1.7;">
+                <li>완제품 금속 프리커서를 그대로 입력하면 금속&ndash;리간드 결합이 유기 사전에 등재되어 있지 않아 일괄 최하점 감점(<code>-6.0</code>)이 부여됩니다.</li>
+                <li>이로 인해 정상 양산 프리커서인 <code>TDMAH</code>(<code>8.62</code>), <code>Hf(acac)4</code>(<code>9.04</code>), <code>CpTi(NMe2)3</code>(<code>7.20</code>)도 기각되어 핵심 27종 통과율이 <strong>11.1%(3/27)</strong>에 머무릅니다.</li>
+                <li>불안정 대조군 <code>TiEt4</code>(<code>8.77</code>)가 높은 점수를 받는 현상 역시 열분해 원리를 식별한 결과가 아니라 동일한 금속 결합 미등재에 의한 비특이적 결과입니다.</li>
+              </ul>
+            </div>
+
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:16px;">
+              <div style="font-size:0.78rem; font-weight:800; color:#15803d; margin-bottom:6px;">2-Track 결합 &bull; 프로리간드 분리 + SevenNet-0 MLIP (SAPIS)</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.84rem; color:#334155; line-height:1.7;">
+                <li><strong>Track 1 (리간드 합성성):</strong> 금속 중심을 분리해 중성 유기 프로리간드만 평가하면 <code>CpTi(NMe2)3</code>의 리간드 점수가 <code>7.20 &rarr; 3.31</code>로 정상화되어 실제 합성 용이성을 반영합니다.</li>
+                <li><strong>Track 2 (SevenNet-0 3차원 물리):</strong> 범용 MLIP로 3차원 구조를 최적화하고 최소 결합 해리 에너지, 입체 차폐율, 분자 간 응집 에너지를 직접 계산합니다.</li>
+                <li><strong>통합 개선 결과:</strong> 반도체 프리커서 102종 통과율이 <strong>18.6% &rarr; 93.1%(95/102)</strong>로 향상되며, <code>TiEt4</code>·<code>ZrMe4</code> 등 6대 실패 메커니즘 대조군 40종을 <strong>100.0%(40/40)</strong> 물리 원리로 차단합니다.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px 16px; text-align:center; font-size:0.88rem; color:#0f172a;">
+            <strong>SAPIS 통합 판정 구조:</strong> &nbsp;
+            <span style="display:inline-block; background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:6px; font-weight:700;">Track 1: 유기 리간드 합성 난이도 (BR-SAScore + SAScore)</span>
+            &nbsp;<strong>+</strong>&nbsp;
+            <span style="display:inline-block; background:#ccfbf1; color:#0f766e; padding:3px 10px; border-radius:6px; font-weight:700;">Track 2: SevenNet-0 3차원 물리 페널티 (결합 세기 &middot; 입체 차폐 &middot; 응집)</span>
+            &nbsp;<strong>&rarr;</strong>&nbsp;
+            <span style="display:inline-block; background:#dcfce7; color:#166534; padding:3px 10px; border-radius:6px; font-weight:700;">1.0 ~ 10.0 점수 (&le; 3.5 합성 가능)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 4: SEMICONDUCTOR PRECURSOR DB & INTEGRATED VALIDATION         -->
+      <!-- ===================================================================== -->
+      <section id="pres-sec4">
+        <div class="section-header">
+          <div class="section-tag">Section 04 &bull; Domain Database &amp; Generalization Benchmark</div>
+          <h2 class="section-title">4. 반도체 프리커서 전용 DB 구축 및 통합 검증 결과</h2>
+          <p class="section-desc">
+            공개 벤치마크가 부재한 반도체 프리커서 분야에서 오픈 데이터베이스, 학술 문헌, 글로벌 5극 특허를 통합해 전용 DB를 구축하고 일반화 및 외삽 성능을 검증했습니다.
+          </p>
+        </div>
+
+        <!-- Built DB Overview -->
+        <div class="card" style="margin-bottom:18px; border-top:3px solid #0284c7;">
+          <h3 class="card-title" style="margin-bottom:12px;">오픈 DB &middot; 문헌 &middot; 5극 특허 기반 반도체 프리커서 전용 데이터베이스</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(185px, 1fr)); gap:12px; margin-bottom:14px;">
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-top:3px solid #0284c7; border-radius:8px; padding:14px; text-align:center;">
+              <div style="font-size:1.6rem; font-weight:900; color:#0284c7; font-family:'JetBrains Mono', monospace;">286종</div>
+              <div style="font-size:0.82rem; font-weight:700; color:#0f172a; margin-top:2px;">정준 비중복 엔티티</div>
+              <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">원본 342건 교차 중복 제거</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-top:3px solid #059669; border-radius:8px; padding:14px; text-align:center;">
+              <div style="font-size:1.6rem; font-weight:900; color:#059669; font-family:'JetBrains Mono', monospace;">24종</div>
+              <div style="font-size:0.82rem; font-weight:700; color:#0f172a; margin-top:2px;">포괄 중심 원소</div>
+              <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">Hf, Zr, Ti, Si, Ru, Ir, Mo, W 등</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-top:3px solid #7c3aed; border-radius:8px; padding:14px; text-align:center;">
+              <div style="font-size:1.6rem; font-weight:900; color:#7c3aed; font-family:'JetBrains Mono', monospace;">198종</div>
+              <div style="font-size:0.82rem; font-weight:700; color:#0f172a; margin-top:2px;">3차원 구조 최적화 완료</div>
+              <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">통합 평가 160 + 특허 확장 38</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-top:3px solid #dc2626; border-radius:8px; padding:14px; text-align:center;">
+              <div style="font-size:1.6rem; font-weight:900; color:#dc2626; font-family:'JetBrains Mono', monospace;">40종</div>
+              <div style="font-size:0.82rem; font-weight:700; color:#0f172a; margin-top:2px;">6대 실패 메커니즘 대조군</div>
+              <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">열분해 &middot; 폭발 &middot; 이합체화 등</div>
+            </div>
+          </div>
+          <p style="margin:0; font-size:0.85rem; color:#475569; line-height:1.68;">
+            <strong>데이터 출처 구성:</strong> 공개 ALD 데이터베이스인 <code>AtomicLimits</code> 카탈로그, 주요 학술 문헌, 그리고 한·중·일·미·대만 5개국 특허에서 수집한 확장 후보 38종을 통합하여 표준 SMILES 및 3차원 좌표로 정제했습니다. 아울러 출발 시약 29종과 공인 합성 반응 12건은 분류 평가셋에서 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
+          </p>
+        </div>
+
+        <!-- Validation Results: 160-mol & CV-5 vs LOFMO -->
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">통합 160종 벤치마크 검증 및 미지 실패 메커니즘 외삽 비교</h3>
+          <div class="table-responsive" style="margin-bottom:14px;">
+            <table style="font-size:0.85rem;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="width:28%;">평가 모델</th>
+                  <th style="width:22%; text-align:center;">일반 교차검증 (CV-5)<br><span style="font-size:0.72rem; font-weight:normal; color:#64748b;">동일 분포 내 균형 정확도</span></th>
+                  <th style="width:22%; text-align:center;">미지 실패 외삽 (LOFMO)<br><span style="font-size:0.72rem; font-weight:normal; color:#64748b;">미학습 실패 메커니즘 차단률</span></th>
+                  <th style="width:28%;">물리적·통계적 해석</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>기존 유기 SA 모델 (SAScore)</strong></td>
+                  <td style="text-align:center; color:#b91c1c; font-weight:700;">프리커서 통과 2.0%</td>
+                  <td style="text-align:center; color:#b91c1c; font-weight:700;">대조군 차단 45.0%</td>
+                  <td>금속 결합 미등재로 양산 프리커서를 대부분 기각</td>
+                </tr>
+                <tr>
+                  <td><strong>순수 지도학습 ML 모델 (SVC / Logistic)</strong></td>
+                  <td style="text-align:center; color:#1d4ed8; font-weight:700;">94.2% ~ 95.0%</td>
+                  <td style="text-align:center; color:#b91c1c; font-weight:800;">0.0% ~ 2.4% (붕괴)</td>
+                  <td>학습 분포 내 패턴에만 과적합되어 미지 실패 원리에 취약</td>
+                </tr>
+                <tr>
+                  <td><strong>단일 클래스 ML 모델 (One-Class SVM)</strong></td>
+                  <td style="text-align:center; color:#475569; font-weight:700;">80.4%</td>
+                  <td style="text-align:center; color:#0369a1; font-weight:700;">89.3%</td>
+                  <td>양성군 경계만 학습하여 이진 지도학습 대비 외삽 안정성 우수</td>
+                </tr>
+                <tr style="background:#ecfdf5;">
+                  <td><strong>SAPIS (BR-SAScore + SevenNet-0)</strong></td>
+                  <td style="text-align:center; color:#15803d; font-weight:800;">프리커서 93.1% / 대조 100%</td>
+                  <td style="text-align:center; color:#15803d; font-weight:900;">100.0% (40/40 차단)</td>
+                  <td><strong>결합 세기·입체 차폐 등 물리 법칙으로 미지 실패 원리까지 차단</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="background:#f8fafc; border-left:4px solid #059669; border-radius:0 6px 6px 0; padding:11px 15px; font-size:0.84rem; color:#334155; line-height:1.62;">
+            <strong>검증 결론:</strong> 소규모 소재 데이터셋에서는 일반 교차검증 수치만으로 모델의 일반화 성능을 단정할 수 없습니다. 학습 과정에서 특정 실패 메커니즘 전체를 배제한 <code>LOFMO</code> 외삽 평가를 수행한 결과, 순수 지도학습 ML 모델은 <code>0.0~2.4%</code>로 붕괴한 반면 물리 판정 기준을 결합한 <code>SAPIS</code>는 <code>100.0%</code> 차단 성능을 유지했습니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 5: 4-uMLIP ENSEMBLE CONFIDENCE & DFT ROUTING                  -->
+      <!-- ===================================================================== -->
+      <section id="pres-sec5">
+        <div class="section-header">
+          <div class="section-tag">Section 05 &bull; Multi-MLIP Ensemble &amp; DFT Integration</div>
+          <h2 class="section-title">5. 4종 MLIP 앙상블 기반 신뢰도 정량화 및 DFT 선별 연계</h2>
+          <p class="section-desc">
+            단일 MLIP 모델의 외삽 편차를 제어하기 위해 서로 다른 학습 데이터와 아키텍처를 가진 4종 범용 포텐셜로 교차 판정하여, 예측 신뢰도가 낮은 소수 경계 후보만 정밀 DFT 계산으로 연계합니다.
+          </p>
+        </div>
+
+        <div class="card" style="border-top:3px solid #7c3aed;">
+          <h3 class="card-title" style="margin-bottom:10px;">4종 이종 범용 MLIP 교차 검증 결과 (총 198종 전수 평가)</h3>
+          <p style="font-size:0.86rem; color:#475569; line-height:1.65; margin:0 0 16px 0;">
+            결정 무기물 데이터로 학습된 <code>SevenNet-0</code>과 <code>MACE-MP-0</code>, 그리고 분자·유기금속 밀도범함수 데이터셋(<code>OMol25</code>)으로 학습된 <code>MACE-OMol</code>과 <code>ORB-v3-omol</code>의 4종 MLIP가 동일한 3차원 구조에서 판정 일치도와 점수 편차를 교차 산출합니다.
+          </p>
+
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div style="background:#f0fdf4; border:1px solid #86efac; border-top:4px solid #16a34a; border-radius:10px; padding:16px; text-align:center;">
+              <span style="display:inline-block; background:#dcfce7; color:#166534; padding:3px 10px; border-radius:999px; font-size:0.76rem; font-weight:800; margin-bottom:8px;">Confidence: High</span>
+              <div style="font-size:1.9rem; font-weight:900; color:#15803d; font-family:'JetBrains Mono', monospace;">102종</div>
+              <div style="font-size:0.8rem; font-weight:700; color:#166534; margin-bottom:6px;">전체의 51.5%</div>
+              <p style="margin:0; font-size:0.81rem; color:#334155; line-height:1.55;">
+                4종 MLIP가 <strong>4 대 0 만장일치</strong>로 동일한 판정을 내리고 점수 편차도 기준 이하로 수렴하여 즉시 판정 가능한 고신뢰 구간입니다.
+              </p>
+            </div>
+
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-top:4px solid #d97706; border-radius:10px; padding:16px; text-align:center;">
+              <span style="display:inline-block; background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:999px; font-size:0.76rem; font-weight:800; margin-bottom:8px;">Confidence: Med</span>
+              <div style="font-size:1.9rem; font-weight:900; color:#b45309; font-family:'JetBrains Mono', monospace;">81종</div>
+              <div style="font-size:0.8rem; font-weight:700; color:#92400e; margin-bottom:6px;">전체의 40.9%</div>
+              <p style="margin:0; font-size:0.81rem; color:#334155; line-height:1.55;">
+                3 대 1 다수결로 방향성은 일치하나 모델 간 점수 편차가 존재하는 구간으로, 핵심 후보에 한해 선택적 검토를 수행합니다.
+              </p>
+            </div>
+
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-top:4px solid #dc2626; border-radius:10px; padding:16px; text-align:center;">
+              <span style="display:inline-block; background:#fee2e2; color:#991b1b; padding:3px 10px; border-radius:999px; font-size:0.76rem; font-weight:800; margin-bottom:8px;">Confidence: Low</span>
+              <div style="font-size:1.9rem; font-weight:900; color:#b91c1c; font-family:'JetBrains Mono', monospace;">15종</div>
+              <div style="font-size:0.8rem; font-weight:700; color:#991b1b; margin-bottom:6px;">전체의 7.6% &bull; 정밀 DFT 대상</div>
+              <p style="margin:0; font-size:0.81rem; color:#334155; line-height:1.55;">
+                4종 모델의 판정이 <strong>2 대 2로 분열되는 경계 후보</strong>입니다. 고비용 정밀 DFT 계산 자원을 이 소수 후보에 집중 투입합니다.
+              </p>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border-left:4px solid #7c3aed; border-radius:0 6px 6px 0; padding:12px 16px; font-size:0.84rem; color:#334155; line-height:1.62;">
+            <strong>계산 자원 효율화 의의:</strong> 모든 후보 분자에 정밀 DFT 계산을 일괄 수행하는 대신, 4종 MLIP 앙상블이 불확실성이 높은 경계 사례(<strong>7.6%</strong>)만 자동 선별하여 DFT 검증으로 이관하는 다중 충실도 스크리닝 워크플로우를 구축했습니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 6: FUTURE EXTRAPOLATION EVALUATION, CONCLUSION & LIVE DEMO    -->
+      <!-- ===================================================================== -->
+      <section id="pres-sec6">
+        <div class="section-header">
+          <div class="section-tag">Section 06 &bull; Planned Extrapolation &amp; Summary</div>
+          <h2 class="section-title">6. 향후 외삽 데이터 검증 계획 및 결론</h2>
+          <p class="section-desc">
+            후속 단계로 예정된 외부 블라인드 외삽 평가 계획을 정리하고, 본 연구의 핵심 결론과 실시간 DB 탐색 시연 경로를 제시합니다.
+          </p>
+        </div>
+
+        <!-- Placeholder for upcoming blind extrapolation evaluation -->
+        <div class="card" style="margin-bottom:18px; background:#fffbeb; border:2px dashed #f59e0b; border-radius:10px; padding:20px 22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:1.05rem; font-weight:800; color:#92400e;">
+              추가 외삽 데이터셋 블라인드 검증 (업데이트 예정)
+            </h3>
+            <span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:3px 10px; border-radius:999px; font-size:0.75rem; font-weight:700;">
+              Planned Validation Slot
+            </span>
+          </div>
+          <p style="margin:0 0 10px 0; font-size:0.87rem; color:#78350f; line-height:1.68;">
+            본 영역에는 기존 벤치마크 및 특허 확장 데이터셋 구축 이후 별도로 수집할 <strong>완전 미지 외부 외삽 데이터군</strong>(신규 문헌 발표 프리커서, 미평가 중심 원소 계열, 실제 합성 성공·실패 사례)에 대해 <code>SAPIS</code>와 4종 MLIP 앙상블을 블라인드 평가한 정량 결과를 추가 수록할 예정입니다.
+          </p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:0.81rem; color:#78350f;">
+            <div style="background:rgba(255,255,255,0.75); border:1px solid #fde68a; border-radius:6px; padding:10px 12px;">
+              <strong>검증 항목 1:</strong> 모델 설계 과정에 노출되지 않은 외부 신규 프리커서의 재현율 및 정밀도 평가
+            </div>
+            <div style="background:rgba(255,255,255,0.75); border:1px solid #fde68a; border-radius:6px; padding:10px 12px;">
+              <strong>검증 항목 2:</strong> 4종 MLIP 앙상블의 <code>Low Confidence</code> 경계 판정과 정밀 DFT·실험 결과 간 일치도 검증
+            </div>
+            <div style="background:rgba(255,255,255,0.75); border:1px solid #fde68a; border-radius:6px; padding:10px 12px;">
+              <strong>검증 항목 3:</strong> 신규 중심 원소 및 이종 리간드 조합에 대한 물리 판정 기준의 강건성 점검
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Line Key Takeaway -->
+        <div class="card" style="margin-bottom:18px; border-top:3px solid #0f172a;">
+          <h3 class="card-title" style="margin-bottom:12px;">핵심 결론 요약</h3>
+          <ol style="margin:0; padding-left:20px; font-size:0.88rem; color:#1e293b; line-height:1.78;">
+            <li><strong>기존 SA 모델의 도메인 한계:</strong> 의약화학용 유기 분자 기반 SA 모델을 반도체 유기금속 프리커서에 그대로 적용하면 정상 양산 프리커서를 기각하고 열역학적 불안정 분자를 통과시키는 이중 오류가 발생합니다.</li>
+            <li><strong>화학 정보학과 MLIP 물리 계산의 결합:</strong> 유기 리간드의 시약·반응 합성 난이도는 <code>BR-SAScore</code>(+ <code>SAScore</code>)가 담당하고, 금속 착체의 결합 세기·입체 차폐·응집 안정성은 <code>SevenNet-0</code> 3차원 물리 특성 계산이 담당하는 <code>SAPIS</code> 체계가 미지 실패 메커니즘 외삽(<code>LOFMO</code>)에서도 일관된 판별 성능을 입증했습니다.</li>
+            <li><strong>앙상블 기반 다중 충실도 DFT 연계:</strong> 4종 범용 MLIP의 교차 합의로 고신뢰 후보와 경계 후보(<code>7.6%</code>)를 자동 분리함으로써, 정밀 DFT 계산 자원을 불확실한 소수 후보에 집중하는 실용적 스크리닝 체계를 확립했습니다.</li>
+          </ol>
+        </div>
+
+        <!-- Live Demo Shortcuts for Q&A -->
+        <div class="card" style="background:linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border:1px solid #bfdbfe;">
+          <h3 class="card-title" style="margin-bottom:8px;">세부 자료 및 실시간 DB 탐색 바로가기</h3>
+          <p style="margin:0 0 14px 0; font-size:0.85rem; color:#475569; line-height:1.6;">
+            질의응답 과정에서 개별 분자의 2D 구조, 4종 MLIP 신뢰도, 데이터 흐름, 핵심 용어 해설을 즉시 열람할 수 있습니다.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" onclick="switchViewTab('database')" class="btn-pdf" style="background:#0d9488; color:#fff; border-color:#0d9488; padding:8px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;">
+              DB 탐색 (286종 2D 구조 &middot; 신뢰도 &middot; 분해 정보) &rarr;
+            </button>
+            <button type="button" onclick="switchViewTab('storyline')" class="btn-pdf" style="background:#0284c7; color:#fff; border-color:#0284c7; padding:8px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;">
+              요약 탭 (데이터 흐름 Sankey &middot; 5단계 분석) &rarr;
+            </button>
+            <button type="button" onclick="switchViewTab('brtheory')" class="btn-pdf" style="background:#4f46e5; color:#fff; border-color:#4f46e5; padding:8px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;">
+              SA 모델 탭 (수식 &middot; BR-SAScore 원리) &rarr;
+            </button>
+            <button type="button" onclick="switchViewTab('glossary')" class="btn-pdf" style="background:#334155; color:#fff; border-color:#334155; padding:8px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;">
+              용어 사전 (핵심 용어 해설) &rarr;
+            </button>
+          </div>
+        </div>
+      </section>

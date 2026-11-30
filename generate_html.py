@@ -12,9 +12,13 @@ and writes ``index.html`` and ``synthetic_accessibility_report.html``.
 
 from __future__ import annotations
 
+import base64
+import io
 import os
 import sys
 from typing import Dict
+
+from PIL import Image
 
 BENCH_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "benchmark")
 if BENCH_DIR not in sys.path:
@@ -47,6 +51,15 @@ from neb_html_section import (
     build_neb_technical_html,
     build_neb_trajectory_payload_json,
 )
+
+
+def _encode_schematic_data_uri(image_path: str, quality: int = 88) -> str:
+    """Encode a static schematic image as a compact inline JPEG data URI."""
+    with Image.open(image_path) as img:
+        buf = io.BytesIO()
+        img.convert("RGB").save(buf, format="JPEG", quality=quality, optimize=True)
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    return f"data:image/jpeg;base64,{b64}"
 
 
 def _read_template_asset(filename: str) -> str:
@@ -106,6 +119,7 @@ def build_full_report_html() -> str:
 
     shell_replacements: Dict[str, str] = {
         "<!-- REPORT_STYLES_PLACEHOLDER -->": _read_template_asset("report_styles.css") + COMPACT_REPORT_CSS,
+        "<!-- TAB_PRESENTATION_SHELL_PLACEHOLDER -->": _read_template_asset("tab_presentation.html"),
         "<!-- TAB_STORYLINE_SHELL_PLACEHOLDER -->": _read_template_asset("tab_storyline.html"),
         "<!-- TAB_SA_STUDY_SHELL_PLACEHOLDER -->": _read_template_asset("tab_sa_study.html"),
         "<!-- TAB_TECHNICAL_SHELL_PLACEHOLDER -->": _read_template_asset("tab_technical.html"),
@@ -129,6 +143,9 @@ def build_full_report_html() -> str:
         "<!-- PATENT_EXPANSION_TECHNICAL_PLACEHOLDER -->": patent_expansion_technical_html,
         "<!-- GLOSSARY_PLACEHOLDER -->": glossary_html,
         "<!-- INTRO_PLACEHOLDER -->": intro_html,
+        "<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "br_sascore_schematic.png")
+        ),
         "__NEB_TRAJECTORY_JSON_PLACEHOLDER__": neb_trajectory_json,
     }
     for token, content in section_replacements.items():
