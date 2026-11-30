@@ -92,7 +92,10 @@
         </div>
 
         <div class="card" style="margin-bottom:18px;">
-          <h3 class="card-title" style="margin-bottom:12px;">1~4세대 SA 모델 체계 요약 및 반도체 적용 제약</h3>
+          <h3 class="card-title" style="margin-bottom:10px;">1~4세대 SA 모델 체계 요약 및 반도체 적용 제약</h3>
+          <p style="font-size:0.85rem; color:#475569; line-height:1.65; margin:0 0 14px 0;">
+            1~4세대 기존 SA 모델의 탈락은 모두 <strong>의약화학 중심의 유기물 학습 데이터 편향(유기금속 데이터 부재)</strong>이라는 공통 근본 원인에서 출발합니다. 다만 동일한 데이터 편향이 각 세대의 알고리즘 구조를 거치면서 서로 다른 <strong>발현 기전(Drop-out 메커니즘)</strong>으로 나타납니다. 특히 2세대는 데이터 편향에 더해 결합 해리 에너지 등 열역학 물리가 부재하여 정반대 방향의 오탐 통과(False Positive)가 발생합니다.
+          </p>
           <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px; text-align:center;">
             <img src="<!-- SA_MODELS_LINEAGE_DATA_URI -->" alt="Evolution of SA Models (1G to 4G) and Semiconductor Precursor Drop-Out Mechanisms" style="width:100%; max-width:1000px; height:auto; display:block; margin:0 auto; border-radius:6px;">
           </div>
@@ -100,29 +103,29 @@
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; border-radius:8px; padding:14px;">
               <span class="badge badge-1g" style="margin-bottom:6px;">1세대 &bull; 부분구조 빈도 통계</span>
               <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">SAScore &middot; SYBA</div>
-              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                유기 카탈로그에 없는 금속&ndash;리간드 조각이 미등재 감점을 받아 <code>SAScore</code>는 핵심 27종 중 <strong>92.6%(25/27)</strong>를 기각하고 102종 통과율이 <strong>2.0%</strong>에 그쳤으며, <code>SYBA</code>는 <code>Cp</code> 고리 점수가 붕괴했습니다.
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.62;">
+                <strong>발현 기전(사전 미등재 감점):</strong> 유기 카탈로그에 없는 금속&ndash;리간드 조각이 일괄 미등재 감점을 받아 <code>SAScore</code>는 핵심 27종 중 <strong>92.6%(25/27)</strong>를 기각(102종 통과율 <strong>2.0%</strong>)했습니다. <code>SYBA</code> 역시 유기 의약품 데이터에 희귀한 시클로펜타디에닐(<code>Cp</code>) 고리 조각에 큰 음수 로그오즈를 누적 부여하여 정상 양산 프리커서의 점수가 급락했습니다.
               </p>
             </div>
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #7c3aed; border-radius:8px; padding:14px;">
               <span class="badge badge-2g" style="margin-bottom:6px;">2세대 &bull; 반응·역합성 대리 ML 모델</span>
               <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">SCScore &middot; RAscore &middot; RetroGNN &middot; MPScore</div>
-              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                결합 해리 에너지(BDE) 물리가 부재하여 <code>RAscore</code>&middot;<code>SCScore</code>는 불안정 알킬 대조군(<code>TiEt4</code>, <code>ZrMe4</code>)을 <strong>90.0%</strong> 오탐 통과시켰으며, <code>MPScore</code>는 금속 도메인 커버리지가 <strong>0%</strong>였습니다.
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.62;">
+                <strong>발현 기전(물리 부재 오탐 통과):</strong> 결합 해리 에너지(BDE)와 열분해 물리가 부재한 2차원 구조 대리 모델은 <code>TiEt4</code>&middot;<code>ZrMe4</code>의 단순 메틸&middot;에틸 사슬만 보고 구조가 단순하다고 오판하여 불안정 알킬 착물을 <strong>90.0%</strong> 오탐 통과(False Positive)시켰으며, <code>MPScore</code>는 금속 도메인 커버리지가 <strong>0%</strong>였습니다.
               </p>
             </div>
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #059669; border-radius:8px; padding:14px;">
               <span class="badge badge-3g" style="margin-bottom:6px;">3세대 &bull; 그래프 학습 및 시약·반응 분리</span>
               <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">GASA &middot; DFRscore &middot; BR-SAScore</div>
-              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                <code>GASA</code>는 8개 금속(<strong>52.0%</strong>, 53/102)을 영벡터로 소실시켰고, <code>DFRscore</code>는 금속 <strong>100%</strong>를 단일 <code>ELSE</code> 노드로 축약했습니다. <code>BR-SAScore</code>도 완제품 금속 결합(<code>-6.0</code>)은 <strong>18.6%</strong> 통과에 머무르나 리간드 분리로 해소 가능합니다.
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.62;">
+                <strong>발현 기전(원소 인코딩 소실):</strong> 유기 원소 중심 고정 어휘집 탓에 <code>GASA</code>는 8개 금속(<strong>52.0%</strong>, 53/102)을 영벡터로 소실시켰고, <code>DFRscore</code>는 금속 <strong>100%</strong>를 단일 <code>ELSE</code> 노드로 축약했습니다. <code>BR-SAScore</code>도 완제품 금속 결합(<code>-6.0</code>)은 <strong>18.6%</strong> 통과에 머무르나 프로리간드 분리로 해소 가능합니다.
               </p>
             </div>
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #d97706; border-radius:8px; padding:14px;">
               <span class="badge badge-4g" style="margin-bottom:6px;">4세대 &bull; 합성 경로 생성 모델</span>
               <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-bottom:6px;">RxnFlow &middot; SynFormer &middot; ReaSyn</div>
-              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.6;">
-                출발 시약과 다단계 합성 경로를 직접 생성하지만, 내장된 <strong>72~115개</strong> 유기 반응 템플릿 중 금속 배위 규칙이 <strong>0건</strong>이어서 유기금속 코어 경로 생성률이 <strong>0.0%</strong>에 머물렀습니다.
+              <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.62;">
+                <strong>발현 기전(금속 반응 규칙 부재):</strong> 출발 시약과 다단계 합성 경로를 직접 생성하지만, 내장된 <strong>72~115개</strong> 유기 반응 템플릿 중 금속 배위 결합 규칙이 <strong>0건</strong>이어서 금속&ndash;리간드 결합 형성 경로를 전혀 생성하지 못했습니다(코어 경로 <strong>0.0%</strong>).
               </p>
             </div>
           </div>
