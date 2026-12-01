@@ -305,12 +305,15 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                 target["purity"] = bb.get("purity", "-")
             if not target.get("handling"):
                 target["handling"] = bb.get("handling", "-")
+            if (not target.get("usage_note")) and bb.get("usage_note"):
+                target["usage_note"] = bb.get("usage_note")
             continue
 
         elem = "-"
         if m_obj:
             metals = [a.GetSymbol() for a in m_obj.GetAtoms() if a.GetSymbol() not in {"C", "H", "N", "O", "F", "Cl", "Br", "I", "S", "P", "B"}]
             elem = metals[0] if metals else "Organic"
+        default_bb_note = "프리커서 합성용 상용 출발 시약 (증착 챔버 직접 기화 대상 아님)"
         _register_db_rec({
             "id": bb["id"],
             "db_type": "reagent",
@@ -327,6 +330,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             "has_2d": bool(smi and smi in svg_dict),
             "purity": bb.get("purity", "-"),
             "handling": bb.get("handling", "-"),
+            "usage_note": bb.get("usage_note") or default_bb_note,
         })
 
     # 5. Accredited Synthesis Reactions (12 entries)

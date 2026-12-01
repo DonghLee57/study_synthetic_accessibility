@@ -850,7 +850,7 @@
         r.id, r.name, r.chemical_name, r.formula, r.cas, r.element, r.category,
         r.smiles, r.target_films, r.process_type, r.reaction_type, r.byproduct,
         r.solvent, r.conditions, r.target_surface, r.growth_surface,
-        r.passivation_mechanism, r.surface_bond, r.handling, r.atomiclimits_name,
+        r.passivation_mechanism, r.surface_bond, r.handling, r.usage_note, r.atomiclimits_name,
         r.jurisdictions, r.patent_references, r.mechanism_note, r.diag_note,
         (r.aliases || []).join(' '), (r.secondary_ids || []).join(' '), (r.role_badges || []).join(' '),
         (r.vendors || []).join(' '), (r.starting_materials || []).join(' '),
@@ -1058,10 +1058,21 @@
               verdictBadge = '<span class="db-mini-pill" style="background:#dcfce7;color:#15803d;border-color:#86efac;font-weight:700;">합성 가능</span>';
             } else if (r.sapis_pass === false) {
               verdictBadge = '<span class="db-mini-pill" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;font-weight:700;">합성 불가</span>';
+            } else if (r.db_type === 'reagent') {
+              verdictBadge = '<span class="db-mini-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;font-weight:700;">출발 시약</span>';
             }
             const srcTxt = escapeHtmlStr(r.card_source || r.db_label || '-');
             const riskTxt = escapeHtmlStr(r.card_risk || '-');
             const riskColor = (r.sapis_pass === false) ? '#b91c1c' : ((r.sapis_pass === true) ? '#15803d' : '#475569');
+
+            let usageNoteCardHtml = '';
+            if (r.usage_note) {
+              const uNote = escapeHtmlStr(r.usage_note);
+              usageNoteCardHtml = `<div style="grid-column:1 / -1; border-top:1px dashed #e2e8f0; padding-top:5px;" title="${uNote}">
+                <div style="color:#92400e; font-size:0.67rem; font-weight:700;">용도 / 기화 안내</div>
+                <div style="font-size:0.71rem; color:#334155; margin-top:2px; line-height:1.42; word-break:keep-all; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">${uNote}</div>
+              </div>`;
+            }
 
             let tdecCardHtml = '';
             if (r.t_dec) {
@@ -1096,6 +1107,7 @@
                 <div style="color:#64748b; font-size:0.67rem;">${r.sapis_pass === false ? '불가 원인 / 위험성' : '위험성'}</div>
                 <div style="font-weight:600; color:${riskColor}; margin-top:2px; line-height:1.4; word-break:keep-all;" title="${riskTxt}">${riskTxt}</div>
               </div>
+              ${usageNoteCardHtml}
               ${tdecCardHtml}
             </div>`;
 
@@ -1231,6 +1243,7 @@
       if (r.passivation_mechanism) addRow('Mechanism & Surface Bond', `${escapeHtmlStr(r.passivation_mechanism)} (${escapeHtmlStr(r.surface_bond)})`);
       if (r.removal_method) addRow('Removal Method', escapeHtmlStr(r.removal_method));
       if (r.purity) addRow('Purity / Handling', `${escapeHtmlStr(r.purity)} &bull; ${escapeHtmlStr(r.handling)}`);
+      if (r.usage_note) addRow('Usage / Vaporization Note', `<span style="color:#92400e; font-weight:600;">${escapeHtmlStr(r.usage_note)}</span>`);
       if (r.solvent) addRow('Reaction Conditions', `Solvent: ${escapeHtmlStr(r.solvent)} | Conditions: ${escapeHtmlStr(r.conditions)} | Byproduct: ${escapeHtmlStr(r.byproduct)} | dG: ${r.dg_kcal_mol} kcal/mol`);
       if (r.atomiclimits_process_count) addRow('AtomicLimits ALD Data', `Processes: ${r.atomiclimits_process_count} | Materials: ${escapeHtmlStr((r.atomiclimits_materials || []).join(', '))} | Co-reactants: ${escapeHtmlStr((r.atomiclimits_co_reactants || []).join(', '))} | DOIs: ${r.atomiclimits_doi_count}`);
       if (r.sascore != null) addRow('Phase 1 SA Scores', `SAScore: <strong>${r.sascore}</strong> | SCScore: <strong>${r.scscore}</strong> | SYBA: <strong>${r.syba}</strong> | BR-SAScore: <strong>${r.br_sascore}</strong> | RAscore: <strong>${r.rascore}</strong> | Ligand SA: <strong>${r.ligand_sa}</strong>`);

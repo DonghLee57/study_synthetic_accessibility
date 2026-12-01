@@ -147,23 +147,23 @@ def build_full_report_html() -> str:
         "<!-- PATENT_EXPANSION_TECHNICAL_PLACEHOLDER -->": patent_expansion_technical_html,
         "<!-- GLOSSARY_PLACEHOLDER -->": glossary_html,
         "<!-- INTRO_PLACEHOLDER -->": intro_html,
-        "<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "br_sascore_schematic.png")
-        ),
-        "<!-- BR_SASCORE_TRACK1_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "br_sascore_track1_reasons.png")
+        "<!-- SEMICONDUCTOR_DOMAIN_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "pres_sec01_fig01_semiconductor_domain.png")
         ),
         "<!-- SA_MODELS_LINEAGE_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "sa_models_lineage_dropout.png")
+            os.path.join("docs", "architecture", "pres_sec02_fig01_sa_lineage_dropout.png")
         ),
-        "<!-- SEMICONDUCTOR_DOMAIN_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "semiconductor_domain_overview.png")
+        "<!-- BR_SASCORE_TRACK1_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "pres_sec03_fig01_br_sascore_selection.png")
+        ),
+        "<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "pres_sec03_fig02_br_sascore_workflow.png")
         ),
         "<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "sapis_vanilla_vs_2track.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_198.png")
         ),
         "<!-- SAPIS_SCORE_DIST_160_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "sapis_score_distribution_160.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig02_decision_space_198.png")
         ),
         "__NEB_TRAJECTORY_JSON_PLACEHOLDER__": neb_trajectory_json,
     }

@@ -114,10 +114,11 @@
     "name": "Ruthenium(III) Chloride hydrate",
     "formula": "RuCl3",
     "smiles": "Cl[Ru](Cl)Cl",
-    "cas": "10049-08-8",
+    "cas": "14898-67-0",
     "role": "Inorganic Core",
     "purity": "99.9%",
-    "handling": "Solid, Hygroscopic"
+    "handling": "Solid, Hygroscopic",
+    "usage_note": "직접 기화 불가 (합성 출발 시약 전용) — 시판 수화물(RuCl3·xH2O, CAS 14898-67-0)은 가열 시 기화하지 않고 탈수·가수분해(HCl 방출, RuO2/RuOClx 변질)되며, 무수 RuCl3(CAS 10049-08-8)도 비휘발성 고분자 고체입니다. 용매 용해도가 높은 수화물을 출발 시약으로 사용해 휘발성 Ru 유기금속 프리커서(예: Ru(EtCp)2)를 합성합니다."
   },
   {
     "id": "BB_13",
@@ -127,7 +128,8 @@
     "cas": "7646-79-9",
     "role": "Inorganic Core",
     "purity": "99.99%",
-    "handling": "Solid, Anhydrous"
+    "handling": "Solid, Anhydrous",
+    "usage_note": "직접 기화 불가 (합성 출발 시약 전용) — 비휘발성 무기 고체로, 리튬 아미디네이트 등과 염 복분해 반응을 거쳐 휘발성 Co ALD 프리커서(예: Co(iPr-AMD)2)를 합성하는 출발 원료로 사용됩니다."
   },
   {
     "id": "BB_14",
