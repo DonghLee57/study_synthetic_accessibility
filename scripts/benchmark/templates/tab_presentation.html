@@ -103,7 +103,7 @@
           <!-- DATASET_SANKEY_PLACEHOLDER -->
 
           <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.66;">
-            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5개국 특허 확장 후보 38종을 통합하여 표준 SMILES 및 3차원 좌표로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 분류 평가셋(160종)과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
+            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5개국 특허 확장 후보 38종을 통합하여 표준 SMILES 및 3차원 좌표로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 3D 분류 검증셋(<strong>198종</strong>)과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
           </p>
         </div>
 
@@ -220,57 +220,85 @@
         </div>
 
         <!-- Compact Visual Comparison: Vanilla BR-SAScore vs SAPIS 2-Track -->
-        <div class="card" style="margin-bottom:18px; border-top:3px solid #0d9488;">
-          <h3 class="card-title" style="margin-bottom:10px;">바닐라 BR-SAScore 단독 평가 한계와 uMLIP 결합(SAPIS) 성능 개선</h3>
-          <div style="text-align:center; margin-bottom:12px;">
-            <img src="<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->" alt="Vanilla BR-SAScore Standalone vs SAPIS 2-Track (BR-SAScore + SevenNet-0 uMLIP) Performance Comparison" style="width:100%; max-width:1000px; height:auto; display:block; margin:0 auto;">
+        <div class="card" style="margin-bottom:14px; padding:16px 18px; border-top:3px solid #0d9488;">
+          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">기존 BR-SAScore 단독 적용 한계와 SAPIS 2-Track 성능 개선</h3>
+          <div style="text-align:center; margin-bottom:10px;">
+            <img src="<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->" alt="기존 BR-SAScore 단독 적용 대비 SAPIS 2-Track 성능 개선 비교" style="width:100%; max-width:1020px; height:auto; display:block; margin:0 auto;">
           </div>
-          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:11px 16px; text-align:center; font-size:0.86rem; color:#0f172a;">
-            <strong>SAPIS 통합 판정 구조:</strong> &nbsp;
-            <span style="display:inline-block; background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:6px; font-weight:700;">Track 1: 프로리간드 합성 난이도 (BR-SAScore + SAScore)</span>
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:9px 14px; text-align:center; font-size:0.9rem; color:#0f172a;">
+            <strong>SAPIS 판정 구조:</strong> &nbsp;
+            <span style="display:inline-block; background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:6px; font-weight:700;">Track 1: 리간드 합성 난이도 (BR-SAScore + SAScore)</span>
             &nbsp;<strong>+</strong>&nbsp;
-            <span style="display:inline-block; background:#ccfbf1; color:#0f766e; padding:3px 10px; border-radius:6px; font-weight:700;">Track 2: uMLIP 3차원 물리 페널티 (BDE<sub>min</sub> &middot; %V<sub>bur</sub> &middot; E<sub>coh</sub>)</span>
+            <span style="display:inline-block; background:#ccfbf1; color:#0f766e; padding:3px 10px; border-radius:6px; font-weight:700;">Track 2: 3D 열·휘발성 페널티 (BDE<sub>min</sub> &middot; %V<sub>bur</sub> &middot; E<sub>coh</sub>)</span>
             &nbsp;<strong>&rarr;</strong>&nbsp;
-            <span style="display:inline-block; background:#dcfce7; color:#166534; padding:3px 10px; border-radius:6px; font-weight:700;">1.0 ~ 10.0 점수 (&le; 4.0 합성 가능)</span>
+            <span style="display:inline-block; background:#dcfce7; color:#166534; padding:3px 10px; border-radius:6px; font-weight:700;">합성 가능성 최종 판정</span>
           </div>
         </div>
 
         <!-- Track 2 uMLIP Physical Property Rationale & Future Extensions -->
-        <div class="card" style="margin-bottom:18px; border-top:3px solid #0284c7;">
-          <h3 class="card-title" style="margin-bottom:10px;">Track 2 uMLIP 계산 물리 지표의 물리·화학적 근거 및 향후 확장 제안</h3>
-          <div class="grid-2">
-            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #0d9488; border-radius:8px; padding:14px 16px;">
-              <div style="font-size:0.78rem; font-weight:800; color:#0f766e; margin-bottom:8px;">현재 적용 중인 3대 핵심 uMLIP 지표 (물리·화학적 근거)</div>
-              <ul style="margin:0; padding-left:18px; font-size:0.82rem; color:#334155; line-height:1.68;">
-                <li><strong>최소 결합 해리 에너지 (<code>BDE<sub>min</sub></code>):</strong> 분자 내 가장 약한 금속&ndash;리간드 결합의 절단 에너지를 정량화하여, 상온 저장 및 공급 배관 내 조기 열분해(<code>TiEt4</code>, <code>ZrMe4</code> 등) 가능성을 물리 원리로 차단합니다.</li>
-                <li><strong>입체 차폐율 (<code>%V<sub>bur</sub></code>):</strong> 중심 금속 주변 구형 반경 내 리간드의 3차원 공간 점유 비율을 산출하여, 배위 불포화 금속 중심의 분자 간 회합·고분자화에 따른 기화성 상실을 방지합니다.</li>
-                <li><strong>응집·이합체화 에너지 (<code>E<sub>coh</sub></code>, <code>&Delta;E<sub>dimer</sub></code>):</strong> 단량체 대비 이합체 안정화 에너지와 분자 간 응집 세기를 직접 계산하여, 증착 공정 온도에서 기체 단량체로 기화 가능한지(휘발성)를 판별합니다.</li>
+        <div class="card" style="margin-bottom:14px; padding:16px 18px; border-top:3px solid #0284c7;">
+          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">Track 2 uMLIP 물리 지표의 화학적 근거 및 향후 확장 방향</h3>
+          <div class="grid-2" style="gap:12px;">
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #0d9488; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:0.86rem; font-weight:800; color:#0f766e; margin-bottom:6px;">현재 적용 중인 3대 핵심 지표 (물리·화학적 근거)</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.86rem; color:#334155; line-height:1.62;">
+                <li><strong>최소 결합 해리 에너지 (<code>BDE<sub>min</sub></code>):</strong> 가장 약한 금속&ndash;리간드 결합 세기를 계산해 상온·배관 내 조기 열분해(<code>TiEt4</code>, <code>ZrMe4</code> 등)를 차단합니다.</li>
+                <li><strong>입체 차폐율 (<code>%V<sub>bur</sub></code>):</strong> 중심 금속 주변 리간드 점유율을 측정해 배위 불포화로 인한 분자 간 회합·고분자화를 방지합니다.</li>
+                <li><strong>응집·이합체화 에너지 (<code>E<sub>coh</sub></code>, <code>&Delta;E<sub>dimer</sub></code>):</strong> 분자 간 결합 세기를 직접 계산해 증착 공정 온도에서의 기화 가능성(휘발성)을 판별합니다.</li>
               </ul>
             </div>
 
-            <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:8px; padding:14px 16px;">
-              <div style="font-size:0.78rem; font-weight:800; color:#0369a1; margin-bottom:8px;">향후 추가 제안 지표 (공정·합성 정밀도 고도화)</div>
-              <ul style="margin:0; padding-left:18px; font-size:0.82rem; color:#334155; line-height:1.68;">
-                <li><strong>열분해 활성화 장벽 (<code>E<sub>a</sub></code>, NEB 전이상태):</strong> 단순 결합 해리(<code>BDE<sub>min</sub></code>)를 넘어 &beta;-수소 제거·리간드 전이 등 동역학적 분해 경로의 활성화 장벽을 반영하여 실제 공정 창(<code>T<sub>vap</sub> &lt; T<sub>dec</sub></code>) 정밀도를 높입니다.</li>
-                <li><strong>착물화 반응 자유에너지 (<code>&Delta;G<sub>rxn</sub></code>):</strong> 금속 할라이드(<code>MCl<sub>n</sub></code>) 출발물질과 프로리간드 간 착물화 반응의 열역학적 자발성을 추가 평가하여 실제 실험실 수율 가능성을 보완합니다.</li>
-                <li><strong>기판 표면 흡착·선택성 에너지 (<code>&Delta;E<sub>ads</sub></code>):</strong> ALD 자기제한 표면 반응성과 AS-ALD 선택적 차단(금속 대 절연막 표면 흡착 에너지 차)까지 통합 스크리닝으로 확장할 수 있습니다.</li>
+            <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:0.86rem; font-weight:800; color:#0369a1; margin-bottom:6px;">향후 추가 제안 지표 (공정·합성 정밀도 고도화)</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.86rem; color:#334155; line-height:1.62;">
+                <li><strong>열분해 활성화 장벽 (<code>E<sub>a</sub></code>, NEB):</strong> &beta;-수소 제거 등 동역학적 분해 장벽을 반영해 실제 공정 온도 창(<code>T<sub>vap</sub> &lt; T<sub>dec</sub></code>) 정밀도를 높입니다.</li>
+                <li><strong>착물화 반응 자유에너지 (<code>&Delta;G<sub>rxn</sub></code>):</strong> 금속 할라이드(<code>MCl<sub>n</sub></code>)와 리간드 간 착물 형성의 자발성을 평가해 실험실 수율 가능성을 보완합니다.</li>
+                <li><strong>기판 표면 흡착 선택성 (<code>&Delta;&Delta;E<sub>ads</sub></code>):</strong> 금속 대 절연막 표면 흡착 에너지 차를 반영해 AS-ALD 인히비터 전용 스크리닝으로 확장합니다.</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <!-- Real-Data Plot: Track 1 + Track 2 -> SAPIS Score Distribution & Threshold (n=160) -->
-        <div class="card" style="border-top:3px solid #7c3aed;">
-          <h3 class="card-title" style="margin-bottom:10px;">테스트 평가셋(160종) 실측 분포: Track 1 &middot; Track 2 결합과 SAPIS 판정 기준선(4.0)</h3>
-          <p style="font-size:0.84rem; color:#475569; line-height:1.65; margin:0 0 12px 0;">
-            통합 평가셋 160종(반도체 프리커서 102종, AS-ALD 인히비터 18종, 합성 불가 대조군 40종)의 실제 <code>Track 1</code>(프로리간드 SA)과 <code>Track 2</code>(uMLIP 3차원 물리 페널티) 결합 분포입니다. 좌측 2차원 결정 공간에서 대조군 40종은 <code>Track 1</code> 점수만으로는 정상 프리커서와 구별되지 않지만(<code>1.0~3.3</code>), <code>Track 2</code> 물리 페널티가 합산되면서 전수 기준선(<code>SAPIS = 4.0</code>) 바깥으로 분리됩니다.
+        <!-- Real-Data Plot: Base vs. Physics-Constrained Weighted Fit 2D Decision Space (n=198) -->
+        <div class="card" style="padding:16px 18px; border-top:3px solid #7c3aed;">
+          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">전체 검증 DB(198종) 2차원 결정 공간 비교: Base 단순 합산 vs. 가중치 최적화</h3>
+          <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 10px 0;">
+            섹션 3의 3D 물리 평가 완료 전체 DB <strong>198종</strong>(프리커서 130종[기본 102 + 5극 특허 28], AS-ALD 인히비터 28종[기본 18 + 특허 10], 합성 불가 대조군 40종)을 <code>Track 1</code>과 <code>Track 2</code> 2차원 공간에 매핑한 결과입니다. 좌측 <strong>Base 단순 합산</strong>(<code>1.00&middot;T1 + 1.00&middot;T2 &le; 4.00</code>) 대비 우측 <strong>가중치 피팅 + Track 1 상한 게이트</strong>(<code>0.15&middot;T1 + 1.00&middot;T2 &le; 4.10</code> &amp; <code>T1 &le; 6.50</code>)는 <code>Track 1</code>의 과도한 페널티를 완화하면서도 난합성 리간드 상한선과 <code>Track 2</code> 물리 차단력을 동시에 유지합니다.
           </p>
-          <div style="text-align:center; margin-bottom:12px;">
-            <img src="<!-- SAPIS_SCORE_DIST_160_DATA_URI -->" alt="Real-Data 2D Decision Space (Track 1 vs Track 2) and Final SAPIS Score Distribution on 160-Molecule Test Set" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
+          <div style="text-align:center; margin-bottom:10px;">
+            <img src="<!-- SAPIS_SCORE_DIST_160_DATA_URI -->" alt="2D Decision Space Comparison (Track 1 vs Track 2): Base Unweighted Summation vs Weighted Fit + Track 1 Gate on Full 198-Molecule Validation Set" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
           </div>
-          <div style="background:#f8fafc; border-left:4px solid #059669; border-radius:0 6px 6px 0; padding:10px 14px; font-size:0.83rem; color:#334155; line-height:1.62;">
-            <strong>기준선(<code>SAPIS &le; 4.0</code>) 판별 요약:</strong>
-            반도체 프리커서 102종 중 <strong>95종(93.1%)</strong>과 인히비터 18종 중 <strong>11종(61.1%)</strong>이 통과 구간(<code>1.00~3.82</code>)에 분포하며, 6대 실패 메커니즘 대조군 40종은 전부 <code>5.00~9.80</code> 구간에 위치하여 <strong>100.0%(40/40, 오탐 0%)</strong> 차단되었습니다.
+          <div style="background:#f8fafc; border-left:4px solid #059669; border-radius:0 6px 6px 0; padding:10px 14px; font-size:0.85rem; color:#334155; line-height:1.62;">
+            <strong>Base vs. 가중치 최적화 판별 비교 (전체 198종):</strong>
+            동일 198종 기준 기존 <code>BR-SAScore</code> 단독(<code>37.3%</code>) 대비 <code>SAPIS</code> Base 단순 합산은 <strong>91.1%</strong>, 가중치 최적화+상한 게이트는 <strong>98.4%</strong>로 향상됩니다.
+            프리커서는 111/130(85.4%)에서 <strong>130/130(100.0%, +14.6%p)</strong>으로 특허 확장군 포함 오거부 19종이 전수 구제되었고, 인히비터는 19/28(67.9%)에서 <strong>23/28(82.1%, +14.2%p)</strong>로 개선되었으며, 합성 불가 대조군 40종은 <strong>100.0%(40/40, 오탐 0%)</strong> 차단 성능을 유지합니다.
+          </div>
+        </div>
+
+        <!-- Deep-Dive Analysis: Role of Track 1 Gate & Metal-Free Organic Inhibitor Integration -->
+        <div class="card" style="margin-top:14px; padding:16px 18px; border-top:3px solid #4f46e5;">
+          <h3 class="card-title" style="margin-bottom:10px; font-size:1.05rem;">결과 심층 해석: Track 1의 필수 역할과 비금속(유기) 인히비터 통합 설계</h3>
+          <div class="grid-2" style="gap:12px;">
+            <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-left:4px solid #6d28d9; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:0.86rem; font-weight:800; color:#5b21b6; margin-bottom:6px;">1. Track 2 중심 분리 현상과 Track 1 상한 게이트의 필수성</div>
+              <p style="margin:0 0 6px 0; font-size:0.85rem; color:#334155; line-height:1.62;">
+                현재 198종 벤치마크의 대조군 40종은 단순 시판 리간드(<code>T1 = 1.0~3.3</code>)에 열분해·고분자화 등 <strong>금속 3D 물리 결함</strong>을 부여해 구성했기 때문에, 그래프상 <code>Track 2</code>가 주된 분리 역할을 수행합니다.
+              </p>
+              <p style="margin:0; font-size:0.85rem; color:#334155; line-height:1.62;">
+                그러나 실제 신규 분자 탐색(De Novo)에서는 3D 안정성(<code>T2 &approx; 0</code>)을 만족하면서도 실험실 합성이 불가능한 고복잡도 리간드(<code>T1 = 7.0~9.5</code>)가 빈번히 제안됩니다. 선형식(<code>0.15&middot;T1 + T2 &le; 4.10</code>)만 단독 적용하면 이러한 난합성 분자가 통과할 수 있으므로, <strong>독립적 Track 1 상한 게이트(<code>T1 &le; 6.50</code>)를 논리곱(AND)으로 결합</strong>해 유기 합성 가능성을 반드시 보증합니다.
+              </p>
+            </div>
+
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #d97706; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:0.86rem; font-weight:800; color:#92400e; margin-bottom:6px;">2. M&ndash;L 결합 부재 유기 인히비터의 2계층 하이브리드 통합</div>
+              <p style="margin:0 0 6px 0; font-size:0.85rem; color:#334155; line-height:1.62;">
+                잔여 오거부 인히비터 5종(<code>PA</code>, <code>AA</code>, <code>BTA</code>, <code>TTA</code>, <code>PYR</code>)은 모두 금속 중심이 없는 순수 유기 분자(<code>C</code> 중심)로, 금속 배위용 <code>%V<sub>bur</sub></code>와 0 K 수소결합 이합체 에너지가 과적용된 결과입니다(규소 중심 인히비터 7종은 100% 통과).
+              </p>
+              <ul style="margin:0; padding-left:18px; font-size:0.84rem; color:#334155; line-height:1.6;">
+                <li><strong>공통 물리 계층 (프리커서·인히비터 통합):</strong> 최소 결합 해리 에너지(<code>BDE<sub>min</sub></code>)와 공정 온도 엔트로피 보정 자유에너지(<code>&Delta;G<sub>dimer</sub>(T) = &Delta;E<sub>dimer</sub> &minus; T&Delta;S<sub>dimer</sub></code>)로 비가역적 금속 회합(<code>&Delta;G &ll; 0</code>)과 가역적 유기 수소결합(<code>&Delta;G &gt; 0</code>)을 단일 물리 기준으로 분리합니다.</li>
+                <li><strong>기능 특화 계층 (도메인 분기):</strong> 금속 착물은 배위 차폐율(<code>%V<sub>bur</sub></code>), 비금속 AS-ALD 인히비터는 기판 선택적 흡착 에너지 차(<code>&Delta;&Delta;E<sub>ads</sub></code>)로 분기 평가합니다.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
