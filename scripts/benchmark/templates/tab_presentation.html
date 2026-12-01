@@ -235,22 +235,29 @@
           </div>
         </div>
 
-        <!-- Track 2 uMLIP Physical Property Rationale & Future Extensions -->
+        <!-- Track 2 uMLIP Physical Property Rationale, Visual Schematic & Future Extensions -->
         <div class="card" style="margin-bottom:14px; padding:16px 18px; border-top:3px solid #0284c7;">
-          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">Track 2 uMLIP 물리 지표의 화학적 근거 및 향후 확장 방향</h3>
+          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">Track 2 uMLIP 물리 지표의 물리·화학적 의미 및 향후 확장 방향</h3>
+          <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 10px 0;">
+            <code>Track 2</code>는 <code>SevenNet-0</code> LBFGS 구조 이완 좌표 위에서 반도체 증착 공정 생존성(열안정성 &middot; 배위 포화 &middot; 휘발성)을 결정하는 <strong>3대 3차원 물리 지표</strong>를 직접 계산합니다. 아래 모식도는 각 지표가 분자 수준에서 어떤 실패 메커니즘을 차단하는지 직관적으로 보여줍니다.
+          </p>
+          <div style="text-align:center; margin-bottom:12px;">
+            <img src="<!-- SAPIS_TRACK2_PHYSICS_DATA_URI -->" alt="Track 2 uMLIP 3대 물리 지표(BDE_min, %V_bur, E_coh/Delta E_dimer) 모식도 및 물리적 의미" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
+          </div>
           <div class="grid-2" style="gap:12px;">
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #0d9488; border-radius:8px; padding:12px 14px;">
-              <div style="font-size:0.86rem; font-weight:800; color:#0f766e; margin-bottom:6px;">현재 적용 중인 3대 핵심 지표 (물리·화학적 근거)</div>
-              <ul style="margin:0; padding-left:18px; font-size:0.86rem; color:#334155; line-height:1.62;">
-                <li><strong>최소 결합 해리 에너지 (<code>BDE<sub>min</sub></code>):</strong> 가장 약한 금속&ndash;리간드 결합 세기를 계산해 상온·배관 내 조기 열분해(<code>TiEt4</code>, <code>ZrMe4</code> 등)를 차단합니다.</li>
-                <li><strong>입체 차폐율 (<code>%V<sub>bur</sub></code>):</strong> 중심 금속 주변 리간드 점유율을 측정해 배위 불포화로 인한 분자 간 회합·고분자화를 방지합니다.</li>
-                <li><strong>응집·이합체화 에너지 (<code>E<sub>coh</sub></code>, <code>&Delta;E<sub>dimer</sub></code>):</strong> 분자 간 결합 세기를 직접 계산해 증착 공정 온도에서의 기화 가능성(휘발성)을 판별합니다.</li>
+              <div style="font-size:0.86rem; font-weight:800; color:#0f766e; margin-bottom:6px;">현재 적용 중인 3대 핵심 지표 (정의 &middot; 판별 범위 &middot; 화학적 근거)</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.85rem; color:#334155; line-height:1.62;">
+                <li><strong>최소 결합 해리 에너지 (<code>BDE<sub>min</sub></code>, kcal/mol):</strong> <code>E(M-L<sub>n-1</sub>) + E(L) - E(ML<sub>n</sub>)</code>으로 가장 약한 금속&ndash;리간드 결합 세기를 정량화합니다. <code>&lt; 35 kcal/mol</code> 영역의 열불안정 착물(<code>TiEt4</code>, <code>ZrMe4</code> 등)이 상온 저장·배관 이송 중 조기 열분해되는 실패를 차단합니다.</li>
+                <li><strong>입체 차폐율 (<code>%V<sub>bur</sub></code>, %) &amp; 개방 공격각 (<code>&theta;<sub>max</sub><sup>void</sup></code>):</strong> 중심 금속 공유반지름 보정 구(<code>R<sub>probe</sub></code>) 내 리간드 부피 점유율을 산출합니다. 저차폐(<code>&lt; 45%</code>)로 인한 배위 불포화·분자 간 회합과 과밀 입체 충돌(<code>&gt; 85%</code>)을 동시에 진단하여 적정 보호 창(<code>55~80%</code>)을 판별합니다.</li>
+                <li><strong>응집 &middot; 이합체화 에너지 (<code>E<sub>coh</sub></code>, <code>&Delta;E<sub>dimer</sub></code>):</strong> <code>E(M<sub>2</sub>) - 2E(M)</code>으로 두 분자가 접근할 때의 결합 안정화 세기를 계산합니다. 기화 가능한 단량체(<code>TiCl4</code>, <code>IrF6</code>: <code>&Delta;E &approx; 0</code>)와 비휘발성 가교 고체(<code>RuCl3</code>, <code>IrCl3</code>: <code>&Delta;E &ll; -30 kcal/mol</code>)를 직접 분리합니다.</li>
               </ul>
             </div>
 
             <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:8px; padding:12px 14px;">
-              <div style="font-size:0.86rem; font-weight:800; color:#0369a1; margin-bottom:6px;">향후 추가 제안 지표 (공정·합성 정밀도 고도화)</div>
-              <ul style="margin:0; padding-left:18px; font-size:0.86rem; color:#334155; line-height:1.62;">
+              <div style="font-size:0.86rem; font-weight:800; color:#0369a1; margin-bottom:6px;">향후 추가 제안 지표 (공정 &middot; 합성 정밀도 고도화)</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.85rem; color:#334155; line-height:1.62;">
+                <li><strong>할라이드 2단계 연쇄 중합 (<code>&Delta;E<sub>1&rarr;2</sub></code>, <code>&Delta;E<sub>2&rarr;4</sub></code>):</strong> 할라이드 함유 분자에 대해 이합체 종결(<code>GaCl3</code>, <code>AlCl3</code>: <code>&Delta;E<sub>2&rarr;4</sub> &approx; 0</code>)과 무한 고분자화(<code>RuCl3</code>, <code>IrCl3</code>: <code>&Delta;E<sub>2&rarr;4</sub> &lt; 0</code>)를 정밀 분리합니다.</li>
                 <li><strong>열분해 활성화 장벽 (<code>E<sub>a</sub></code>, NEB):</strong> &beta;-수소 제거 등 동역학적 분해 장벽을 반영해 실제 공정 온도 창(<code>T<sub>vap</sub> &lt; T<sub>dec</sub></code>) 정밀도를 높입니다.</li>
                 <li><strong>착물화 반응 자유에너지 (<code>&Delta;G<sub>rxn</sub></code>):</strong> 금속 할라이드(<code>MCl<sub>n</sub></code>)와 리간드 간 착물 형성의 자발성을 평가해 실험실 수율 가능성을 보완합니다.</li>
                 <li><strong>기판 표면 흡착 선택성 (<code>&Delta;&Delta;E<sub>ads</sub></code>):</strong> 금속 대 절연막 표면 흡착 에너지 차를 반영해 AS-ALD 인히비터 전용 스크리닝으로 확장합니다.</li>

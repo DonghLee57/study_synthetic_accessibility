@@ -53,7 +53,7 @@ from neb_html_section import (
 )
 
 
-def _encode_schematic_data_uri(image_path: str, quality: int = 80, max_width: int = 1240) -> str:
+def _encode_schematic_data_uri(image_path: str, quality: int = 72, max_width: int = 1140) -> str:
     """Encode a static schematic image as a compact inline WebP data URI."""
     with Image.open(image_path) as img:
         rgb = img.convert("RGB")
@@ -162,8 +162,11 @@ def build_full_report_html() -> str:
         "<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->": _encode_schematic_data_uri(
             os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_204.png")
         ),
+        "<!-- SAPIS_TRACK2_PHYSICS_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "pres_sec04_fig02_track2_physics.png")
+        ),
         "<!-- SAPIS_SCORE_DIST_160_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig02_decision_space_204.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig03_decision_space_204.png")
         ),
         "__NEB_TRAJECTORY_JSON_PLACEHOLDER__": neb_trajectory_json,
     }
