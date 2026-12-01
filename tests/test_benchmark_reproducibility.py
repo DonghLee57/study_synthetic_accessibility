@@ -1116,7 +1116,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             self.assertIn('id="btn-tab-presentation"', html_txt)
             self.assertIn('id="tab-content-presentation"', html_txt)
             self.assertIn('id="toc-presentation"', html_txt)
-            self.assertIn("Sec 1/6", html_txt)
+            self.assertIn("Sec 1/5", html_txt)
             self.assertIn("추가 외삽 데이터셋 블라인드 검증", html_txt)
             self.assertIn("BR-SAScore 작동 원리: 비-ML 해시 사전 조회 기반 스코어링 구조", html_txt)
             self.assertNotIn("<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->", html_txt)
