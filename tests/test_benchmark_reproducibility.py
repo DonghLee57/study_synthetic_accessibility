@@ -919,21 +919,21 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         exp_7n_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_expansion_sevenn_features.json")
         with open(exp_7n_path, "r", encoding="utf-8") as fh:
             exp_7n_data = json.load(fh)
-        self.assertEqual(exp_7n_data["metadata"]["total_molecules_computed"], 44)
+        self.assertEqual(exp_7n_data["metadata"]["total_molecules_computed"], 49)
         self.assertEqual(exp_7n_data["metadata"]["fallback_count"], 0)
-        self.assertEqual(len(exp_7n_data["features"]), 44)
+        self.assertEqual(len(exp_7n_data["features"]), 49)
 
         with open(exp_path, "r", encoding="utf-8") as fh:
             exp_data = json.load(fh)
         s = exp_data["summary"]
-        self.assertEqual(s["n_total"], 44)
-        self.assertEqual(s["n_precursors"], 34)
+        self.assertEqual(s["n_total"], 49)
+        self.assertEqual(s["n_precursors"], 39)
         self.assertEqual(s["n_inhibitors"], 10)
-        self.assertEqual(s["n_new_elements_added"], 8)
-        self.assertEqual(s["n_merged_elements"], 24)
+        self.assertEqual(s["n_new_elements_added"], 10)
+        self.assertEqual(s["n_merged_elements"], 26)
         self.assertEqual(s["n_inhibitors_pass"], 10)
-        self.assertEqual(s["n_precursors_pass"], 30)
-        self.assertEqual(s["n_sevenn_computed"], 44)
+        self.assertEqual(s["n_precursors_pass"], 35)
+        self.assertEqual(s["n_sevenn_computed"], 49)
         self.assertEqual(s["n_sevenn_fallback"], 0)
         self.assertEqual(s["n_precursors_pass_7net"], 17)
         self.assertEqual(s["n_inhibitors_pass_7net"], 8)
@@ -986,12 +986,12 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         db_payload = json.loads(m_db.group(1).replace("<\\/", "</"))
         db_recs = db_payload["records"]
         db_meta = db_payload["meta"]
-        self.assertEqual(db_meta["n_patent_total"], 44)
+        self.assertEqual(db_meta["n_patent_total"], 49)
         self.assertEqual(db_meta["n_backfilled_atomiclimits"], 14)
-        self.assertEqual(db_meta["n_net_new_patent"], 30)
+        self.assertEqual(db_meta["n_net_new_patent"], 35)
         self.assertEqual(db_meta["n_merged_dual_role_reagents"], 10)
         self.assertEqual(db_meta["n_merged_notation_aliases"], 2)
-        self.assertEqual(len(db_recs), 292)
+        self.assertEqual(len(db_recs), 297)
 
         # Assert zero canonical SMILES duplicates across all non-reaction molecular DB records
         non_rxn_cs = []

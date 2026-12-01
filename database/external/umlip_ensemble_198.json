@@ -6,10 +6,10 @@
       "MACE-MP-0",
       "ORB-v3-omol"
     ],
-    "n_molecules": 204,
+    "n_molecules": 209,
     "confidence_summary": {
-      "High": 105,
-      "Medium": 84,
+      "High": 108,
+      "Medium": 86,
       "Low (DFT Flag)": 15
     }
   },
@@ -9600,6 +9600,241 @@
       "sigma_bde_kcal_mol": 4.579,
       "iqr_bde_kcal_mol": 6.189,
       "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "EXP_45": {
+      "id": "EXP_45",
+      "name": "Pt(PF3)4",
+      "source_set": "patent_38",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 23.76,
+          "e_coh": 3.588,
+          "de_dimer": 0.24
+        },
+        "MACE-OMol": {
+          "bde_min": -14.007,
+          "e_coh": 3.9085,
+          "de_dimer": 10.81
+        },
+        "MACE-MP-0": {
+          "bde_min": -9.373,
+          "e_coh": 2.575,
+          "de_dimer": -2.136
+        },
+        "ORB-v3-omol": {
+          "bde_min": -15.944,
+          "e_coh": 3.6316,
+          "de_dimer": 2.162
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 4.536,
+      "sapis_min": 4.536,
+      "sapis_max": 4.536,
+      "sapis_spread": 0.0,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.0,
+      "per_model_sapis": {
+        "SevenNet-0": 4.536,
+        "MACE-OMol": 4.536,
+        "MACE-MP-0": 4.536,
+        "ORB-v3-omol": 4.536
+      },
+      "bde_min_median_kcal_mol": -11.69,
+      "e_coh_median_ev_atom": 3.6098,
+      "de_dimer_median_kcal_mol": 1.201,
+      "sigma_bde_kcal_mol": 16.142,
+      "iqr_bde_kcal_mol": 13.402,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "EXP_46": {
+      "id": "EXP_46",
+      "name": "Ni(PF3)4",
+      "source_set": "patent_38",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 26.81,
+          "e_coh": 3.518,
+          "de_dimer": -0.85
+        },
+        "MACE-OMol": {
+          "bde_min": -18.016,
+          "e_coh": 3.7758,
+          "de_dimer": 10.449
+        },
+        "MACE-MP-0": {
+          "bde_min": -30.545,
+          "e_coh": 2.3723,
+          "de_dimer": -2.289
+        },
+        "ORB-v3-omol": {
+          "bde_min": -15.359,
+          "e_coh": 3.8291,
+          "de_dimer": 1.802
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 4.536,
+      "sapis_min": 4.536,
+      "sapis_max": 4.536,
+      "sapis_spread": 0.0,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.0,
+      "per_model_sapis": {
+        "SevenNet-0": 4.536,
+        "MACE-OMol": 4.536,
+        "MACE-MP-0": 4.536,
+        "ORB-v3-omol": 4.536
+      },
+      "bde_min_median_kcal_mol": -16.688,
+      "e_coh_median_ev_atom": 3.6469,
+      "de_dimer_median_kcal_mol": 0.476,
+      "sigma_bde_kcal_mol": 21.61,
+      "iqr_bde_kcal_mol": 16.331,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "EXP_47": {
+      "id": "EXP_47",
+      "name": "AuCl(PF3)",
+      "source_set": "patent_38",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 48.15,
+          "e_coh": 2.935,
+          "de_dimer": -1.56
+        },
+        "MACE-OMol": {
+          "bde_min": 62.763,
+          "e_coh": 3.0985,
+          "de_dimer": 3.964
+        },
+        "MACE-MP-0": {
+          "bde_min": 42.654,
+          "e_coh": 1.9406,
+          "de_dimer": -1.247
+        },
+        "ORB-v3-omol": {
+          "bde_min": 68.979,
+          "e_coh": 3.1049,
+          "de_dimer": 0.0
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 3.37,
+      "sapis_min": 2.75,
+      "sapis_max": 4.536,
+      "sapis_spread": 1.786,
+      "verdict_agreement": "3/4",
+      "sigma_sapis": 0.748,
+      "per_model_sapis": {
+        "SevenNet-0": 3.83,
+        "MACE-OMol": 2.797,
+        "MACE-MP-0": 4.536,
+        "ORB-v3-omol": 2.75
+      },
+      "bde_min_median_kcal_mol": 55.456,
+      "e_coh_median_ev_atom": 3.0168,
+      "de_dimer_median_kcal_mol": -0.624,
+      "sigma_bde_kcal_mol": 10.647,
+      "iqr_bde_kcal_mol": 17.541,
+      "confidence_grade": "Medium",
+      "dft_verification_flag": false
+    },
+    "EXP_48": {
+      "id": "EXP_48",
+      "name": "Fe(PF3)5",
+      "source_set": "patent_38",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 13.7,
+          "e_coh": 3.548,
+          "de_dimer": -0.07
+        },
+        "MACE-OMol": {
+          "bde_min": 24.232,
+          "e_coh": 4.1322,
+          "de_dimer": 10.089
+        },
+        "MACE-MP-0": {
+          "bde_min": 19.787,
+          "e_coh": 2.7162,
+          "de_dimer": -0.786
+        },
+        "ORB-v3-omol": {
+          "bde_min": 26.484,
+          "e_coh": 3.9977,
+          "de_dimer": 2.162
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 4.536,
+      "sapis_min": 4.536,
+      "sapis_max": 4.536,
+      "sapis_spread": 0.0,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.0,
+      "per_model_sapis": {
+        "SevenNet-0": 4.536,
+        "MACE-OMol": 4.536,
+        "MACE-MP-0": 4.536,
+        "ORB-v3-omol": 4.536
+      },
+      "bde_min_median_kcal_mol": 22.009,
+      "e_coh_median_ev_atom": 3.7729,
+      "de_dimer_median_kcal_mol": 1.046,
+      "sigma_bde_kcal_mol": 4.88,
+      "iqr_bde_kcal_mol": 6.53,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "EXP_49": {
+      "id": "EXP_49",
+      "name": "Mo(PF3)6",
+      "source_set": "patent_38",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 7.47,
+          "e_coh": 3.448,
+          "de_dimer": 0.05
+        },
+        "MACE-OMol": {
+          "bde_min": 35.942,
+          "e_coh": 4.5041,
+          "de_dimer": 4.324
+        },
+        "MACE-MP-0": {
+          "bde_min": 25.975,
+          "e_coh": 2.9601,
+          "de_dimer": -3.694
+        },
+        "ORB-v3-omol": {
+          "bde_min": 41.122,
+          "e_coh": 4.4494,
+          "de_dimer": -1.441
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 4.533,
+      "sapis_min": 4.096,
+      "sapis_max": 4.536,
+      "sapis_spread": 0.44,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.186,
+      "per_model_sapis": {
+        "SevenNet-0": 4.536,
+        "MACE-OMol": 4.499,
+        "MACE-MP-0": 4.536,
+        "ORB-v3-omol": 4.096
+      },
+      "bde_min_median_kcal_mol": 30.959,
+      "e_coh_median_ev_atom": 3.9487,
+      "de_dimer_median_kcal_mol": -0.696,
+      "sigma_bde_kcal_mol": 12.848,
+      "iqr_bde_kcal_mol": 15.888,
+      "confidence_grade": "Medium",
       "dft_verification_flag": false
     }
   }

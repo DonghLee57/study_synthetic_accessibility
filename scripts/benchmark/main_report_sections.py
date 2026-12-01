@@ -1606,7 +1606,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                     </p>
                     <ul style="font-size:0.81rem; color:#064e3b; margin:0; padding-left:18px; line-height:1.6;">
                       <li><strong>스핀·전하 인지 MLIP / DFT 결합</strong>: <code>SevenNet-0</code>(MPtrj 무기 결정 학습)은 중성 <code>CO</code>·$\pi$-아렌 리간드 해리에서 음의 BDE(<code>Ir(CO)3(tBu3Cyp) -8.8</code>, <code>Ru(IMBCH) -15.1 kcal/mol</code>)를 산출할 수 있으므로, 분자 스핀·전하를 학습한 <code>MACE-OMol</code> 또는 <code>g-xTB</code>/$\omega\text{{B97M-V}}$로 전자구조 정밀도를 보강합니다.</li>
-                      <li><strong>4종 이종 uMLIP 앙상블 기반 로버스트 지표 및 불확실성 정량화(UQ)</strong>: 백금족(<code>Ir</code>·<code>Rh</code>·<code>Ru</code>) 할라이드·카보닐 착체 등 외삽 영역의 단일 모델 과신을 방지하기 위해, <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>MACE-MP-0</code>·<code>ORB-v3-omol</code> 4종 단일점 물리량의 중앙값($\widehat{{\mathrm{{BDE}}}}_{{\min}}$, $\widehat{{\Delta E}}_{{\text{{dimer}}}}$)으로 대표 점수 $\widehat{{\mathrm{{SAPIS}}}}$와 보수적 구간 $[\mathrm{{SAPIS}}_{{\min}},\, \mathrm{{SAPIS}}_{{\max}}]$을 산출하고, 판정 합의 수($N_{{\mathrm{{agree}}}}$)와 점수 폭($\Delta\mathrm{{SAPIS}}$) 기준 3등급 신뢰도(<code>High</code>: $4/4$ 만장일치 &amp; $\Delta\mathrm{{SAPIS}} \le 0.30$, <code>Med</code>: $3/4$ 다수결 또는 $\Delta\mathrm{{SAPIS}} &gt; 0.30$, <code>Low</code>: $2/4$ 판정 분열 시 <em>정밀 DFT 검증 권장</em>)를 부여합니다(204종 전수 반영 완료).</li>
+                      <li><strong>4종 이종 uMLIP 앙상블 기반 로버스트 지표 및 불확실성 정량화(UQ)</strong>: 백금족(<code>Ir</code>·<code>Rh</code>·<code>Ru</code>) 할라이드·카보닐 착체 등 외삽 영역의 단일 모델 과신을 방지하기 위해, <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>MACE-MP-0</code>·<code>ORB-v3-omol</code> 4종 단일점 물리량의 중앙값($\widehat{{\mathrm{{BDE}}}}_{{\min}}$, $\widehat{{\Delta E}}_{{\text{{dimer}}}}$)으로 대표 점수 $\widehat{{\mathrm{{SAPIS}}}}$와 보수적 구간 $[\mathrm{{SAPIS}}_{{\min}},\, \mathrm{{SAPIS}}_{{\max}}]$을 산출하고, 판정 합의 수($N_{{\mathrm{{agree}}}}$)와 점수 폭($\Delta\mathrm{{SAPIS}}$) 기준 3등급 신뢰도(<code>High</code>: $4/4$ 만장일치 &amp; $\Delta\mathrm{{SAPIS}} \le 0.30$, <code>Med</code>: $3/4$ 다수결 또는 $\Delta\mathrm{{SAPIS}} &gt; 0.30$, <code>Low</code>: $2/4$ 판정 분열 시 <em>정밀 DFT 검증 권장</em>)를 부여합니다(209종 전수 반영 완료).</li>
                       <li><strong>점수식 직접 결합형 $\Delta E_f^{{\text{{std}}}}/v_M$·$\Delta G_{{\text{{dimer}}}}$·$P_{{\text{{vap}}}}$ 보정</strong>: 전체 160종 전수 MLIP 이완을 통해 정량 검증된 $\Delta E_f^{{\text{{std}}}}/v_M$ 및 $\Delta G_{{\text{{dimer}}}}(373\,\text{{K}})$을 향후 연속 스코어 <code>SAPIS</code> 페널티 및 증기압($P_{{\text{{vap}}}}$) 항에 정규 결합합니다.</li>
                       <li><strong>외삽 표준 프로토콜 상시화</strong>: 무작위 CV-5가 아닌 <strong>Leave-One-Element-Out (LOEO)</strong> 및 <strong>LOFMO</strong>를 정규 외삽 검증 프로토콜로 유지합니다.</li>
                     </ul>
@@ -1636,9 +1636,9 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                 <div style="font-size:0.8rem; color:#475569;">160종 전수 LBFGS &middot; BDE와 직교 ($r={_d4_89['delta_e_form_per_bond']['corr_bde_vbur_ddim'][0]:+.2f}$)</div>
               </div>
               <div class="stat-card" style="border-left:4px solid #7c3aed; padding:16px;">
-                <div style="font-size:0.78rem; font-weight:700; color:#64748b;">4-uMLIP 앙상블 커버리지 (204종)</div>
-                <div style="font-size:1.6rem; font-weight:800; color:#6d28d9; margin:4px 0;">204 / 204 (100%)</div>
-                <div style="font-size:0.8rem; color:#475569;">High 105 &middot; Med 84 &middot; Low 15 (판정 합의 기준)</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#64748b;">4-uMLIP 앙상블 커버리지 (209종)</div>
+                <div style="font-size:1.6rem; font-weight:800; color:#6d28d9; margin:4px 0;">209 / 209 (100%)</div>
+                <div style="font-size:0.8rem; color:#475569;">High 108 &middot; Med 86 &middot; Low 15 (판정 합의 기준)</div>
               </div>
             </div>
 

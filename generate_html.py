@@ -153,20 +153,23 @@ def build_full_report_html() -> str:
         "<!-- SA_MODELS_LINEAGE_DATA_URI -->": _encode_schematic_data_uri(
             os.path.join("docs", "architecture", "pres_sec02_fig01_sa_lineage_dropout.png")
         ),
+        "<!-- LIGAND_STATS_136_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "pres_sec03_fig01_ligand_stats_all.png")
+        ),
         "<!-- BR_SASCORE_TRACK1_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec03_fig01_br_sascore_selection.png")
+            os.path.join("docs", "architecture", "pres_sec03_fig02_br_sascore_selection.png")
         ),
         "<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec03_fig02_br_sascore_workflow.png")
+            os.path.join("docs", "architecture", "pres_sec03_fig03_br_sascore_workflow.png")
         ),
         "<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_204.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_209.png")
         ),
         "<!-- SAPIS_TRACK2_PHYSICS_DATA_URI -->": _encode_schematic_data_uri(
             os.path.join("docs", "architecture", "pres_sec04_fig02_track2_physics.png")
         ),
         "<!-- SAPIS_SCORE_DIST_160_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig03_decision_space_204.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig03_decision_space_209.png")
         ),
         "__NEB_TRAJECTORY_JSON_PLACEHOLDER__": neb_trajectory_json,
     }

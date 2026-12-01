@@ -290,7 +290,21 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
     params.randomSeed = 42
     embed_res = AllChem.EmbedMolecule(mol, params)
     if embed_res < 0:
-        AllChem.EmbedMolecule(mol, useRandomCoords=True, randomSeed=42)
+        embed_res = AllChem.EmbedMolecule(mol, useRandomCoords=True, randomSeed=42)
+    if embed_res < 0:
+        params2 = AllChem.ETKDGv3()
+        params2.useRandomCoords = True
+        params2.ignoreSmoothingFailures = True
+        params2.enforceChirality = False
+        params2.randomSeed = 42
+        embed_res = AllChem.EmbedMolecule(mol, params2)
+    if embed_res < 0:
+        from element_physics import find_central_atom_intrinsic
+        from tmc_sa_scorer import build_coordination_template_3d
+        c_idx = find_central_atom_intrinsic(mol)[0]
+        tpl = build_coordination_template_3d(mol, c_idx)
+        if tpl is not None:
+            mol = tpl[0]
 
     conf = mol.GetConformer()
     symbols = [a.GetSymbol() for a in mol.GetAtoms()]
