@@ -160,10 +160,10 @@ def build_full_report_html() -> str:
             os.path.join("docs", "architecture", "pres_sec03_fig02_br_sascore_workflow.png")
         ),
         "<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_198.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_204.png")
         ),
         "<!-- SAPIS_SCORE_DIST_160_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig02_decision_space_198.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig02_decision_space_204.png")
         ),
         "__NEB_TRAJECTORY_JSON_PLACEHOLDER__": neb_trajectory_json,
     }

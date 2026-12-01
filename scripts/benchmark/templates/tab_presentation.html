@@ -97,13 +97,13 @@
 
         <!-- Built DB Overview + Dataset Architecture Sankey -->
         <div class="card" style="margin-bottom:18px; border-top:3px solid #0284c7;">
-          <h3 class="card-title" style="margin-bottom:12px;">오픈 DB &middot; 문헌 &middot; 5극 특허 기반 반도체 프리커서 DB 구성 (전체 342건 &rarr; 정준 286종)</h3>
+          <h3 class="card-title" style="margin-bottom:12px;">오픈 DB &middot; 문헌 &middot; 5극 특허 기반 반도체 프리커서 DB 구성 (전체 348건 &rarr; 정준 292종)</h3>
 
-          <!-- Proportional Dataset Architecture Sankey (342 curated -> 198 3D-evaluated) -->
+          <!-- Proportional Dataset Architecture Sankey (348 curated -> 204 3D-evaluated) -->
           <!-- DATASET_SANKEY_PLACEHOLDER -->
 
           <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.66;">
-            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5개국 특허 확장 후보 38종을 통합하여 표준 SMILES 및 3차원 좌표로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 3D 분류 검증셋(<strong>198종</strong>)과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
+            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5극 특허 및 Carbon-Free 백금족(Ir·Rh·Ru) 불화물·<code>PF<sub>3</sub></code> 확장 후보 <strong>44종</strong>을 통합하여 표준 SMILES 및 3차원 좌표로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 3D 분류 검증셋(<strong>204종</strong>)과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
           </p>
         </div>
 
@@ -259,19 +259,19 @@
           </div>
         </div>
 
-        <!-- Real-Data Plot: Base vs. Physics-Constrained Weighted Fit 2D Decision Space (n=198) -->
+        <!-- Real-Data Plot: Base vs. Physics-Constrained Weighted Fit 2D Decision Space (n=204) -->
         <div class="card" style="padding:16px 18px; border-top:3px solid #7c3aed;">
-          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">전체 검증 DB(198종) 2차원 결정 공간 비교: Base 단순 합산 vs. 가중치 최적화</h3>
+          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">전체 검증 DB(204종) 2차원 결정 공간 비교: Base 단순 합산 vs. 가중치 최적화</h3>
           <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 10px 0;">
-            섹션 3의 3D 물리 평가 완료 전체 DB <strong>198종</strong>(프리커서 130종[기본 102 + 5극 특허 28], AS-ALD 인히비터 28종[기본 18 + 특허 10], 합성 불가 대조군 40종)을 <code>Track 1</code>과 <code>Track 2</code> 2차원 공간에 매핑한 결과입니다. 좌측 <strong>Base 단순 합산</strong>(<code>1.00&middot;T1 + 1.00&middot;T2 &le; 4.00</code>) 대비 우측 <strong>가중치 피팅 + Track 1 상한 게이트</strong>(<code>0.15&middot;T1 + 1.00&middot;T2 &le; 4.10</code> &amp; <code>T1 &le; 6.50</code>)는 <code>Track 1</code>의 과도한 페널티를 완화하면서도 난합성 리간드 상한선과 <code>Track 2</code> 물리 차단력을 동시에 유지합니다.
+            섹션 3의 3D 물리 평가 완료 전체 DB <strong>204종</strong>(프리커서 136종[기본 102 + 5극 특허·Carbon-Free 백금족 34], AS-ALD 인히비터 28종[기본 18 + 특허 10], 합성 불가 대조군 40종)을 <code>Track 1</code>과 <code>Track 2</code> 2차원 공간에 매핑한 결과입니다. 좌측 <strong>Base 단순 합산</strong>(<code>1.00&middot;T1 + 1.00&middot;T2 &le; 4.00</code>) 대비 우측 <strong>가중치 피팅 + Track 1 상한 게이트</strong>(<code>0.15&middot;T1 + 1.00&middot;T2 &le; 4.10</code> &amp; <code>T1 &le; 6.50</code>)는 <code>Track 1</code>의 과도한 페널티를 완화하면서도 난합성 리간드 상한선과 <code>Track 2</code> 물리 차단력을 동시에 유지합니다.
           </p>
           <div style="text-align:center; margin-bottom:10px;">
-            <img src="<!-- SAPIS_SCORE_DIST_160_DATA_URI -->" alt="2D Decision Space Comparison (Track 1 vs Track 2): Base Unweighted Summation vs Weighted Fit + Track 1 Gate on Full 198-Molecule Validation Set" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
+            <img src="<!-- SAPIS_SCORE_DIST_160_DATA_URI -->" alt="2D Decision Space Comparison (Track 1 vs Track 2): Base Unweighted Summation vs Weighted Fit + Track 1 Gate on Full 204-Molecule Validation Set" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
           </div>
           <div style="background:#f8fafc; border-left:4px solid #059669; border-radius:0 6px 6px 0; padding:10px 14px; font-size:0.85rem; color:#334155; line-height:1.62;">
-            <strong>Base vs. 가중치 최적화 판별 비교 (전체 198종):</strong>
-            동일 198종 기준 기존 <code>BR-SAScore</code> 단독(<code>37.3%</code>) 대비 <code>SAPIS</code> Base 단순 합산은 <strong>91.1%</strong>, 가중치 최적화+상한 게이트는 <strong>98.4%</strong>로 향상됩니다.
-            프리커서는 111/130(85.4%)에서 <strong>130/130(100.0%, +14.6%p)</strong>으로 특허 확장군 포함 오거부 19종이 전수 구제되었고, 인히비터는 19/28(67.9%)에서 <strong>23/28(82.1%, +14.2%p)</strong>로 개선되었으며, 합성 불가 대조군 40종은 <strong>100.0%(40/40, 오탐 0%)</strong> 차단 성능을 유지합니다.
+            <strong>Base vs. 가중치 최적화 판별 비교 (전체 204종):</strong>
+            동일 204종 기준 기존 <code>BR-SAScore</code> 단독(<code>37.2%</code>) 대비 <code>SAPIS</code> Base 단순 합산은 <strong>90.2%</strong>, 가중치 최적화+상한 게이트는 <strong>98.5%</strong>로 향상됩니다.
+            프리커서는 113/136(83.1%)에서 <strong>136/136(100.0%, +16.9%p)</strong>으로 특허·Carbon-Free 백금족 확장군 포함 오거부 23종이 전수 구제되었고, 인히비터는 19/28(67.9%)에서 <strong>23/28(82.1%, +14.2%p)</strong>로 개선되었으며, 합성 불가 대조군 40종은 <strong>100.0%(40/40, 오탐 0%)</strong> 차단 성능을 유지합니다.
           </div>
         </div>
 
@@ -282,7 +282,7 @@
             <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-left:4px solid #6d28d9; border-radius:8px; padding:12px 14px;">
               <div style="font-size:0.86rem; font-weight:800; color:#5b21b6; margin-bottom:6px;">1. Track 2 중심 분리 현상과 Track 1 상한 게이트의 필수성</div>
               <p style="margin:0 0 6px 0; font-size:0.85rem; color:#334155; line-height:1.62;">
-                현재 198종 벤치마크의 대조군 40종은 단순 시판 리간드(<code>T1 = 1.0~3.3</code>)에 열분해·고분자화 등 <strong>금속 3D 물리 결함</strong>을 부여해 구성했기 때문에, 그래프상 <code>Track 2</code>가 주된 분리 역할을 수행합니다.
+                현재 204종 벤치마크의 대조군 40종은 단순 시판 리간드(<code>T1 = 1.0~3.3</code>)에 열분해·고분자화 등 <strong>금속 3D 물리 결함</strong>을 부여해 구성했기 때문에, 그래프상 <code>Track 2</code>가 주된 분리 역할을 수행합니다.
               </p>
               <p style="margin:0; font-size:0.85rem; color:#334155; line-height:1.62;">
                 그러나 실제 신규 분자 탐색(De Novo)에서는 3D 안정성(<code>T2 &approx; 0</code>)을 만족하면서도 실험실 합성이 불가능한 고복잡도 리간드(<code>T1 = 7.0~9.5</code>)가 빈번히 제안됩니다. 선형식(<code>0.15&middot;T1 + T2 &le; 4.10</code>)만 단독 적용하면 이러한 난합성 분자가 통과할 수 있으므로, <strong>독립적 Track 1 상한 게이트(<code>T1 &le; 6.50</code>)를 논리곱(AND)으로 결합</strong>해 유기 합성 가능성을 반드시 보증합니다.
