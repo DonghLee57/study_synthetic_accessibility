@@ -10295,6 +10295,102 @@ flowchart TD
 </div>
 </div>
 
+        <!-- 14.7 Module 6: Halide Two-Stage Chain-Oligomerization Screening Plan -->
+<div class="card" id="halide-oligomer-screening-plan" style="margin-top:20px; border-top:3px solid #0f766e;">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 class="card-title" style="margin-bottom:0;">6. [할라이드 리간드 특화] 2단계 연쇄 중합($1 \to 2 \to 4$) uMLIP 스크리닝 도입 계획</h3>
+            <span class="badge badge-2g" style="font-size:0.82rem;">Halide Polymer Gate &bull; SevenNet-0 Pilot Verified</span>
+</div>
+<p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.65; margin-bottom:14px;">
+            금속 중심에 <strong>할라이드 리간드($\text{F, Cl, Br, I}$)가 1개 이상 결합된 후보 분자</strong>는 단순 단량체 결합 에너지($\text{BDE}_{\min}$)나 고정 거리 이합체 계산만으로는 <strong>휘발성 분자 이합체(예: <code>GaCl3</code>, <code>AlCl3</code>)</strong>와 <strong>비휘발성 $\mu\text{-X}$ 가교 고분자 고체(예: <code>RuCl3</code>, <code>RhCl3</code>, <code>IrCl3</code>)</strong>를 구분하기 어렵습니다. 이를 해결하기 위해 할라이드 함유 후보군에 대해 <strong>LBFGS 이완 2단계 연쇄 회합 지표($\Delta E_{1\to 2}$, $\Delta E_{2\to 4}$)</strong>를 자동 적용하는 스크리닝 모듈을 도입합니다.
+</p>
+
+          <!-- Governing Equations -->
+<div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f766e; border-radius:6px; padding:12px 16px; margin-bottom:14px; font-size:0.86rem; line-height:1.65; color:#0f172a;">
+            <strong>2단계 연쇄 중합 에너지 및 고분자 차단 판별식:</strong><br>
+            $$\Delta E_{1\to 2} = E_{\text{LBFGS}}(M_2X_{2n}) - 2\,E_{\text{LBFGS}}(MX_n), \qquad \Delta E_{2\to 4} = E_{\text{LBFGS}}(M_4X_{4n}) - 2\,E_{\text{LBFGS}}(M_2X_{2n})$$
+            $$\text{Non-Volatile Polymer Gate} \iff \bigl(\Delta E_{1\to 2} &lt; -25.0\text{ kcal/mol}\bigr) \;\land\; \bigl(\Delta E_{2\to 4} &lt; -2.5\text{ kcal/mol}\bigr)$$
+</div>
+
+          <!-- Pilot Verification Table (SevenNet-0 LBFGS) -->
+<div class="table-responsive" style="margin-bottom:16px;">
+<table style="font-size:0.84rem;">
+<thead>
+<tr style="background:#f1f5f9;">
+<th style="width:14%;">화합물</th>
+<th style="width:26%;">실제 상 &middot; 휘발성</th>
+<th style="width:18%; text-align:center;">$\Delta E_{1\to 2}$ (kcal/mol)</th>
+<th style="width:18%; text-align:center;">$\Delta E_{2\to 4}$ (kcal/mol)</th>
+<th style="width:24%;">물리적 영역 &middot; 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>TiCl4</code></strong></td>
+<td>휘발성 액체 (<code>bp 136 °C</code>)</td>
+<td style="text-align:center; color:#047857; font-weight:700;">-0.9</td>
+<td style="text-align:center; color:#047857; font-weight:700;">-0.3</td>
+<td><span class="badge badge-1g">휘발성 단량체 (통과)</span></td>
+</tr>
+<tr>
+<td><strong><code>GaCl3</code></strong></td>
+<td>휘발성 이합체 (<code>mp 78 °C, bp 201 °C</code>)</td>
+<td style="text-align:center; color:#b45309; font-weight:700;">-18.2</td>
+<td style="text-align:center; color:#047857; font-weight:700;">-0.1</td>
+<td><span class="badge badge-1g">이합체 종결 (통과)</span></td>
+</tr>
+<tr>
+<td><strong><code>AlCl3</code></strong></td>
+<td>승화성 이합체 (<code>subl 180 °C</code>)</td>
+<td style="text-align:center; color:#b45309; font-weight:700;">-25.2</td>
+<td style="text-align:center; color:#047857; font-weight:700;">0.0</td>
+<td><span class="badge badge-1g">이합체 종결 (통과)</span></td>
+</tr>
+<tr style="background:#fef2f2;">
+<td><strong><code>RuCl3</code></strong></td>
+<td>비휘발성 고분자 고체 (열분해)</td>
+<td style="text-align:center; color:#b91c1c; font-weight:800;">-61.3</td>
+<td style="text-align:center; color:#b91c1c; font-weight:800;">-3.2</td>
+<td><span class="badge badge-neg">연쇄 고분자화 (차단)</span></td>
+</tr>
+<tr style="background:#fef2f2;">
+<td><strong><code>RhCl3</code></strong></td>
+<td>비휘발성 고분자 고체 (열분해)</td>
+<td style="text-align:center; color:#b91c1c; font-weight:800;">-31.1</td>
+<td style="text-align:center; color:#b91c1c; font-weight:800;">-7.0</td>
+<td><span class="badge badge-neg">연쇄 고분자화 (차단)</span></td>
+</tr>
+<tr style="background:#fef2f2;">
+<td><strong><code>IrCl3</code></strong></td>
+<td>비휘발성 고분자 고체 (열분해)</td>
+<td style="text-align:center; color:#b91c1c; font-weight:800;">-35.7</td>
+<td style="text-align:center; color:#b91c1c; font-weight:800;">-26.1</td>
+<td><span class="badge badge-neg">연쇄 고분자화 (차단)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+          <!-- 4-Phase Implementation Roadmap -->
+<div class="grid-2" style="gap:12px;">
+<div style="background:#f0fdfa; border:1px solid #99f6e4; border-left:4px solid #0d9488; border-radius:8px; padding:12px 14px;">
+<div style="font-size:0.84rem; font-weight:800; color:#0f766e; margin-bottom:6px;">Phase 1 &ndash; 2: 할라이드 트리거 및 조건부 2단계 LBFGS 이완</div>
+<ul style="margin:0; padding-left:18px; font-size:0.83rem; color:#334155; line-height:1.62;">
+<li><strong>Phase 1 (할라이드 감지 및 $1\to 2$ 가교 이완):</strong> <code>element_physics.py</code>에 금속&ndash;할로겐 결합 탐지기(<code>has_metal_halide_bond</code>)를 추가하고, 해당 분자는 역평행(head-to-tail) 초기 배치에서 LBFGS 이합체($M_2X_{2n}$) 이완을 자동 실행합니다.</li>
+<li><strong>Phase 2 (조건부 $2\to 4$ 사합체 연쇄 검증):</strong> 연산 효율을 위해 1단계에서 $\Delta E_{1\to 2} &lt; -15.0\text{ kcal/mol}$이 감지된 분자에 한해 2단계 사합체($2M_2 \to M_4$) LBFGS 이완을 조건부 실행하여, <code>GaCl3</code>·<code>AlCl3</code>(이합체 종결, $\Delta E_{2\to 4}\approx 0$)와 백금족 삼염화물(연쇄 중합, $\Delta E_{2\to 4} \ll 0$)을 정밀 분리합니다.</li>
+</ul>
+</div>
+
+<div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:8px; padding:12px 14px;">
+<div style="font-size:0.84rem; font-weight:800; color:#0369a1; margin-bottom:6px;">Phase 3 &ndash; 4: 자유에너지 보정, 앙상블 교차검증 및 SAPIS 통합</div>
+<ul style="margin:0; padding-left:18px; font-size:0.83rem; color:#334155; line-height:1.62;">
+<li><strong>Phase 3 (공정 온도 $\Delta G_{2\to 4}$ 및 4-uMLIP 교차검증):</strong> 증착 온도($T_{\text{proc}}=373\text{–}473\text{ K}$)의 병진·회전 엔트로피 보정($\Delta G_{2\to 4}=\Delta E_{2\to 4}-T_{\text{proc}}\Delta S_{2\to 4}$)과 <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>ORB-v3</code> 앙상블 중앙값을 적용해 단일 포텐셜 편차를 차단합니다.</li>
+<li><strong>Phase 4 (SAPIS Track 2 통합 및 회귀 테스트):</strong> <code>tmc_sa_scorer.py</code>에 <code>halide_polymeric_bridging</code> 게이트를 통합하고, 양성 휘발성 할라이드(<code>TiCl4</code>, <code>GaCl3</code>, <code>MoO2Cl2</code>, <code>[IrCl(PF3)2]2</code>, <code>[RhCl(PF3)2]2</code>) 통과 및 비휘발성 고분자(<code>RuCl3</code>, <code>RhCl3</code>, <code>IrCl3</code>) 100% 차단을 <code>pytest</code>로 상시 검증합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+
       </section>
 
 </div> <!-- end #tab-content-technical -->
