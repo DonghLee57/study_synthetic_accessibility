@@ -176,6 +176,34 @@ def export_shared_geometries() -> None:
                 "gate_reasons": [],
             })
 
+    # Include all 74 DB Explorer backfilled SMILES-bearing precursors (EXT-ALD-033 .. EXT-ALD-205)
+    bf74_path = os.path.join(PROJECT_ROOT, "database", "external", "db_explorer_backfill_74_sevenn.json")
+    if os.path.exists(bf74_path):
+        with open(bf74_path, "r", encoding="utf-8") as fh:
+            bf74_data = json.load(fh)
+        for r in bf74_data.get("records", []):
+            rid = str(r["id"])
+            if rid in seen_ids:
+                continue
+            seen_ids.add(rid)
+            combined.append({
+                "id": rid,
+                "source_set": "db_explorer_74",
+                "name": r.get("name", ""),
+                "smiles": r.get("smiles", ""),
+                "base_sa": float(r.get("track1_ligand_sa", r.get("br_sascore", 2.0))),
+                "vbur_val": float(r.get("vbur_d2_percent", r.get("vbur_percent", 50.0))),
+                "v_min": 44.0,
+                "sevenn_0": {
+                    "bde_min": r.get("bde_min_kcal_mol"),
+                    "e_coh": r.get("e_coh_ev_per_atom"),
+                    "de_dimer": r.get("delta_e_dimer_kcal_mol"),
+                },
+                "tmc_sa_v2": float(r.get("track1_ligand_sa", 2.0)),
+                "unified_pass": True,
+                "gate_reasons": [],
+            })
+
     geoms: List[Dict[str, Any]] = []
     for item in combined:
         smi = item["smiles"]

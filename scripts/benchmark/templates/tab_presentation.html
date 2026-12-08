@@ -103,7 +103,7 @@
           <!-- DATASET_SANKEY_PLACEHOLDER -->
 
           <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.66;">
-            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5극 특허·Carbon-Free <code>PF<sub>3</sub></code> 확장(<strong>49종</strong>) 및 Kwak &amp; Kang (2026) Zenodo 열안정성 DB 비규소계 확장(<strong>12종</strong>, 신규 5원소 <code>V, Li, Bi, Sb, B</code>)을 통합해 6중 다각도 중복 제거(SMILES·InChIKey·CAS·이름 중복 0건, <strong>정준 304종</strong>, 3D uMLIP <strong>221종 &middot; 31원소</strong>, 4-uMLIP 앙상블 <code>High 114 / Med 91 / Low 16</code>)로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 3D 분류 검증셋과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
+            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5극 특허·Carbon-Free <code>PF<sub>3</sub></code> 확장(<strong>49종</strong>) 및 Kwak &amp; Kang (2026) Zenodo 열안정성 DB 비규소계 확장(<strong>12종</strong>)을 통합해 6중 다각도 중복 제거(SMILES·InChIKey·CAS·이름 중복 0건, <strong>정준 304종</strong>, SMILES 보유 프리커서·인히비터 <strong>253/253 100%</strong> 포함 총 <strong>295종 &middot; 48원소</strong> 3D uMLIP 및 4-uMLIP 앙상블 <code>High 135 / Med 127 / Low 33</code>)로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 3D 분류 검증셋과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
           </p>
         </div>
 
@@ -126,7 +126,7 @@
         <div class="card" style="margin-bottom:18px; border-top:3px solid #2563eb;">
           <h3 class="card-title" style="margin-bottom:10px;">SAPIS 초기 베이스 모델로 BR-SAScore가 적합한 이유</h3>
           <p style="font-size:0.85rem; color:#475569; line-height:1.65; margin:0 0 14px 0;">
-            의약화학(<code>eMolecules</code> 2.31억 종, <code>USPTO</code> 100만 반응)과 달리 공개 반도체 프리커서 DB는 전수 통합해도 <strong>수백 종 규모(정준 286종, 출발 시약 29종)</strong>에 불과합니다. 대규모 재학습이 필수인 2~4세대 ML·생성 모델은 소규모 데이터 미세조정 시 과적합과 기존 영역 왜곡이 발생하는 반면, 비-ML 해시 사전 구조인 <code>BR-SAScore</code>는 <strong>적은 시약 데이터만으로 재학습 없이 즉시 도메인 확장</strong>이 가능하며, Track 1(유기 프로리간드 및 공유결합 실란·인히비터 합성 난이도 평가)에 필요한 4가지 구조적 이점을 모두 충족합니다.
+            의약화학(<code>eMolecules</code> 2.31억 종, <code>USPTO</code> 100만 반응)과 달리 공개 반도체 프리커서 DB는 전수 통합해도 <strong>수백 종 규모(정준 304종, 출발 시약 29종)</strong>에 불과합니다. 대규모 재학습이 필수인 2~4세대 ML·생성 모델은 소규모 데이터 미세조정 시 과적합과 기존 영역 왜곡이 발생하는 반면, 비-ML 해시 사전 구조인 <code>BR-SAScore</code>는 <strong>적은 시약 데이터만으로 재학습 없이 즉시 도메인 확장</strong>이 가능하며, Track 1(유기 프로리간드 및 공유결합 실란·인히비터 합성 난이도 평가)에 필요한 4가지 구조적 이점을 모두 충족합니다.
           </p>
 
           <div class="table-responsive" style="margin-bottom:14px;">
@@ -415,7 +415,7 @@
           <h3 class="card-title" style="margin-bottom:12px;">핵심 결론 요약</h3>
           <ol style="margin:0; padding-left:20px; font-size:0.88rem; color:#1e293b; line-height:1.78;">
             <li><strong>기존 SA 모델의 도메인 한계:</strong> 의약화학용 유기 분자 기반 SA 모델을 반도체 유기금속 프리커서에 그대로 적용하면 정상 양산 프리커서를 기각하고 열역학적 불안정 분자를 통과시키는 이중 오류가 발생합니다.</li>
-            <li><strong>화학 정보학과 MLIP 물리 계산의 결합:</strong> 유기 리간드의 시약·반응 합성 난이도는 <code>BR-SAScore</code>(+ <code>SAScore</code>)가 담당하고, 금속 착체의 결합 세기·입체 차폐·응집 안정성은 <code>SevenNet-0</code> 3차원 물리 특성 계산이 담당하는 <code>SAPIS</code> 체계가 미지 실패 메커니즘 외삽(<code>LOFMO</code>)에서도 일관된 판별 성능을 입증했습니다.</li>
+            <li><strong>화학 정보학과 MLIP 물리 계산의 결합:</strong> 유기 리간드의 시약·반응 합성 난이도는 <code>BR-SAScore</code>(+ <code>SAScore</code>)가 담당하고, 금속 착체의 결합 세기·입체 차폐·응집 안정성은 <code>SevenNet-0</code> 3차원 물리 특성 계산이 담당하는 <code>SAPIS</code> 체계를 구성했습니다. 다만 대조군 40종 차단은 대조군 실패 유형에 맞춰 작성한 SMARTS/위상 규칙이 담당하며(연속 점수 단독 차단 4/40), 이 규칙의 미지 메커니즘 일반화(<code>LOFMO</code>)는 규칙 작성에 쓰이지 않은 새 대조군으로 아직 검증되지 않았습니다.</li>
             <li><strong>앙상블 기반 다중 충실도 DFT 연계:</strong> 4종 범용 MLIP의 교차 합의로 고신뢰 후보와 경계 후보(<code>7.6%</code>)를 자동 분리함으로써, 정밀 DFT 계산 자원을 불확실한 소수 후보에 집중하는 실용적 스크리닝 체계를 확립했습니다.</li>
           </ol>
         </div>
@@ -428,7 +428,7 @@
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <button type="button" onclick="switchViewTab('database')" class="btn-pdf" style="background:#0d9488; color:#fff; border-color:#0d9488; padding:8px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;">
-              DB 탐색 (286종 2D 구조 &middot; 신뢰도 &middot; 분해 정보) &rarr;
+              DB 탐색 (304종 2D 구조 &middot; 신뢰도 &middot; 분해 정보) &rarr;
             </button>
             <button type="button" onclick="switchViewTab('storyline')" class="btn-pdf" style="background:#0284c7; color:#fff; border-color:#0284c7; padding:8px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;">
               요약 탭 (데이터 흐름 Sankey &middot; 5단계 분석) &rarr;

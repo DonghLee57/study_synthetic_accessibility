@@ -518,7 +518,7 @@
     "category": "High-k Dielectric (Hf/Zr)",
     "smiles": "CO[Zr](C)(C1=CC=C(C)C1)C2=CC=C(C)C2",
     "cas_number": "866088-57-9",
-    "molecular_weight": 307.53,
+    "molecular_weight": 295.54,
     "vapor_pressure": "0.1 Torr @ 65 °C",
     "thermal_decomposition_temp_c": 350.0,
     "commercial_vendors": [

@@ -2305,13 +2305,13 @@ flowchart TD
             <span class="badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc;">DOI: 10.1016/j.cdc.2026.101241 &middot; Zenodo 20247105</span>
           </div>
           <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 12px 0;">
-            <em>Chemical Data Collections</em> (2026) 공개 ALD 프리커서 열안정성 데이터셋(<code>1,117</code> Raw / <code>566</code> Cleaned, 52원소)을 전수 감사하여 <strong>(1) 미학습 254종 제로샷 외부 일반화 검증</strong>, <strong>(2) <code>SevenNet-0</code> $\text{BDE}_{\min}$ 대 실측 $T_{\text{decomp}}$ 상관분석</strong>, <strong>(3) 신규 5원소(<code>V, Li, Bi, Sb, B</code>) 포함 대표 비규소계 12종 3D 확장(26 &rarr; 31원소)</strong>을 수행하였습니다.
+            <em>Chemical Data Collections</em> (2026) 공개 ALD 프리커서 열안정성 데이터셋(<code>1,117</code> Raw / <code>566</code> Cleaned, 52원소)을 전수 감사하여 <strong>(1) 미학습 254종 제로샷 통과율 점검(양성 전용 · 판별력 검증 아님)</strong>, <strong>(2) <code>SevenNet-0</code> $\text{BDE}_{\min}$ 대 실측 $T_{\text{decomp}}$ 상관분석</strong>, <strong>(3) 신규 5원소(<code>V, Li, Bi, Sb, B</code>) 포함 대표 비규소계 12종 3D 확장(26 &rarr; 31원소)</strong>을 수행하였습니다.
           </p>
 
           <!-- 4 KPI Strip -->
           <div class="grid-4" style="gap:10px; margin-bottom:14px;">
             <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:10px 12px;">
-              <div style="font-size:0.75rem; font-weight:700; color:#0369a1;">미학습 254종 제로샷 통과율</div>
+              <div style="font-size:0.75rem; font-weight:700; color:#0369a1;">미학습 254종 제로샷 통과율 (양성만 · 음성 없음)</div>
               <div style="font-size:1.18rem; font-weight:800; color:#0f766e; margin:2px 0;">37.8% &rarr; 94.5%</div>
               <div style="font-size:0.74rem; color:#475569;">BR-SAScore 96/254 &rarr; SAPIS T1 240/254 (<strong>+56.7%p</strong>)</div>
             </div>
@@ -2322,8 +2322,8 @@ flowchart TD
             </div>
             <div style="background:#faf5ff; border:1px solid #ddd6fe; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.75rem; font-weight:700; color:#6d28d9;">$\text{BDE}_{\min}$ vs. $T_{\text{decomp}}$ 상관</div>
-              <div style="font-size:1.18rem; font-weight:800; color:#5b21b6; margin:2px 0;">$\rho=0.269$ ($r=0.308$)</div>
-              <div style="font-size:0.74rem; color:#475569;">정확 매칭 34종($T_{\text{dec}}$ 29종) &middot; 동역학 NEB $E_a$ 필요 실증</div>
+              <div style="font-size:1.18rem; font-weight:800; color:#5b21b6; margin:2px 0;">$\rho=0.269$ ($p=0.16$, n.s.)</div>
+              <div style="font-size:0.74rem; color:#475569;">$T_{\text{dec}}$ 보유 29종 (Pearson $r=0.279$, $p=0.14$; $\ge 80\,^\circ$C 23종 $r=0.308$, $p=0.15$) &middot; 통계적으로 유의한 상관 없음 &middot; 동역학 NEB $E_a$ 필요</div>
             </div>
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.75rem; font-weight:700; color:#15803d;">3D uMLIP 원소 커버리지 확장</div>

@@ -3,7 +3,7 @@
 Assembles the four modular view tabs:
   1. ``#tab-content-storyline``: Executive Summary (Steps 1-5)
   2. ``#tab-content-technical``: Deep Technical Report (Sections 1-22)
-  3. ``#tab-content-database``: Unified 286-Entity 2D Structure DB Explorer
+  3. ``#tab-content-database``: Unified 304-Entity 2D Structure DB Explorer
   4. ``#tab-content-brtheory``: Foundational Theory (2009 SAScore & 2024 BR-SAScore)
 
 Applies lossless SVG/HTML compression via ``scripts/benchmark/html_common.py``
@@ -53,7 +53,7 @@ from neb_html_section import (
 )
 
 
-def _encode_schematic_data_uri(image_path: str, quality: int = 62, max_width: int = 1020) -> str:
+def _encode_schematic_data_uri(image_path: str, quality: int = 58, max_width: int = 980) -> str:
     """Encode a static schematic image as a compact inline WebP data URI."""
     with Image.open(image_path) as img:
         rgb = img.convert("RGB")

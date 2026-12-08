@@ -1547,6 +1547,524 @@
         "e_coh": 4.8295,
         "de_dimer": -0.248
       }
+    },
+    "EXT-ALD-033": {
+      "ORB-v3-omol": {
+        "bde_min": 112.443,
+        "e_coh": 3.5244,
+        "de_dimer": -0.901
+      }
+    },
+    "EXT-ALD-036": {
+      "ORB-v3-omol": {
+        "bde_min": 77.379,
+        "e_coh": 5.3999,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-037": {
+      "ORB-v3-omol": {
+        "bde_min": 87.84,
+        "e_coh": 5.0364,
+        "de_dimer": -0.09
+      }
+    },
+    "EXT-ALD-038": {
+      "ORB-v3-omol": {
+        "bde_min": 101.746,
+        "e_coh": 4.5655,
+        "de_dimer": -0.27
+      }
+    },
+    "EXT-ALD-039": {
+      "ORB-v3-omol": {
+        "bde_min": 92.04,
+        "e_coh": 3.554,
+        "de_dimer": 3.423
+      }
+    },
+    "EXT-ALD-042": {
+      "ORB-v3-omol": {
+        "bde_min": 60.894,
+        "e_coh": 5.3803,
+        "de_dimer": -0.36
+      }
+    },
+    "EXT-ALD-044": {
+      "ORB-v3-omol": {
+        "bde_min": null,
+        "e_coh": 4.6568,
+        "de_dimer": -0.45
+      }
+    },
+    "EXT-ALD-046": {
+      "ORB-v3-omol": {
+        "bde_min": 60.86,
+        "e_coh": 6.0818,
+        "de_dimer": 1.802
+      }
+    },
+    "EXT-ALD-047": {
+      "ORB-v3-omol": {
+        "bde_min": 77.604,
+        "e_coh": 5.0073,
+        "de_dimer": -0.631
+      }
+    },
+    "EXT-ALD-048": {
+      "ORB-v3-omol": {
+        "bde_min": 74.519,
+        "e_coh": 5.3383,
+        "de_dimer": -1.441
+      }
+    },
+    "EXT-ALD-049": {
+      "ORB-v3-omol": {
+        "bde_min": 68.348,
+        "e_coh": 5.3514,
+        "de_dimer": -3.333
+      }
+    },
+    "EXT-ALD-050": {
+      "ORB-v3-omol": {
+        "bde_min": 76.653,
+        "e_coh": 2.9846,
+        "de_dimer": 5.405
+      }
+    },
+    "EXT-ALD-051": {
+      "ORB-v3-omol": {
+        "bde_min": 92.512,
+        "e_coh": 5.4059,
+        "de_dimer": -0.54
+      }
+    },
+    "EXT-ALD-052": {
+      "ORB-v3-omol": {
+        "bde_min": 7.342,
+        "e_coh": 4.9594,
+        "de_dimer": -0.18
+      }
+    },
+    "EXT-ALD-054": {
+      "ORB-v3-omol": {
+        "bde_min": 93.803,
+        "e_coh": 3.1052,
+        "de_dimer": -0.09
+      }
+    },
+    "EXT-ALD-056": {
+      "ORB-v3-omol": {
+        "bde_min": 39.444,
+        "e_coh": 4.7975,
+        "de_dimer": 0.09
+      }
+    },
+    "EXT-ALD-057": {
+      "ORB-v3-omol": {
+        "bde_min": 73.877,
+        "e_coh": 6.0061,
+        "de_dimer": 41.077
+      }
+    },
+    "EXT-ALD-059": {
+      "ORB-v3-omol": {
+        "bde_min": 38.554,
+        "e_coh": 5.8287,
+        "de_dimer": 0.721
+      }
+    },
+    "EXT-ALD-060": {
+      "ORB-v3-omol": {
+        "bde_min": 37.102,
+        "e_coh": 6.209,
+        "de_dimer": 1.621
+      }
+    },
+    "EXT-ALD-061": {
+      "ORB-v3-omol": {
+        "bde_min": 53.305,
+        "e_coh": 5.391,
+        "de_dimer": 15.494
+      }
+    },
+    "EXT-ALD-062": {
+      "ORB-v3-omol": {
+        "bde_min": 39.996,
+        "e_coh": 5.6199,
+        "de_dimer": 37.473
+      }
+    },
+    "EXT-ALD-063": {
+      "ORB-v3-omol": {
+        "bde_min": null,
+        "e_coh": 4.8334,
+        "de_dimer": -4.009
+      }
+    },
+    "EXT-ALD-064": {
+      "ORB-v3-omol": {
+        "bde_min": 97.579,
+        "e_coh": 4.7856,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-065": {
+      "ORB-v3-omol": {
+        "bde_min": 89.923,
+        "e_coh": 5.4136,
+        "de_dimer": 27.384
+      }
+    },
+    "EXT-ALD-068": {
+      "ORB-v3-omol": {
+        "bde_min": 103.491,
+        "e_coh": 4.6074,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-069": {
+      "ORB-v3-omol": {
+        "bde_min": 84.743,
+        "e_coh": 3.0764,
+        "de_dimer": -0.54
+      }
+    },
+    "EXT-ALD-070": {
+      "ORB-v3-omol": {
+        "bde_min": 60.556,
+        "e_coh": 5.3386,
+        "de_dimer": -0.45
+      }
+    },
+    "EXT-ALD-071": {
+      "ORB-v3-omol": {
+        "bde_min": 117.977,
+        "e_coh": 4.8271,
+        "de_dimer": 1.982
+      }
+    },
+    "EXT-ALD-073": {
+      "ORB-v3-omol": {
+        "bde_min": 72.47,
+        "e_coh": 5.4077,
+        "de_dimer": 16.935
+      }
+    },
+    "EXT-ALD-075": {
+      "ORB-v3-omol": {
+        "bde_min": 51.661,
+        "e_coh": 4.702,
+        "de_dimer": -0.18
+      }
+    },
+    "EXT-ALD-076": {
+      "ORB-v3-omol": {
+        "bde_min": 74.305,
+        "e_coh": 4.8659,
+        "de_dimer": -0.27
+      }
+    },
+    "EXT-ALD-077": {
+      "ORB-v3-omol": {
+        "bde_min": 85.869,
+        "e_coh": 5.4003,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-078": {
+      "ORB-v3-omol": {
+        "bde_min": 57.122,
+        "e_coh": 2.14,
+        "de_dimer": -0.54
+      }
+    },
+    "EXT-ALD-079": {
+      "ORB-v3-omol": {
+        "bde_min": 90.548,
+        "e_coh": 5.0693,
+        "de_dimer": -0.36
+      }
+    },
+    "EXT-ALD-080": {
+      "ORB-v3-omol": {
+        "bde_min": 80.588,
+        "e_coh": 4.8328,
+        "de_dimer": 41.797
+      }
+    },
+    "EXT-ALD-083": {
+      "ORB-v3-omol": {
+        "bde_min": null,
+        "e_coh": 4.9571,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-084": {
+      "ORB-v3-omol": {
+        "bde_min": 97.242,
+        "e_coh": 5.3542,
+        "de_dimer": 63.777
+      }
+    },
+    "EXT-ALD-086": {
+      "ORB-v3-omol": {
+        "bde_min": null,
+        "e_coh": 4.8962,
+        "de_dimer": -4.684
+      }
+    },
+    "EXT-ALD-087": {
+      "ORB-v3-omol": {
+        "bde_min": 29.118,
+        "e_coh": 5.0429,
+        "de_dimer": 0.18
+      }
+    },
+    "EXT-ALD-088": {
+      "ORB-v3-omol": {
+        "bde_min": 30.154,
+        "e_coh": 5.1117,
+        "de_dimer": 0.0
+      }
+    },
+    "EXT-ALD-089": {
+      "ORB-v3-omol": {
+        "bde_min": 134.873,
+        "e_coh": 5.1693,
+        "de_dimer": -0.54
+      }
+    },
+    "EXT-ALD-090": {
+      "ORB-v3-omol": {
+        "bde_min": 112.167,
+        "e_coh": 0.4761,
+        "de_dimer": 7.026
+      }
+    },
+    "EXT-ALD-091": {
+      "ORB-v3-omol": {
+        "bde_min": 111.864,
+        "e_coh": 4.2094,
+        "de_dimer": 1.779
+      }
+    },
+    "EXT-ALD-092": {
+      "ORB-v3-omol": {
+        "bde_min": 56.81,
+        "e_coh": 3.9447,
+        "de_dimer": -0.293
+      }
+    },
+    "EXT-ALD-093": {
+      "ORB-v3-omol": {
+        "bde_min": 28.916,
+        "e_coh": 5.7944,
+        "de_dimer": 30.267
+      }
+    },
+    "EXT-ALD-095": {
+      "ORB-v3-omol": {
+        "bde_min": 50.242,
+        "e_coh": 5.0708,
+        "de_dimer": 0.0
+      }
+    },
+    "EXT-ALD-096": {
+      "ORB-v3-omol": {
+        "bde_min": 84.0,
+        "e_coh": 5.3931,
+        "de_dimer": -0.18
+      }
+    },
+    "EXT-ALD-097": {
+      "ORB-v3-omol": {
+        "bde_min": 67.222,
+        "e_coh": 4.9531,
+        "de_dimer": -0.991
+      }
+    },
+    "EXT-ALD-098": {
+      "ORB-v3-omol": {
+        "bde_min": 64.858,
+        "e_coh": 5.363,
+        "de_dimer": -1.441
+      }
+    },
+    "EXT-ALD-099": {
+      "ORB-v3-omol": {
+        "bde_min": 20.088,
+        "e_coh": 5.8075,
+        "de_dimer": 0.0
+      }
+    },
+    "EXT-ALD-101": {
+      "ORB-v3-omol": {
+        "bde_min": 52.539,
+        "e_coh": 4.5597,
+        "de_dimer": -0.36
+      }
+    },
+    "EXT-ALD-102": {
+      "ORB-v3-omol": {
+        "bde_min": 99.792,
+        "e_coh": 4.8097,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-104": {
+      "ORB-v3-omol": {
+        "bde_min": 90.688,
+        "e_coh": 2.4993,
+        "de_dimer": -0.36
+      }
+    },
+    "EXT-ALD-105": {
+      "ORB-v3-omol": {
+        "bde_min": 107.961,
+        "e_coh": 5.1178,
+        "de_dimer": -0.36
+      }
+    },
+    "EXT-ALD-106": {
+      "ORB-v3-omol": {
+        "bde_min": 36.302,
+        "e_coh": 5.3102,
+        "de_dimer": 25.583
+      }
+    },
+    "EXT-ALD-107": {
+      "ORB-v3-omol": {
+        "bde_min": 67.875,
+        "e_coh": 5.4201,
+        "de_dimer": 42.518
+      }
+    },
+    "EXT-ALD-108": {
+      "ORB-v3-omol": {
+        "bde_min": 100.147,
+        "e_coh": 5.043,
+        "de_dimer": -0.36
+      }
+    },
+    "EXT-ALD-110": {
+      "ORB-v3-omol": {
+        "bde_min": 71.614,
+        "e_coh": 5.616,
+        "de_dimer": -0.36
+      }
+    },
+    "EXT-ALD-111": {
+      "ORB-v3-omol": {
+        "bde_min": 74.519,
+        "e_coh": 5.6203,
+        "de_dimer": -0.45
+      }
+    },
+    "EXT-ALD-112": {
+      "ORB-v3-omol": {
+        "bde_min": 64.002,
+        "e_coh": 5.6452,
+        "de_dimer": 3.783
+      }
+    },
+    "EXT-ALD-116": {
+      "ORB-v3-omol": {
+        "bde_min": 79.834,
+        "e_coh": 2.3356,
+        "de_dimer": -1.802
+      }
+    },
+    "EXT-ALD-117": {
+      "ORB-v3-omol": {
+        "bde_min": 115.01,
+        "e_coh": 3.295,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-118": {
+      "ORB-v3-omol": {
+        "bde_min": 111.497,
+        "e_coh": 3.5758,
+        "de_dimer": -1.261
+      }
+    },
+    "EXT-ALD-137": {
+      "ORB-v3-omol": {
+        "bde_min": 15.156,
+        "e_coh": 4.6751,
+        "de_dimer": -0.45
+      }
+    },
+    "EXT-ALD-152": {
+      "ORB-v3-omol": {
+        "bde_min": 53.102,
+        "e_coh": 5.0234,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-170": {
+      "ORB-v3-omol": {
+        "bde_min": 35.402,
+        "e_coh": 4.7106,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-180": {
+      "ORB-v3-omol": {
+        "bde_min": 75.521,
+        "e_coh": 4.8925,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-185": {
+      "ORB-v3-omol": {
+        "bde_min": 64.323,
+        "e_coh": 4.8391,
+        "de_dimer": -0.721
+      }
+    },
+    "EXT-ALD-192": {
+      "ORB-v3-omol": {
+        "bde_min": 55.489,
+        "e_coh": 5.6369,
+        "de_dimer": 0.36
+      }
+    },
+    "EXT-ALD-196": {
+      "ORB-v3-omol": {
+        "bde_min": 52.528,
+        "e_coh": 5.6961,
+        "de_dimer": 0.0
+      }
+    },
+    "EXT-ALD-200": {
+      "ORB-v3-omol": {
+        "bde_min": 69.384,
+        "e_coh": 5.5762,
+        "de_dimer": 17.656
+      }
+    },
+    "EXT-ALD-201": {
+      "ORB-v3-omol": {
+        "bde_min": 79.338,
+        "e_coh": 5.4381,
+        "de_dimer": 13.872
+      }
+    },
+    "EXT-ALD-204": {
+      "ORB-v3-omol": {
+        "bde_min": 9.537,
+        "e_coh": 5.6223,
+        "de_dimer": 0.18
+      }
+    },
+    "EXT-ALD-205": {
+      "ORB-v3-omol": {
+        "bde_min": 59.915,
+        "e_coh": 5.6328,
+        "de_dimer": 0.45
+      }
     }
   }
 }

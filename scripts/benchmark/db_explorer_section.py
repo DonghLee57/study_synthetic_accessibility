@@ -1,6 +1,6 @@
 """Domain DB Explorer (Tab 3) & Dataset Architecture Sankey SVG builder.
 
-Extracted from ``generate_html.py`` to modularize the 286-entity canonical
+Extracted from ``generate_html.py`` to modularize the 304-entity canonical
 deduplicated database payload, RDKit 2D structure dictionary, and proportional
 Sankey diagram generation.
 """
@@ -27,8 +27,8 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     """Build ``DB_EXPLORER_DATA_PLACEHOLDER`` and ``DATASET_SANKEY_PLACEHOLDER``.
 
     Physics/Algorithm:
-        Normalizes and deduplicates 342 curated precursor, inhibitor, reagent,
-        reaction, negative-control, and patent-expansion records into 286 unique
+        Normalizes and deduplicates 353 curated precursor, inhibitor, reagent,
+        reaction, negative-control, and patent-expansion records into 304 unique
         chemical entities with minified RDKit 2D SVGs.
 
     Args:
@@ -637,6 +637,32 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                 "domain_flag": "zenodo_2026_expansion",
             })
 
+    # Attach SevenNet-0 3D + Tiered Dimer backfill for all 74 previously uncomputed SMILES-bearing precursors
+    bf74_path = os.path.join("database", "external", "db_explorer_backfill_74_sevenn.json")
+    if os.path.exists(bf74_path):
+        with open(bf74_path, "r", encoding="utf-8") as fh:
+            bf74_recs = json.load(fh).get("records", [])
+        bf74_by_id = {str(x["id"]): x for x in bf74_recs}
+        for rec in db_records:
+            b7 = bf74_by_id.get(str(rec["id"]))
+            if b7 is None:
+                continue
+            for badge in ("SevenNet-0 3D", "4-uMLIP Ensemble"):
+                if badge not in rec.setdefault("role_badges", []):
+                    rec["role_badges"].append(badge)
+            rec["br_sascore"] = b7.get("br_sascore") if rec.get("br_sascore") is None else rec["br_sascore"]
+            rec["ligand_sa"] = b7.get("track1_ligand_sa") if rec.get("ligand_sa") is None else rec["ligand_sa"]
+            rec["vbur"] = b7.get("vbur_d2_percent") if rec.get("vbur") is None else rec["vbur"]
+            rec["vbur_d2_7net"] = b7.get("vbur_d2_percent")
+            rec["bde_min"] = b7.get("bde_min_kcal_mol")
+            rec["e_coh"] = b7.get("e_coh_ev_per_atom")
+            rec["de_dimer"] = b7.get("delta_e_dimer_kcal_mol")
+            rec["dg_dimer_373"] = b7.get("delta_g_dimer_373_kcal_mol")
+            rec["tmc_sa_phys"] = b7.get("track1_ligand_sa") if rec.get("tmc_sa_phys") is None else rec["tmc_sa_phys"]
+            rec["phase2_pass"] = bool(b7.get("track1_ligand_sa", 10.0) <= 4.0)
+            if not rec.get("diag_note"):
+                rec["diag_note"] = f"SevenNet-0 3D + 4-uMLIP Backfill | {b7.get('dimer_tier', '')} ({b7.get('dimer_best_pose', '')})"
+
     _THD = "O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
     _ACAC = "O/C(C)=C\\C(C)=O"
     _HFAC = "O/C(C(F)(F)F)=C\\C(=O)C(F)(F)F"
@@ -904,7 +930,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
 
 
     def _build_dataset_sankey_svg() -> str:
-        """Build a proportional-width SVG Sankey diagram integrating 304 Baseline + 38 Patent/Lit Expansion = 342 Curated."""
+        """Build a proportional-width SVG Sankey diagram integrating 304 Baseline + 49 Patent/Lit Expansion = 353 Curated."""
         n_prec_cat = len(expanded_prec_db)
         n_prec_eval = int(_u_ds["precursors_total"])
         n_prec_ref = n_prec_cat - n_prec_eval

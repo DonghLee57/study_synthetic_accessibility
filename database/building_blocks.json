@@ -82,7 +82,7 @@
   {
     "id": "BB_09",
     "name": "Trimethylaluminum",
-    "formula": "AlMe3",
+    "formula": "C3H9Al",
     "smiles": "C[Al](C)C",
     "cas": "75-24-1",
     "role": "Alkyl Precursor / Core",
@@ -144,7 +144,7 @@
   {
     "id": "BB_15",
     "name": "tert-Butyltin Trichloride",
-    "formula": "tBuSnCl3",
+    "formula": "C4H9Cl3Sn",
     "smiles": "CC(C)(C)[Sn](Cl)(Cl)Cl",
     "cas": "7384-14-7",
     "role": "Organotin Core",

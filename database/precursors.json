@@ -495,7 +495,7 @@
     "formula": "C14H20OZr",
     "smiles": "CO[Zr](C)(C1=CC=C(C)C1)C2=CC=C(C)C2",
     "cas_number": "866088-57-9",
-    "molecular_weight": 307.53,
+    "molecular_weight": 295.54,
     "metal_center": "Zr",
     "category": "High-k Dielectric (Hf/Zr)",
     "target_films": "ZrO2 (High permittivity DRAM capacitor)",

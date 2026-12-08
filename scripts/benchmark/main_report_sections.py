@@ -17,6 +17,7 @@ from rdkit.Chem import Descriptors, rdDepictor, rdMolDescriptors
 from rdkit.Chem.Draw import rdMolDraw2D
 
 from html_common import load_meta
+from validity_audit import compute_validity_audit
 
 
 def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
@@ -844,6 +845,8 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     _u_lofmo = unified_160["lofmo_extrapolation_160"]
     _u_records = unified_160["records"]
     _u_by_id = {r["id"]: r for r in _u_records}
+    _u_audit = compute_validity_audit(_u_records)
+    _u_dup_label = ", ".join(f"{d['id']}={d['duplicate_of']}" for d in _u_audit["duplicates"]) or "없음"
 
     # Generate 55 benchmark rows
     benchmark_table_rows = []
@@ -994,7 +997,9 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     phase2_banner_metrics = (
         f"전체 102종 프리커서 TPR {_u_sum['precursors_all_tpr_pct']:.1f}% [{_u_sum['precursors_all_tp']}], "
         f"40종 Negative Control TNR {_u_sum['negative_all_tnr_pct']:.1f}% [{_u_sum['negative_all_tn']}] "
-        f"(핵심 55종 기준: 프리커서 25/27 [92.6%], Neg TNR 10/10 [100.0%])"
+        f"(핵심 55종 기준: 프리커서 25/27 [92.6%], Neg TNR 10/10 [100.0%]; "
+        f"단, 대조군 TNR은 대조군 실패 유형별로 작성된 SMARTS 규칙에 의한 in-sample 값이며 SAPIS 점수 단독으로는 "
+        f"{_u_audit['score_only_tn']}/{_u_audit['n_neg']}만 기각, AS-ALD 인히비터 TPR {_u_audit['inhibitors_tpr_pct']:.1f}% [{_u_audit['inhibitors_tp']}])"
     )
 
 
@@ -1189,13 +1194,13 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #10b981; border-radius:6px; padding:16px;">
                     <div style="font-size:0.8rem; font-weight:700; color:#64748b;">전체 Precursor TPR (102종, SAPIS)</div>
                     <div style="font-size:1.75rem; font-weight:800; color:#059669; margin:4px 0;">{_u_sum['baseline_sascore_precursors_tpr_pct']:.1f}% &rarr; {_u_sum['precursors_all_tpr_pct']:.1f}%</div>
-                    <div style="font-size:0.8rem; color:#475569;"><strong>{_u_sum['precursors_all_tp']} Pass</strong> (핵심 {_u_sum['audited_precursors_tp']} [{_u_sum['audited_precursors_tpr_pct']:.1f}%] &middot; 확장 {_u_sum['expanded_precursors_tp']} [{_u_sum['expanded_precursors_tpr_pct']:.1f}%]; FNR {_u_sum['precursors_all_fnr_pct']:.1f}%)</div>
+                    <div style="font-size:0.8rem; color:#475569;"><strong>{_u_sum['precursors_all_tp']} Pass</strong> (핵심 {_u_sum['audited_precursors_tp']} [{_u_sum['audited_precursors_tpr_pct']:.1f}%] &middot; 확장 {_u_sum['expanded_precursors_tp']} [{_u_sum['expanded_precursors_tpr_pct']:.1f}%]; FNR {_u_sum['precursors_all_fnr_pct']:.1f}%). 동일 구조 중복 {len(_u_audit['duplicates'])}건({_u_dup_label}) 제외 시 {_u_audit['precursors_dedup_tp']} [{_u_audit['precursors_dedup_tpr_pct']:.1f}%]. AS-ALD 인히비터는 <strong>{_u_audit['inhibitors_tp']} [{_u_audit['inhibitors_tpr_pct']:.1f}%]</strong>로 낮음.</div>
                   </div>
 
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #6366f1; border-radius:6px; padding:16px;">
                     <div style="font-size:0.8rem; font-weight:700; color:#64748b;">6대 실패 메커니즘 Negative Control TNR (40종)</div>
                     <div style="font-size:1.75rem; font-weight:800; color:#4338ca; margin:4px 0;">{_u_sum['baseline_sascore_neg_tnr_pct']:.1f}% &rarr; {_u_sum['negative_all_tnr_pct']:.1f}%</div>
-                    <div style="font-size:0.8rem; color:#475569;"><strong>{_u_sum['negative_all_tn']} 차단</strong> (FPR {_u_sum['negative_all_fpr_pct']:.1f}%; 전 메커니즘 100.0% TNR &middot; 미차단: {_neg_fp_label})</div>
+                    <div style="font-size:0.8rem; color:#475569;"><strong>{_u_sum['negative_all_tn']} 차단</strong> (FPR {_u_sum['negative_all_fpr_pct']:.1f}%; 미차단: {_neg_fp_label}). <strong>주의:</strong> 연속 SAPIS 점수만으로는 {_u_audit['score_only_tn']}/{_u_audit['n_neg']} [{_u_audit['score_only_tnr_pct']:.1f}%]만 기각되며, 나머지 {_u_audit['gate_only_tn']}종은 6대 실패 메커니즘에 1:1 대응하도록 작성된 SMARTS/위상 판정 규칙이 기각합니다(규칙과 대조군이 같은 설계에서 나온 in-sample 결과).</div>
                   </div>
 
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; border-radius:6px; padding:16px;">
@@ -1205,9 +1210,9 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                   </div>
 
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #7c3aed; border-radius:6px; padding:16px;">
-                    <div style="font-size:0.8rem; font-weight:700; color:#64748b;">{_u_ds['feature_count']}-Feature CV-5 vs LOFMO 외삽 TNR</div>
+                    <div style="font-size:0.8rem; font-weight:700; color:#64748b;">{_u_ds['feature_count']}-Feature CV-5 vs LOFMO 외삽 TNR (Gate는 in-sample)</div>
                     <div style="font-size:1.75rem; font-weight:800; color:#6d28d9; margin:4px 0;">LR {_u_ml['LogisticRegression']['cv5_balanced_acc']:.3f} / Gate {_u_lofmo['Unified_TMC_SA_v2_Gate']['mean_unseen_tnr']:.3f}</div>
-                    <div style="font-size:0.8rem; color:#475569;">CV-5 SVC {_u_ml['SVC_RBF']['cv5_balanced_acc']:.3f} vs LOFMO 미지 메커니즘 (OCSVM {_u_lofmo['OneClassSVM_RBF']['mean_unseen_tnr']:.3f} &middot; 물리 판정 기준 {_u_lofmo['Unified_TMC_SA_v2_Gate']['mean_unseen_tnr']:.3f})</div>
+                    <div style="font-size:0.8rem; color:#475569;">CV-5 SVC {_u_ml['SVC_RBF']['cv5_balanced_acc']:.3f} vs LOFMO 미지 메커니즘 (OCSVM {_u_lofmo['OneClassSVM_RBF']['mean_unseen_tnr']:.3f}). Gate 값은 메커니즘을 제외하고 재설계한 결과가 아니라 6개 메커니즘 전부를 보고 만든 규칙의 메커니즘별 TNR 평균이므로 ML의 LOFMO 값과 직접 비교할 수 없습니다.</div>
                   </div>
                 </div>
 
@@ -1347,7 +1352,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                           <td><strong>TPR {_u_sum['precursors_all_tpr_pct']:.1f}% ({_u_sum['precursors_all_tp']})</strong></td>
                           <td><strong>TNR {_u_sum['negative_all_tnr_pct']:.1f}% ({_u_sum['negative_all_tn']})</strong></td>
                           <td>N/A (Rule + Physics)</td>
-                          <td><strong>{_u_lofmo['Unified_TMC_SA_v2_Gate']['mean_unseen_tnr']:.3f}</strong> (규칙 기반 외삽 강건)</td>
+                          <td>{_u_lofmo['Unified_TMC_SA_v2_Gate']['mean_unseen_tnr']:.3f} (in-sample: 규칙이 6개 메커니즘 전부를 보고 작성됨 &middot; 외삽 아님)</td>
                         </tr>
                         <tr>
                           <td><strong>OneClassSVM (RBF)</strong></td>
@@ -1599,10 +1604,10 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
 
                   <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:14px;">
                     <div style="font-weight:700; font-size:0.9rem; color:#065f46; margin-bottom:8px;">
-                      통합 LOFMO 외삽 평가 (Negative Control 40/40 전수 차단) 및 향후 물리 정밀화 방향
+                      통합 LOFMO 외삽 평가 결과 해석 및 향후 물리 정밀화 방향
                     </div>
                     <p style="font-size:0.82rem; color:#064e3b; margin:0 0 10px 0; line-height:1.55;">
-                      통합 160종 데이터셋의 무작위 <code>CV-5</code>에서는 지도학습(<code>LogisticRegression</code> Bal.Acc <strong>{_u_ml['LogisticRegression']['cv5_balanced_acc']:.3f}</strong>, <code>SVC_RBF</code> <strong>{_u_ml['SVC_RBF']['cv5_balanced_acc']:.3f}</strong>)이 높은 내삽 성능을 보이지만, 학습에 포함되지 않은 신규 실패 메커니즘 1종을 통째로 제외하는 <strong>LOFMO 외삽</strong>에서는 지도학습이 <code>0.000~0.024</code>로 급락합니다. 반면 양성(Positive) 물리 다양체만 학습하는 <strong><code>OneClassSVM_RBF</code>({_u_lofmo['OneClassSVM_RBF']['mean_unseen_tnr']:.3f})</strong>과 <strong>물리·배위 판정 기준({_u_lofmo['Unified_TMC_SA_v2_Gate']['mean_unseen_tnr']:.3f})</strong>는 미지 실패군을 기구적 법칙에 기반해 안정적으로 차단합니다(<code>{_u_sum['negative_all_tn']} [{_u_sum['negative_all_tnr_pct']:.1f}%] TNR</code>, Precursor <code>{_u_sum['precursors_all_tp']} [{_u_sum['precursors_all_tpr_pct']:.1f}%] TPR</code>). 외삽 일반화를 더욱 강화하기 위한 후속 연구 축은 다음과 같습니다:
+                      통합 160종 데이터셋의 무작위 <code>CV-5</code>에서는 지도학습(<code>LogisticRegression</code> Bal.Acc <strong>{_u_ml['LogisticRegression']['cv5_balanced_acc']:.3f}</strong>, <code>SVC_RBF</code> <strong>{_u_ml['SVC_RBF']['cv5_balanced_acc']:.3f}</strong>)이 높은 내삽 성능을 보이지만, 학습에 포함되지 않은 신규 실패 메커니즘 1종을 통째로 제외하는 <strong>LOFMO 외삽</strong>에서는 지도학습이 <code>0.000~0.024</code>로 급락합니다. 양성(Positive) 물리 다양체만 학습하는 <strong><code>OneClassSVM_RBF</code>({_u_lofmo['OneClassSVM_RBF']['mean_unseen_tnr']:.3f})</strong>만이 진정한 LOFMO 조건에서 미지 실패군을 상당 부분 차단합니다. 물리·배위 판정 기준의 <code>{_u_sum['negative_all_tn']}</code> TNR은 규칙 작성 시 6개 메커니즘을 모두 참고한 <strong>in-sample</strong> 값이며, 연속 SAPIS 점수 단독 TNR은 <code>{_u_audit['score_only_tn']}/{_u_audit['n_neg']}</code>에 그칩니다. 규칙의 실제 일반화 성능은 규칙 작성에 쓰이지 않은 새 음성대조군(예: 실험적으로 휘발·열안정성 실패가 보고된 실제 금속 착물)으로 별도 검증해야 합니다. 외삽 일반화를 더욱 강화하기 위한 후속 연구 축은 다음과 같습니다:
                     </p>
                     <ul style="font-size:0.81rem; color:#064e3b; margin:0; padding-left:18px; line-height:1.6;">
                       <li><strong>스핀·전하 인지 MLIP / DFT 결합</strong>: <code>SevenNet-0</code>(MPtrj 무기 결정 학습)은 중성 <code>CO</code>·$\pi$-아렌 리간드 해리에서 음의 BDE(<code>Ir(CO)3(tBu3Cyp) -8.8</code>, <code>Ru(IMBCH) -15.1 kcal/mol</code>)를 산출할 수 있으므로, 분자 스핀·전하를 학습한 <code>MACE-OMol</code> 또는 <code>g-xTB</code>/$\omega\text{{B97M-V}}$로 전자구조 정밀도를 보강합니다.</li>
