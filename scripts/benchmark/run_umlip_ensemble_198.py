@@ -148,6 +148,34 @@ def export_shared_geometries() -> None:
             "gate_reasons": [],
         })
 
+    # Include curated 12 non-Si Zenodo 2026 ALD precursors (ZEN_01..ZEN_12)
+    zen_path = os.path.join(PROJECT_ROOT, "database", "external", "zenodo_2026_external_validation.json")
+    if os.path.exists(zen_path):
+        with open(zen_path, "r", encoding="utf-8") as fh:
+            zen_data = json.load(fh)
+        for r in zen_data.get("curated_12_sevenn_expansion", {}).get("records", []):
+            rid = str(r["id"])
+            if rid in seen_ids:
+                continue
+            seen_ids.add(rid)
+            combined.append({
+                "id": rid,
+                "source_set": "zenodo_2026_12",
+                "name": r.get("name", ""),
+                "smiles": r.get("smiles", ""),
+                "base_sa": float(r.get("track1_ligand_sa", r.get("br_sascore", 2.0))),
+                "vbur_val": float(r.get("vbur_d2_percent", 50.0)),
+                "v_min": 44.0,
+                "sevenn_0": {
+                    "bde_min": r.get("bde_min_kcal_mol"),
+                    "e_coh": r.get("e_coh_ev_per_atom"),
+                    "de_dimer": r.get("delta_e_dimer_kcal_mol"),
+                },
+                "tmc_sa_v2": float(r.get("track1_ligand_sa", 2.0)),
+                "unified_pass": True,
+                "gate_reasons": [],
+            })
+
     geoms: List[Dict[str, Any]] = []
     for item in combined:
         smi = item["smiles"]

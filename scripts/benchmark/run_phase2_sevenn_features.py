@@ -250,31 +250,171 @@ def canonical_fragment_key(mol: Chem.Mol, indices: list, symbols: list):
         return None
 
 
-def compute_dimerization_energy(symbols: list, positions_aligned: np.ndarray, e_mono: float, calc: SevenNetCalculator):
-    """
-    Compute relaxed dimerization interaction energy (Delta E_dimer, kcal/mol).
-    Guarantees non-overlapping separation along z via Delta_z = z_span + d_vdW (d_vdW >= 2.8 A).
-    """
-    vdw_gap = 2.8  # units: A
-    pos1 = positions_aligned.copy()
-    pos2 = positions_aligned.copy()
-    z_span = float(np.max(pos1[:, 2]) - np.min(pos1[:, 2]))
-    z_shift = z_span + vdw_gap
-    pos2[:, 0] *= -1
-    pos2[:, 1] *= -1
-    pos2[:, 2] += z_shift
+def _rotation_align_vec_to_z(vec: np.ndarray) -> np.ndarray:
+    """Return a 3x3 SO(3) rotation matrix R such that R @ vec == [0, 0, 1]."""
+    v = np.asarray(vec, dtype=float)
+    n = float(np.linalg.norm(v))
+    if n < 1e-8:
+        return np.eye(3, dtype=float)
+    z_axis = v / n
+    ref = np.array([1.0, 0.0, 0.0]) if abs(z_axis[0]) < 0.85 else np.array([0.0, 1.0, 0.0])
+    x_axis = np.cross(ref, z_axis)
+    x_axis /= float(np.linalg.norm(x_axis))
+    y_axis = np.cross(z_axis, x_axis)
+    return np.vstack([x_axis, y_axis, z_axis])
 
-    init_gap = float(np.min(np.linalg.norm(pos1[:, None, :] - pos2[None, :, :], axis=-1)))
-    e_dimer, _, dim_steps, _ = relax_atoms_sevenn(
-        symbols=symbols + symbols,
-        positions=np.vstack([pos1, pos2]),
-        calc=calc,
-        fmax=0.04,
-        steps=35,
-        cell_len=60.0,
-    )
-    dE_kcal = (e_dimer - 2.0 * e_mono) * 23.0605  # units: kcal/mol
-    return round(float(dE_kcal), 2), round(init_gap, 3), dim_steps
+
+def _compute_void_vector_from_coords(pos: np.ndarray, symbols: list, center_idx: int) -> np.ndarray:
+    """Compute the 200-pt Fibonacci S^2 unit vector pointing out of the largest open attack void."""
+    coords = pos - pos[center_idx]
+    vecs = []
+    for i, s in enumerate(symbols):
+        if i == center_idx:
+            continue
+        r = coords[i]
+        rn = float(np.linalg.norm(r))
+        # Exclude terminal M-H hydrides (< 1.85 A from center)
+        if s == "H" and rn < 1.85:
+            continue
+        if rn > 0.3:
+            vecs.append(r / rn)
+    if not vecs:
+        return np.array([0.0, 0.0, 1.0], dtype=float)
+    vecs_arr = np.asarray(vecs, dtype=float)
+    k = np.arange(200)
+    phi = np.arccos(1.0 - 2.0 * (k + 0.5) / 200.0)
+    theta = np.pi * (1.0 + 5.0 ** 0.5) * k
+    dirs = np.stack([np.sin(phi) * np.cos(theta), np.sin(phi) * np.sin(theta), np.cos(phi)], axis=1)
+    dots = np.clip(dirs @ vecs_arr.T, -1.0, 1.0)
+    best_idx = int(np.argmin(np.max(dots, axis=1)))
+    return dirs[best_idx]
+
+
+def _min_nonoverlapping_z_shift(pos1: np.ndarray, pos2: np.ndarray, target_gap_ang: float) -> float:
+    """Compute exact minimum +z translation for pos2 so min_ij ||r1_i - (r2_j + dz*z)|| >= target_gap_ang (# units: A)."""
+    dx = pos1[:, None, 0] - pos2[None, :, 0]
+    dy = pos1[:, None, 1] - pos2[None, :, 1]
+    r_xy2 = dx * dx + dy * dy
+    t2 = float(target_gap_ang) ** 2
+    mask = r_xy2 < t2
+    if not np.any(mask):
+        return float(np.max(pos1[:, 2]) - np.min(pos2[:, 2]) + target_gap_ang)
+    dz_req = (pos1[:, None, 2] - pos2[None, :, 2])[mask] + np.sqrt(t2 - r_xy2[mask])
+    return float(np.max(dz_req))
+
+
+def compute_dimerization_energy(
+    symbols: list,
+    positions_aligned: np.ndarray,
+    e_mono: float,
+    calc: SevenNetCalculator,
+    center_idx: int = 0,
+    void_vec: np.ndarray = None,
+    vbur_percent: float = 65.0,
+    tier2_vbur_cutoff: float = 55.0,
+    return_meta: bool = False,
+):
+    """
+    Compute relaxed dimerization interaction energy (Delta E_dimer, units: kcal/mol)
+    using the Void-Vector-Aligned Tiered Protocol:
+      - Tier 1 (vbur_percent >= tier2_vbur_cutoff): single void-to-void head-on pose (d_gap = 2.60 A).
+      - Tier 2 (vbur_percent < tier2_vbur_cutoff): 4-pose search (azimuth 0/90/180 deg + mu2-bridge slip)
+        taking Delta E_dimer = min_k [E(M2^(k)) - 2 E(M)].
+    """
+    if void_vec is None:
+        void_vec = _compute_void_vector_from_coords(positions_aligned, symbols, center_idx)
+    rot_void = _rotation_align_vec_to_z(void_vec)
+    pos1 = (positions_aligned - positions_aligned[center_idx]) @ rot_void.T  # void vector along +z
+
+    # Monomer 2 base orientation: flip 180 deg around x so its void vector points along -z (facing monomer 1)
+    rot_flip_x = np.diag([1.0, -1.0, -1.0])
+    pos2_base = pos1 @ rot_flip_x.T
+
+    is_tier2 = float(vbur_percent) < float(tier2_vbur_cutoff)
+    if is_tier2:
+        pose_specs = [
+            ("void_az0", 0.0, 0.0, 2.45),
+            ("void_az90", 90.0, 0.0, 2.45),
+            ("void_az180", 180.0, 0.0, 2.45),
+            ("mu2_bridge_slip", 180.0, 1.30, 2.35),
+        ]
+        tier_label = "Tier2_4pose_void_bridge"
+    else:
+        pose_specs = [
+            ("void_az0", 0.0, 0.0, 2.60),
+        ]
+        tier_label = "Tier1_1pose_void_aligned"
+
+    best_de = float("inf")
+    best_gap = 0.0
+    best_steps = 0
+    best_pose_name = pose_specs[0][0]
+
+    for pose_name, az_deg, x_slip, target_gap in pose_specs:
+        rad = np.deg2rad(az_deg)
+        rz = np.array([
+            [np.cos(rad), -np.sin(rad), 0.0],
+            [np.sin(rad),  np.cos(rad), 0.0],
+            [0.0,          0.0,         1.0],
+        ], dtype=float)
+        p2 = pos2_base @ rz.T
+        if abs(x_slip) > 1e-6:
+            p2[:, 0] += x_slip
+        dz = _min_nonoverlapping_z_shift(pos1, p2, target_gap_ang=target_gap)
+        p2[:, 2] += dz
+
+        init_gap = float(np.min(np.linalg.norm(pos1[:, None, :] - p2[None, :, :], axis=-1)))
+        e_dimer, rel_dimer_pos, dim_steps, _ = relax_atoms_sevenn(
+            symbols=symbols + symbols,
+            positions=np.vstack([pos1, p2]),
+            calc=calc,
+            fmax=0.04,
+            steps=35,
+            cell_len=60.0,
+        )
+        # Physical sanity guard: reject uMLIP nuclear collapse (d_min < 0.65 A) or GNN blow-up (|dE| > 250 kcal/mol)
+        dmat = np.linalg.norm(rel_dimer_pos[:, None, :] - rel_dimer_pos[None, :, :], axis=-1)
+        np.fill_diagonal(dmat, 99.0)
+        d_min_rel = float(np.min(dmat))
+        dE_kcal = (e_dimer - 2.0 * e_mono) * 23.0605  # units: kcal/mol
+        if d_min_rel < 0.65 or not (-250.0 <= dE_kcal <= 250.0):
+            # Retry once with safer vdW separation (2.90 A) and conservative 15 steps
+            dz_safe = _min_nonoverlapping_z_shift(pos1, p2 - np.array([0.0, 0.0, dz]), target_gap_ang=2.90)
+            p2_safe = p2.copy()
+            p2_safe[:, 2] += (dz_safe - dz)
+            e_dimer, rel_dimer_pos, dim_steps, _ = relax_atoms_sevenn(
+                symbols=symbols + symbols,
+                positions=np.vstack([pos1, p2_safe]),
+                calc=calc,
+                fmax=0.05,
+                steps=15,
+                cell_len=60.0,
+            )
+            dmat = np.linalg.norm(rel_dimer_pos[:, None, :] - rel_dimer_pos[None, :, :], axis=-1)
+            np.fill_diagonal(dmat, 99.0)
+            d_min_rel = float(np.min(dmat))
+            dE_kcal = (e_dimer - 2.0 * e_mono) * 23.0605
+            if d_min_rel < 0.65 or not (-250.0 <= dE_kcal <= 250.0):
+                continue
+        if dE_kcal < best_de:
+            best_de = float(dE_kcal)
+            best_gap = init_gap
+            best_steps = int(dim_steps)
+            best_pose_name = pose_name
+
+    if not np.isfinite(best_de):
+        best_de = 0.0
+        best_gap = 2.90
+        best_steps = 0
+        best_pose_name = "safe_fallback"
+
+    if return_meta:
+        return round(best_de, 2), round(best_gap, 3), best_steps, {
+            "dimer_tier": tier_label,
+            "dimer_n_poses": len(pose_specs),
+            "dimer_best_pose": best_pose_name,
+        }
+    return round(best_de, 2), round(best_gap, 3), best_steps
 
 
 def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
@@ -446,10 +586,21 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         bde_mode_label = "default_unreactive"
 
     # 6. Monomer vs Dimerization interaction energy (Delta E_dimer) via SevenNet-0
+    #    Void-vector-aligned Tiered Protocol: Tier 1 (1 pose, %V_bur >= 55%) vs Tier 2 (4 poses, %V_bur < 55%)
     is_fallback = bool(np.isnan(e_eq))
+    dimer_meta = {"dimer_tier": "fallback", "dimer_n_poses": 0, "dimer_best_pose": "none"}
     if not is_fallback:
         try:
-            dE_dimer, dimer_init_gap, dimer_steps = compute_dimerization_energy(symbols, pos_aligned, e_eq, calc)
+            dE_dimer, dimer_init_gap, dimer_steps, dimer_meta = compute_dimerization_energy(
+                symbols,
+                pos_aligned,
+                e_eq,
+                calc,
+                center_idx=center_idx,
+                vbur_percent=vbur,
+                tier2_vbur_cutoff=55.0,
+                return_meta=True,
+            )
         except Exception:
             dE_dimer = -5.0
             dimer_init_gap = 0.0
@@ -480,6 +631,9 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         "mono_fmax_ev_ang": mono_fmax,
         "dimer_init_gap_ang": dimer_init_gap,
         "dimer_relax_steps": dimer_steps,
+        "dimer_tier": dimer_meta["dimer_tier"],
+        "dimer_n_poses": dimer_meta["dimer_n_poses"],
+        "dimer_best_pose": dimer_meta["dimer_best_pose"],
         "bde_mode": bde_mode_label,
         "e_eq": round(e_eq, 3) if not np.isnan(e_eq) else -100.0,
         "e_coh": round(e_coh, 3),

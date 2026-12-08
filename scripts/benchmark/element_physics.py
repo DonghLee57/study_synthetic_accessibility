@@ -395,9 +395,15 @@ def embed_etkdg_3d(smiles: str) -> Optional[Tuple[Chem.Mol, np.ndarray, List[str
     params = AllChem.ETKDGv3()
     params.randomSeed = 42
     params.useRandomCoords = True
-    cid = AllChem.EmbedMolecule(mol_h, params)
+    try:
+        cid = AllChem.EmbedMolecule(mol_h, params)
+    except Exception:
+        cid = -1
     if cid < 0:
-        cid = AllChem.EmbedMolecule(mol_h, useRandomCoords=True, randomSeed=42)
+        try:
+            cid = AllChem.EmbedMolecule(mol_h, useRandomCoords=True, randomSeed=42)
+        except Exception:
+            cid = -1
     if cid < 0:
         return None
     if AllChem.UFFHasAllMoleculeParams(mol_h):
@@ -520,13 +526,18 @@ def calc_design2_steric_electronic_metrics(
         theta = np.pi * (1.0 + 5.0 ** 0.5) * k
         dirs = np.stack([np.sin(phi) * np.cos(theta), np.sin(phi) * np.sin(theta), np.cos(phi)], axis=1)
         dots = np.clip(dirs @ vecs.T, -1.0, 1.0)
-        void_deg = round(float(np.degrees(np.arccos(np.min(np.max(dots, axis=1))))), 2)
+        max_dots = np.max(dots, axis=1)
+        best_dir_idx = int(np.argmin(max_dots))
+        void_deg = round(float(np.degrees(np.arccos(max_dots[best_dir_idx]))), 2)
+        void_vec = [round(float(x), 5) for x in dirs[best_dir_idx]]
     else:
         void_deg = 180.0
+        void_vec = [0.0, 0.0, 1.0]
 
     return {
         "vbur_d2_percent": vbur_d2,  # units: %
         "void_cone_deg": void_deg,  # units: deg
+        "void_cone_vec": void_vec,  # unit vector on S^2
         "center_hydride_count": float(len(center_h_indices)),
     }
 

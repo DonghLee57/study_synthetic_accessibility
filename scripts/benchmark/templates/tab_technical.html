@@ -2298,4 +2298,79 @@ flowchart TD
           </div>
         </div>
 
+        <!-- Module 7: Zenodo 2026 External Validation, Data-Hygiene Audit & 12-Precursor 3D Expansion -->
+        <div class="card" style="margin-top:24px; border-top:3px solid #0284c7;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 class="card-title" style="margin-bottom:0; font-size:1.05rem;">Module 7. 외부 벤치마크 확장 및 열안정성 실측 감사: Kwak &amp; Kang (2026) Zenodo 데이터셋</h3>
+            <span class="badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc;">DOI: 10.1016/j.cdc.2026.101241 &middot; Zenodo 20247105</span>
+          </div>
+          <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 12px 0;">
+            <em>Chemical Data Collections</em> (2026) 공개 ALD 프리커서 열안정성 데이터셋(<code>1,117</code> Raw / <code>566</code> Cleaned, 52원소)을 전수 감사하여 <strong>(1) 미학습 254종 제로샷 외부 일반화 검증</strong>, <strong>(2) <code>SevenNet-0</code> $\text{BDE}_{\min}$ 대 실측 $T_{\text{decomp}}$ 상관분석</strong>, <strong>(3) 신규 5원소(<code>V, Li, Bi, Sb, B</code>) 포함 대표 비규소계 12종 3D 확장(26 &rarr; 31원소)</strong>을 수행하였습니다.
+          </p>
+
+          <!-- 4 KPI Strip -->
+          <div class="grid-4" style="gap:10px; margin-bottom:14px;">
+            <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.75rem; font-weight:700; color:#0369a1;">미학습 254종 제로샷 통과율</div>
+              <div style="font-size:1.18rem; font-weight:800; color:#0f766e; margin:2px 0;">37.8% &rarr; 94.5%</div>
+              <div style="font-size:0.74rem; color:#475569;">BR-SAScore 96/254 &rarr; SAPIS T1 240/254 (<strong>+56.7%p</strong>)</div>
+            </div>
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.75rem; font-weight:700; color:#b45309;">데이터 정합성 감사 (Cleaned 566)</div>
+              <div style="font-size:1.18rem; font-weight:800; color:#92400e; margin:2px 0;">278종 엄격 통과</div>
+              <div style="font-size:0.74rem; color:#475569;">이온성 단절 210 &middot; 분자식 불일치 149 &middot; $T_{\text{on}}&gt;T_{\text{dec}}$ 92</div>
+            </div>
+            <div style="background:#faf5ff; border:1px solid #ddd6fe; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.75rem; font-weight:700; color:#6d28d9;">$\text{BDE}_{\min}$ vs. $T_{\text{decomp}}$ 상관</div>
+              <div style="font-size:1.18rem; font-weight:800; color:#5b21b6; margin:2px 0;">$\rho=0.269$ ($r=0.308$)</div>
+              <div style="font-size:0.74rem; color:#475569;">정확 매칭 34종($T_{\text{dec}}$ 29종) &middot; 동역학 NEB $E_a$ 필요 실증</div>
+            </div>
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px;">
+              <div style="font-size:0.75rem; font-weight:700; color:#15803d;">3D uMLIP 원소 커버리지 확장</div>
+              <div style="font-size:1.18rem; font-weight:800; color:#166534; margin:2px 0;">26 &rarr; 31 원소</div>
+              <div style="font-size:0.74rem; color:#475569;">신규 5원소(<code>V, Li, Bi, Sb, B</code>) 포함 12종 7net-0 완료</div>
+            </div>
+          </div>
+
+          <!-- Data-Hygiene & Thermodynamics Insight -->
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0284c7; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.82rem; color:#334155; line-height:1.62;">
+            <strong>데이터 정합성 및 열역학&ndash;동역학 진단:</strong>
+            (1) <code>ALD_precursor_cleaned_.csv</code>(566건) 자동 감사 결과 이온성 단절 염(<code>210건</code>), 분자식&ndash;SMILES 불일치(<code>149건</code>, 예: <code>4-chloro-3,5-dimethylphenol</code>에 <code>C#C[Si](C)(C)C</code> 매핑), $T_{\text{onset}} &gt; T_{\text{decomp}}$ 역전(<code>92건</code>), SDS 인화점·자연발화 혼입(<code>TMA 25&deg;C</code>, <code>TEOS 40&deg;C</code>)이 발견되어 RDKit 정합성 필터링이 필수적임을 확인하였습니다.
+            (2) 매칭 29종에서 $\text{BDE}_{\min}$과 $T_{\text{decomp}}$의 상관이 완만한 이유($r=0.308$)는 동족계열 <code>TDMAT(140&deg;C) &lt; TDMAZ(250&deg;C) &lt; TDMAH(275&deg;C)</code>처럼 $\text{BDE}_{\min}$이 유사(<code>66~72 kcal/mol</code>)하더라도 중심 금속별 &beta;-수소 제거 동역학 장벽($E_a$)이 분해 온도를 지배하기 때문이며, 이는 NEB $E_a$ 확장 방향을 정량적으로 뒷받침합니다.
+          </div>
+
+          <!-- 12 Curated Flagship Non-Si Precursors SevenNet-0 3D + 4-uMLIP Ensemble Expansion Table -->
+          <div class="table-responsive">
+            <table style="font-size:0.81rem;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th>ID / 프리커서</th>
+                  <th style="text-align:center;">원소</th>
+                  <th style="text-align:center;">BR &rarr; T1</th>
+                  <th style="text-align:center;">7net $\text{BDE}_{\min}$</th>
+                  <th style="text-align:center;">4-uMLIP 중앙값 / UQ</th>
+                  <th style="text-align:center;">$\%V_{\text{bur}}^{\text{D2}}$</th>
+                  <th style="text-align:center;">$\Delta E_{\text{dim}}$ (Tier)</th>
+                  <th style="text-align:center;">$T_{\text{dec}}$ (&deg;C)</th>
+                  <th>공정 응용 및 물리적 해석</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><code>ZEN_01</code> TDEAH</strong></td><td style="text-align:center;">Hf</td><td style="text-align:center;">8.71 &rarr; <strong>2.15</strong></td><td style="text-align:center;">68.4</td><td style="text-align:center;">74.0 (&sigma; 4.6) &middot; <strong>High</strong></td><td style="text-align:center;">74.0%</td><td style="text-align:center;">-0.57 (T1)</td><td style="text-align:center;">150</td><td>대표 High-$k$ $\text{HfO}_2$ 아미도 단량체</td></tr>
+                <tr style="background:#f0fdf4;"><td><strong><code>ZEN_02</code> VO(OiPr)<sub>3</sub></strong></td><td style="text-align:center;"><strong>V (신규)</strong></td><td style="text-align:center;">8.91 &rarr; <strong>1.04</strong></td><td style="text-align:center;">64.8</td><td style="text-align:center;">155.4 &middot; <strong>High</strong></td><td style="text-align:center;">29.8%</td><td style="text-align:center;">-0.97 (T2)</td><td style="text-align:center;">300</td><td>$\text{VO}_2$/$\text{V}_2\text{O}_5$ 상변화 산화물 프리커서</td></tr>
+                <tr style="background:#fefce8;"><td><strong><code>ZEN_03</code> LiOtBu</strong></td><td style="text-align:center;"><strong>Li (신규)</strong></td><td style="text-align:center;">8.78 &rarr; <strong>1.05</strong></td><td style="text-align:center;">45.5</td><td style="text-align:center;">45.5 &middot; Med</td><td style="text-align:center;">77.8%</td><td style="text-align:center; color:#b91c1c; font-weight:800;">-48.50 (T2)</td><td style="text-align:center;">350</td><td>전고체전지 $\text{Li}_2\text{O}$ &middot; 실제 6합체(<code>[Li(OtBu)]6</code>) 회합 물리 포착</td></tr>
+                <tr style="background:#f0fdf4;"><td><strong><code>ZEN_04</code> BiMe<sub>3</sub></strong></td><td style="text-align:center;"><strong>Bi (신규)</strong></td><td style="text-align:center;">1.04 &rarr; <strong>1.00</strong></td><td style="text-align:center;">45.2</td><td style="text-align:center;">56.9 (&sigma; 6.9) &middot; Med</td><td style="text-align:center;">24.7%</td><td style="text-align:center;">-1.96 (T2)</td><td style="text-align:center;">100</td><td>$\text{Bi}_2\text{O}_3$/$\text{Bi}_2\text{Te}_3$ 열전 박막 (낮은 $T_{\text{dec}}$와 BDE 일치)</td></tr>
+                <tr style="background:#f0fdf4;"><td><strong><code>ZEN_05</code> SbPh<sub>3</sub></strong></td><td style="text-align:center;"><strong>Sb (신규)</strong></td><td style="text-align:center;">8.78 &rarr; <strong>1.00</strong></td><td style="text-align:center;">131.0</td><td style="text-align:center;">70.7 &middot; Med</td><td style="text-align:center;">40.0%</td><td style="text-align:center;">-2.12 (T2)</td><td style="text-align:center;">360</td><td>GST/$\text{Sb}_2\text{Te}_3$ PCRAM (높은 $T_{\text{dec}}$와 고결합력 일치)</td></tr>
+                <tr><td><strong><code>ZEN_06</code> ZnMe<sub>2</sub> (DMZ)</strong></td><td style="text-align:center;">Zn</td><td style="text-align:center;">1.02 &rarr; <strong>1.00</strong></td><td style="text-align:center;">62.9</td><td style="text-align:center;">64.8 (&sigma; 3.1) &middot; Med</td><td style="text-align:center;">34.8%</td><td style="text-align:center;">-7.18 (T2)</td><td style="text-align:center;">250</td><td>대표 ZnO/IGZO 선형 알킬 프리커서</td></tr>
+                <tr><td><strong><code>ZEN_07</code> Ge(OMe)<sub>4</sub></strong></td><td style="text-align:center;">Ge</td><td style="text-align:center;">8.77 &rarr; <strong>1.01</strong></td><td style="text-align:center;">66.8</td><td style="text-align:center;">91.4 &middot; <strong>High</strong></td><td style="text-align:center;">76.4%</td><td style="text-align:center;">-7.07 (T1)</td><td style="text-align:center;">420</td><td>$\text{GeO}_2$/GST 고열안정 알콕사이드</td></tr>
+                <tr><td><strong><code>ZEN_08</code> GeCl<sub>4</sub></strong></td><td style="text-align:center;">Ge</td><td style="text-align:center;">1.00 &rarr; <strong>1.00</strong></td><td style="text-align:center;">67.5</td><td style="text-align:center;">74.2 &middot; Low (DFT)</td><td style="text-align:center;">67.8%</td><td style="text-align:center;">-2.43 (T2)</td><td style="text-align:center;">140</td><td>휘발성 게르마늄 할라이드 프리커서</td></tr>
+                <tr><td><strong><code>ZEN_09</code> SnEt<sub>4</sub></strong></td><td style="text-align:center;">Sn</td><td style="text-align:center;">8.77 &rarr; <strong>1.01</strong></td><td style="text-align:center;">35.3</td><td style="text-align:center;">62.3 &middot; Med</td><td style="text-align:center;">65.4%</td><td style="text-align:center;">+0.18 (T1)</td><td style="text-align:center;">350</td><td>$\text{SnO}_2$/ITO 단량체 알킬 프리커서</td></tr>
+                <tr style="background:#f0fdf4;"><td><strong><code>ZEN_10</code> B(NMe<sub>2</sub>)<sub>3</sub></strong></td><td style="text-align:center;"><strong>B (신규)</strong></td><td style="text-align:center;">8.72 &rarr; <strong>1.02</strong></td><td style="text-align:center;">88.8</td><td style="text-align:center;">112.0 &middot; <strong>High</strong></td><td style="text-align:center;">34.8%</td><td style="text-align:center;">-1.04 (T2)</td><td style="text-align:center;">80</td><td>BN/$\text{B}_2\text{O}_3$ 아미도 프리커서 (TDMB)</td></tr>
+                <tr><td><strong><code>ZEN_11</code> P(NMe<sub>2</sub>)<sub>3</sub></strong></td><td style="text-align:center;">P</td><td style="text-align:center;">8.72 &rarr; 8.72</td><td style="text-align:center;">70.4</td><td style="text-align:center;">69.0 (&sigma; 1.4) &middot; <strong>High</strong></td><td style="text-align:center;">32.3%</td><td style="text-align:center;">-0.32 (T2)</td><td style="text-align:center;">350</td><td>인 도펀트 / LiPON (비금속 중심 P 분해 규칙 보강 대상)</td></tr>
+                <tr style="background:#f0fdf4;"><td><strong><code>ZEN_12</code> BEt<sub>3</sub> (TEB)</strong></td><td style="text-align:center;"><strong>B (신규)</strong></td><td style="text-align:center;">8.80 &rarr; <strong>1.01</strong></td><td style="text-align:center;">80.4</td><td style="text-align:center;">102.3 &middot; <strong>High</strong></td><td style="text-align:center;">31.5%</td><td style="text-align:center;">-0.32 (T2)</td><td style="text-align:center;">400*</td><td>BN/$\text{B}_2\text{O}_3$ 알킬 프리커서 (*$T_{\text{onset}}$)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
       </section>

@@ -3,7 +3,7 @@
             확보 DB 통합 검색 및 2D 분자·반응 구조 뷰어
           </h2>
           <p style="font-size:0.9rem; color:#334155; line-height:1.6; margin:0;">
-            본 프로젝트에서 구축·검증한 상용 프리커서 Baseline(27종), 확장 ALD 프리커서 DB(203 정준 엔티티), 한·중·일·미·대만 특허·문헌 확장(38종: AtomicLimits SMILES 역충전 14종 + 순신규 24종), AS-ALD 인히비터(28종), 출발 시약(29종 중 순수 시약 19 + 프리커서 겸용 이중역할 10종 병합), 합성 반응(12종), 및 Negative Control(10종)을 <strong>정준 중복 제거(<code>286</code>개 유일 엔티티)</strong> 상태로 즉시 검색·시각화할 수 있습니다.
+            본 프로젝트에서 구축·검증한 상용 프리커서 Baseline(27종), 확장 ALD 프리커서 DB(203 정준 엔티티), 한·중·일·미·대만 특허·Carbon-Free <code>PF<sub>3</sub></code>·Zenodo 2026 열안정성 확장(61종: 기존 카탈로그 SMILES/3D 역충전 19종 + 순신규 42종), AS-ALD 인히비터(28종), 출발 시약(29종 중 순수 시약 19 + 프리커서 겸용 이중역할 10종 병합), 합성 반응(12종), 및 Negative Control(10종)을 <strong>6중 다각도 정준 중복 제거(<code>304</code>개 유일 엔티티, SMILES·InChIKey·CAS·이름 중복 0건, 4-uMLIP 앙상블 221종 완비)</strong> 상태로 즉시 검색·시각화할 수 있습니다.
           </p>
         </div>
 
@@ -24,10 +24,10 @@
           </div>
 
           <div class="db-pill-bar" id="dbCategoryPills">
-            <button type="button" class="db-pill active" id="dbCatAllBtn" data-dbcat="all" onclick="setDbCategory('all')">전체 통합 (286)</button>
+            <button type="button" class="db-pill active" id="dbCatAllBtn" data-dbcat="all" onclick="setDbCategory('all')">전체 통합 (304)</button>
             <button type="button" class="db-pill" id="dbCatPrecBtn" data-dbcat="precursor" onclick="setDbCategory('precursor')">반도체 공정 프리커서 Baseline (27)</button>
             <button type="button" class="db-pill" id="dbCatExpandedBtn" data-dbcat="expanded_master" onclick="setDbCategory('expanded_master')">확장 ALD 프리커서 DB (203)</button>
-            <button type="button" class="db-pill" id="dbCatPatBtn" data-dbcat="patent_expansion" onclick="setDbCategory('patent_expansion')">특허·문헌 확장 DB (38)</button>
+            <button type="button" class="db-pill" id="dbCatPatBtn" data-dbcat="patent_expansion" onclick="setDbCategory('patent_expansion')">특허·문헌·Zenodo 확장 DB (56)</button>
             <button type="button" class="db-pill" id="dbCatInhBtn" data-dbcat="inhibitor" onclick="setDbCategory('inhibitor')">AS-ALD 인히비터 (28)</button>
             <button type="button" class="db-pill" id="dbCatReagBtn" data-dbcat="reagent" onclick="setDbCategory('reagent')">출발물질·시약 (29)</button>
             <button type="button" class="db-pill" id="dbCatRxnBtn" data-dbcat="reaction" onclick="setDbCategory('reaction')">공인 합성 반응 (12)</button>

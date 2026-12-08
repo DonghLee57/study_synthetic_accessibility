@@ -1,0 +1,40 @@
+column,value,description
+source_type,literature,Peer-reviewed journal article reporting TGA/DSC data
+source_type,SDS,Manufacturer safety data sheet
+source_type,database,"Public database (NIST, PubChem, OPERA)"
+application_status,experimentally_verified,Compound with published thermal stability data from TGA/DSC measurements in peer-reviewed literature
+application_status,commercially_available,Compound marketed as ALD precursor by chemical suppliers; thermal data from safety data sheets
+application_status,structural_analog,Structurally related compound from databases or literature without original thermal data; included for chemical space coverage
+ligand_class,Halide,"Metal-halide bond detected (M-F, M-Cl, M-Br, or M-I)"
+ligand_class,Alkoxide,Metal-alkoxide bond detected (M-O-C)
+ligand_class,Amido,Metal-amido bond detected (M-NR2)
+ligand_class,Alkyl,"Metal-alkyl bond detected (M-C, not connected to O/N/S)"
+ligand_class,Cyclopentadienyl,Cyclopentadienyl or substituted Cp ring detected
+ligand_class,Carbonyl,Metal-carbonyl bond detected (M-C=O)
+ligand_class,Beta-diketonate,Beta-diketonate/acetylacetonate chelating ligand detected
+ligand_class,Other,No standard ligand pattern matched
+metal_group,Group 1,"Alkali metals: Li, Na, K"
+metal_group,Group 2,"Alkaline earth metals: Be, Mg, Ca, Sr, Ba"
+metal_group,Group 3,"Sc, Y"
+metal_group,Group 4,"Ti, Zr, Hf"
+metal_group,Group 5,"V, Nb, Ta"
+metal_group,Group 6,"Cr, Mo, W"
+metal_group,Group 7-9,"Mn, Fe, Co, Ni, Ru, Rh, Ir, Re"
+metal_group,Group 10-12,"Cu, Zn, Pd, Pt, Au"
+metal_group,Group 13,"Al, Ga, In"
+metal_group,Group 14,"Si, Ge, Sn"
+metal_group,Group 15-16,"As, Sb, Bi"
+metal_group,Lanthanide,"La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb"
+metal_group,Unknown,Element not in classification or no metal detected
+measurement_environment,air,Measurement performed in air atmosphere
+measurement_environment,nitrogen,Measurement performed under nitrogen flow
+measurement_environment,argon,Measurement performed under argon flow
+measurement_environment,not reported,Atmosphere not specified in original source
+sadt_flag,True,sadt_flag condition met
+sadt_flag,False,sadt_flag condition not met (default)
+outlier_flag,True,outlier_flag condition met
+outlier_flag,False,outlier_flag condition not met (default)
+conflict_flag,True,conflict_flag condition met
+conflict_flag,False,conflict_flag condition not met (default)
+in_cleaned_set,True,in_cleaned_set condition met
+in_cleaned_set,False,in_cleaned_set condition not met (default)

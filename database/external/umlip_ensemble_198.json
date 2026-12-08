@@ -6,11 +6,11 @@
       "MACE-MP-0",
       "ORB-v3-omol"
     ],
-    "n_molecules": 209,
+    "n_molecules": 221,
     "confidence_summary": {
-      "High": 108,
-      "Medium": 86,
-      "Low (DFT Flag)": 15
+      "High": 114,
+      "Medium": 91,
+      "Low (DFT Flag)": 16
     }
   },
   "records": {
@@ -2137,7 +2137,7 @@
         "SevenNet-0": {
           "bde_min": 56.99,
           "e_coh": 3.649,
-          "de_dimer": -1.19
+          "de_dimer": -4.93
         },
         "MACE-OMol": {
           "bde_min": 60.396,
@@ -2184,7 +2184,7 @@
         "SevenNet-0": {
           "bde_min": 43.93,
           "e_coh": 3.54,
-          "de_dimer": -5.79
+          "de_dimer": -7.64
         },
         "MACE-OMol": {
           "bde_min": 62.868,
@@ -2231,7 +2231,7 @@
         "SevenNet-0": {
           "bde_min": 44.86,
           "e_coh": 3.894,
-          "de_dimer": 0.12
+          "de_dimer": 0.23
         },
         "MACE-OMol": {
           "bde_min": 57.111,
@@ -2264,7 +2264,7 @@
       },
       "bde_min_median_kcal_mol": 50.986,
       "e_coh_median_ev_atom": 4.0712,
-      "de_dimer_median_kcal_mol": -0.017,
+      "de_dimer_median_kcal_mol": 0.039,
       "sigma_bde_kcal_mol": 7.392,
       "iqr_bde_kcal_mol": 13.36,
       "confidence_grade": "Medium",
@@ -2278,7 +2278,7 @@
         "SevenNet-0": {
           "bde_min": 60.0,
           "e_coh": 2.46,
-          "de_dimer": -1.7
+          "de_dimer": -5.56
         },
         "MACE-OMol": {
           "bde_min": 73.123,
@@ -2325,7 +2325,7 @@
         "SevenNet-0": {
           "bde_min": 26.82,
           "e_coh": 3.854,
-          "de_dimer": 0.02
+          "de_dimer": -5.77
         },
         "MACE-OMol": {
           "bde_min": 58.907,
@@ -2358,7 +2358,7 @@
       },
       "bde_min_median_kcal_mol": 58.456,
       "e_coh_median_ev_atom": 4.0751,
-      "de_dimer_median_kcal_mol": -0.047,
+      "de_dimer_median_kcal_mol": -0.26,
       "sigma_bde_kcal_mol": 14.957,
       "iqr_bde_kcal_mol": 10.3,
       "confidence_grade": "Medium",
@@ -2372,7 +2372,7 @@
         "SevenNet-0": {
           "bde_min": 70.21,
           "e_coh": 2.481,
-          "de_dimer": -0.28
+          "de_dimer": -0.65
         },
         "MACE-OMol": {
           "bde_min": 63.934,
@@ -2419,7 +2419,7 @@
         "SevenNet-0": {
           "bde_min": 31.04,
           "e_coh": 3.833,
-          "de_dimer": 0.07
+          "de_dimer": -5.41
         },
         "MACE-OMol": {
           "bde_min": 44.325,
@@ -2452,7 +2452,7 @@
       },
       "bde_min_median_kcal_mol": 44.189,
       "e_coh_median_ev_atom": 4.0228,
-      "de_dimer_median_kcal_mol": 0.028,
+      "de_dimer_median_kcal_mol": -0.12,
       "sigma_bde_kcal_mol": 6.697,
       "iqr_bde_kcal_mol": 4.706,
       "confidence_grade": "Medium",
@@ -2466,7 +2466,7 @@
         "SevenNet-0": {
           "bde_min": 22.99,
           "e_coh": 4.788,
-          "de_dimer": -0.06
+          "de_dimer": -4.57
         },
         "MACE-OMol": {
           "bde_min": 3.125,
@@ -2499,7 +2499,7 @@
       },
       "bde_min_median_kcal_mol": 10.178,
       "e_coh_median_ev_atom": 5.1289,
-      "de_dimer_median_kcal_mol": -0.165,
+      "de_dimer_median_kcal_mol": -0.423,
       "sigma_bde_kcal_mol": 7.895,
       "iqr_bde_kcal_mol": 11.982,
       "confidence_grade": "High",
@@ -2513,7 +2513,7 @@
         "SevenNet-0": {
           "bde_min": 65.65,
           "e_coh": 2.267,
-          "de_dimer": -0.68
+          "de_dimer": -4.06
         },
         "MACE-OMol": {
           "bde_min": 55.827,
@@ -2560,7 +2560,7 @@
         "SevenNet-0": {
           "bde_min": 25.48,
           "e_coh": 4.581,
-          "de_dimer": -1.56
+          "de_dimer": -3.56
         },
         "MACE-OMol": {
           "bde_min": 7.707,
@@ -2607,7 +2607,7 @@
         "SevenNet-0": {
           "bde_min": 98.02,
           "e_coh": 4.176,
-          "de_dimer": -7.75
+          "de_dimer": -7.57
         },
         "MACE-OMol": {
           "bde_min": 134.937,
@@ -2654,7 +2654,7 @@
         "SevenNet-0": {
           "bde_min": 20.84,
           "e_coh": 3.932,
-          "de_dimer": 0.39
+          "de_dimer": 0.46
         },
         "MACE-OMol": {
           "bde_min": 75.876,
@@ -2701,7 +2701,7 @@
         "SevenNet-0": {
           "bde_min": 14.65,
           "e_coh": 4.448,
-          "de_dimer": -1.94
+          "de_dimer": -8.79
         },
         "MACE-OMol": {
           "bde_min": 33.172,
@@ -2748,7 +2748,7 @@
         "SevenNet-0": {
           "bde_min": 46.81,
           "e_coh": 4.498,
-          "de_dimer": -1.94
+          "de_dimer": 0.72
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -2781,7 +2781,7 @@
       },
       "bde_min_median_kcal_mol": 46.81,
       "e_coh_median_ev_atom": 4.8733,
-      "de_dimer_median_kcal_mol": -0.909,
+      "de_dimer_median_kcal_mol": 0.067,
       "sigma_bde_kcal_mol": 0.0,
       "iqr_bde_kcal_mol": 0.0,
       "confidence_grade": "Medium",
@@ -2795,7 +2795,7 @@
         "SevenNet-0": {
           "bde_min": 41.35,
           "e_coh": 4.166,
-          "de_dimer": -6.29
+          "de_dimer": -5.65
         },
         "MACE-OMol": {
           "bde_min": 46.819,
@@ -2842,7 +2842,7 @@
         "SevenNet-0": {
           "bde_min": 34.0,
           "e_coh": 3.915,
-          "de_dimer": -0.24
+          "de_dimer": -0.54
         },
         "MACE-OMol": {
           "bde_min": 47.168,
@@ -2875,7 +2875,7 @@
       },
       "bde_min_median_kcal_mol": 48.615,
       "e_coh_median_ev_atom": 4.155,
-      "de_dimer_median_kcal_mol": -0.255,
+      "de_dimer_median_kcal_mol": -0.405,
       "sigma_bde_kcal_mol": 6.821,
       "iqr_bde_kcal_mol": 6.421,
       "confidence_grade": "Medium",
@@ -2889,7 +2889,7 @@
         "SevenNet-0": {
           "bde_min": 63.55,
           "e_coh": 4.561,
-          "de_dimer": -1.49
+          "de_dimer": 0.0
         },
         "MACE-OMol": {
           "bde_min": 74.53,
@@ -2922,7 +2922,7 @@
       },
       "bde_min_median_kcal_mol": 78.388,
       "e_coh_median_ev_atom": 4.56,
-      "de_dimer_median_kcal_mol": 0.546,
+      "de_dimer_median_kcal_mol": 0.675,
       "sigma_bde_kcal_mol": 13.561,
       "iqr_bde_kcal_mol": 15.085,
       "confidence_grade": "High",
@@ -2936,7 +2936,7 @@
         "SevenNet-0": {
           "bde_min": 30.48,
           "e_coh": 4.505,
-          "de_dimer": 0.04
+          "de_dimer": -5.54
         },
         "MACE-OMol": {
           "bde_min": 40.333,
@@ -2969,7 +2969,7 @@
       },
       "bde_min_median_kcal_mol": 35.407,
       "e_coh_median_ev_atom": 4.9457,
-      "de_dimer_median_kcal_mol": -0.016,
+      "de_dimer_median_kcal_mol": -0.081,
       "sigma_bde_kcal_mol": 5.288,
       "iqr_bde_kcal_mol": 10.201,
       "confidence_grade": "Medium",
@@ -2983,7 +2983,7 @@
         "SevenNet-0": {
           "bde_min": -15.09,
           "e_coh": 4.611,
-          "de_dimer": -21.57
+          "de_dimer": -14.24
         },
         "MACE-OMol": {
           "bde_min": 57.685,
@@ -3030,7 +3030,7 @@
         "SevenNet-0": {
           "bde_min": 49.82,
           "e_coh": 3.917,
-          "de_dimer": 0.05
+          "de_dimer": -6.06
         },
         "MACE-OMol": {
           "bde_min": 58.558,
@@ -3063,7 +3063,7 @@
       },
       "bde_min_median_kcal_mol": 59.34,
       "e_coh_median_ev_atom": 4.1679,
-      "de_dimer_median_kcal_mol": -0.128,
+      "de_dimer_median_kcal_mol": -0.307,
       "sigma_bde_kcal_mol": 10.612,
       "iqr_bde_kcal_mol": 8.453,
       "confidence_grade": "High",
@@ -3077,7 +3077,7 @@
         "SevenNet-0": {
           "bde_min": 30.79,
           "e_coh": 4.491,
-          "de_dimer": -19.68
+          "de_dimer": -7.94
         },
         "MACE-OMol": {
           "bde_min": 54.161,
@@ -3124,7 +3124,7 @@
         "SevenNet-0": {
           "bde_min": 42.3,
           "e_coh": 4.399,
-          "de_dimer": 0.8
+          "de_dimer": 1.3
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -3157,7 +3157,7 @@
       },
       "bde_min_median_kcal_mol": 42.3,
       "e_coh_median_ev_atom": 4.742,
-      "de_dimer_median_kcal_mol": 0.333,
+      "de_dimer_median_kcal_mol": 0.583,
       "sigma_bde_kcal_mol": 0.0,
       "iqr_bde_kcal_mol": 0.0,
       "confidence_grade": "Medium",
@@ -3171,7 +3171,7 @@
         "SevenNet-0": {
           "bde_min": 31.37,
           "e_coh": 4.495,
-          "de_dimer": -0.07
+          "de_dimer": -3.09
         },
         "MACE-OMol": {
           "bde_min": 14.863,
@@ -3204,7 +3204,7 @@
       },
       "bde_min_median_kcal_mol": 23.006,
       "e_coh_median_ev_atom": 4.9207,
-      "de_dimer_median_kcal_mol": -0.215,
+      "de_dimer_median_kcal_mol": -0.405,
       "sigma_bde_kcal_mol": 7.061,
       "iqr_bde_kcal_mol": 12.558,
       "confidence_grade": "High",
@@ -3218,7 +3218,7 @@
         "SevenNet-0": {
           "bde_min": 20.84,
           "e_coh": 3.932,
-          "de_dimer": 0.39
+          "de_dimer": 0.46
         },
         "MACE-OMol": {
           "bde_min": 75.876,
@@ -3265,7 +3265,7 @@
         "SevenNet-0": {
           "bde_min": 18.62,
           "e_coh": 3.757,
-          "de_dimer": -0.03
+          "de_dimer": -2.62
         },
         "MACE-OMol": {
           "bde_min": 73.303,
@@ -3298,7 +3298,7 @@
       },
       "bde_min_median_kcal_mol": 71.213,
       "e_coh_median_ev_atom": 4.0077,
-      "de_dimer_median_kcal_mol": -0.182,
+      "de_dimer_median_kcal_mol": -0.438,
       "sigma_bde_kcal_mol": 24.155,
       "iqr_bde_kcal_mol": 18.231,
       "confidence_grade": "Medium",
@@ -3312,7 +3312,7 @@
         "SevenNet-0": {
           "bde_min": 97.3,
           "e_coh": 2.11,
-          "de_dimer": -23.28
+          "de_dimer": -9.76
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -3359,7 +3359,7 @@
         "SevenNet-0": {
           "bde_min": 7.72,
           "e_coh": 4.309,
-          "de_dimer": -4.41
+          "de_dimer": -10.06
         },
         "MACE-OMol": {
           "bde_min": 52.629,
@@ -3406,7 +3406,7 @@
         "SevenNet-0": {
           "bde_min": 90.86,
           "e_coh": 1.97,
-          "de_dimer": -21.33
+          "de_dimer": -2.04
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -3439,7 +3439,7 @@
       },
       "bde_min_median_kcal_mol": 90.86,
       "e_coh_median_ev_atom": 2.1543,
-      "de_dimer_median_kcal_mol": -5.648,
+      "de_dimer_median_kcal_mol": -2.462,
       "sigma_bde_kcal_mol": 0.0,
       "iqr_bde_kcal_mol": 0.0,
       "confidence_grade": "Medium",
@@ -3453,7 +3453,7 @@
         "SevenNet-0": {
           "bde_min": 22.34,
           "e_coh": 4.003,
-          "de_dimer": -0.19
+          "de_dimer": -4.02
         },
         "MACE-OMol": {
           "bde_min": 52.216,
@@ -3486,7 +3486,7 @@
       },
       "bde_min_median_kcal_mol": 51.218,
       "e_coh_median_ev_atom": 4.3205,
-      "de_dimer_median_kcal_mol": -0.272,
+      "de_dimer_median_kcal_mol": -0.402,
       "sigma_bde_kcal_mol": 13.411,
       "iqr_bde_kcal_mol": 9.979,
       "confidence_grade": "Medium",
@@ -3500,7 +3500,7 @@
         "SevenNet-0": {
           "bde_min": 11.53,
           "e_coh": 3.865,
-          "de_dimer": 0.05
+          "de_dimer": -3.7
         },
         "MACE-OMol": {
           "bde_min": 72.098,
@@ -3533,7 +3533,7 @@
       },
       "bde_min_median_kcal_mol": 67.603,
       "e_coh_median_ev_atom": 4.1027,
-      "de_dimer_median_kcal_mol": 0.07,
+      "de_dimer_median_kcal_mol": -0.01,
       "sigma_bde_kcal_mol": 27.142,
       "iqr_bde_kcal_mol": 24.306,
       "confidence_grade": "Medium",
@@ -3547,7 +3547,7 @@
         "SevenNet-0": {
           "bde_min": -8.84,
           "e_coh": 4.421,
-          "de_dimer": -0.32
+          "de_dimer": -2.77
         },
         "MACE-OMol": {
           "bde_min": -1.329,
@@ -3580,7 +3580,7 @@
       },
       "bde_min_median_kcal_mol": -4.267,
       "e_coh_median_ev_atom": 4.7864,
-      "de_dimer_median_kcal_mol": -0.476,
+      "de_dimer_median_kcal_mol": -1.576,
       "sigma_bde_kcal_mol": 3.311,
       "iqr_bde_kcal_mol": 5.982,
       "confidence_grade": "High",
@@ -3594,7 +3594,7 @@
         "SevenNet-0": {
           "bde_min": 91.93,
           "e_coh": 4.515,
-          "de_dimer": 0.01
+          "de_dimer": 0.0
         },
         "MACE-OMol": {
           "bde_min": -8.355,
@@ -3627,7 +3627,7 @@
       },
       "bde_min_median_kcal_mol": 4.921,
       "e_coh_median_ev_atom": 4.3048,
-      "de_dimer_median_kcal_mol": -0.046,
+      "de_dimer_median_kcal_mol": -0.051,
       "sigma_bde_kcal_mol": 2504.657,
       "iqr_bde_kcal_mol": 1480.324,
       "confidence_grade": "Medium",
@@ -3641,7 +3641,7 @@
         "SevenNet-0": {
           "bde_min": 63.8,
           "e_coh": 4.6,
-          "de_dimer": -2.39
+          "de_dimer": 0.0
         },
         "MACE-OMol": {
           "bde_min": 35.019,
@@ -3674,7 +3674,7 @@
       },
       "bde_min_median_kcal_mol": 49.409,
       "e_coh_median_ev_atom": 4.5763,
-      "de_dimer_median_kcal_mol": 0.79,
+      "de_dimer_median_kcal_mol": 0.969,
       "sigma_bde_kcal_mol": 24.248,
       "iqr_bde_kcal_mol": 37.036,
       "confidence_grade": "Low (DFT Flag)",
@@ -3688,7 +3688,7 @@
         "SevenNet-0": {
           "bde_min": 0.38,
           "e_coh": 4.644,
-          "de_dimer": -1.89
+          "de_dimer": -77.67
         },
         "MACE-OMol": {
           "bde_min": 46.842,
@@ -3735,7 +3735,7 @@
         "SevenNet-0": {
           "bde_min": 31.78,
           "e_coh": 4.96,
-          "de_dimer": -0.49
+          "de_dimer": -3.55
         },
         "MACE-OMol": {
           "bde_min": 35.058,
@@ -3768,7 +3768,7 @@
       },
       "bde_min_median_kcal_mol": 33.419,
       "e_coh_median_ev_atom": 5.4686,
-      "de_dimer_median_kcal_mol": 0.115,
+      "de_dimer_median_kcal_mol": -0.055,
       "sigma_bde_kcal_mol": 12.382,
       "iqr_bde_kcal_mol": 10.094,
       "confidence_grade": "Medium",
@@ -3782,7 +3782,7 @@
         "SevenNet-0": {
           "bde_min": 43.2,
           "e_coh": 4.359,
-          "de_dimer": 0.92
+          "de_dimer": 0.6
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -3815,7 +3815,7 @@
       },
       "bde_min_median_kcal_mol": 43.2,
       "e_coh_median_ev_atom": 4.6615,
-      "de_dimer_median_kcal_mol": 0.396,
+      "de_dimer_median_kcal_mol": 0.235,
       "sigma_bde_kcal_mol": 0.0,
       "iqr_bde_kcal_mol": 0.0,
       "confidence_grade": "Medium",
@@ -3829,7 +3829,7 @@
         "SevenNet-0": {
           "bde_min": 51.6,
           "e_coh": 3.913,
-          "de_dimer": -1.79
+          "de_dimer": -3.48
         },
         "MACE-OMol": {
           "bde_min": 59.143,
@@ -3876,7 +3876,7 @@
         "SevenNet-0": {
           "bde_min": 3.3,
           "e_coh": 4.113,
-          "de_dimer": -1.28
+          "de_dimer": -15.7
         },
         "MACE-OMol": {
           "bde_min": 33.42,
@@ -3923,7 +3923,7 @@
         "SevenNet-0": {
           "bde_min": 47.99,
           "e_coh": 3.787,
-          "de_dimer": -0.1
+          "de_dimer": -0.48
         },
         "MACE-OMol": {
           "bde_min": 87.626,
@@ -3956,7 +3956,7 @@
       },
       "bde_min_median_kcal_mol": 73.754,
       "e_coh_median_ev_atom": 3.9486,
-      "de_dimer_median_kcal_mol": -0.077,
+      "de_dimer_median_kcal_mol": -0.267,
       "sigma_bde_kcal_mol": 20.274,
       "iqr_bde_kcal_mol": 33.352,
       "confidence_grade": "Medium",
@@ -3970,7 +3970,7 @@
         "SevenNet-0": {
           "bde_min": 44.95,
           "e_coh": 1.691,
-          "de_dimer": 4.76
+          "de_dimer": 0.03
         },
         "MACE-OMol": {
           "bde_min": 37.462,
@@ -4003,7 +4003,7 @@
       },
       "bde_min_median_kcal_mol": 37.519,
       "e_coh_median_ev_atom": 1.5029,
-      "de_dimer_median_kcal_mol": 0.969,
+      "de_dimer_median_kcal_mol": -0.097,
       "sigma_bde_kcal_mol": 6.605,
       "iqr_bde_kcal_mol": 4.711,
       "confidence_grade": "High",
@@ -4017,7 +4017,7 @@
         "SevenNet-0": {
           "bde_min": 25.0,
           "e_coh": 4.158,
-          "de_dimer": -1.54
+          "de_dimer": -13.8
         },
         "MACE-OMol": {
           "bde_min": 49.296,
@@ -4064,7 +4064,7 @@
         "SevenNet-0": {
           "bde_min": 31.93,
           "e_coh": 3.675,
-          "de_dimer": -0.54
+          "de_dimer": -6.89
         },
         "MACE-OMol": {
           "bde_min": 44.179,
@@ -4111,7 +4111,7 @@
         "SevenNet-0": {
           "bde_min": 7.97,
           "e_coh": 3.892,
-          "de_dimer": -0.16
+          "de_dimer": -3.92
         },
         "MACE-OMol": {
           "bde_min": 71.462,
@@ -4144,7 +4144,7 @@
       },
       "bde_min_median_kcal_mol": 65.184,
       "e_coh_median_ev_atom": 4.1674,
-      "de_dimer_median_kcal_mol": -1.078,
+      "de_dimer_median_kcal_mol": -1.486,
       "sigma_bde_kcal_mol": 28.208,
       "iqr_bde_kcal_mol": 27.716,
       "confidence_grade": "Medium",
@@ -4158,7 +4158,7 @@
         "SevenNet-0": {
           "bde_min": 10.18,
           "e_coh": 3.884,
-          "de_dimer": 0.0
+          "de_dimer": -5.27
         },
         "MACE-OMol": {
           "bde_min": 71.065,
@@ -4191,7 +4191,7 @@
       },
       "bde_min_median_kcal_mol": 60.346,
       "e_coh_median_ev_atom": 4.1569,
-      "de_dimer_median_kcal_mol": -0.327,
+      "de_dimer_median_kcal_mol": -0.665,
       "sigma_bde_kcal_mol": 26.957,
       "iqr_bde_kcal_mol": 33.564,
       "confidence_grade": "Medium",
@@ -4205,7 +4205,7 @@
         "SevenNet-0": {
           "bde_min": 69.35,
           "e_coh": 4.589,
-          "de_dimer": -4.27
+          "de_dimer": -65.38
         },
         "MACE-OMol": {
           "bde_min": 50.681,
@@ -4252,7 +4252,7 @@
         "SevenNet-0": {
           "bde_min": 69.41,
           "e_coh": 4.64,
-          "de_dimer": -0.19
+          "de_dimer": -65.61
         },
         "MACE-OMol": {
           "bde_min": 48.947,
@@ -4299,7 +4299,7 @@
         "SevenNet-0": {
           "bde_min": 40.83,
           "e_coh": 4.346,
-          "de_dimer": -0.03
+          "de_dimer": -43.43
         },
         "MACE-OMol": {
           "bde_min": 59.96,
@@ -4332,7 +4332,7 @@
       },
       "bde_min_median_kcal_mol": 56.465,
       "e_coh_median_ev_atom": 4.6436,
-      "de_dimer_median_kcal_mol": 0.21,
+      "de_dimer_median_kcal_mol": 0.2,
       "sigma_bde_kcal_mol": 7.524,
       "iqr_bde_kcal_mol": 7.512,
       "confidence_grade": "Medium",
@@ -4346,7 +4346,7 @@
         "SevenNet-0": {
           "bde_min": 9.54,
           "e_coh": 4.3,
-          "de_dimer": -3.68
+          "de_dimer": -7.99
         },
         "MACE-OMol": {
           "bde_min": 0.411,
@@ -4393,7 +4393,7 @@
         "SevenNet-0": {
           "bde_min": 12.37,
           "e_coh": 4.33,
-          "de_dimer": -5.29
+          "de_dimer": -15.53
         },
         "MACE-OMol": {
           "bde_min": 77.964,
@@ -4440,7 +4440,7 @@
         "SevenNet-0": {
           "bde_min": 23.52,
           "e_coh": 4.791,
-          "de_dimer": -1.98
+          "de_dimer": -3.37
         },
         "MACE-OMol": {
           "bde_min": 0.856,
@@ -4487,7 +4487,7 @@
         "SevenNet-0": {
           "bde_min": 106.48,
           "e_coh": 4.663,
-          "de_dimer": -1.13
+          "de_dimer": -61.75
         },
         "MACE-OMol": {
           "bde_min": 52.427,
@@ -4534,7 +4534,7 @@
         "SevenNet-0": {
           "bde_min": 25.14,
           "e_coh": 4.006,
-          "de_dimer": 0.06
+          "de_dimer": -0.91
         },
         "MACE-OMol": {
           "bde_min": 91.285,
@@ -4567,7 +4567,7 @@
       },
       "bde_min_median_kcal_mol": 78.922,
       "e_coh_median_ev_atom": 4.2699,
-      "de_dimer_median_kcal_mol": -0.298,
+      "de_dimer_median_kcal_mol": -0.54,
       "sigma_bde_kcal_mol": 27.916,
       "iqr_bde_kcal_mol": 36.088,
       "confidence_grade": "Medium",
@@ -4581,7 +4581,7 @@
         "SevenNet-0": {
           "bde_min": 27.37,
           "e_coh": 3.695,
-          "de_dimer": -1.36
+          "de_dimer": -1.93
         },
         "MACE-OMol": {
           "bde_min": 89.382,
@@ -4614,7 +4614,7 @@
       },
       "bde_min_median_kcal_mol": 82.161,
       "e_coh_median_ev_atom": 3.8815,
-      "de_dimer_median_kcal_mol": -0.705,
+      "de_dimer_median_kcal_mol": -0.746,
       "sigma_bde_kcal_mol": 25.422,
       "iqr_bde_kcal_mol": 25.934,
       "confidence_grade": "Medium",
@@ -4628,7 +4628,7 @@
         "SevenNet-0": {
           "bde_min": 50.94,
           "e_coh": 3.535,
-          "de_dimer": -0.2
+          "de_dimer": -0.69
         },
         "MACE-OMol": {
           "bde_min": 72.763,
@@ -4661,7 +4661,7 @@
       },
       "bde_min_median_kcal_mol": 66.877,
       "e_coh_median_ev_atom": 3.7309,
-      "de_dimer_median_kcal_mol": -0.19,
+      "de_dimer_median_kcal_mol": -0.312,
       "sigma_bde_kcal_mol": 10.534,
       "iqr_bde_kcal_mol": 15.621,
       "confidence_grade": "Medium",
@@ -4675,7 +4675,7 @@
         "SevenNet-0": {
           "bde_min": 61.62,
           "e_coh": 4.071,
-          "de_dimer": -0.27
+          "de_dimer": -3.26
         },
         "MACE-OMol": {
           "bde_min": 71.546,
@@ -4708,7 +4708,7 @@
       },
       "bde_min_median_kcal_mol": 66.583,
       "e_coh_median_ev_atom": 4.3812,
-      "de_dimer_median_kcal_mol": -0.195,
+      "de_dimer_median_kcal_mol": -0.601,
       "sigma_bde_kcal_mol": 6.575,
       "iqr_bde_kcal_mol": 11.323,
       "confidence_grade": "High",
@@ -4722,7 +4722,7 @@
         "SevenNet-0": {
           "bde_min": 6.63,
           "e_coh": 4.308,
-          "de_dimer": -12.79
+          "de_dimer": -15.06
         },
         "MACE-OMol": {
           "bde_min": 68.551,
@@ -4769,7 +4769,7 @@
         "SevenNet-0": {
           "bde_min": 84.02,
           "e_coh": 1.822,
-          "de_dimer": -22.71
+          "de_dimer": -9.78
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -4816,7 +4816,7 @@
         "SevenNet-0": {
           "bde_min": 60.53,
           "e_coh": 2.141,
-          "de_dimer": -0.25
+          "de_dimer": -0.2
         },
         "MACE-OMol": {
           "bde_min": 45.941,
@@ -4863,7 +4863,7 @@
         "SevenNet-0": {
           "bde_min": 46.04,
           "e_coh": 3.84,
-          "de_dimer": 0.01
+          "de_dimer": -0.68
         },
         "MACE-OMol": {
           "bde_min": 46.594,
@@ -4896,7 +4896,7 @@
       },
       "bde_min_median_kcal_mol": 48.959,
       "e_coh_median_ev_atom": 3.9912,
-      "de_dimer_median_kcal_mol": 0.185,
+      "de_dimer_median_kcal_mol": 0.073,
       "sigma_bde_kcal_mol": 2.962,
       "iqr_bde_kcal_mol": 5.266,
       "confidence_grade": "Medium",
@@ -4910,7 +4910,7 @@
         "SevenNet-0": {
           "bde_min": 67.32,
           "e_coh": 1.46,
-          "de_dimer": -22.61
+          "de_dimer": -15.08
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -4957,7 +4957,7 @@
         "SevenNet-0": {
           "bde_min": 39.56,
           "e_coh": 3.978,
-          "de_dimer": -1.48
+          "de_dimer": -3.41
         },
         "MACE-OMol": {
           "bde_min": 59.881,
@@ -5004,7 +5004,7 @@
         "SevenNet-0": {
           "bde_min": 59.4,
           "e_coh": 3.892,
-          "de_dimer": -0.01
+          "de_dimer": -4.18
         },
         "MACE-OMol": {
           "bde_min": 72.171,
@@ -5037,7 +5037,7 @@
       },
       "bde_min_median_kcal_mol": 69.029,
       "e_coh_median_ev_atom": 4.1492,
-      "de_dimer_median_kcal_mol": -0.184,
+      "de_dimer_median_kcal_mol": -0.359,
       "sigma_bde_kcal_mol": 6.262,
       "iqr_bde_kcal_mol": 8.823,
       "confidence_grade": "High",
@@ -5051,7 +5051,7 @@
         "SevenNet-0": {
           "bde_min": 58.63,
           "e_coh": 3.616,
-          "de_dimer": -1.23
+          "de_dimer": -32.43
         },
         "MACE-OMol": {
           "bde_min": 62.42,
@@ -5098,7 +5098,7 @@
         "SevenNet-0": {
           "bde_min": 7.71,
           "e_coh": 3.928,
-          "de_dimer": 0.05
+          "de_dimer": -1.29
         },
         "MACE-OMol": {
           "bde_min": 80.996,
@@ -5131,7 +5131,7 @@
       },
       "bde_min_median_kcal_mol": 71.801,
       "e_coh_median_ev_atom": 4.1918,
-      "de_dimer_median_kcal_mol": -1.421,
+      "de_dimer_median_kcal_mol": -1.726,
       "sigma_bde_kcal_mol": 31.579,
       "iqr_bde_kcal_mol": 33.967,
       "confidence_grade": "Medium",
@@ -5145,7 +5145,7 @@
         "SevenNet-0": {
           "bde_min": 7.71,
           "e_coh": 3.928,
-          "de_dimer": 0.05
+          "de_dimer": -1.28
         },
         "MACE-OMol": {
           "bde_min": 80.996,
@@ -5178,7 +5178,7 @@
       },
       "bde_min_median_kcal_mol": 71.801,
       "e_coh_median_ev_atom": 4.1918,
-      "de_dimer_median_kcal_mol": -1.421,
+      "de_dimer_median_kcal_mol": -1.721,
       "sigma_bde_kcal_mol": 31.579,
       "iqr_bde_kcal_mol": 33.967,
       "confidence_grade": "Medium",
@@ -5192,7 +5192,7 @@
         "SevenNet-0": {
           "bde_min": 43.61,
           "e_coh": 3.712,
-          "de_dimer": -1.23
+          "de_dimer": -5.86
         },
         "MACE-OMol": {
           "bde_min": 58.569,
@@ -5239,7 +5239,7 @@
         "SevenNet-0": {
           "bde_min": 32.6,
           "e_coh": 4.067,
-          "de_dimer": -2.53
+          "de_dimer": -4.41
         },
         "MACE-OMol": {
           "bde_min": 50.276,
@@ -5286,7 +5286,7 @@
         "SevenNet-0": {
           "bde_min": 28.89,
           "e_coh": 4.076,
-          "de_dimer": -0.86
+          "de_dimer": -4.19
         },
         "MACE-OMol": {
           "bde_min": 52.9,
@@ -5333,7 +5333,7 @@
         "SevenNet-0": {
           "bde_min": 47.39,
           "e_coh": 3.382,
-          "de_dimer": -5.64
+          "de_dimer": -24.98
         },
         "MACE-OMol": {
           "bde_min": 89.146,
@@ -5380,7 +5380,7 @@
         "SevenNet-0": {
           "bde_min": 26.22,
           "e_coh": 3.94,
-          "de_dimer": -0.91
+          "de_dimer": -5.93
         },
         "MACE-OMol": {
           "bde_min": 50.529,
@@ -5413,7 +5413,7 @@
       },
       "bde_min_median_kcal_mol": 53.81,
       "e_coh_median_ev_atom": 4.1775,
-      "de_dimer_median_kcal_mol": -0.68,
+      "de_dimer_median_kcal_mol": -0.765,
       "sigma_bde_kcal_mol": 12.852,
       "iqr_bde_kcal_mol": 12.833,
       "confidence_grade": "Medium",
@@ -5427,7 +5427,7 @@
         "SevenNet-0": {
           "bde_min": 18.65,
           "e_coh": 4.031,
-          "de_dimer": -1.59
+          "de_dimer": -13.06
         },
         "MACE-OMol": {
           "bde_min": 56.407,
@@ -5460,7 +5460,7 @@
       },
       "bde_min_median_kcal_mol": 55.498,
       "e_coh_median_ev_atom": 4.2965,
-      "de_dimer_median_kcal_mol": -1.201,
+      "de_dimer_median_kcal_mol": -1.577,
       "sigma_bde_kcal_mol": 17.467,
       "iqr_bde_kcal_mol": 12.617,
       "confidence_grade": "Medium",
@@ -5474,7 +5474,7 @@
         "SevenNet-0": {
           "bde_min": 67.1,
           "e_coh": 3.894,
-          "de_dimer": -0.73
+          "de_dimer": -6.07
         },
         "MACE-OMol": {
           "bde_min": null,
@@ -5521,7 +5521,7 @@
         "SevenNet-0": {
           "bde_min": 34.61,
           "e_coh": 4.47,
-          "de_dimer": -1.36
+          "de_dimer": 0.0
         },
         "MACE-OMol": {
           "bde_min": -8.535,
@@ -5554,7 +5554,7 @@
       },
       "bde_min_median_kcal_mol": 4.279,
       "e_coh_median_ev_atom": 4.2423,
-      "de_dimer_median_kcal_mol": -0.789,
+      "de_dimer_median_kcal_mol": -0.108,
       "sigma_bde_kcal_mol": 2477.004,
       "iqr_bde_kcal_mol": 1454.348,
       "confidence_grade": "High",
@@ -5568,7 +5568,7 @@
         "SevenNet-0": {
           "bde_min": 99.02,
           "e_coh": 4.533,
-          "de_dimer": -7.58
+          "de_dimer": -85.35
         },
         "MACE-OMol": {
           "bde_min": 51.627,
@@ -5615,7 +5615,7 @@
         "SevenNet-0": {
           "bde_min": 42.0,
           "e_coh": 4.416,
-          "de_dimer": -0.15
+          "de_dimer": -55.89
         },
         "MACE-OMol": {
           "bde_min": 54.465,
@@ -5648,7 +5648,7 @@
       },
       "bde_min_median_kcal_mol": 52.275,
       "e_coh_median_ev_atom": 4.7335,
-      "de_dimer_median_kcal_mol": -0.149,
+      "de_dimer_median_kcal_mol": -0.48,
       "sigma_bde_kcal_mol": 7.763,
       "iqr_bde_kcal_mol": 8.661,
       "confidence_grade": "Medium",
@@ -5803,7 +5803,7 @@
         "SevenNet-0": {
           "bde_min": 54.14,
           "e_coh": 4.053,
-          "de_dimer": 0.44
+          "de_dimer": 0.68
         },
         "MACE-OMol": {
           "bde_min": 54.358,
@@ -5836,7 +5836,7 @@
       },
       "bde_min_median_kcal_mol": 54.249,
       "e_coh_median_ev_atom": 4.3086,
-      "de_dimer_median_kcal_mol": 0.085,
+      "de_dimer_median_kcal_mol": 0.205,
       "sigma_bde_kcal_mol": 5.959,
       "iqr_bde_kcal_mol": 4.064,
       "confidence_grade": "High",
@@ -5850,7 +5850,7 @@
         "SevenNet-0": {
           "bde_min": 50.97,
           "e_coh": 3.938,
-          "de_dimer": -0.39
+          "de_dimer": -2.31
         },
         "MACE-OMol": {
           "bde_min": 62.946,
@@ -5897,7 +5897,7 @@
         "SevenNet-0": {
           "bde_min": 43.59,
           "e_coh": 4.08,
-          "de_dimer": 0.73
+          "de_dimer": 1.7
         },
         "MACE-OMol": {
           "bde_min": 66.293,
@@ -5930,7 +5930,7 @@
       },
       "bde_min_median_kcal_mol": 61.836,
       "e_coh_median_ev_atom": 4.3055,
-      "de_dimer_median_kcal_mol": 0.235,
+      "de_dimer_median_kcal_mol": 0.72,
       "sigma_bde_kcal_mol": 9.473,
       "iqr_bde_kcal_mol": 12.574,
       "confidence_grade": "Medium",
@@ -5944,7 +5944,7 @@
         "SevenNet-0": {
           "bde_min": 67.24,
           "e_coh": 3.795,
-          "de_dimer": -1.53
+          "de_dimer": -3.67
         },
         "MACE-OMol": {
           "bde_min": 32.846,
@@ -6038,7 +6038,7 @@
         "SevenNet-0": {
           "bde_min": 75.29,
           "e_coh": 5.014,
-          "de_dimer": -0.0
+          "de_dimer": -2.55
         },
         "MACE-OMol": {
           "bde_min": 74.53,
@@ -6071,7 +6071,7 @@
       },
       "bde_min_median_kcal_mol": 74.91,
       "e_coh_median_ev_atom": 5.5218,
-      "de_dimer_median_kcal_mol": -0.05,
+      "de_dimer_median_kcal_mol": -0.23,
       "sigma_bde_kcal_mol": 9.271,
       "iqr_bde_kcal_mol": 6.534,
       "confidence_grade": "High",
@@ -6085,7 +6085,7 @@
         "SevenNet-0": {
           "bde_min": 55.99,
           "e_coh": 5.005,
-          "de_dimer": -0.05
+          "de_dimer": -0.23
         },
         "MACE-OMol": {
           "bde_min": 77.323,
@@ -6118,7 +6118,7 @@
       },
       "bde_min_median_kcal_mol": 67.785,
       "e_coh_median_ev_atom": 5.537,
-      "de_dimer_median_kcal_mol": -0.171,
+      "de_dimer_median_kcal_mol": -0.25,
       "sigma_bde_kcal_mol": 13.463,
       "iqr_bde_kcal_mol": 22.399,
       "confidence_grade": "High",
@@ -6132,7 +6132,7 @@
         "SevenNet-0": {
           "bde_min": 63.58,
           "e_coh": 5.022,
-          "de_dimer": -0.0
+          "de_dimer": 0.02
         },
         "MACE-OMol": {
           "bde_min": 85.205,
@@ -6179,7 +6179,7 @@
         "SevenNet-0": {
           "bde_min": 59.34,
           "e_coh": 5.042,
-          "de_dimer": -0.02
+          "de_dimer": -1.14
         },
         "MACE-OMol": {
           "bde_min": 72.593,
@@ -6212,7 +6212,7 @@
       },
       "bde_min_median_kcal_mol": 65.966,
       "e_coh_median_ev_atom": 5.5464,
-      "de_dimer_median_kcal_mol": -0.084,
+      "de_dimer_median_kcal_mol": -0.164,
       "sigma_bde_kcal_mol": 9.536,
       "iqr_bde_kcal_mol": 15.813,
       "confidence_grade": "High",
@@ -6226,7 +6226,7 @@
         "SevenNet-0": {
           "bde_min": 102.7,
           "e_coh": 5.053,
-          "de_dimer": 0.05
+          "de_dimer": -3.21
         },
         "MACE-OMol": {
           "bde_min": 48.137,
@@ -6259,7 +6259,7 @@
       },
       "bde_min_median_kcal_mol": 51.486,
       "e_coh_median_ev_atom": 5.4842,
-      "de_dimer_median_kcal_mol": 8.402,
+      "de_dimer_median_kcal_mol": 8.345,
       "sigma_bde_kcal_mol": 25.189,
       "iqr_bde_kcal_mol": 21.554,
       "confidence_grade": "Medium",
@@ -6320,7 +6320,7 @@
         "SevenNet-0": {
           "bde_min": 103.82,
           "e_coh": 4.561,
-          "de_dimer": -1.9
+          "de_dimer": -13.78
         },
         "MACE-OMol": {
           "bde_min": 103.3,
@@ -6367,7 +6367,7 @@
         "SevenNet-0": {
           "bde_min": 110.1,
           "e_coh": 4.681,
-          "de_dimer": -1.85
+          "de_dimer": -9.28
         },
         "MACE-OMol": {
           "bde_min": 110.168,
@@ -6414,7 +6414,7 @@
         "SevenNet-0": {
           "bde_min": 123.37,
           "e_coh": 4.314,
-          "de_dimer": -7.47
+          "de_dimer": -7.15
         },
         "MACE-OMol": {
           "bde_min": 132.846,
@@ -6461,7 +6461,7 @@
         "SevenNet-0": {
           "bde_min": 128.64,
           "e_coh": 4.098,
-          "de_dimer": -1.5
+          "de_dimer": -2.33
         },
         "MACE-OMol": {
           "bde_min": 117.369,
@@ -6494,7 +6494,7 @@
       },
       "bde_min_median_kcal_mol": 117.324,
       "e_coh_median_ev_atom": 4.5486,
-      "de_dimer_median_kcal_mol": -1.357,
+      "de_dimer_median_kcal_mol": -1.688,
       "sigma_bde_kcal_mol": 8.737,
       "iqr_bde_kcal_mol": 6.235,
       "confidence_grade": "High",
@@ -6508,7 +6508,7 @@
         "SevenNet-0": {
           "bde_min": 81.18,
           "e_coh": 4.575,
-          "de_dimer": -2.33
+          "de_dimer": -4.5
         },
         "MACE-OMol": {
           "bde_min": 83.324,
@@ -6541,7 +6541,7 @@
       },
       "bde_min_median_kcal_mol": 82.252,
       "e_coh_median_ev_atom": 4.7632,
-      "de_dimer_median_kcal_mol": -1.968,
+      "de_dimer_median_kcal_mol": -2.694,
       "sigma_bde_kcal_mol": 4.716,
       "iqr_bde_kcal_mol": 4.898,
       "confidence_grade": "High",
@@ -6555,7 +6555,7 @@
         "SevenNet-0": {
           "bde_min": 81.69,
           "e_coh": 3.703,
-          "de_dimer": -2.89
+          "de_dimer": -11.63
         },
         "MACE-OMol": {
           "bde_min": 86.314,
@@ -6649,7 +6649,7 @@
         "SevenNet-0": {
           "bde_min": 78.53,
           "e_coh": 4.187,
-          "de_dimer": -4.52
+          "de_dimer": -3.66
         },
         "MACE-OMol": {
           "bde_min": 129.575,
@@ -6696,7 +6696,7 @@
         "SevenNet-0": {
           "bde_min": 97.03,
           "e_coh": 4.333,
-          "de_dimer": -2.14
+          "de_dimer": -2.29
         },
         "MACE-OMol": {
           "bde_min": 242.459,
@@ -6743,7 +6743,7 @@
         "SevenNet-0": {
           "bde_min": 96.5,
           "e_coh": 4.349,
-          "de_dimer": -1.87
+          "de_dimer": -0.79
         },
         "MACE-OMol": {
           "bde_min": 247.172,
@@ -6776,7 +6776,7 @@
       },
       "bde_min_median_kcal_mol": 209.162,
       "e_coh_median_ev_atom": 5.0037,
-      "de_dimer_median_kcal_mol": -0.692,
+      "de_dimer_median_kcal_mol": -0.508,
       "sigma_bde_kcal_mol": 59.266,
       "iqr_bde_kcal_mol": 75.994,
       "confidence_grade": "High",
@@ -6790,7 +6790,7 @@
         "SevenNet-0": {
           "bde_min": 90.56,
           "e_coh": 4.985,
-          "de_dimer": -3.41
+          "de_dimer": -2.13
         },
         "MACE-OMol": {
           "bde_min": 240.376,
@@ -6837,7 +6837,7 @@
         "SevenNet-0": {
           "bde_min": 81.0,
           "e_coh": 4.769,
-          "de_dimer": -1.05
+          "de_dimer": -2.45
         },
         "MACE-OMol": {
           "bde_min": 242.899,
@@ -6884,7 +6884,7 @@
         "SevenNet-0": {
           "bde_min": 65.3,
           "e_coh": 4.263,
-          "de_dimer": -0.2
+          "de_dimer": -1.45
         },
         "MACE-OMol": {
           "bde_min": 106.993,
@@ -6917,7 +6917,7 @@
       },
       "bde_min_median_kcal_mol": 103.583,
       "e_coh_median_ev_atom": 4.6658,
-      "de_dimer_median_kcal_mol": -0.292,
+      "de_dimer_median_kcal_mol": -0.413,
       "sigma_bde_kcal_mol": 18.095,
       "iqr_bde_kcal_mol": 16.573,
       "confidence_grade": "High",
@@ -6978,7 +6978,7 @@
         "SevenNet-0": {
           "bde_min": 90.98,
           "e_coh": 4.075,
-          "de_dimer": 0.18
+          "de_dimer": -1.03
         },
         "MACE-OMol": {
           "bde_min": 111.002,
@@ -7011,7 +7011,7 @@
       },
       "bde_min_median_kcal_mol": 104.406,
       "e_coh_median_ev_atom": 4.3182,
-      "de_dimer_median_kcal_mol": -0.151,
+      "de_dimer_median_kcal_mol": -0.281,
       "sigma_bde_kcal_mol": 9.346,
       "iqr_bde_kcal_mol": 15.574,
       "confidence_grade": "High",
@@ -7025,7 +7025,7 @@
         "SevenNet-0": {
           "bde_min": 90.49,
           "e_coh": 4.105,
-          "de_dimer": 0.57
+          "de_dimer": -1.04
         },
         "MACE-OMol": {
           "bde_min": 109.538,
@@ -7058,7 +7058,7 @@
       },
       "bde_min_median_kcal_mol": 103.349,
       "e_coh_median_ev_atom": 4.3588,
-      "de_dimer_median_kcal_mol": -0.138,
+      "de_dimer_median_kcal_mol": -0.27,
       "sigma_bde_kcal_mol": 9.045,
       "iqr_bde_kcal_mol": 14.847,
       "confidence_grade": "High",
@@ -7072,7 +7072,7 @@
         "SevenNet-0": {
           "bde_min": 88.01,
           "e_coh": 4.14,
-          "de_dimer": 0.38
+          "de_dimer": -0.76
         },
         "MACE-OMol": {
           "bde_min": 111.317,
@@ -7105,7 +7105,7 @@
       },
       "bde_min_median_kcal_mol": 105.147,
       "e_coh_median_ev_atom": 4.4019,
-      "de_dimer_median_kcal_mol": -0.059,
+      "de_dimer_median_kcal_mol": -0.262,
       "sigma_bde_kcal_mol": 10.435,
       "iqr_bde_kcal_mol": 15.805,
       "confidence_grade": "High",
@@ -7119,7 +7119,7 @@
         "SevenNet-0": {
           "bde_min": 68.25,
           "e_coh": 4.213,
-          "de_dimer": 0.46
+          "de_dimer": -0.11
         },
         "MACE-OMol": {
           "bde_min": 109.583,
@@ -7166,7 +7166,7 @@
         "SevenNet-0": {
           "bde_min": 59.36,
           "e_coh": 4.433,
-          "de_dimer": 0.34
+          "de_dimer": 0.03
         },
         "MACE-OMol": {
           "bde_min": 108.187,
@@ -7213,7 +7213,7 @@
         "SevenNet-0": {
           "bde_min": 72.06,
           "e_coh": 4.086,
-          "de_dimer": 0.33
+          "de_dimer": -0.36
         },
         "MACE-OMol": {
           "bde_min": 106.663,
@@ -7246,7 +7246,7 @@
       },
       "bde_min_median_kcal_mol": 103.057,
       "e_coh_median_ev_atom": 4.3507,
-      "de_dimer_median_kcal_mol": -0.341,
+      "de_dimer_median_kcal_mol": -0.383,
       "sigma_bde_kcal_mol": 15.068,
       "iqr_bde_kcal_mol": 15.063,
       "confidence_grade": "High",
@@ -7401,7 +7401,7 @@
         "SevenNet-0": {
           "bde_min": 33.49,
           "e_coh": 3.597,
-          "de_dimer": 0.19
+          "de_dimer": -2.04
         },
         "MACE-OMol": {
           "bde_min": 85.486,
@@ -7434,7 +7434,7 @@
       },
       "bde_min_median_kcal_mol": 73.903,
       "e_coh_median_ev_atom": 3.9689,
-      "de_dimer_median_kcal_mol": -0.18,
+      "de_dimer_median_kcal_mol": -0.322,
       "sigma_bde_kcal_mol": 23.137,
       "iqr_bde_kcal_mol": 32.194,
       "confidence_grade": "Medium",
@@ -7448,7 +7448,7 @@
         "SevenNet-0": {
           "bde_min": 41.75,
           "e_coh": 2.957,
-          "de_dimer": -1.19
+          "de_dimer": -0.38
         },
         "MACE-OMol": {
           "bde_min": 101.408,
@@ -7481,7 +7481,7 @@
       },
       "bde_min_median_kcal_mol": 92.321,
       "e_coh_median_ev_atom": 3.2051,
-      "de_dimer_median_kcal_mol": -0.72,
+      "de_dimer_median_kcal_mol": -0.37,
       "sigma_bde_kcal_mol": 26.505,
       "iqr_bde_kcal_mol": 30.91,
       "confidence_grade": "Medium",
@@ -7495,7 +7495,7 @@
         "SevenNet-0": {
           "bde_min": 23.05,
           "e_coh": 4.552,
-          "de_dimer": -0.43
+          "de_dimer": -3.6
         },
         "MACE-OMol": {
           "bde_min": 65.376,
@@ -7542,7 +7542,7 @@
         "SevenNet-0": {
           "bde_min": 74.37,
           "e_coh": 3.25,
-          "de_dimer": -0.24
+          "de_dimer": -0.97
         },
         "MACE-OMol": {
           "bde_min": 203.398,
@@ -7589,7 +7589,7 @@
         "SevenNet-0": {
           "bde_min": 53.42,
           "e_coh": 2.625,
-          "de_dimer": -1.67
+          "de_dimer": -5.81
         },
         "MACE-OMol": {
           "bde_min": 81.77,
@@ -7636,7 +7636,7 @@
         "SevenNet-0": {
           "bde_min": -0.01,
           "e_coh": 5.363,
-          "de_dimer": 0.24
+          "de_dimer": 0.84
         },
         "MACE-OMol": {
           "bde_min": 10.584,
@@ -7669,7 +7669,7 @@
       },
       "bde_min_median_kcal_mol": 2.962,
       "e_coh_median_ev_atom": 6.6479,
-      "de_dimer_median_kcal_mol": 0.55,
+      "de_dimer_median_kcal_mol": 0.851,
       "sigma_bde_kcal_mol": 8.843,
       "iqr_bde_kcal_mol": 10.351,
       "confidence_grade": "High",
@@ -7683,7 +7683,7 @@
         "SevenNet-0": {
           "bde_min": 38.6,
           "e_coh": 4.341,
-          "de_dimer": -0.0
+          "de_dimer": -4.41
         },
         "MACE-OMol": {
           "bde_min": 207.182,
@@ -7716,7 +7716,7 @@
       },
       "bde_min_median_kcal_mol": 164.197,
       "e_coh_median_ev_atom": 4.7798,
-      "de_dimer_median_kcal_mol": 0.09,
+      "de_dimer_median_kcal_mol": 0.024,
       "sigma_bde_kcal_mol": 65.841,
       "iqr_bde_kcal_mol": 82.174,
       "confidence_grade": "Medium",
@@ -7730,7 +7730,7 @@
         "SevenNet-0": {
           "bde_min": 67.82,
           "e_coh": 3.158,
-          "de_dimer": -1.24
+          "de_dimer": -1.16
         },
         "MACE-OMol": {
           "bde_min": 84.743,
@@ -7777,7 +7777,7 @@
         "SevenNet-0": {
           "bde_min": 1.28,
           "e_coh": 5.413,
-          "de_dimer": -0.46
+          "de_dimer": -2.53
         },
         "MACE-OMol": {
           "bde_min": -3.097,
@@ -7824,7 +7824,7 @@
         "SevenNet-0": {
           "bde_min": 64.26,
           "e_coh": 4.221,
-          "de_dimer": -0.14
+          "de_dimer": -1.05
         },
         "MACE-OMol": {
           "bde_min": 88.616,
@@ -7857,7 +7857,7 @@
       },
       "bde_min_median_kcal_mol": 81.284,
       "e_coh_median_ev_atom": 4.5058,
-      "de_dimer_median_kcal_mol": -0.105,
+      "de_dimer_median_kcal_mol": -0.44,
       "sigma_bde_kcal_mol": 9.019,
       "iqr_bde_kcal_mol": 8.525,
       "confidence_grade": "High",
@@ -7871,7 +7871,7 @@
         "SevenNet-0": {
           "bde_min": 70.64,
           "e_coh": 4.161,
-          "de_dimer": 0.1
+          "de_dimer": -0.47
         },
         "MACE-OMol": {
           "bde_min": 146.347,
@@ -7904,7 +7904,7 @@
       },
       "bde_min_median_kcal_mol": 127.246,
       "e_coh_median_ev_atom": 4.423,
-      "de_dimer_median_kcal_mol": -0.205,
+      "de_dimer_median_kcal_mol": -0.37,
       "sigma_bde_kcal_mol": 34.297,
       "iqr_bde_kcal_mol": 50.466,
       "confidence_grade": "High",
@@ -7918,7 +7918,7 @@
         "SevenNet-0": {
           "bde_min": 53.95,
           "e_coh": 3.3,
-          "de_dimer": -1.01
+          "de_dimer": -1.64
         },
         "MACE-OMol": {
           "bde_min": 72.222,
@@ -7965,7 +7965,7 @@
         "SevenNet-0": {
           "bde_min": 50.95,
           "e_coh": 4.114,
-          "de_dimer": -0.06
+          "de_dimer": -2.28
         },
         "MACE-OMol": {
           "bde_min": 75.684,
@@ -7998,7 +7998,7 @@
       },
       "bde_min_median_kcal_mol": 78.023,
       "e_coh_median_ev_atom": 4.2919,
-      "de_dimer_median_kcal_mol": -0.03,
+      "de_dimer_median_kcal_mol": -0.223,
       "sigma_bde_kcal_mol": 12.26,
       "iqr_bde_kcal_mol": 10.931,
       "confidence_grade": "High",
@@ -8012,7 +8012,7 @@
         "SevenNet-0": {
           "bde_min": 62.01,
           "e_coh": 3.606,
-          "de_dimer": -0.88
+          "de_dimer": -1.57
         },
         "MACE-OMol": {
           "bde_min": 48.17,
@@ -8045,7 +8045,7 @@
       },
       "bde_min_median_kcal_mol": 54.926,
       "e_coh_median_ev_atom": -0.2069,
-      "de_dimer_median_kcal_mol": -0.71,
+      "de_dimer_median_kcal_mol": -1.055,
       "sigma_bde_kcal_mol": 7.176,
       "iqr_bde_kcal_mol": 13.916,
       "confidence_grade": "Medium",
@@ -8059,7 +8059,7 @@
         "SevenNet-0": {
           "bde_min": 68.48,
           "e_coh": 4.294,
-          "de_dimer": -0.02
+          "de_dimer": -0.86
         },
         "MACE-OMol": {
           "bde_min": 45.22,
@@ -8092,7 +8092,7 @@
       },
       "bde_min_median_kcal_mol": 51.041,
       "e_coh_median_ev_atom": 4.5845,
-      "de_dimer_median_kcal_mol": -0.571,
+      "de_dimer_median_kcal_mol": -0.776,
       "sigma_bde_kcal_mol": 9.013,
       "iqr_bde_kcal_mol": 10.637,
       "confidence_grade": "Medium",
@@ -8106,7 +8106,7 @@
         "SevenNet-0": {
           "bde_min": 40.07,
           "e_coh": 4.323,
-          "de_dimer": -0.64
+          "de_dimer": -0.98
         },
         "MACE-OMol": {
           "bde_min": 43.616,
@@ -8139,7 +8139,7 @@
       },
       "bde_min_median_kcal_mol": 45.243,
       "e_coh_median_ev_atom": 4.5944,
-      "de_dimer_median_kcal_mol": -0.5,
+      "de_dimer_median_kcal_mol": -0.67,
       "sigma_bde_kcal_mol": 8.268,
       "iqr_bde_kcal_mol": 7.87,
       "confidence_grade": "Medium",
@@ -8153,7 +8153,7 @@
         "SevenNet-0": {
           "bde_min": 109.18,
           "e_coh": 4.01,
-          "de_dimer": -0.01
+          "de_dimer": 0.01
         },
         "MACE-OMol": {
           "bde_min": 96.814,
@@ -8200,7 +8200,7 @@
         "SevenNet-0": {
           "bde_min": 91.24,
           "e_coh": 3.544,
-          "de_dimer": -0.83
+          "de_dimer": -1.01
         },
         "MACE-OMol": {
           "bde_min": 76.996,
@@ -8247,7 +8247,7 @@
         "SevenNet-0": {
           "bde_min": 17.69,
           "e_coh": 4.943,
-          "de_dimer": -0.62
+          "de_dimer": -1.2
         },
         "MACE-OMol": {
           "bde_min": 13.799,
@@ -8294,7 +8294,7 @@
         "SevenNet-0": {
           "bde_min": 60.0,
           "e_coh": 4.249,
-          "de_dimer": 0.77
+          "de_dimer": 0.41
         },
         "MACE-OMol": {
           "bde_min": 48.711,
@@ -8327,7 +8327,7 @@
       },
       "bde_min_median_kcal_mol": 54.656,
       "e_coh_median_ev_atom": 4.5385,
-      "de_dimer_median_kcal_mol": 11.284,
+      "de_dimer_median_kcal_mol": 11.104,
       "sigma_bde_kcal_mol": 4.178,
       "iqr_bde_kcal_mol": 5.424,
       "confidence_grade": "Medium",
@@ -8341,7 +8341,7 @@
         "SevenNet-0": {
           "bde_min": 45.0,
           "e_coh": 4.048,
-          "de_dimer": -7.41
+          "de_dimer": -0.72
         },
         "MACE-OMol": {
           "bde_min": 33.577,
@@ -8388,7 +8388,7 @@
         "SevenNet-0": {
           "bde_min": 57.97,
           "e_coh": 4.171,
-          "de_dimer": -4.36
+          "de_dimer": -8.33
         },
         "MACE-OMol": {
           "bde_min": 37.068,
@@ -8435,7 +8435,7 @@
         "SevenNet-0": {
           "bde_min": 64.55,
           "e_coh": 4.052,
-          "de_dimer": -0.55
+          "de_dimer": -5.24
         },
         "MACE-OMol": {
           "bde_min": 30.672,
@@ -8468,7 +8468,7 @@
       },
       "bde_min_median_kcal_mol": 37.215,
       "e_coh_median_ev_atom": 4.314,
-      "de_dimer_median_kcal_mol": -0.334,
+      "de_dimer_median_kcal_mol": -2.679,
       "sigma_bde_kcal_mol": 14.371,
       "iqr_bde_kcal_mol": 18.864,
       "confidence_grade": "Medium",
@@ -8482,7 +8482,7 @@
         "SevenNet-0": {
           "bde_min": 21.83,
           "e_coh": 4.123,
-          "de_dimer": -3.49
+          "de_dimer": -10.09
         },
         "MACE-OMol": {
           "bde_min": -9.661,
@@ -8529,7 +8529,7 @@
         "SevenNet-0": {
           "bde_min": 24.68,
           "e_coh": 4.21,
-          "de_dimer": -0.68
+          "de_dimer": -1.66
         },
         "MACE-OMol": {
           "bde_min": 30.458,
@@ -8576,7 +8576,7 @@
         "SevenNet-0": {
           "bde_min": 29.02,
           "e_coh": 4.226,
-          "de_dimer": -12.19
+          "de_dimer": -5.12
         },
         "MACE-OMol": {
           "bde_min": 80.847,
@@ -8623,7 +8623,7 @@
         "SevenNet-0": {
           "bde_min": 50.03,
           "e_coh": 4.629,
-          "de_dimer": -0.22
+          "de_dimer": -3.06
         },
         "MACE-OMol": {
           "bde_min": 73.584,
@@ -8656,7 +8656,7 @@
       },
       "bde_min_median_kcal_mol": 61.807,
       "e_coh_median_ev_atom": 4.9985,
-      "de_dimer_median_kcal_mol": -0.155,
+      "de_dimer_median_kcal_mol": -0.54,
       "sigma_bde_kcal_mol": 12.553,
       "iqr_bde_kcal_mol": 24.307,
       "confidence_grade": "Medium",
@@ -8670,7 +8670,7 @@
         "SevenNet-0": {
           "bde_min": 48.3,
           "e_coh": 3.75,
-          "de_dimer": -0.15
+          "de_dimer": -1.24
         },
         "MACE-OMol": {
           "bde_min": 63.619,
@@ -8703,7 +8703,7 @@
       },
       "bde_min_median_kcal_mol": 56.742,
       "e_coh_median_ev_atom": 4.0068,
-      "de_dimer_median_kcal_mol": -0.615,
+      "de_dimer_median_kcal_mol": -1.081,
       "sigma_bde_kcal_mol": 7.065,
       "iqr_bde_kcal_mol": 13.419,
       "confidence_grade": "Medium",
@@ -8717,7 +8717,7 @@
         "SevenNet-0": {
           "bde_min": 47.56,
           "e_coh": 3.96,
-          "de_dimer": 0.16
+          "de_dimer": -1.63
         },
         "MACE-OMol": {
           "bde_min": 77.942,
@@ -8750,7 +8750,7 @@
       },
       "bde_min_median_kcal_mol": 79.692,
       "e_coh_median_ev_atom": 4.2243,
-      "de_dimer_median_kcal_mol": -0.254,
+      "de_dimer_median_kcal_mol": -0.614,
       "sigma_bde_kcal_mol": 14.646,
       "iqr_bde_kcal_mol": 11.673,
       "confidence_grade": "Medium",
@@ -8764,7 +8764,7 @@
         "SevenNet-0": {
           "bde_min": 37.76,
           "e_coh": 3.919,
-          "de_dimer": -0.01
+          "de_dimer": -1.11
         },
         "MACE-OMol": {
           "bde_min": 63.276,
@@ -8797,7 +8797,7 @@
       },
       "bde_min_median_kcal_mol": 63.746,
       "e_coh_median_ev_atom": 4.2115,
-      "de_dimer_median_kcal_mol": -0.4,
+      "de_dimer_median_kcal_mol": -0.534,
       "sigma_bde_kcal_mol": 12.813,
       "iqr_bde_kcal_mol": 9.179,
       "confidence_grade": "Medium",
@@ -8811,7 +8811,7 @@
         "SevenNet-0": {
           "bde_min": 53.84,
           "e_coh": 4.052,
-          "de_dimer": 0.4
+          "de_dimer": 0.63
         },
         "MACE-OMol": {
           "bde_min": 87.22,
@@ -8858,7 +8858,7 @@
         "SevenNet-0": {
           "bde_min": 66.51,
           "e_coh": 3.997,
-          "de_dimer": -0.05
+          "de_dimer": -1.12
         },
         "MACE-OMol": {
           "bde_min": 102.466,
@@ -8891,7 +8891,7 @@
       },
       "bde_min_median_kcal_mol": 95.005,
       "e_coh_median_ev_atom": 4.2614,
-      "de_dimer_median_kcal_mol": -0.318,
+      "de_dimer_median_kcal_mol": -0.586,
       "sigma_bde_kcal_mol": 15.69,
       "iqr_bde_kcal_mol": 21.201,
       "confidence_grade": "High",
@@ -8905,7 +8905,7 @@
         "SevenNet-0": {
           "bde_min": 54.15,
           "e_coh": 4.077,
-          "de_dimer": -0.11
+          "de_dimer": -0.78
         },
         "MACE-OMol": {
           "bde_min": 102.351,
@@ -8938,7 +8938,7 @@
       },
       "bde_min_median_kcal_mol": 94.464,
       "e_coh_median_ev_atom": 4.4568,
-      "de_dimer_median_kcal_mol": -0.315,
+      "de_dimer_median_kcal_mol": -0.407,
       "sigma_bde_kcal_mol": 20.378,
       "iqr_bde_kcal_mol": 24.695,
       "confidence_grade": "High",
@@ -8952,7 +8952,7 @@
         "SevenNet-0": {
           "bde_min": 66.73,
           "e_coh": 4.056,
-          "de_dimer": -0.87
+          "de_dimer": -3.15
         },
         "MACE-OMol": {
           "bde_min": 103.319,
@@ -8985,7 +8985,7 @@
       },
       "bde_min_median_kcal_mol": 98.526,
       "e_coh_median_ev_atom": 4.4193,
-      "de_dimer_median_kcal_mol": -0.705,
+      "de_dimer_median_kcal_mol": -0.956,
       "sigma_bde_kcal_mol": 15.693,
       "iqr_bde_kcal_mol": 17.188,
       "confidence_grade": "High",
@@ -8999,7 +8999,7 @@
         "SevenNet-0": {
           "bde_min": 33.24,
           "e_coh": 3.955,
-          "de_dimer": -1.14
+          "de_dimer": -3.1
         },
         "MACE-OMol": {
           "bde_min": 115.641,
@@ -9032,7 +9032,7 @@
       },
       "bde_min_median_kcal_mol": 100.732,
       "e_coh_median_ev_atom": 4.2248,
-      "de_dimer_median_kcal_mol": -1.111,
+      "de_dimer_median_kcal_mol": -1.306,
       "sigma_bde_kcal_mol": 35.664,
       "iqr_bde_kcal_mol": 45.183,
       "confidence_grade": "Medium",
@@ -9046,7 +9046,7 @@
         "SevenNet-0": {
           "bde_min": 73.34,
           "e_coh": 4.007,
-          "de_dimer": -0.81
+          "de_dimer": -2.02
         },
         "MACE-OMol": {
           "bde_min": 99.964,
@@ -9093,7 +9093,7 @@
         "SevenNet-0": {
           "bde_min": 84.51,
           "e_coh": 4.743,
-          "de_dimer": -0.23
+          "de_dimer": -3.1
         },
         "MACE-OMol": {
           "bde_min": 205.515,
@@ -9140,7 +9140,7 @@
         "SevenNet-0": {
           "bde_min": 90.19,
           "e_coh": 4.084,
-          "de_dimer": -5.94
+          "de_dimer": -3.14
         },
         "MACE-OMol": {
           "bde_min": 207.587,
@@ -9187,7 +9187,7 @@
         "SevenNet-0": {
           "bde_min": 50.54,
           "e_coh": 4.243,
-          "de_dimer": -5.38
+          "de_dimer": -2.04
         },
         "MACE-OMol": {
           "bde_min": 125.791,
@@ -9234,7 +9234,7 @@
         "SevenNet-0": {
           "bde_min": 44.08,
           "e_coh": 4.898,
-          "de_dimer": -5.04
+          "de_dimer": -1.94
         },
         "MACE-OMol": {
           "bde_min": 95.192,
@@ -9281,7 +9281,7 @@
         "SevenNet-0": {
           "bde_min": 66.38,
           "e_coh": 3.862,
-          "de_dimer": -2.23
+          "de_dimer": -1.34
         },
         "MACE-OMol": {
           "bde_min": 125.927,
@@ -9328,7 +9328,7 @@
         "SevenNet-0": {
           "bde_min": 46.2,
           "e_coh": 2.618,
-          "de_dimer": 0.72
+          "de_dimer": 0.39
         },
         "MACE-OMol": {
           "bde_min": 83.499,
@@ -9375,7 +9375,7 @@
         "SevenNet-0": {
           "bde_min": 66.97,
           "e_coh": 3.57,
-          "de_dimer": 0.95
+          "de_dimer": 0.78
         },
         "MACE-OMol": {
           "bde_min": -3.153,
@@ -9408,7 +9408,7 @@
       },
       "bde_min_median_kcal_mol": 28.809,
       "e_coh_median_ev_atom": 3.3951,
-      "de_dimer_median_kcal_mol": 1.196,
+      "de_dimer_median_kcal_mol": 1.111,
       "sigma_bde_kcal_mol": 25.151,
       "iqr_bde_kcal_mol": 25.883,
       "confidence_grade": "Medium",
@@ -9422,7 +9422,7 @@
         "SevenNet-0": {
           "bde_min": 16.11,
           "e_coh": 3.625,
-          "de_dimer": -0.72
+          "de_dimer": -2.08
         },
         "MACE-OMol": {
           "bde_min": 46.279,
@@ -9469,7 +9469,7 @@
         "SevenNet-0": {
           "bde_min": 51.37,
           "e_coh": 3.482,
-          "de_dimer": 1.06
+          "de_dimer": 2.04
         },
         "MACE-OMol": {
           "bde_min": -12.386,
@@ -9502,7 +9502,7 @@
       },
       "bde_min_median_kcal_mol": 22.093,
       "e_coh_median_ev_atom": 3.3407,
-      "de_dimer_median_kcal_mol": 1.071,
+      "de_dimer_median_kcal_mol": 1.56,
       "sigma_bde_kcal_mol": 23.012,
       "iqr_bde_kcal_mol": 25.364,
       "confidence_grade": "Medium",
@@ -9516,7 +9516,7 @@
         "SevenNet-0": {
           "bde_min": 17.22,
           "e_coh": 3.527,
-          "de_dimer": -4.11
+          "de_dimer": -2.78
         },
         "MACE-OMol": {
           "bde_min": 33.488,
@@ -9563,7 +9563,7 @@
         "SevenNet-0": {
           "bde_min": 19.08,
           "e_coh": 3.669,
-          "de_dimer": 0.1
+          "de_dimer": -0.43
         },
         "MACE-OMol": {
           "bde_min": 7.297,
@@ -9596,7 +9596,7 @@
       },
       "bde_min_median_kcal_mol": 15.45,
       "e_coh_median_ev_atom": 3.7704,
-      "de_dimer_median_kcal_mol": 0.41,
+      "de_dimer_median_kcal_mol": 0.145,
       "sigma_bde_kcal_mol": 4.579,
       "iqr_bde_kcal_mol": 6.189,
       "confidence_grade": "High",
@@ -9610,7 +9610,7 @@
         "SevenNet-0": {
           "bde_min": 23.76,
           "e_coh": 3.588,
-          "de_dimer": 0.24
+          "de_dimer": -2.46
         },
         "MACE-OMol": {
           "bde_min": -14.007,
@@ -9643,7 +9643,7 @@
       },
       "bde_min_median_kcal_mol": -11.69,
       "e_coh_median_ev_atom": 3.6098,
-      "de_dimer_median_kcal_mol": 1.201,
+      "de_dimer_median_kcal_mol": 0.013,
       "sigma_bde_kcal_mol": 16.142,
       "iqr_bde_kcal_mol": 13.402,
       "confidence_grade": "High",
@@ -9657,7 +9657,7 @@
         "SevenNet-0": {
           "bde_min": 26.81,
           "e_coh": 3.518,
-          "de_dimer": -0.85
+          "de_dimer": -0.77
         },
         "MACE-OMol": {
           "bde_min": -18.016,
@@ -9690,7 +9690,7 @@
       },
       "bde_min_median_kcal_mol": -16.688,
       "e_coh_median_ev_atom": 3.6469,
-      "de_dimer_median_kcal_mol": 0.476,
+      "de_dimer_median_kcal_mol": 0.516,
       "sigma_bde_kcal_mol": 21.61,
       "iqr_bde_kcal_mol": 16.331,
       "confidence_grade": "High",
@@ -9704,7 +9704,7 @@
         "SevenNet-0": {
           "bde_min": 48.15,
           "e_coh": 2.935,
-          "de_dimer": -1.56
+          "de_dimer": -13.98
         },
         "MACE-OMol": {
           "bde_min": 62.763,
@@ -9751,7 +9751,7 @@
         "SevenNet-0": {
           "bde_min": 13.7,
           "e_coh": 3.548,
-          "de_dimer": -0.07
+          "de_dimer": 1.0
         },
         "MACE-OMol": {
           "bde_min": 24.232,
@@ -9784,7 +9784,7 @@
       },
       "bde_min_median_kcal_mol": 22.009,
       "e_coh_median_ev_atom": 3.7729,
-      "de_dimer_median_kcal_mol": 1.046,
+      "de_dimer_median_kcal_mol": 1.581,
       "sigma_bde_kcal_mol": 4.88,
       "iqr_bde_kcal_mol": 6.53,
       "confidence_grade": "High",
@@ -9798,7 +9798,7 @@
         "SevenNet-0": {
           "bde_min": 7.47,
           "e_coh": 3.448,
-          "de_dimer": 0.05
+          "de_dimer": 1.52
         },
         "MACE-OMol": {
           "bde_min": 35.942,
@@ -9831,10 +9831,574 @@
       },
       "bde_min_median_kcal_mol": 30.959,
       "e_coh_median_ev_atom": 3.9487,
-      "de_dimer_median_kcal_mol": -0.696,
+      "de_dimer_median_kcal_mol": 0.039,
       "sigma_bde_kcal_mol": 12.848,
       "iqr_bde_kcal_mol": 15.888,
       "confidence_grade": "Medium",
+      "dft_verification_flag": false
+    },
+    "ZEN_01": {
+      "id": "ZEN_01",
+      "name": "TDEAH (Hf(NEt2)4)",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 68.38,
+          "e_coh": 4.151,
+          "de_dimer": -0.57
+        },
+        "MACE-OMol": {
+          "bde_min": 70.702,
+          "e_coh": 4.6686,
+          "de_dimer": -1.441
+        },
+        "MACE-MP-0": {
+          "bde_min": 79.595,
+          "e_coh": 3.9231,
+          "de_dimer": -0.238
+        },
+        "ORB-v3-omol": {
+          "bde_min": 77.311,
+          "e_coh": 4.8931,
+          "de_dimer": -0.18
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 2.15,
+      "sapis_min": 2.15,
+      "sapis_max": 2.154,
+      "sapis_spread": 0.004,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.002,
+      "per_model_sapis": {
+        "SevenNet-0": 2.151,
+        "MACE-OMol": 2.15,
+        "MACE-MP-0": 2.154,
+        "ORB-v3-omol": 2.15
+      },
+      "bde_min_median_kcal_mol": 74.007,
+      "e_coh_median_ev_atom": 4.4098,
+      "de_dimer_median_kcal_mol": -0.404,
+      "sigma_bde_kcal_mol": 4.602,
+      "iqr_bde_kcal_mol": 7.761,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "ZEN_02": {
+      "id": "ZEN_02",
+      "name": "VO(OiPr)3",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 64.79,
+          "e_coh": 4.24,
+          "de_dimer": -0.97
+        },
+        "MACE-OMol": {
+          "bde_min": 193.76,
+          "e_coh": 4.9259,
+          "de_dimer": 3.243
+        },
+        "MACE-MP-0": {
+          "bde_min": 132.604,
+          "e_coh": 3.9657,
+          "de_dimer": -0.334
+        },
+        "ORB-v3-omol": {
+          "bde_min": 178.272,
+          "e_coh": 5.1457,
+          "de_dimer": 0.18
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.04,
+      "sapis_min": 1.04,
+      "sapis_max": 1.043,
+      "sapis_spread": 0.003,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.001,
+      "per_model_sapis": {
+        "SevenNet-0": 1.04,
+        "MACE-OMol": 1.04,
+        "MACE-MP-0": 1.043,
+        "ORB-v3-omol": 1.04
+      },
+      "bde_min_median_kcal_mol": 155.438,
+      "e_coh_median_ev_atom": 4.583,
+      "de_dimer_median_kcal_mol": -0.077,
+      "sigma_bde_kcal_mol": 50.11,
+      "iqr_bde_kcal_mol": 66.493,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "ZEN_03": {
+      "id": "ZEN_03",
+      "name": "LiOtBu",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 45.5,
+          "e_coh": 3.927,
+          "de_dimer": -48.5
+        },
+        "MACE-OMol": {
+          "bde_min": null,
+          "e_coh": 4.5595,
+          "de_dimer": -1.959
+        },
+        "MACE-MP-0": {
+          "bde_min": null,
+          "e_coh": 3.8157,
+          "de_dimer": -0.217
+        },
+        "ORB-v3-omol": {
+          "bde_min": null,
+          "e_coh": 4.8905,
+          "de_dimer": -2.387
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 2.582,
+      "sapis_min": 1.05,
+      "sapis_max": 2.582,
+      "sapis_spread": 1.532,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.663,
+      "per_model_sapis": {
+        "SevenNet-0": 2.582,
+        "MACE-OMol": 1.05,
+        "MACE-MP-0": 1.05,
+        "ORB-v3-omol": 1.05
+      },
+      "bde_min_median_kcal_mol": 45.5,
+      "e_coh_median_ev_atom": 4.2432,
+      "de_dimer_median_kcal_mol": -2.173,
+      "sigma_bde_kcal_mol": 0.0,
+      "iqr_bde_kcal_mol": 0.0,
+      "confidence_grade": "Medium",
+      "dft_verification_flag": false
+    },
+    "ZEN_04": {
+      "id": "ZEN_04",
+      "name": "BiMe3",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 45.16,
+          "e_coh": 3.612,
+          "de_dimer": -1.96
+        },
+        "MACE-OMol": {
+          "bde_min": 55.948,
+          "e_coh": 4.0686,
+          "de_dimer": -2.747
+        },
+        "MACE-MP-0": {
+          "bde_min": 57.84,
+          "e_coh": 3.4182,
+          "de_dimer": 0.247
+        },
+        "ORB-v3-omol": {
+          "bde_min": 64.213,
+          "e_coh": 4.3071,
+          "de_dimer": -1.576
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.009,
+      "sapis_min": 1.0,
+      "sapis_max": 2.68,
+      "sapis_spread": 1.68,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.698,
+      "per_model_sapis": {
+        "SevenNet-0": 2.68,
+        "MACE-OMol": 1.015,
+        "MACE-MP-0": 1.231,
+        "ORB-v3-omol": 1.0
+      },
+      "bde_min_median_kcal_mol": 56.894,
+      "e_coh_median_ev_atom": 3.8403,
+      "de_dimer_median_kcal_mol": -1.768,
+      "sigma_bde_kcal_mol": 6.859,
+      "iqr_bde_kcal_mol": 6.182,
+      "confidence_grade": "Medium",
+      "dft_verification_flag": false
+    },
+    "ZEN_05": {
+      "id": "ZEN_05",
+      "name": "SbPh3",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 131.0,
+          "e_coh": 4.915,
+          "de_dimer": -2.12
+        },
+        "MACE-OMol": {
+          "bde_min": 68.303,
+          "e_coh": 5.9557,
+          "de_dimer": -0.721
+        },
+        "MACE-MP-0": {
+          "bde_min": 44.478,
+          "e_coh": 4.8567,
+          "de_dimer": -0.001
+        },
+        "ORB-v3-omol": {
+          "bde_min": 73.168,
+          "e_coh": 6.4305,
+          "de_dimer": -0.27
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.0,
+      "sapis_min": 1.0,
+      "sapis_max": 2.977,
+      "sapis_spread": 1.977,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.856,
+      "per_model_sapis": {
+        "SevenNet-0": 1.0,
+        "MACE-OMol": 1.0,
+        "MACE-MP-0": 2.977,
+        "ORB-v3-omol": 1.0
+      },
+      "bde_min_median_kcal_mol": 70.736,
+      "e_coh_median_ev_atom": 5.4353,
+      "de_dimer_median_kcal_mol": -0.495,
+      "sigma_bde_kcal_mol": 31.796,
+      "iqr_bde_kcal_mol": 25.279,
+      "confidence_grade": "Medium",
+      "dft_verification_flag": false
+    },
+    "ZEN_06": {
+      "id": "ZEN_06",
+      "name": "ZnMe2 (DMZ)",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 62.89,
+          "e_coh": 3.408,
+          "de_dimer": -7.18
+        },
+        "MACE-OMol": {
+          "bde_min": 66.806,
+          "e_coh": 3.9853,
+          "de_dimer": -0.901
+        },
+        "MACE-MP-0": {
+          "bde_min": 61.856,
+          "e_coh": 3.2028,
+          "de_dimer": 0.004
+        },
+        "ORB-v3-omol": {
+          "bde_min": 69.7,
+          "e_coh": 4.0906,
+          "de_dimer": -0.36
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.024,
+      "sapis_min": 1.001,
+      "sapis_max": 2.043,
+      "sapis_spread": 1.042,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.427,
+      "per_model_sapis": {
+        "SevenNet-0": 1.25,
+        "MACE-OMol": 1.002,
+        "MACE-MP-0": 2.043,
+        "ORB-v3-omol": 1.001
+      },
+      "bde_min_median_kcal_mol": 64.848,
+      "e_coh_median_ev_atom": 3.6966,
+      "de_dimer_median_kcal_mol": -0.631,
+      "sigma_bde_kcal_mol": 3.134,
+      "iqr_bde_kcal_mol": 4.898,
+      "confidence_grade": "Medium",
+      "dft_verification_flag": false
+    },
+    "ZEN_07": {
+      "id": "ZEN_07",
+      "name": "Ge(OMe)4",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 66.79,
+          "e_coh": 3.979,
+          "de_dimer": -7.07
+        },
+        "MACE-OMol": {
+          "bde_min": 93.959,
+          "e_coh": 4.8585,
+          "de_dimer": 0.0
+        },
+        "MACE-MP-0": {
+          "bde_min": 88.813,
+          "e_coh": 3.8034,
+          "de_dimer": -0.294
+        },
+        "ORB-v3-omol": {
+          "bde_min": 99.606,
+          "e_coh": 4.9538,
+          "de_dimer": -0.36
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.01,
+      "sapis_min": 1.01,
+      "sapis_max": 1.02,
+      "sapis_spread": 0.01,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.004,
+      "per_model_sapis": {
+        "SevenNet-0": 1.012,
+        "MACE-OMol": 1.01,
+        "MACE-MP-0": 1.02,
+        "ORB-v3-omol": 1.01
+      },
+      "bde_min_median_kcal_mol": 91.386,
+      "e_coh_median_ev_atom": 4.4188,
+      "de_dimer_median_kcal_mol": -0.327,
+      "sigma_bde_kcal_mol": 12.437,
+      "iqr_bde_kcal_mol": 12.063,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "ZEN_08": {
+      "id": "ZEN_08",
+      "name": "GeCl4",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 67.51,
+          "e_coh": 2.548,
+          "de_dimer": -2.43
+        },
+        "MACE-OMol": {
+          "bde_min": 80.87,
+          "e_coh": 3.0766,
+          "de_dimer": -0.721
+        },
+        "MACE-MP-0": {
+          "bde_min": 62.85,
+          "e_coh": 2.2439,
+          "de_dimer": 0.575
+        },
+        "ORB-v3-omol": {
+          "bde_min": 96.363,
+          "e_coh": 3.1648,
+          "de_dimer": -1.081
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 4.208,
+      "sapis_min": 2.289,
+      "sapis_max": 4.497,
+      "sapis_spread": 2.208,
+      "verdict_agreement": "2/4",
+      "sigma_sapis": 0.964,
+      "per_model_sapis": {
+        "SevenNet-0": 4.465,
+        "MACE-OMol": 2.92,
+        "MACE-MP-0": 4.497,
+        "ORB-v3-omol": 2.289
+      },
+      "bde_min_median_kcal_mol": 74.19,
+      "e_coh_median_ev_atom": 2.8123,
+      "de_dimer_median_kcal_mol": -0.901,
+      "sigma_bde_kcal_mol": 13.04,
+      "iqr_bde_kcal_mol": 18.398,
+      "confidence_grade": "Low (DFT Flag)",
+      "dft_verification_flag": true
+    },
+    "ZEN_09": {
+      "id": "ZEN_09",
+      "name": "SnEt4",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 35.33,
+          "e_coh": 3.92,
+          "de_dimer": 0.18
+        },
+        "MACE-OMol": {
+          "bde_min": 74.564,
+          "e_coh": 4.5075,
+          "de_dimer": 0.405
+        },
+        "MACE-MP-0": {
+          "bde_min": 50.052,
+          "e_coh": 3.7515,
+          "de_dimer": -0.21
+        },
+        "ORB-v3-omol": {
+          "bde_min": 76.985,
+          "e_coh": 4.7264,
+          "de_dimer": -0.315
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.011,
+      "sapis_min": 1.01,
+      "sapis_max": 4.482,
+      "sapis_spread": 3.472,
+      "verdict_agreement": "3/4",
+      "sigma_sapis": 1.47,
+      "per_model_sapis": {
+        "SevenNet-0": 4.482,
+        "MACE-OMol": 1.01,
+        "MACE-MP-0": 1.269,
+        "ORB-v3-omol": 1.01
+      },
+      "bde_min_median_kcal_mol": 62.308,
+      "e_coh_median_ev_atom": 4.2138,
+      "de_dimer_median_kcal_mol": -0.015,
+      "sigma_bde_kcal_mol": 17.362,
+      "iqr_bde_kcal_mol": 28.798,
+      "confidence_grade": "Medium",
+      "dft_verification_flag": false
+    },
+    "ZEN_10": {
+      "id": "ZEN_10",
+      "name": "B(NMe2)3 (TDMB)",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 88.85,
+          "e_coh": 4.117,
+          "de_dimer": -1.04
+        },
+        "MACE-OMol": {
+          "bde_min": 114.081,
+          "e_coh": 4.5552,
+          "de_dimer": -0.045
+        },
+        "MACE-MP-0": {
+          "bde_min": 109.823,
+          "e_coh": 3.9177,
+          "de_dimer": -0.53
+        },
+        "ORB-v3-omol": {
+          "bde_min": 114.419,
+          "e_coh": 4.7891,
+          "de_dimer": -0.676
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.02,
+      "sapis_min": 1.02,
+      "sapis_max": 1.024,
+      "sapis_spread": 0.004,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.002,
+      "per_model_sapis": {
+        "SevenNet-0": 1.021,
+        "MACE-OMol": 1.02,
+        "MACE-MP-0": 1.024,
+        "ORB-v3-omol": 1.02
+      },
+      "bde_min_median_kcal_mol": 111.952,
+      "e_coh_median_ev_atom": 4.3361,
+      "de_dimer_median_kcal_mol": -0.603,
+      "sigma_bde_kcal_mol": 10.517,
+      "iqr_bde_kcal_mol": 9.586,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "ZEN_11": {
+      "id": "ZEN_11",
+      "name": "P(NMe2)3 (TDMP)",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 70.44,
+          "e_coh": 3.975,
+          "de_dimer": -0.32
+        },
+        "MACE-OMol": {
+          "bde_min": 68.878,
+          "e_coh": 4.4663,
+          "de_dimer": -0.811
+        },
+        "MACE-MP-0": {
+          "bde_min": 66.605,
+          "e_coh": 3.7822,
+          "de_dimer": -0.215
+        },
+        "ORB-v3-omol": {
+          "bde_min": 69.153,
+          "e_coh": 4.6739,
+          "de_dimer": -0.45
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 8.72,
+      "sapis_min": 8.72,
+      "sapis_max": 8.732,
+      "sapis_spread": 0.012,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.005,
+      "per_model_sapis": {
+        "SevenNet-0": 8.722,
+        "MACE-OMol": 8.72,
+        "MACE-MP-0": 8.732,
+        "ORB-v3-omol": 8.72
+      },
+      "bde_min_median_kcal_mol": 69.016,
+      "e_coh_median_ev_atom": 4.2207,
+      "de_dimer_median_kcal_mol": -0.385,
+      "sigma_bde_kcal_mol": 1.382,
+      "iqr_bde_kcal_mol": 1.165,
+      "confidence_grade": "High",
+      "dft_verification_flag": false
+    },
+    "ZEN_12": {
+      "id": "ZEN_12",
+      "name": "BEt3 (TEB)",
+      "source_set": "zenodo_2026_12",
+      "per_model_metrics": {
+        "SevenNet-0": {
+          "bde_min": 80.44,
+          "e_coh": 4.077,
+          "de_dimer": -0.32
+        },
+        "MACE-OMol": {
+          "bde_min": 113.287,
+          "e_coh": 4.5256,
+          "de_dimer": 0.045
+        },
+        "MACE-MP-0": {
+          "bde_min": 91.328,
+          "e_coh": 3.9102,
+          "de_dimer": -0.117
+        },
+        "ORB-v3-omol": {
+          "bde_min": 116.288,
+          "e_coh": 4.8295,
+          "de_dimer": -0.248
+        }
+      },
+      "n_models": 4,
+      "sapis_median": 1.01,
+      "sapis_min": 1.01,
+      "sapis_max": 1.014,
+      "sapis_spread": 0.004,
+      "verdict_agreement": "4/4",
+      "sigma_sapis": 0.002,
+      "per_model_sapis": {
+        "SevenNet-0": 1.011,
+        "MACE-OMol": 1.01,
+        "MACE-MP-0": 1.014,
+        "ORB-v3-omol": 1.01
+      },
+      "bde_min_median_kcal_mol": 102.308,
+      "e_coh_median_ev_atom": 4.3013,
+      "de_dimer_median_kcal_mol": -0.182,
+      "sigma_bde_kcal_mol": 14.993,
+      "iqr_bde_kcal_mol": 25.431,
+      "confidence_grade": "High",
       "dft_verification_flag": false
     }
   }

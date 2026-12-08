@@ -1,0 +1,22 @@
+column_name,data_type,description,notes
+record_id,integer,Unique record identifier,"Sequential, starting from 1"
+common_name,string,Common name or abbreviation (non-IUPAC),Priority: abbreviation > chemical name > formula; non-IUPAC identifier
+iupac_name,string,IUPAC systematic name,IUPAC systematic name where available
+canonical_smiles,string,RDKit-standardized canonical SMILES,Required in cleaned dataset; 178 entries missing in raw
+formula,string,Molecular formula,0.7% missing
+metal_identity,string,Central metal or metalloid element symbol,Derived from SMILES; null if no metal detected or no SMILES
+metal_group,string,Periodic table group classification,12-group scheme; see column_dictionary.csv
+source_type,string,"Source category: literature, SDS, or database",literature = TGA/DSC data; SDS = safety data sheet; database = physical properties only
+source_reference,string,CAS number or source identifier,CAS registry number where available
+application_status,string,"Application classification: experimentally_verified, commercially_available, or structural_analog",Classifies whether compound has verified ALD application; see column_dictionary.csv
+ligand_class,string,"Ligand class from SMARTS pattern matching: Halide, Alkoxide, Amido, Alkyl, Cyclopentadienyl, Carbonyl, Beta-diketonate, or Other",Classified by SMARTS substructure matching; Beta-diketonate matched before Carbonyl
+t_onset_c,float,Onset temperature in degrees Celsius,Range: 13-800 degrees Celsius in raw; 67.1% missing
+t_decomp_c,float,Decomposition temperature in degrees Celsius,Range: 2-1000 degrees Celsius in raw; 51.9% missing
+sadt_c,float,Self-accelerating decomposition temperature in degrees Celsius (raw only),Range: 120-1000 degrees Celsius; 93.3% missing; raw dataset only
+measurement_unit,string,Temperature unit (standardized to degrees Celsius),All values standardized to degrees Celsius
+measurement_environment,string,"Measurement atmosphere: air, nitrogen, argon, or not reported",Majority not reported in original sources
+sadt_flag,boolean,True if SADT value is present for this record,False by default
+outlier_flag,boolean,True if any temperature value is outside 10-900 degrees Celsius (raw only),False by default; raw dataset only
+duplicate_group_id,integer,Group ID for records with identical canonical SMILES (raw only),Null if unique SMILES; raw dataset only
+conflict_flag,boolean,True if temperature range within duplicate group exceeds 200 degrees Celsius (raw only),False by default; raw dataset only
+in_cleaned_set,boolean,True if record is included in the cleaned dataset (raw only),Raw dataset only

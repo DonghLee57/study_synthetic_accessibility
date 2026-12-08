@@ -97,13 +97,13 @@
 
         <!-- Built DB Overview + Dataset Architecture Sankey -->
         <div class="card" style="margin-bottom:18px; border-top:3px solid #0284c7;">
-          <h3 class="card-title" style="margin-bottom:12px;">오픈 DB &middot; 문헌 &middot; 5극 특허 기반 반도체 프리커서 DB 구성 (전체 353건 &rarr; 정준 297종)</h3>
+          <h3 class="card-title" style="margin-bottom:12px;">오픈 DB &middot; 문헌 &middot; 5극 특허 &middot; Zenodo 2026 기반 반도체 프리커서 DB 구성 (전체 365건 &rarr; 정준 304종)</h3>
 
-          <!-- Proportional Dataset Architecture Sankey (353 curated -> 209 3D-evaluated) -->
+          <!-- Proportional Dataset Architecture Sankey (365 curated -> 221 3D-evaluated) -->
           <!-- DATASET_SANKEY_PLACEHOLDER -->
 
           <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.66;">
-            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5극 특허 및 Carbon-Free 불화물·<code>PF<sub>3</sub></code> 확장 후보 <strong>49종</strong>(26원소)을 통합하여 표준 SMILES 및 3차원 좌표로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 3D 분류 검증셋(<strong>209종</strong>)과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
+            <strong>데이터 출처 및 누설 차단 설계:</strong> 공개 ALD 카탈로그(<code>AtomicLimits</code>), 학술 문헌, 한·중·일·미·대만 5극 특허·Carbon-Free <code>PF<sub>3</sub></code> 확장(<strong>49종</strong>) 및 Kwak &amp; Kang (2026) Zenodo 열안정성 DB 비규소계 확장(<strong>12종</strong>, 신규 5원소 <code>V, Li, Bi, Sb, B</code>)을 통합해 6중 다각도 중복 제거(SMILES·InChIKey·CAS·이름 중복 0건, <strong>정준 304종</strong>, 3D uMLIP <strong>221종 &middot; 31원소</strong>, 4-uMLIP 앙상블 <code>High 114 / Med 91 / Low 16</code>)로 정제했습니다. 아울러 출발 시약 <strong>29종</strong>과 공인 합성 반응 <strong>12건</strong>은 3D 분류 검증셋과 엄격히 분리하여 데이터 누설을 원천 차단했습니다.
           </p>
         </div>
 
@@ -253,9 +253,19 @@
         <!-- Track 2 uMLIP Physical Property Rationale, Visual Schematic & Future Extensions -->
         <div class="card" style="margin-bottom:14px; padding:16px 18px; border-top:3px solid #0284c7;">
           <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">Track 2 uMLIP 물리 지표의 물리·화학적 의미 및 향후 확장 방향</h3>
-          <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 10px 0;">
-            <code>Track 2</code>는 <code>SevenNet-0</code> LBFGS 구조 이완 좌표 위에서 반도체 증착 공정 생존성(열안정성 &middot; 배위 포화 &middot; 휘발성)을 결정하는 <strong>3대 3차원 물리 지표</strong>를 직접 계산합니다. 아래 모식도는 각 지표가 분자 수준에서 어떤 실패 메커니즘을 차단하는지 직관적으로 보여줍니다.
+          <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 8px 0;">
+            <code>Track 2</code>는 <code>SevenNet-0</code> LBFGS 구조 이완 좌표 위에서 반도체 증착 공정 생존성(열안정성 &middot; 배위 포화 &middot; 휘발성)을 결정하는 <strong>3대 3차원 물리 지표</strong>를 직접 계산합니다.
           </p>
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:8px 12px; margin-bottom:10px; text-align:center; font-size:0.83rem; color:#0f172a; line-height:1.7;">
+            <strong style="color:#0369a1;">계산 흐름:</strong> &nbsp;
+            <span style="display:inline-block; background:#e2e8f0; color:#1e293b; padding:2px 8px; border-radius:5px; font-weight:700;">SMILES</span>
+            &nbsp;&rarr;&nbsp;
+            <span style="display:inline-block; background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:5px; font-weight:700;">3D 좌표 생성 (ETKDG / 배위 템플릿)</span>
+            &nbsp;&rarr;&nbsp;
+            <span style="display:inline-block; background:#ccfbf1; color:#0f766e; padding:2px 8px; border-radius:5px; font-weight:700;">SevenNet-0 LBFGS 이완</span>
+            &nbsp;&rarr;&nbsp;
+            <span style="display:inline-block; background:#ede9fe; color:#5b21b6; padding:2px 8px; border-radius:5px; font-weight:700;">BDE<sub>min</sub> &middot; %V<sub>bur</sub> &middot; &Delta;E<sub>dimer</sub> 산출 (~5~10초/분자)</span>
+          </div>
           <div style="text-align:center; margin-bottom:12px;">
             <img src="<!-- SAPIS_TRACK2_PHYSICS_DATA_URI -->" alt="Track 2 uMLIP 3대 물리 지표(BDE_min, %V_bur, E_coh/Delta E_dimer) 모식도 및 물리적 의미" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
           </div>
@@ -279,6 +289,43 @@
               </ul>
             </div>
           </div>
+
+          <!-- Collapsible Q&A Backup Box: Detailed uMLIP Calculation Protocol with CpZr Worked Example -->
+          <details style="margin-top:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:9px 14px;">
+            <summary style="cursor:pointer; font-size:0.84rem; font-weight:800; color:#334155; list-style-position:inside;">
+              [Q&amp;A 보충] 예시 분자 CpZr(NMe<sub>2</sub>)<sub>3</sub> (ZyALD, PREC_HK_07) 1&ndash;4단계 uMLIP 계산 절차 및 실측 수치 보기
+            </summary>
+            <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+              <div style="text-align:center; margin-bottom:10px;">
+                <img src="<!-- SAPIS_CPZR_QA_DATA_URI -->" alt="CpZr(NMe2)3 (PREC_HK_07) 4단계 uMLIP 물리량 계산 시각 모식도 및 실측 수치" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto; border-radius:6px;">
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; font-size:0.82rem; color:#334155; line-height:1.6;">
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid #0f766e; border-radius:6px; padding:9px 11px;">
+                  <div style="font-weight:800; color:#0f766e; margin-bottom:4px;">1. 공통 3D 구조 이완 (LBFGS)</div>
+                  <code>CpZr(NMe<sub>2</sub>)<sub>3</sub></code>(<code>C<sub>11</sub>H<sub>23</sub>N<sub>3</sub>Zr</code>, MW 288.55)를 <code>RDKit ETKDGv3</code>로 3D 임베딩 후 <code>50 &Aring;</code> 진공 셀에서 <code>SevenNet-0</code> LBFGS 최적화(<code>f<sub>max</sub> &le; 0.04 eV/&Aring;</code>)를 수행합니다. (<code>Track 1</code>: 프로리간드 <code>CpH 3.31</code> &middot; <code>HNMe<sub>2</sub> 1.02</code> 분리로 기존 <code>7.20 &rarr; 3.31</code>)
+                </div>
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid #0d9488; border-radius:6px; padding:9px 11px;">
+                  <div style="font-weight:800; color:#0d9488; margin-bottom:4px;">2. BDE<sub>min</sub> (최소 결합 해리 에너지)</div>
+                  이완 착물에서 <code>Zr&ndash;N(Me<sub>2</sub>)</code> 및 <code>Zr&ndash;Cp</code> 결합을 절단해 <code>E(ML<sub>n-1</sub>) + E(L<sub>i</sub>) &minus; E(ML<sub>n</sub>)</code> 최솟값을 산출합니다. <code>SevenNet-0</code> 실측 <strong><code>70.0 kcal/mol</code></strong>(안전 기준 <code>&ge; 45.0</code> 여유 통과, 열분해 페널티 <strong><code>0.00</code></strong>).
+                </div>
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid #0369a1; border-radius:6px; padding:9px 11px;">
+                  <div style="font-weight:800; color:#0369a1; margin-bottom:4px;">3. %V<sub>bur</sub> &amp; 개방 원추각 (&theta;<sub>max</sub><sup>void</sup>)</div>
+                  중심 <code>Zr</code>(<code>r<sub>cov</sub> = 1.75 &Aring;</code>) 기준 구 반경 <code>R<sub>probe</sub>(D2) = 3.52 &Aring;</code> 내 3D 격자 수치 적분 결과 <strong><code>%V<sub>bur</sub> = 64.5%</code></strong>(적응형 하한 <code>39.0%</code> 대비 <code>+25.5%p</code> 마진), <strong><code>&theta;<sub>void</sub> = 42.4&deg;</code></strong>로 입체 차폐 페널티 <strong><code>0.00</code></strong>입니다.
+                </div>
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid #6d28d9; border-radius:6px; padding:9px 11px;">
+                  <div style="font-weight:800; color:#6d28d9; margin-bottom:4px;">4. &Delta;E<sub>dimer</sub> (계층적 탐색) &amp; 4-uMLIP UQ</div>
+                  <code>%V<sub>bur</sub> &ge; 55%</code> 고차폐 단량체로 분류되어 <strong>Tier 1</strong>(개방 벡터 <code>v<sub>void</sub></code> 정면 1-포즈, <code>d = 2.60 &Aring;</code>) 적용 결과 <strong><code>&Delta;E<sub>dim</sub> = -1.93 kcal/mol</code></strong>, <strong><code>&Delta;G(373K) = +24.96 kcal/mol</code></strong>(단량체 확정, <code>SAPIS = 3.31 PASS</code>). 4-uMLIP(<code>7net 70.0</code> &middot; <code>MACE-MP 54.1</code> &middot; <code>MACE-OM 41.7</code> &middot; <code>ORB-v3 39.8</code>) 중앙값 <code>BDE 47.9 / SAPIS 3.99</code>로 일관 통과하되 편차(<code>&sigma; = 12.1</code>)를 감지해 정밀 DFT 검증을 연계합니다.
+                </div>
+              </div>
+              <div style="margin-top:10px; background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid #6d28d9; border-radius:6px; padding:9px 12px; font-size:0.81rem; color:#334155; line-height:1.62;">
+                <div style="font-weight:800; color:#5b21b6; margin-bottom:4px;">[Q&amp;A 심화] 비대칭 복잡 분자의 이합체 구조 탐색 난제 및 계층적(Tier 1 / Tier 2) 해결 전략 (전체 209종 재평가 반영)</div>
+                <ul style="margin:0; padding-left:18px;">
+                  <li><strong>Tier 1 (고차폐 단량체, <code>%V<sub>bur</sub><sup>D2</sup> &ge; 55%</code> &middot; 127/209종):</strong> 입체 차폐율 자체가 이합체화를 1차 차단하고 기화 온도 엔트로피 손실(<code>-T&Delta;S &approx; +25~30 kcal/mol</code>)이 단량체를 강하게 유리하게 하므로, 3단계에서 구한 최대 개방 원추각 벡터(<code>v<sub>void</sub></code>)끼리 정면 정렬한 <strong>1-포즈</strong>(<code>d<sub>gap</sub> = 2.60 &Aring;</code>)만으로 고속 판별합니다(<code>CpZr</code>: <code>&Delta;E = -1.93</code>, <code>&Delta;G = +24.96 kcal/mol</code>).</li>
+                  <li><strong>Tier 2 (저차폐 &middot; 가교 가능 착물, <code>%V<sub>bur</sub><sup>D2</sup> &lt; 55%</code> &middot; 82/209종):</strong> 금속 중심이 노출된 분자에 계산 자원을 집중하여 <code>v<sub>void</sub></code> 축 기준 <strong>4-포즈 다중 탐색</strong>(방위각 <code>0&deg;/90&deg;/180&deg;</code> + <code>&mu;<sub>2</sub></code>-가교 측면 슬립) 및 원자 붕괴 물리 가드(<code>d<sub>min</sub> &ge; 0.65 &Aring;</code>, <code>|&Delta;E| &le; 250 kcal/mol</code>)를 적용해 최저 에너지(<code>min<sub>k</sub> &Delta;E<sub>dimer</sub><sup>(k)</sup></code>)를 채택합니다. 실측 결과 Tier 2 82종 중 <strong>53종(64.6%)</strong>에서 회전 또는 <code>&mu;<sub>2</sub></code>-가교 슬립(<strong>28종</strong>) 포즈가 더 안정한 회합 구조를 포착하였습니다(예: <code>AlMe<sub>3</sub> -4.49</code>, <code>RuCl<sub>3</sub> -57.81 kcal/mol</code>).</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </div>
 
         <!-- Real-Data Plot: Base vs. Physics-Constrained Weighted Fit 2D Decision Space (n=209) -->

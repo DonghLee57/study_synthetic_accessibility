@@ -544,6 +544,99 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             "domain_flag": "boundary_diagnostic" if exp_rec.get("boundary_flag") else "patent_lit_pass",
         })
 
+    # Integrate curated 12 non-Si Zenodo 2026 ALD precursors (Kwak & Kang, 2026; 26 -> 31 elements)
+    zen_path = os.path.join("database", "external", "zenodo_2026_external_validation.json")
+    zen_id_alias: Dict[str, str] = {}
+    if os.path.exists(zen_path):
+        with open(zen_path, "r", encoding="utf-8") as fh:
+            zen_payload = json.load(fh)
+        for zrec in zen_payload.get("curated_12_sevenn_expansion", {}).get("records", []):
+            zid = str(zrec["id"])
+            smi = str(zrec.get("smiles", "")).strip()
+            mol_z = Chem.MolFromSmiles(smi) if smi else None
+            mw_z = round(float(Descriptors.MolWt(mol_z)), 2) if mol_z is not None else None
+            if smi and smi not in svg_dict:
+                svg_z = _render_mol2d_svg(smi)
+                if svg_z:
+                    svg_dict[smi] = svg_z
+            td_str = f"T_dec={zrec['t_decomp_c']:.0f}°C" if zrec.get("t_decomp_c") is not None else (
+                f"T_onset={zrec['t_onset_c']:.0f}°C" if zrec.get("t_onset_c") is not None else "T_dec N/A"
+            )
+            z_diag = f"Zenodo 2026 (10.5281/zenodo.20247105) | {td_str} | {zrec.get('dimer_tier', '')} ({zrec.get('dimer_best_pose', '')})"
+            canon_z = Chem.MolToSmiles(mol_z, canonical=True) if mol_z is not None else ""
+            raw_zname = str(zrec["name"]).strip()
+            short_name = raw_zname.split(" (")[0].strip().lower()
+            name_variants = {raw_zname.lower(), short_name}
+            if "(" in raw_zname and ")" in raw_zname:
+                inner_alias = raw_zname.split("(", 1)[1].rsplit(")", 1)[0].strip().lower()
+                if inner_alias:
+                    name_variants.add(inner_alias)
+            existing_target = rec_by_csmi.get(canon_z) if canon_z else None
+            if existing_target is None:
+                for cand in db_records:
+                    if str(cand.get("name", "")).strip().lower() in name_variants:
+                        existing_target = cand
+                        break
+            if existing_target is not None:
+                zen_id_alias[str(existing_target["id"])] = zid
+                for b in ("Zenodo 2026 Thermal", "SevenNet-0 3D", "4-uMLIP Ensemble"):
+                    if b not in existing_target.setdefault("role_badges", []):
+                        existing_target["role_badges"].append(b)
+                if not existing_target.get("smiles") and smi:
+                    existing_target["smiles"] = smi
+                    existing_target["has_2d"] = bool(smi in svg_dict)
+                if not existing_target.get("cas") or existing_target.get("cas") == "-":
+                    existing_target["cas"] = zrec.get("cas", "-")
+                existing_target["br_sascore"] = zrec.get("br_sascore") if existing_target.get("br_sascore") is None else existing_target["br_sascore"]
+                existing_target["ligand_sa"] = zrec.get("track1_ligand_sa") if existing_target.get("ligand_sa") is None else existing_target["ligand_sa"]
+                existing_target["vbur"] = zrec.get("vbur_d2_percent") if existing_target.get("vbur") is None else existing_target["vbur"]
+                existing_target["vbur_d2_7net"] = zrec.get("vbur_d2_percent")
+                existing_target["bde_min"] = zrec.get("bde_min_kcal_mol")
+                existing_target["e_coh"] = zrec.get("e_coh_ev_per_atom")
+                existing_target["de_dimer"] = zrec.get("delta_e_dimer_kcal_mol")
+                existing_target["dg_dimer_373"] = zrec.get("delta_g_dimer_373_kcal_mol")
+                existing_target["tmc_sa_phys"] = zrec.get("track1_ligand_sa") if existing_target.get("tmc_sa_phys") is None else existing_target["tmc_sa_phys"]
+                existing_target["phase2_pass"] = bool(zrec.get("track1_ligand_sa", 10.0) <= 4.0)
+                existing_target["diag_note"] = z_diag
+                continue
+
+            _register_db_rec({
+                "id": zid,
+                "db_type": "patent_expansion",
+                "db_label": "Zenodo 2026 Precursor",
+                "is_expanded_master": False,
+                "alt_db_types": [],
+                "role_badges": ["Zenodo 2026 Thermal", "SevenNet-0 3D", "4-uMLIP Ensemble"],
+                "name": zrec["name"],
+                "chemical_name": zrec.get("role", "ALD Precursor (Zenodo 2026)"),
+                "formula": zrec.get("formula", "-"),
+                "mw": mw_z,
+                "cas": zrec.get("cas", "-"),
+                "element": zrec.get("metal", "-"),
+                "category": f"Zenodo 2026 Thermal ({zrec.get('metal', '-')})",
+                "smiles": smi,
+                "has_2d": bool(smi and smi in svg_dict),
+                "target_films": zrec.get("role", "-"),
+                "target_surface": "",
+                "process_type": "ALD (Zenodo 2026 Thermal DB)",
+                "jurisdictions": "Zenodo 20247105",
+                "patent_references": "Kwak & Kang (2026), Chem. Data Collect., DOI: 10.1016/j.cdc.2026.101241",
+                "mechanism_note": zrec.get("role", ""),
+                "diag_note": z_diag,
+                "sascore": zrec.get("track1_ligand_sa"),
+                "br_sascore": zrec.get("br_sascore"),
+                "ligand_sa": zrec.get("track1_ligand_sa"),
+                "vbur": zrec.get("vbur_d2_percent"),
+                "vbur_d2_7net": zrec.get("vbur_d2_percent"),
+                "bde_min": zrec.get("bde_min_kcal_mol"),
+                "e_coh": zrec.get("e_coh_ev_per_atom"),
+                "de_dimer": zrec.get("delta_e_dimer_kcal_mol"),
+                "dg_dimer_373": zrec.get("delta_g_dimer_373_kcal_mol"),
+                "tmc_sa_phys": zrec.get("track1_ligand_sa"),
+                "phase2_pass": bool(zrec.get("track1_ligand_sa", 10.0) <= 4.0),
+                "domain_flag": "zenodo_2026_expansion",
+            })
+
     _THD = "O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
     _ACAC = "O/C(C)=C\\C(C)=O"
     _HFAC = "O/C(C(F)(F)F)=C\\C(=O)C(F)(F)F"
@@ -650,6 +743,9 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     if os.path.exists(ens_path):
         with open(ens_path, "r", encoding="utf-8") as fh:
             ens_by_id = json.load(fh).get("records", {})
+    for orig_id, zen_id in zen_id_alias.items():
+        if orig_id not in ens_by_id and zen_id in ens_by_id:
+            ens_by_id[orig_id] = ens_by_id[zen_id]
 
     tdec_by_id: Dict[str, Dict[str, Any]] = {}
     tdec_path = os.path.join("database", "external", "thermal_decomposition_db.json")
