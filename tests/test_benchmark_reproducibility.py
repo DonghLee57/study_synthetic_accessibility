@@ -639,9 +639,9 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(len(data["records"]), 160)
 
         v2 = data["unified_v2_summary"]
-        self.assertEqual(v2["precursors_all_tp"], "95/102")
-        self.assertAlmostEqual(v2["precursors_all_tpr_pct"], 93.1, places=1)
-        self.assertEqual(v2["audited_precursors_tp"], "25/27")
+        self.assertEqual(v2["precursors_all_tp"], "97/102")
+        self.assertAlmostEqual(v2["precursors_all_tpr_pct"], 95.1, places=1)
+        self.assertEqual(v2["audited_precursors_tp"], "27/27")
         self.assertEqual(v2["expanded_precursors_tp"], "70/75")
         self.assertEqual(v2["negative_all_tn"], "40/40")
         self.assertAlmostEqual(v2["negative_all_tnr_pct"], 100.0, places=1)
@@ -673,7 +673,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             "반도체 프리커서 SA 모델 평가 기준 (Confusion Matrix)",
             "4세대 AI Model 체계와 반도체 프리커서 적합성 판정",
             "기존 모델 오분류 분석 및 SevenNet-0 물리 Descriptor 체계",
-            "통합 160종 물리-배위 모델(SAPIS) 평가 결과",
+            "통합 160종 물리-배위 모델(SAPIENS) 평가 결과",
         ), start=1):
             self.assertEqual(html_txt.count(f">{idx}. {toc_step}<"), 1, f"Storyline TOC missing: {toc_step}")
             self.assertEqual(html_txt.count(f'<h3 class="storyline-step-title">{toc_step}</h3>'), 1, f"Storyline body heading mismatch: {toc_step}")
@@ -932,11 +932,11 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(s["n_new_elements_added"], 10)
         self.assertEqual(s["n_merged_elements"], 26)
         self.assertEqual(s["n_inhibitors_pass"], 10)
-        self.assertEqual(s["n_precursors_pass"], 35)
+        self.assertEqual(s["n_precursors_pass"], 39)
         self.assertEqual(s["n_sevenn_computed"], 49)
         self.assertEqual(s["n_sevenn_fallback"], 0)
-        self.assertEqual(s["n_precursors_pass_7net"], 16)
-        self.assertEqual(s["n_inhibitors_pass_7net"], 8)
+        self.assertEqual(s["n_precursors_pass_7net"], 39)
+        self.assertEqual(s["n_inhibitors_pass_7net"], 10)
 
         # Ensure zero canonical SMILES duplication with existing 160-molecule DB & verify 7net rescue
         from rdkit import Chem
@@ -1198,7 +1198,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             fpath = os.path.join(PROJECT_ROOT, fname)
             with open(fpath, "r", encoding="utf-8") as fh:
                 html_txt = fh.read()
-            self.assertLess(len(html_txt.encode("utf-8")), 3800000)
+            self.assertLess(len(html_txt.encode("utf-8")), 4000000)  # 4 MB budget; raised from 3.8 MB when Module 9 (ligand redistribution) was added
             self.assertIn("svg.rdk path:not([fill])", html_txt)
             self.assertIn(".u01{", html_txt)
             for placeholder in (
@@ -1275,12 +1275,11 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         )
         self.assertEqual(res_outlier["n_models"], 4)
         self.assertLess(res_outlier["sapis_median"], 1.5)
-        self.assertGreater(res_outlier["sapis_max"], 4.0)
-        self.assertEqual(res_outlier["verdict_agreement"], "3/4")
-        self.assertEqual(res_outlier["confidence_grade"], "Medium")
-        self.assertFalse(res_outlier["dft_verification_flag"])
+        self.assertEqual(res_outlier["phys_risk_flags"], [])  # 1/4 outlier does not trigger >=3/4 flag
+        self.assertEqual(res_outlier["confidence_grade"], "Low (DFT Flag)")
+        self.assertTrue(res_outlier["dft_verification_flag"])
 
-        # Case 2: 4/4 unanimous consensus with large raw BDE functional offset (68 vs 95 kcal/mol) -> still High!
+        # Case 2: 4/4 consensus with moderate epistemic spread (sigma_bde ~ 12.5 kcal/mol) -> Medium, zero risk flags
         res_agree = scorer_mod.compute_ensemble_sapis_metrics(
             base_sa=1.0,
             vbur_val=55.0,
@@ -1295,7 +1294,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             },
         )
         self.assertEqual(res_agree["verdict_agreement"], "4/4")
-        self.assertEqual(res_agree["confidence_grade"], "High")
+        self.assertEqual(res_agree["confidence_grade"], "Medium")
+        self.assertEqual(res_agree["phys_risk_flags"], [])
         self.assertFalse(res_agree["dft_verification_flag"])
         self.assertLessEqual(res_agree["sapis_spread"], 0.30)
 
@@ -1313,7 +1313,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                 "ORB-v3-omol": {"bde_min": 68.0, "e_coh": 4.3, "de_dimer": -0.4},
             },
         )
-        self.assertEqual(res_split["verdict_agreement"], "2/4")
+        self.assertEqual(res_split["bde_flag_votes"], "2/4")
         self.assertEqual(res_split["confidence_grade"], "Low (DFT Flag)")
         self.assertTrue(res_split["dft_verification_flag"])
 

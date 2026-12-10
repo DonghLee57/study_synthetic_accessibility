@@ -1,19 +1,19 @@
       <!-- Presentation Overview Banner -->
       <div class="card" style="margin-bottom:24px; background:linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%); border:1px solid #bae6fd; padding:24px 26px;">
         <div style="display:inline-flex; align-items:center; gap:8px; background:#0284c7; color:#fff; padding:4px 12px; border-radius:20px; font-size:0.78rem; font-weight:700; margin-bottom:10px;">
-          Seminar Overview &bull; SAPIS
+          Seminar Overview &bull; SAPIENS
         </div>
         <h2 style="margin:0 0 10px 0; font-size:1.58rem; font-weight:800; color:#0f172a; line-height:1.35;">
           반도체 프리커서용 합성 가능성 평가 모델: 기존 SA 모델의 한계와 MLIP&middot;DFT 물리 계산 결합
         </h2>
         <p style="margin:0 0 16px 0; font-size:0.92rem; color:#334155; line-height:1.7;">
-          의약화학용 유기 분자 데이터를 기반으로 개발된 기존 합성 가능성 평가 모델(SA 모델)은 금속 배위 결합과 공정 열안정성이 지배하는 반도체 박막 증착용 프리커서에 그대로 적용하는 데 뚜렷한 한계가 존재합니다. 본 발표 자료는 이러한 기존 SA 모델의 도메인 한계를 실측으로 규명하고, 유기 리간드 화학 정보학 평가에 범용 기계학습 원자간 포텐셜(MLIP) 및 밀도범함수 이론(DFT) 기반 3차원 분자 특성 계산을 결합한 통합 합성 가능성 평가 모델(<strong>SAPIS</strong>)의 설계 원리, 반도체 전용 데이터베이스 구축, 그리고 앙상블 신뢰도 검증 결과를 체계적으로 소개합니다.
+          의약화학용 유기 분자 데이터를 기반으로 개발된 기존 합성 가능성 평가 모델(SA 모델)은 금속 배위 결합과 공정 열안정성이 지배하는 반도체 박막 증착용 프리커서에 그대로 적용하는 데 뚜렷한 한계가 존재합니다. 본 발표 자료는 이러한 기존 SA 모델의 도메인 한계를 실측으로 규명하고, 유기 리간드 화학 정보학 평가에 범용 기계학습 원자간 포텐셜(MLIP) 및 밀도범함수 이론(DFT) 기반 3차원 분자 특성 계산을 결합한 통합 합성 가능성 평가 모델(<strong>SAPIENS</strong>)의 설계 원리, 반도체 전용 데이터베이스 구축, 그리고 앙상블 신뢰도 검증 결과를 체계적으로 소개합니다.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <a href="#pres-sec1" class="btn-pdf" style="text-decoration:none;">1. 연구 배경과 도메인 특성 &darr;</a>
           <a href="#pres-sec2" class="btn-pdf" style="text-decoration:none;">2. 기존 SA 모델의 한계 실측 &darr;</a>
           <a href="#pres-sec3" class="btn-pdf" style="text-decoration:none;">3. 공개 DB 현황과 BR-SAScore 선정 &darr;</a>
-          <a href="#pres-sec4" class="btn-pdf" style="text-decoration:none;">4. SAPIS 구조 설계 및 성능 개선 &darr;</a>
+          <a href="#pres-sec4" class="btn-pdf" style="text-decoration:none;">4. SAPIENS 구조 설계 및 성능 개선 &darr;</a>
           <a href="#pres-sec5" class="btn-pdf" style="text-decoration:none;">5. 외삽 검증 계획 및 결론 &darr;</a>
         </div>
       </div>
@@ -122,9 +122,9 @@
           </div>
         </div>
 
-        <!-- Unified Card: Why BR-SAScore is Suitable as SAPIS Initial Base Model -->
+        <!-- Unified Card: Why BR-SAScore is Suitable as SAPIENS Initial Base Model -->
         <div class="card" style="margin-bottom:18px; border-top:3px solid #2563eb;">
-          <h3 class="card-title" style="margin-bottom:10px;">SAPIS 초기 베이스 모델로 BR-SAScore가 적합한 이유</h3>
+          <h3 class="card-title" style="margin-bottom:10px;">SAPIENS 초기 베이스 모델로 BR-SAScore가 적합한 이유</h3>
           <p style="font-size:0.85rem; color:#475569; line-height:1.65; margin:0 0 14px 0;">
             의약화학(<code>eMolecules</code> 2.31억 종, <code>USPTO</code> 100만 반응)과 달리 공개 반도체 프리커서 DB는 전수 통합해도 <strong>수백 종 규모(정준 304종, 출발 시약 29종)</strong>에 불과합니다. 대규모 재학습이 필수인 2~4세대 ML·생성 모델은 소규모 데이터 미세조정 시 과적합과 기존 영역 왜곡이 발생하는 반면, 비-ML 해시 사전 구조인 <code>BR-SAScore</code>는 <strong>적은 시약 데이터만으로 재학습 없이 즉시 도메인 확장</strong>이 가능하며, Track 1(유기 프로리간드 및 공유결합 실란·인히비터 합성 난이도 평가)에 필요한 4가지 구조적 이점을 모두 충족합니다.
           </p>
@@ -223,25 +223,25 @@
       </section>
 
       <!-- ===================================================================== -->
-      <!-- SECTION 4: SAPIS ARCHITECTURE (BR-SASCORE + uMLIP) & VALIDATION       -->
+      <!-- SECTION 4: SAPIENS ARCHITECTURE (BR-SASCORE + uMLIP) & VALIDATION       -->
       <!-- ===================================================================== -->
       <section id="pres-sec4">
         <div class="section-header">
-          <div class="section-tag">Section 04 &bull; SAPIS Architecture &amp; uMLIP Physical Property Integration</div>
-          <h2 class="section-title">4. SAPIS 구조 설계: BR-SAScore와 프리커서 계산 특성 결합</h2>
+          <div class="section-tag">Section 04 &bull; SAPIENS Architecture &amp; uMLIP Physical Property Integration</div>
+          <h2 class="section-title">4. SAPIENS 구조 설계: BR-SAScore와 프리커서 계산 특성 결합</h2>
           <p class="section-desc">
-            바닐라 <code>BR-SAScore</code>를 완제품 반도체 프리커서에 단독 적용했을 때의 구조적 한계를 먼저 확인하고, 프로리간드 분리와 범용 기계학습 원자간 포텐셜(<code>uMLIP</code>, <code>SevenNet-0</code>) 계산 특성을 결합한 2-Track <code>SAPIS</code> 구조의 성능 개선 및 외삽 검증 결과를 제시합니다.
+            바닐라 <code>BR-SAScore</code>를 완제품 반도체 프리커서에 단독 적용했을 때의 구조적 한계를 먼저 확인하고, 프로리간드 분리와 범용 기계학습 원자간 포텐셜(<code>uMLIP</code>, <code>SevenNet-0</code>) 계산 특성을 결합한 2-Track <code>SAPIENS</code> 구조의 성능 개선 및 외삽 검증 결과를 제시합니다.
           </p>
         </div>
 
-        <!-- Compact Visual Comparison: Vanilla BR-SAScore vs SAPIS 2-Track -->
+        <!-- Compact Visual Comparison: Vanilla BR-SAScore vs SAPIENS 2-Track -->
         <div class="card" style="margin-bottom:14px; padding:16px 18px; border-top:3px solid #0d9488;">
-          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">기존 BR-SAScore 단독 적용 한계와 SAPIS 2-Track 성능 개선</h3>
+          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">기존 BR-SAScore 단독 적용 한계와 SAPIENS 2-Track 성능 개선</h3>
           <div style="text-align:center; margin-bottom:10px;">
-            <img src="<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->" alt="기존 BR-SAScore 단독 적용 대비 SAPIS 2-Track 성능 개선 비교" style="width:100%; max-width:1020px; height:auto; display:block; margin:0 auto;">
+            <img src="<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->" alt="기존 BR-SAScore 단독 적용 대비 SAPIENS 2-Track 성능 개선 비교" style="width:100%; max-width:1020px; height:auto; display:block; margin:0 auto;">
           </div>
           <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:9px 14px; text-align:center; font-size:0.9rem; color:#0f172a;">
-            <strong>SAPIS 판정 구조:</strong> &nbsp;
+            <strong>SAPIENS 판정 구조:</strong> &nbsp;
             <span style="display:inline-block; background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:6px; font-weight:700;">Track 1: 리간드 합성 난이도 (BR-SAScore + SAScore)</span>
             &nbsp;<strong>+</strong>&nbsp;
             <span style="display:inline-block; background:#ccfbf1; color:#0f766e; padding:3px 10px; border-radius:6px; font-weight:700;">Track 2: 3D 열·휘발성 페널티 (BDE<sub>min</sub> &middot; %V<sub>bur</sub> &middot; E<sub>coh</sub>)</span>
@@ -314,7 +314,7 @@
                 </div>
                 <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid #6d28d9; border-radius:6px; padding:9px 11px;">
                   <div style="font-weight:800; color:#6d28d9; margin-bottom:4px;">4. &Delta;E<sub>dimer</sub> (계층적 탐색) &amp; 4-uMLIP UQ</div>
-                  <code>%V<sub>bur</sub> &ge; 55%</code> 고차폐 단량체로 분류되어 <strong>Tier 1</strong>(개방 벡터 <code>v<sub>void</sub></code> 정면 1-포즈, <code>d = 2.60 &Aring;</code>) 적용 결과 <strong><code>&Delta;E<sub>dim</sub> = -1.93 kcal/mol</code></strong>, <strong><code>&Delta;G(373K) = +24.96 kcal/mol</code></strong>(단량체 확정, <code>SAPIS = 3.31 PASS</code>). 4-uMLIP(<code>7net 70.0</code> &middot; <code>MACE-MP 54.1</code> &middot; <code>MACE-OM 41.7</code> &middot; <code>ORB-v3 39.8</code>) 중앙값 <code>BDE 47.9 / SAPIS 3.99</code>로 일관 통과하되 편차(<code>&sigma; = 12.1</code>)를 감지해 정밀 DFT 검증을 연계합니다.
+                  <code>%V<sub>bur</sub> &ge; 55%</code> 고차폐 단량체로 분류되어 <strong>Tier 1</strong>(개방 벡터 <code>v<sub>void</sub></code> 정면 1-포즈, <code>d = 2.60 &Aring;</code>) 적용 결과 <strong><code>&Delta;E<sub>dim</sub> = -1.93 kcal/mol</code></strong>, <strong><code>&Delta;G(373K) = +24.96 kcal/mol</code></strong>(단량체 확정, <code>SAPIENS = 3.31 PASS</code>). 4-uMLIP(<code>7net 70.0</code> &middot; <code>MACE-MP 54.1</code> &middot; <code>MACE-OM 41.7</code> &middot; <code>ORB-v3 39.8</code>) 중앙값 <code>BDE 47.9 / SAPIENS 3.99</code>로 일관 통과하되 편차(<code>&sigma; = 12.1</code>)를 감지해 정밀 DFT 검증을 연계합니다.
                 </div>
               </div>
               <div style="margin-top:10px; background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid #6d28d9; border-radius:6px; padding:9px 12px; font-size:0.81rem; color:#334155; line-height:1.62;">
@@ -328,43 +328,43 @@
           </details>
         </div>
 
-        <!-- Real-Data Plot: Base vs. Physics-Constrained Weighted Fit 2D Decision Space (n=209) -->
+        <!-- Real-Data Plot: Legacy v2 Coupled Penalty vs. Refactored v3 Decoupled Architecture 2D Decision Space (n=295) -->
         <div class="card" style="padding:16px 18px; border-top:3px solid #7c3aed;">
-          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">전체 검증 DB(209종) 2차원 결정 공간 비교: Base 단순 합산 vs. 가중치 최적화</h3>
+          <h3 class="card-title" style="margin-bottom:8px; font-size:1.05rem;">전체 검증 DB(295종) 2차원 결정 공간 비교: 기존 v2 결합 페널티 vs. v3 판정&middot;플래그 분리</h3>
           <p style="font-size:0.86rem; color:#475569; line-height:1.62; margin:0 0 10px 0;">
-            섹션 3의 3D 물리 평가 완료 전체 DB <strong>209종</strong>(프리커서 141종[기본 102 + 5극 특허·Carbon-Free <code>PF<sub>3</sub></code> 39], AS-ALD 인히비터 28종[기본 18 + 특허 10], 합성 불가 대조군 40종)을 <code>Track 1</code>과 <code>Track 2</code> 2차원 공간에 매핑한 결과입니다. 좌측 <strong>Base 단순 합산</strong>(<code>1.00&middot;T1 + 1.00&middot;T2 &le; 4.00</code>) 대비 우측 <strong>가중치 피팅 + Track 1 상한 게이트</strong>(<code>0.15&middot;T1 + 1.00&middot;T2 &le; 4.10</code> &amp; <code>T1 &le; 6.50</code>)는 <code>Track 1</code>의 과도한 페널티를 완화하면서도 난합성 리간드 상한선과 <code>Track 2</code> 물리 차단력을 동시에 유지합니다.
+            4-uMLIP 앙상블 및 3D 물리 평가가 완료된 전체 DB <strong>295종</strong>(프리커서 227종[기본&middot;확장 102 + 특허&middot;Carbon-Free <code>PF<sub>3</sub></code> 39 + Zenodo&middot;카탈로그 보강 86], AS-ALD 인히비터 28종[기본 18 + 특허 10], 합성 불가 대조군 40종)을 2차원 결정 공간에 매핑한 결과입니다. 좌측 <strong>기존 v2 결합 페널티</strong>(<code>E<sub>coh</sub></code> 및 단일 모델 BDE 페널티를 합성 점수에 직접 가산)는 무탄소 할라이드&middot;<code>PF<sub>3</sub></code> 등 유효 프리커서 <strong>138종</strong>을 오차단(<code>BalAcc 71.2%</code>)하였으나, 우측 <strong>v3 판정&middot;플래그 분리 구조</strong>는 <code>E<sub>coh</sub></code>를 제거하고 합성 판정(<code>Track 1 &le; 4.0</code> &amp; 수정된 화학&middot;배위 게이트)과 <strong>3/4 uMLIP 합의 Soft Risk Flag</strong>(기각 대신 경고 부여)를 분리하여 판별 정확도를 대폭 복원합니다.
           </p>
           <div style="text-align:center; margin-bottom:10px;">
-            <img src="<!-- SAPIS_SCORE_DIST_160_DATA_URI -->" alt="2D Decision Space Comparison (Track 1 vs Track 2): Base Unweighted Summation vs Weighted Fit + Track 1 Gate on Full 209-Molecule Validation Set" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
+            <img src="<!-- SAPIS_SCORE_DIST_160_DATA_URI -->" alt="2D Decision Space Comparison on Full 295-Molecule DB: Legacy v2 Coupled Penalty (with E_coh) vs. Refactored v3 Decoupled Architecture (E_coh Excluded + Gate Fix + 3/4 uMLIP Soft Risk Flags)" style="width:100%; max-width:1040px; height:auto; display:block; margin:0 auto;">
           </div>
           <div style="background:#f8fafc; border-left:4px solid #059669; border-radius:0 6px 6px 0; padding:10px 14px; font-size:0.85rem; color:#334155; line-height:1.62;">
-            <strong>Base vs. 가중치 최적화 판별 비교 (전체 209종):</strong>
-            동일 209종 기준 기존 <code>BR-SAScore</code> 단독(<code>36.8%</code>) 대비 <code>SAPIS</code> Base 단순 합산은 <strong>89.1%</strong>, 가중치 최적화+상한 게이트는 <strong>97.9%</strong>로 향상됩니다.
-            프리커서는 113/141(80.1%)에서 <strong>139/141(98.6%, +18.5%p)</strong>로 개선되었고, 인히비터는 19/28(67.9%)에서 <strong>23/28(82.1%, +14.2%p)</strong>로 개선되었으며, 합성 불가 대조군 40종은 <strong>100.0%(40/40, 오탐 0%)</strong> 차단 성능을 유지합니다.
+            <strong>v2 결합 페널티 vs. v3 판정&middot;플래그 분리 성능 비교 (전체 295종):</strong>
+            동일 295종 기준 기존 v2 결합 페널티의 균형 정확도(<code>BalAcc</code>)는 <strong>71.2%</strong>에 그쳤으나, v3 분리 아키텍처 적용 시 <strong>97.3%(+26.1%p)</strong>로 도약합니다.
+            프리커서는 89/227(39.2%)에서 <strong>218/227(96.0%, +56.8%p)</strong>로, 인히비터는 19/28(67.9%)에서 <strong>23/28(82.1%, +14.2%p)</strong>로 개선되었으며, 합성 불가 대조군 40종은 <strong>100.0%(40/40, 오탐 0%)</strong> 차단 성능을 유지합니다. 통과 후보 중 4-uMLIP 3/4 합의 열안정성 주의군(<code>BDE &lt; 25 kcal/mol</code>) <strong>16종</strong>은 기각 없이 노란색 <em>Soft Risk Flag</em> 띠에 분리 표기되어 정밀 DFT 검증 대상으로 연계됩니다.
           </div>
         </div>
 
-        <!-- Deep-Dive Analysis: Role of Track 1 Gate & Metal-Free Organic Inhibitor Integration -->
+        <!-- Deep-Dive Analysis: Role of Track 1 Gate & Decoupled uMLIP Risk Flags -->
         <div class="card" style="margin-top:14px; padding:16px 18px; border-top:3px solid #4f46e5;">
-          <h3 class="card-title" style="margin-bottom:10px; font-size:1.05rem;">결과 심층 해석: Track 1의 필수 역할과 비금속(유기) 인히비터 통합 설계</h3>
+          <h3 class="card-title" style="margin-bottom:10px; font-size:1.05rem;">결과 심층 해석: 판정&middot;플래그 분리의 물리적 근거와 비금속(유기) 인히비터 통합 설계</h3>
           <div class="grid-2" style="gap:12px;">
             <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-left:4px solid #6d28d9; border-radius:8px; padding:12px 14px;">
-              <div style="font-size:0.86rem; font-weight:800; color:#5b21b6; margin-bottom:6px;">1. Track 2 중심 분리 현상과 Track 1 상한 게이트의 필수성</div>
+              <div style="font-size:0.86rem; font-weight:800; color:#5b21b6; margin-bottom:6px;">1. E<sub>coh</sub> 제외 및 판정(Gate)&ndash;물리 리스크(Flag) 이원화의 필연성</div>
               <p style="margin:0 0 6px 0; font-size:0.85rem; color:#334155; line-height:1.62;">
-                현재 209종 벤치마크의 대조군 40종은 단순 시판 리간드(<code>T1 = 1.0~3.3</code>)에 열분해·고분자화 등 <strong>금속 3D 물리 결함</strong>을 부여해 구성했기 때문에, 그래프상 <code>Track 2</code>가 주된 분리 역할을 수행합니다.
+                전 벤치마크 정량 감사 결과 원자당 응집에너지(<code>E<sub>coh</sub></code>)는 다핵 방향족 대조군(평균 5.02 eV/atom)이 무탄소 할라이드&middot;<code>PF<sub>3</sub></code> 프리커서(2.96 eV/atom)보다 높게 나타나 <strong>역방향 판별력(<code>AUROC = 0.376</code>)</strong>을 보였습니다. 또한 단일 uMLIP의 BDE&middot;이합체 에너지를 합성 가능성 기각 조건에 직접 결합하면 고반응성 상용 ALD 프리커서가 대거 오차단됩니다.
               </p>
               <p style="margin:0; font-size:0.85rem; color:#334155; line-height:1.62;">
-                그러나 실제 신규 분자 탐색(De Novo)에서는 3D 안정성(<code>T2 &approx; 0</code>)을 만족하면서도 실험실 합성이 불가능한 고복잡도 리간드(<code>T1 = 7.0~9.5</code>)가 빈번히 제안됩니다. 선형식(<code>0.15&middot;T1 + T2 &le; 4.10</code>)만 단독 적용하면 이러한 난합성 분자가 통과할 수 있으므로, <strong>독립적 Track 1 상한 게이트(<code>T1 &le; 6.50</code>)를 논리곱(AND)으로 결합</strong>해 유기 합성 가능성을 반드시 보증합니다.
+                이에 v3는 <strong>1차 합성 판정</strong>(<code>Track 1 &le; 4.0</code> + <code>d<sup>10</sup></code>&middot;<code>Cp</code>&middot;<code>Si<sub>2</sub>H<sub>6</sub></code> 오탐을 교정한 화학&middot;배위 게이트)으로 대조군 40/40을 100% 차단하고, 3D 4-uMLIP 물리 지표(<code>BDE &lt; 25</code>, <code>&Delta;E<sub>dimer</sub> &lt; -25 kcal/mol</code>, <code>%V<sub>bur</sub> &gt; 83.5%</code>)는 <strong>3/4 모델 합의 기반 Soft Risk Flag</strong>로 이원화하였습니다.
               </p>
             </div>
 
             <div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #d97706; border-radius:8px; padding:12px 14px;">
-              <div style="font-size:0.86rem; font-weight:800; color:#92400e; margin-bottom:6px;">2. M&ndash;L 결합 부재 유기 인히비터의 2계층 하이브리드 통합</div>
+              <div style="font-size:0.86rem; font-weight:800; color:#92400e; margin-bottom:6px;">2. M&ndash;L 결합 부재 유기 인히비터의 Track 1 경계 및 2계층 통합</div>
               <p style="margin:0 0 6px 0; font-size:0.85rem; color:#334155; line-height:1.62;">
-                잔여 오거부 인히비터 5종(<code>PA</code>, <code>AA</code>, <code>BTA</code>, <code>TTA</code>, <code>PYR</code>)은 모두 금속 중심이 없는 순수 유기 분자(<code>C</code> 중심)로, 금속 배위용 <code>%V<sub>bur</sub></code>와 0 K 수소결합 이합체 에너지가 과적용된 결과입니다(규소 중심 인히비터 7종은 100% 통과).
+                잔여 오거부 인히비터 5종(<code>PA</code>, <code>AA</code>, <code>IMID</code>, <code>PYR</code>, <code>Hacac</code>)은 금속 중심이 없는 순수 유기 분자(<code>C</code> 중심)로, <code>BR-SAScore</code> 기준 <code>Track 1 &gt; 4.0</code> 영역에 위치해 차단된 결과입니다(규소 중심 인히비터 및 특허 인히비터 10종은 100% 통과).
               </p>
               <ul style="margin:0; padding-left:18px; font-size:0.84rem; color:#334155; line-height:1.6;">
-                <li><strong>공통 물리 계층 (프리커서·인히비터 통합):</strong> 최소 결합 해리 에너지(<code>BDE<sub>min</sub></code>)와 공정 온도 엔트로피 보정 자유에너지(<code>&Delta;G<sub>dimer</sub>(T) = &Delta;E<sub>dimer</sub> &minus; T&Delta;S<sub>dimer</sub></code>)로 비가역적 금속 회합(<code>&Delta;G &ll; 0</code>)과 가역적 유기 수소결합(<code>&Delta;G &gt; 0</code>)을 단일 물리 기준으로 분리합니다.</li>
+                <li><strong>공통 물리 플래그 계층 (프리커서&middot;인히비터 통합):</strong> 4-uMLIP 3/4 합의 최소 결합 해리 에너지(<code>BDE<sub>min</sub></code>)와 공정 온도 엔트로피 보정 자유에너지(<code>&Delta;G<sub>dimer</sub>(T) = &Delta;E<sub>dimer</sub> &minus; T&Delta;S<sub>dimer</sub></code>)로 비가역적 금속 회합(<code>&Delta;G &ll; 0</code>)과 가역적 유기 수소결합(<code>&Delta;G &gt; 0</code>)을 구분해 경고합니다.</li>
                 <li><strong>기능 특화 계층 (도메인 분기):</strong> 금속 착물은 배위 차폐율(<code>%V<sub>bur</sub></code>), 비금속 AS-ALD 인히비터는 기판 선택적 흡착 에너지 차(<code>&Delta;&Delta;E<sub>ads</sub></code>)로 분기 평가합니다.</li>
               </ul>
             </div>
@@ -395,7 +395,7 @@
             </span>
           </div>
           <p style="margin:0 0 10px 0; font-size:0.87rem; color:#78350f; line-height:1.68;">
-            본 영역에는 기존 벤치마크 및 특허 확장 데이터셋 구축 이후 별도로 수집할 <strong>완전 미지 외부 외삽 데이터군</strong>(신규 문헌 발표 프리커서, 미평가 중심 원소 계열, 실제 합성 성공·실패 사례)에 대해 <code>SAPIS</code>와 4종 MLIP 앙상블을 블라인드 평가한 정량 결과를 추가 수록할 예정입니다.
+            본 영역에는 기존 벤치마크 및 특허 확장 데이터셋 구축 이후 별도로 수집할 <strong>완전 미지 외부 외삽 데이터군</strong>(신규 문헌 발표 프리커서, 미평가 중심 원소 계열, 실제 합성 성공·실패 사례)에 대해 <code>SAPIENS</code>와 4종 MLIP 앙상블을 블라인드 평가한 정량 결과를 추가 수록할 예정입니다.
           </p>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:0.81rem; color:#78350f;">
             <div style="background:rgba(255,255,255,0.75); border:1px solid #fde68a; border-radius:6px; padding:10px 12px;">
@@ -415,7 +415,7 @@
           <h3 class="card-title" style="margin-bottom:12px;">핵심 결론 요약</h3>
           <ol style="margin:0; padding-left:20px; font-size:0.88rem; color:#1e293b; line-height:1.78;">
             <li><strong>기존 SA 모델의 도메인 한계:</strong> 의약화학용 유기 분자 기반 SA 모델을 반도체 유기금속 프리커서에 그대로 적용하면 정상 양산 프리커서를 기각하고 열역학적 불안정 분자를 통과시키는 이중 오류가 발생합니다.</li>
-            <li><strong>화학 정보학과 MLIP 물리 계산의 결합:</strong> 유기 리간드의 시약·반응 합성 난이도는 <code>BR-SAScore</code>(+ <code>SAScore</code>)가 담당하고, 금속 착체의 결합 세기·입체 차폐·응집 안정성은 <code>SevenNet-0</code> 3차원 물리 특성 계산이 담당하는 <code>SAPIS</code> 체계를 구성했습니다. 다만 대조군 40종 차단은 대조군 실패 유형에 맞춰 작성한 SMARTS/위상 규칙이 담당하며(연속 점수 단독 차단 4/40), 이 규칙의 미지 메커니즘 일반화(<code>LOFMO</code>)는 규칙 작성에 쓰이지 않은 새 대조군으로 아직 검증되지 않았습니다.</li>
+            <li><strong>화학 정보학과 MLIP 물리 계산의 결합:</strong> 유기 리간드의 시약·반응 합성 난이도는 <code>BR-SAScore</code>(+ <code>SAScore</code>)가 담당하고, 금속 착체의 결합 세기·입체 차폐·응집 안정성은 <code>SevenNet-0</code> 3차원 물리 특성 계산이 담당하는 <code>SAPIENS</code> 체계를 구성했습니다. 다만 대조군 40종 차단은 대조군 실패 유형에 맞춰 작성한 SMARTS/위상 규칙이 담당하며(연속 점수 단독 차단 4/40), 이 규칙의 미지 메커니즘 일반화(<code>LOFMO</code>)는 규칙 작성에 쓰이지 않은 새 대조군으로 아직 검증되지 않았습니다.</li>
             <li><strong>앙상블 기반 다중 충실도 DFT 연계:</strong> 4종 범용 MLIP의 교차 합의로 고신뢰 후보와 경계 후보(<code>7.6%</code>)를 자동 분리함으로써, 정밀 DFT 계산 자원을 불확실한 소수 후보에 집중하는 실용적 스크리닝 체계를 확립했습니다.</li>
           </ol>
         </div>

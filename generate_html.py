@@ -46,6 +46,7 @@ from mechanistic_ml_model import (
     build_mechanistic_technical_html,
     evaluate_mechanistic_ml_models,
 )
+from redistribution_html_section import build_redistribution_technical_html
 from neb_html_section import (
     build_neb_storyline_html,
     build_neb_technical_html,
@@ -113,6 +114,9 @@ def build_full_report_html() -> str:
     patent_expansion_technical_html = build_patent_expansion_technical_html(
         expansion_cand_path, unified_bench_path
     )
+    redistribution_technical_html = build_redistribution_technical_html(
+        os.path.join("database", "external", "ligand_redistribution.json")
+    )
     br_sascore_theory_html = build_br_sascore_theory_html()
     glossary_html = build_glossary_html()
     intro_html = build_intro_html()
@@ -145,6 +149,7 @@ def build_full_report_html() -> str:
         "<!-- INVERSE_DESIGN_TECHNICAL_PLACEHOLDER -->": inverse_design_technical_html,
         "<!-- MECHANISTIC_ML_TECHNICAL_PLACEHOLDER -->": mechanistic_ml_technical_html,
         "<!-- PATENT_EXPANSION_TECHNICAL_PLACEHOLDER -->": patent_expansion_technical_html,
+        "<!-- LIGAND_REDISTRIBUTION_TECHNICAL_PLACEHOLDER -->": redistribution_technical_html,
         "<!-- GLOSSARY_PLACEHOLDER -->": glossary_html,
         "<!-- INTRO_PLACEHOLDER -->": intro_html,
         "<!-- SEMICONDUCTOR_DOMAIN_DATA_URI -->": _encode_schematic_data_uri(

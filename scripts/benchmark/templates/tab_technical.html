@@ -88,7 +88,7 @@ flowchart TD
     end
 
     subgraph R_STAGE4 ["Stage 4: Physical SA Output"]
-        R_C8 -->|"Pro-ligand HL_i + SevenNet Physics"| R_D2["<b>2-Track SAPIS + SevenNet Physics</b><br>Un-hardcoded Screening<br>(All 18 Models Evaluated on 102 Precursors)"]
+        R_C8 -->|"Pro-ligand HL_i + SevenNet Physics"| R_D2["<b>2-Track SAPIENS + SevenNet Physics</b><br>Un-hardcoded Screening<br>(All 18 Models Evaluated on 102 Precursors)"]
     end
 
     classDef passNode fill:#dcfce7,stroke:#15803d,color:#15803d,font-weight:bold;
@@ -350,7 +350,7 @@ flowchart TD
                     &bull; 분리된 유기 Pro-ligand($HL_i$)에 적용 시 공식 Building Block Dictionary($s_B \in [-3.0, +3.0]$, Median $-2.54$)와 유기 반응 점수($s_R$)를 Data Leakage 없이 산출.
                   </td>
                   <td style="font-size:0.8rem; line-height:1.45; color:#047857; font-weight:600;">
-                    <strong>2-Track SAPIS:</strong><br><code>BR-SAScore(HL_i)</code>와 무기 배위 Penalty 및 DFT 착물화 에너지를 결합하여 운용.
+                    <strong>2-Track SAPIENS:</strong><br><code>BR-SAScore(HL_i)</code>와 무기 배위 Penalty 및 DFT 착물화 에너지를 결합하여 운용.
                   </td>
                 </tr>
 
@@ -554,7 +554,7 @@ flowchart TD
                 <strong style="color:#c2410c;">&bull; 실측 및 반사실적 검증 결론: max(existing, -0.47) 보정 후에도 3/27에 머물며 2-Track 리간드 분리가 필요한 원인:</strong><br>
                 1. <strong>엄격 시약 사전(Leakage-Free, <code>max(existing, -0.47)</code>) 실측 (11.1%, 3/27 통과, 악화 0종):</strong> <code>BRSAScore.calculateScore</code>는 반경 2 ($r=2$, <code>vs[0][1] == 2</code>) 단편 중 <strong>점수가 음수인 단편(<code>fscore &lt; 0</code>)들의 평균</strong>만 산출합니다(공식 <code>BScores_emolecules.pkl.gz</code>는 244,572개 항목이 $-3.0 \sim +3.0$ 범위를 가지며 중앙값은 $-2.54$, 양수 항목은 65개, 정확히 $0.0$인 키는 0개). 따라서 시약 단편을 <code>max(existing, -0.47)</code>(또는 $-0.1, -0.01$)로 갱신하면 유기 단편이 음수 평균 내에 유지되어 <strong>점수가 악화되는 프리커서가 단 1종도 없으며</strong>(예: <code>Cp(NMe2)3Zr</code> 7.20 &rarr; <strong>6.95</strong>, <code>CpTi(NMe2)3</code> 7.20 &rarr; <strong>6.95</strong>, <code>Co(AMD)2</code> 8.29 &rarr; <strong>7.91</strong>), 그럼에도 반응 후 새로 형성된 $\text{M-N, M-O, M-C}$ 결합 중심의 반경 2 단편은 어떤 시약에도 존재하지 않아 $-6.0$ 페널티를 유지하므로 Pass Rate는 <strong>3/27 (11.1%: TSA, TMA, DMAH)</strong>로 불변입니다. (반면 시약 단편을 단순 $0.0$으로 덮어쓰면 유기 단편이 분모 $N_{f&lt;0}$에서 빠져 3종 <code>CpZr, CpTi, Co(AMD)2</code> 점수가 악화됩니다.)<br>
                 2. <strong>생성물 암기 누수 대조군 (100.0%, 27/27; 구버전 24/27):</strong> 타깃 프리커서 생성물 자체의 단편을 $0.0$으로 사전 등록하면 금속 배위 단편까지 모두 평균에서 빠져(<code>score1 = 0</code>) 27종 전수가 $1.0 \sim 1.9$점으로 통과하나, 이는 테스트셋 생성물을 암기(Circular Data Leakage)한 결과이므로 미지의 신규 프리커서에는 전혀 일반화되지 않습니다.<br>
-                3. <strong>구조적 해법 (2-Track SAPIS):</strong> 따라서 온전한 유기금속 착물에 1G/3G 단편 사전을 직접 적용하는 방식을 배제하고, 착물을 금속 코어($MX_m$)와 유기 프로-리간드($HL_i$)로 분해하여 리간드 합성성은 `BR-SAScore`($HL_i$)로 평가하고 금속 배위 열역학은 DFT($\Delta G_{\text{syn}}^{\text{DFT}}$)로 결합하는 <strong>Section 8의 2-Track SAPIS 아키텍처</strong>가 정합적인 해법입니다.
+                3. <strong>구조적 해법 (2-Track SAPIENS):</strong> 따라서 온전한 유기금속 착물에 1G/3G 단편 사전을 직접 적용하는 방식을 배제하고, 착물을 금속 코어($MX_m$)와 유기 프로-리간드($HL_i$)로 분해하여 리간드 합성성은 `BR-SAScore`($HL_i$)로 평가하고 금속 배위 열역학은 DFT($\Delta G_{\text{syn}}^{\text{DFT}}$)로 결합하는 <strong>Section 8의 2-Track SAPIENS 아키텍처</strong>가 정합적인 해법입니다.
               </div>
             </div>
 
@@ -785,15 +785,15 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
 
       <div style="margin:28px 0 16px 0; padding:14px 20px; background:linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border:1px solid #cbd5e1; border-left:5px solid #059669; border-radius:8px;">
         <div style="font-size:0.76rem; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.04em;">Part II</div>
-        <div style="font-size:1.22rem; font-weight:800; color:#0f172a; margin-top:2px;">SAPIS 물리·배위 모델 및 외삽 일반화 검증</div>
+        <div style="font-size:1.22rem; font-weight:800; color:#0f172a; margin-top:2px;">SAPIENS 물리·배위 모델 및 외삽 일반화 검증</div>
         <div style="font-size:0.84rem; color:#475569; margin-top:3px;">160종 통합 벤치마크, 전이금속 다중 배위수 통계, 중심원자–리간드 메커니즘 일반화 및 5극 특허 38종 확장</div>
       </div>
       <section id="phase1-phase2-benchmark">
         <div class="section-header">
-          <div class="section-tag">Part II - Section 03 &bull; Unified 160-Molecule SAPIS &amp; 4-uMLIP Validation</div>
-          <h2 class="section-title">통합 160종 물리-배위 모델(SAPIS) 및 4대 물리 Descriptor 검증</h2>
+          <div class="section-tag">Part II - Section 03 &bull; Unified 160-Molecule SAPIENS &amp; 4-uMLIP Validation</div>
+          <h2 class="section-title">통합 160종 물리-배위 모델(SAPIENS) 및 4대 물리 Descriptor 검증</h2>
           <p class="section-desc">
-            160종 통합 평가 데이터셋(프리커서 102종 + 인히비터 18종 + 6대 실패 메커니즘 대조군 40종) 및 4종 uMLIP 앙상블 기반 SAPIS 물리-배위 프레임워크의 판정 정밀도와 직교 물리 지표를 검증합니다.
+            160종 통합 평가 데이터셋(프리커서 102종 + 인히비터 18종 + 6대 실패 메커니즘 대조군 40종) 및 4종 uMLIP 앙상블 기반 SAPIENS 물리-배위 프레임워크의 판정 정밀도와 직교 물리 지표를 검증합니다.
           </p>
         </div>
         <!-- PHASE1_PHASE2_TUNING_PLACEHOLDER -->
@@ -828,7 +828,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
           <div class="section-tag">Part II - Section 06 &bull; Global Patent &amp; Metal-Centered Literature Expansion</div>
           <h2 class="section-title">한&middot;중&middot;일&middot;미&middot;대만 특허 분석 및 중심금속원자 기반 신규 프리커서&middot;인히비터 DB 확장 검토</h2>
           <p class="section-desc">
-            현행 <code>102</code>종 프리커서·<code>18</code>종 인히비터 DB의 중심원소 편중(<code>Ga/In/Ru 62.7%</code>, <code>Nb/Ni/Cu/Ge/La/Y/Pt/Zn 0종</code>)을 해소하기 위해 한국(<code>KR</code>)·일본(<code>JP</code>)·중국(<code>CN</code>)·미국(<code>US/WO</code>)·대만(<code>TW</code>) 특허군과 <code>Chem. Rev.</code>·<code>Chem. Mater.</code> 중심금속 리뷰를 분석해 <strong>중복 없는 신규 38종(프리커서 28종 + ASD 인히비터 10종)</strong>을 도출하고 <code>SAPIS</code> 체계로 실측 스크리닝합니다.
+            현행 <code>102</code>종 프리커서·<code>18</code>종 인히비터 DB의 중심원소 편중(<code>Ga/In/Ru 62.7%</code>, <code>Nb/Ni/Cu/Ge/La/Y/Pt/Zn 0종</code>)을 해소하기 위해 한국(<code>KR</code>)·일본(<code>JP</code>)·중국(<code>CN</code>)·미국(<code>US/WO</code>)·대만(<code>TW</code>) 특허군과 <code>Chem. Rev.</code>·<code>Chem. Mater.</code> 중심금속 리뷰를 분석해 <strong>중복 없는 신규 38종(프리커서 28종 + ASD 인히비터 10종)</strong>을 도출하고 <code>SAPIENS</code> 체계로 실측 스크리닝합니다.
           </p>
         </div>
 
@@ -1039,7 +1039,7 @@ flowchart TD
 
     subgraph S2 ["Stage 2: ML Surrogate Model Screening (sub-1 ms)"]
         F1["Vapor Pressure Surrogate Model (GNN SASA/COSMO): P_vap 0.5 Torr 이상"]
-        F2["SA Metric Filter: Si-BR-SAScore / SAPIS 3.5 이하"]
+        F2["SA Metric Filter: Si-BR-SAScore / SAPIENS 3.5 이하"]
         G2 --> F1
         F1 --> F2
     end
@@ -1920,7 +1920,7 @@ flowchart TD
     end
 
     subgraph S2 ["Stage 2: 2-Track 합성 가능성 고속 스크리닝"]
-        C1 --> D1["Precursor SAPIS: 유기 리간드 BR-SAScore 및 금속 복분해 타당성"]
+        C1 --> D1["Precursor SAPIENS: 유기 리간드 BR-SAScore 및 금속 복분해 타당성"]
         C2 --> D2["Inhibitor SCScore: Reaxys 유기 합성 복잡도 및 기상 휘발성 평가"]
         D1 --> E{"SA 임계치 판정 (SA 3.5 이하 및 BDE 40 kcal 이상)"}
         D2 --> E
@@ -1961,7 +1961,7 @@ flowchart TD
 
           <div class="versus-grid">
             <div class="versus-card" style="border-top: 3px solid #7c3aed;">
-              <h4 style="color:#6d28d9; font-size:1.02rem; margin-bottom:6px;">Track A: 전이금속 프리커서 합성 스코어 (SAPIS)</h4>
+              <h4 style="color:#6d28d9; font-size:1.02rem; margin-bottom:6px;">Track A: 전이금속 프리커서 합성 스코어 (SAPIENS)</h4>
               <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.6; margin-bottom:10px;">
                 중심 금속과 유기 리간드를 분리(De-coupling)하여 평가하며, 무기 할로겐화물과 리간드 음이온 간의 복분해 반응 열역학을 결합합니다:
               </p>
@@ -2174,7 +2174,7 @@ flowchart TD
         self.dft_runner = VaspAutomationPipeline() <span style="color:#64748b;"># High-precision transition-state runner</span>
 
     <span style="color:#7dd3fc;">def</span> <span style="color:#facc15;">evaluate_sa</span>(self, smiles: str, mol_type: str = <span style="color:#86efac;">"precursor"</span>) -&gt; dict:
-        <span style="color:#64748b;"># 1. 2-Track SA Scoring (SAPIS for Precursors, SCScore for Inhibitors)</span>
+        <span style="color:#64748b;"># 1. 2-Track SA Scoring (SAPIENS for Precursors, SCScore for Inhibitors)</span>
         <span style="color:#7dd3fc;">if</span> mol_type == <span style="color:#86efac;">"precursor"</span>:
             ligands = self.extract_ligands(smiles)
             ligand_sa = max([self.calc_br_sascore(l) <span style="color:#7dd3fc;">for</span> l <span style="color:#7dd3fc;">in</span> ligands])
@@ -2289,10 +2289,10 @@ flowchart TD
             </div>
 
             <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:8px; padding:12px 14px;">
-              <div style="font-size:0.84rem; font-weight:800; color:#0369a1; margin-bottom:6px;">Phase 3 &ndash; 4: 자유에너지 보정, 앙상블 교차검증 및 SAPIS 통합</div>
+              <div style="font-size:0.84rem; font-weight:800; color:#0369a1; margin-bottom:6px;">Phase 3 &ndash; 4: 자유에너지 보정, 앙상블 교차검증 및 SAPIENS 통합</div>
               <ul style="margin:0; padding-left:18px; font-size:0.83rem; color:#334155; line-height:1.62;">
                 <li><strong>Phase 3 (공정 온도 $\Delta G_{2\to 4}$ 및 4-uMLIP 교차검증):</strong> 증착 온도($T_{\text{proc}}=373\text{–}473\text{ K}$)의 병진·회전 엔트로피 보정($\Delta G_{2\to 4}=\Delta E_{2\to 4}-T_{\text{proc}}\Delta S_{2\to 4}$)과 <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>ORB-v3</code> 앙상블 중앙값을 적용해 단일 포텐셜 편차를 차단합니다.</li>
-                <li><strong>Phase 4 (SAPIS Track 2 통합 및 회귀 테스트):</strong> <code>tmc_sa_scorer.py</code>에 <code>halide_polymeric_bridging</code> 게이트를 통합하고, 양성 휘발성 할라이드(<code>TiCl4</code>, <code>GaCl3</code>, <code>MoO2Cl2</code>, <code>[IrCl(PF3)2]2</code>, <code>[RhCl(PF3)2]2</code>) 통과 및 비휘발성 고분자(<code>RuCl3</code>, <code>RhCl3</code>, <code>IrCl3</code>) 100% 차단을 <code>pytest</code>로 상시 검증합니다.</li>
+                <li><strong>Phase 4 (SAPIENS Track 2 통합 및 회귀 테스트):</strong> <code>tmc_sa_scorer.py</code>에 <code>halide_polymeric_bridging</code> 게이트를 통합하고, 양성 휘발성 할라이드(<code>TiCl4</code>, <code>GaCl3</code>, <code>MoO2Cl2</code>, <code>[IrCl(PF3)2]2</code>, <code>[RhCl(PF3)2]2</code>) 통과 및 비휘발성 고분자(<code>RuCl3</code>, <code>RhCl3</code>, <code>IrCl3</code>) 100% 차단을 <code>pytest</code>로 상시 검증합니다.</li>
               </ul>
             </div>
           </div>
@@ -2313,7 +2313,7 @@ flowchart TD
             <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.75rem; font-weight:700; color:#0369a1;">미학습 254종 제로샷 통과율 (양성만 · 음성 없음)</div>
               <div style="font-size:1.18rem; font-weight:800; color:#0f766e; margin:2px 0;">37.8% &rarr; 94.5%</div>
-              <div style="font-size:0.74rem; color:#475569;">BR-SAScore 96/254 &rarr; SAPIS T1 240/254 (<strong>+56.7%p</strong>)</div>
+              <div style="font-size:0.74rem; color:#475569;">BR-SAScore 96/254 &rarr; SAPIENS T1 240/254 (<strong>+56.7%p</strong>)</div>
             </div>
             <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px;">
               <div style="font-size:0.75rem; font-weight:700; color:#b45309;">데이터 정합성 감사 (Cleaned 566)</div>
@@ -2372,5 +2372,58 @@ flowchart TD
             </table>
           </div>
         </div>
+
+        <!-- Module 8: e_coh Failure Mode Audit & Decoupled v3 Decision vs. Physical Risk Flag Architecture -->
+        <div class="card" style="margin-top:24px; border-top:3px solid #dc2626;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 class="card-title" style="margin-bottom:0; font-size:1.05rem;">Module 8. 응집 에너지($E_{\text{coh}}$) 부적합성 정량 감사 및 판정&ndash;물리 플래그 분리 아키텍처 (v3)</h3>
+            <span class="badge" style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">Negative Result Audit &middot; v3 Decoupled Protocol</span>
+          </div>
+          <p style="font-size:0.85rem; color:#475569; line-height:1.64; margin:0 0 12px 0;">
+            무기 결정 합성 가능성 문헌(Jang et al., <em>JACS</em> 2020, DOI: <code>10.1021/jacs.0c07384</code>; Sun et al., <em>Sci. Adv.</em> 2016, DOI: <code>10.1126/sciadv.1600225</code>)에서는 원자당 응집·형성 에너지($E_{\text{coh}}$, $E_{\text{hull}}$)가 핵심 지표로 쓰이지만, <strong>반도체 ALD 분자 프리커서 도메인에서는 $E_{\text{coh}}$가 역방향 판별력(<code>AUROC = 0.376</code>)을 보이며 부적합함</strong>을 실측 확인하여 v3 모델 판정에서 완전히 제외하였습니다.
+          </p>
+
+          <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:11px 14px; font-size:0.82rem; color:#334155; line-height:1.62;">
+              <div style="font-weight:800; color:#991b1b; margin-bottom:5px;">$E_{\text{coh}}$가 ALD 프리커서에서 실패하는 2가지 물리적 원인</div>
+              <ol style="margin:0; padding-left:18px;">
+                <li><strong>유기 C&ndash;C/C&ndash;H 결합 희석 및 무탄소 할라이드 역차별:</strong> $$E_{\text{coh}} = \frac{1}{N_{\text{tot}}}\!\left(\sum_{\text{organic}} D_{\text{C-C, C-H}} + \sum_{\text{M-L}} D_{\text{M-L}}\right)$$ 강한 <code>C=C</code>/<code>C-H</code> 결합이 많은 비휘발 다중아릴 대조군(<code>WPh5</code>: <strong>5.024 eV/atom</strong>)과 부식성 카복실산(<strong>4.377</strong>)이 가장 높게 평가되는 반면, 탄소가 0개인 상용 무탄소 프리커서(<code>IrF6</code>, <code>TiCl4</code>, <code>Pt(PF3)4</code>: <strong>2.962 eV/atom</strong>)가 최저점으로 부당 페널티를 받습니다.</li>
+                <li><strong>부적절한 기상 고립원자 기준상태:</strong> 프리커서 열분해는 고립원자 분해가 아닌 가장 약한 <code>M-L</code> 결합 절단($\text{BDE}_{\min}$) 또는 &beta;-수소 제거($E_a$)로 진행됩니다. <code>TiEt4</code> 같은 열불안정 알킬도 24개의 강한 <code>C-H</code> 결합에 희석되어 평균 <strong>3.956 eV/atom</strong>으로 정상 착물(4.054)과 구별되지 않습니다.</li>
+              </ol>
+            </div>
+
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #0d9488; border-radius:8px; padding:11px 14px; font-size:0.82rem; color:#334155; line-height:1.62;">
+              <div style="font-weight:800; color:#0f766e; margin-bottom:5px;">v3 리팩토링: 판정(Pass/Reject) vs. 3D 물리 리스크 플래그 분리</div>
+              <ul style="margin:0; padding-left:18px;">
+                <li><strong>1차 합성 적격 판정 (Pass/Reject):</strong> 프로리간드 <code>Track 1 (SA &le; 4.0)</code> + 화학·배위 게이트(<code>Zn/Cd</code> $d^{10}$ 폐각·<code>Cp</code>·<code>Si2H6</code> 오탐 수정)로 일괄 판정 &rarr; <strong>160종 프리커서 97/102 (95.1%) &middot; 인히비터 13/18 (72.2%) &middot; 대조군 40/40 (100.0%)</strong>, <strong>49종 확장셋 프리커서 39/39 (100.0%) &middot; 인히비터 10/10 (100.0%)</strong>.</li>
+                <li><strong>2차 3D 4-uMLIP 리스크 플래그 (Soft Flag):</strong> <code>e_coh</code> 제외 + <code>MACE-MP-0</code> 발산 필터(<code>|BDE| &le; 300</code>, <code>|&Delta;E| &le; 250</code>, 이상치 2건 차단) 후 <strong>4종 중 3종 이상 합의</strong> 시 경고 부여(<code>BDE &lt; 25 kcal/mol</code>: 17종, <code>&Delta;E<sub>dim</sub> &lt; -25 kcal/mol</code> [$\Delta G_{373\text{K}}&lt;0$]).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table style="font-size:0.81rem;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th>화학군 (DB 실측 분류)</th>
+                  <th style="text-align:center;">표본 수 ($n$)</th>
+                  <th style="text-align:center;">$E_{\text{coh}}$ 평균 (eV/atom)</th>
+                  <th style="text-align:center;">표준편차</th>
+                  <th style="text-align:center;">범위 (Min &ndash; Max)</th>
+                  <th>물리적 진단 (역방향 편향 근거)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:#fef2f2;"><td><strong>무탄소 할라이드 &middot; PF<sub>3</sub> 상용 프리커서 (양성)</strong></td><td style="text-align:center;">15</td><td style="text-align:center; color:#b91c1c; font-weight:800;">2.962</td><td style="text-align:center;">0.827</td><td style="text-align:center;">1.46 &ndash; 4.18</td><td>C&ndash;H 결합 0개로 최저값 &rarr; 양성 프리커서 오차단 유발</td></tr>
+                <tr><td>유기금속 ALD 프리커서 (양성)</td><td style="text-align:center;">95</td><td style="text-align:center;">4.054</td><td style="text-align:center;">0.519</td><td style="text-align:center;">1.97 &ndash; 4.96</td><td>유기 리간드 크기에 비례하여 편차 확대</td></tr>
+                <tr><td>불안정 동종 알킬 대조군 (<code>TiEt4</code>, <code>ZrMe4</code> 등, 음성)</td><td style="text-align:center;">7</td><td style="text-align:center;">3.956</td><td style="text-align:center;">0.094</td><td style="text-align:center;">3.79 &ndash; 4.08</td><td>약한 M&ndash;C 결합이 다수 C&ndash;H 결합에 희석되어 정상군과 중첩</td></tr>
+                <tr><td>비활성 알케인 &middot; 카복실산 대조군 (음성)</td><td style="text-align:center;">14</td><td style="text-align:center; color:#b45309; font-weight:700;">4.168 &ndash; 4.377</td><td style="text-align:center;">0.12 &ndash; 0.37</td><td style="text-align:center;">3.76 &ndash; 4.99</td><td>강한 유기 공유결합으로 상용 프리커서보다 높게 평가</td></tr>
+                <tr style="background:#fefce8;"><td><strong>비휘발 다중아릴 대조군 (<code>WPh5</code>, <code>TiPh4</code> 등, 음성)</strong></td><td style="text-align:center;">6</td><td style="text-align:center; color:#b91c1c; font-weight:800;">5.024</td><td style="text-align:center;">0.018</td><td style="text-align:center;">5.00 &ndash; 5.05</td><td>방향족 C=C 결합으로 전체 DB 최고점 (AUROC 역전 주원인)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LIGAND_REDISTRIBUTION_TECHNICAL_PLACEHOLDER -->
 
       </section>

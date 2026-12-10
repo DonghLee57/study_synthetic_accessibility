@@ -11,7 +11,7 @@ cohesive sections:
   - Section 2 (``#brt-sec2``): Unified BR-SAScore deep dive covering origin,
     Eq. (1)-(13) & interactive simulator, eMolecules (231M) + USPTO (~1M)
     331,332-fragment dictionary audit, BRSAScore.py implementation & 2D atom
-    contribution maps, Retro* TS1-TS3 benchmarks, and SAPIS domain extension.
+    contribution maps, Retro* TS1-TS3 benchmarks, and SAPIENS domain extension.
 """
 
 from __future__ import annotations
@@ -291,7 +291,7 @@ def compute_br_worked_examples() -> List[Dict[str, Any]]:
             "Hacac (아세틸아세톤, keto)",
             "CC(=O)CC(=O)C",
             "베타-디케톤 프로리간드 (케토)",
-            "상용 시약임에도 중앙 메틸렌(C3) 1개가 사전 미등재(-6.0)로 판정되어 5.20으로 과대 패널티(SAPIS에서는 min(BR, SA)=2.17로 복구).",
+            "상용 시약임에도 중앙 메틸렌(C3) 1개가 사전 미등재(-6.0)로 판정되어 5.20으로 과대 패널티(SAPIENS에서는 min(BR, SA)=2.17로 복구).",
         ),
         (
             "HCp (Cyclopentadiene)",
@@ -728,7 +728,7 @@ def build_br_sascore_theory_html() -> str:
       1) Section 1 (``#brt-sec1``): 2009 vanilla SAScore principles, Hf-complex vs.
          pro-ligand evaluation, and SMILES graph reconstruction sensitivity.
       2) Section 2 (``#brt-sec2``): Unified single-section BR-SAScore deep dive
-         (equations, dataset pickles, code audit, benchmarks, SAPIS).
+         (equations, dataset pickles, code audit, benchmarks, SAPIENS).
 
     Physics/Algorithm:
         All reconstruction scores, pickle dictionary counts/bins, and atom
@@ -875,7 +875,7 @@ def build_br_sascore_theory_html() -> str:
         <div class="card" style="background:#f8fafc; margin-top:12px;">
           <h4 style="margin:0 0 8px 0; color:#0f172a;">2.5 Summary</h4>
           <p style="font-size:0.86rem; color:#334155; line-height:1.74; margin:0;">
-            <code>SAScore (2009)</code>는 유기 분자에서도 상용 카이랄 빌딩블록과 실제 반응 경로 존재성을 반영하지 못해 58%의 역합성 괴리(Gao &amp; Coley, 2020)와 보상 해킹을 유발하며, 반도체 도메인에서는 <code>MeOH (2.701)</code>, <code>Hacac (2.173~2.676)</code>, <code>HCp (3.307)</code>처럼 널리 쓰이는 리간드를 <code>Hf</code> 중심 원자와 결합해 입력할 때 킬레이트 고리 닫힘, $\eta^5$ 배위 표기, 이온 해리, <code>AddHs</code> 처리 등 그래프 재구성 방식에 따라 동일 화합물의 점수가 <code>3.906</code>에서 <code>6.918</code>까지 크게 요동칩니다. 이는 단일 분자 정적 빈도 기반 모델이 실제 합성 경로보다 <code>SMILES</code> 표기 관습과 PubChem 유기 조각 결손에 좌우됨을 시사하며, 따라서 Chapter 3의 상용 시약·반응 분리형 <code>BR-SAScore (2024)</code> 모델 도입과 금속-리간드 분리 기반의 <strong>Pro-ligand + 물리 Descriptor(<code>SAPIS</code>)</strong> 결합 체계로의 전환이 필수적입니다.
+            <code>SAScore (2009)</code>는 유기 분자에서도 상용 카이랄 빌딩블록과 실제 반응 경로 존재성을 반영하지 못해 58%의 역합성 괴리(Gao &amp; Coley, 2020)와 보상 해킹을 유발하며, 반도체 도메인에서는 <code>MeOH (2.701)</code>, <code>Hacac (2.173~2.676)</code>, <code>HCp (3.307)</code>처럼 널리 쓰이는 리간드를 <code>Hf</code> 중심 원자와 결합해 입력할 때 킬레이트 고리 닫힘, $\eta^5$ 배위 표기, 이온 해리, <code>AddHs</code> 처리 등 그래프 재구성 방식에 따라 동일 화합물의 점수가 <code>3.906</code>에서 <code>6.918</code>까지 크게 요동칩니다. 이는 단일 분자 정적 빈도 기반 모델이 실제 합성 경로보다 <code>SMILES</code> 표기 관습과 PubChem 유기 조각 결손에 좌우됨을 시사하며, 따라서 Chapter 3의 상용 시약·반응 분리형 <code>BR-SAScore (2024)</code> 모델 도입과 금속-리간드 분리 기반의 <strong>Pro-ligand + 물리 Descriptor(<code>SAPIENS</code>)</strong> 결합 체계로의 전환이 필수적입니다.
           </p>
         </div>
       </section>
@@ -1024,7 +1024,7 @@ flowchart TD
           3.5 베이스 모델로 BR-SAScore (2024) 선정 근거
         </h3>
         <p style="line-height:1.72; color:#334155;">
-          완제품 금속 프리커서 분자를 기존 유기 SA 모델에 그대로 입력하면 금속&ndash;리간드 결합에 대한 물리화학적 이해 없이 사전 미등재로 기각되거나 단순 치환기 개수만 보고 통과됩니다. 예를 들어 바닐라 <code>BR-SAScore</code>가 불안정 대조군인 <code>TiEt4</code>(<code>8.77</code>)나 <code>WPh5</code>(<code>8.79</code>)에 높은 난이도 점수를 부여하는 현상 역시 $\beta$-수소 탈락이나 열역학적 불안정성을 모델이 알고 차단한 결과가 아니라, 정상 양산 프리커서인 <code>TDMAH</code>(<code>8.62</code>)나 <code>Hf(acac)4</code>(<code>9.04</code>)와 똑같이 금속&ndash;리간드 반경-2 조각이 유기 사전에 등재되어 있지 않아 일괄적으로 <code>-6.0</code> 감점을 받았기 때문입니다. 따라서 본 연구의 <code>SAPIS</code> 체계에서 금속 배위 결합의 열역학·입체 안정성 판정은 Track 2의 <code>SevenNet-0</code> 물리 지표가 전담하며, Track 1 베이스 SA 모델의 고유 역할은 <strong>분리된 유기 프로리간드 $HL_i$, 주족 공유결합 실란, 및 유기 인히비터의 실제 시약 조달 가능성과 유기 합성 난이도를 왜곡 없이 정량화하는 것</strong>입니다. 이 기준에서 18종 후보 모델을 대조했을 때 <code>BR-SAScore</code>가 최적의 Track 1 베이스 엔진으로 선정된 <strong>4가지 핵심 근거</strong>는 다음과 같습니다.
+          완제품 금속 프리커서 분자를 기존 유기 SA 모델에 그대로 입력하면 금속&ndash;리간드 결합에 대한 물리화학적 이해 없이 사전 미등재로 기각되거나 단순 치환기 개수만 보고 통과됩니다. 예를 들어 바닐라 <code>BR-SAScore</code>가 불안정 대조군인 <code>TiEt4</code>(<code>8.77</code>)나 <code>WPh5</code>(<code>8.79</code>)에 높은 난이도 점수를 부여하는 현상 역시 $\beta$-수소 탈락이나 열역학적 불안정성을 모델이 알고 차단한 결과가 아니라, 정상 양산 프리커서인 <code>TDMAH</code>(<code>8.62</code>)나 <code>Hf(acac)4</code>(<code>9.04</code>)와 똑같이 금속&ndash;리간드 반경-2 조각이 유기 사전에 등재되어 있지 않아 일괄적으로 <code>-6.0</code> 감점을 받았기 때문입니다. 따라서 본 연구의 <code>SAPIENS</code> 체계에서 금속 배위 결합의 열역학·입체 안정성 판정은 Track 2의 <code>SevenNet-0</code> 물리 지표가 전담하며, Track 1 베이스 SA 모델의 고유 역할은 <strong>분리된 유기 프로리간드 $HL_i$, 주족 공유결합 실란, 및 유기 인히비터의 실제 시약 조달 가능성과 유기 합성 난이도를 왜곡 없이 정량화하는 것</strong>입니다. 이 기준에서 18종 후보 모델을 대조했을 때 <code>BR-SAScore</code>가 최적의 Track 1 베이스 엔진으로 선정된 <strong>4가지 핵심 근거</strong>는 다음과 같습니다.
         </p>
 
         <div class="grid-2" style="margin:12px 0;">
@@ -1113,7 +1113,7 @@ flowchart TD
             </p>
           </div>
           <div class="card">
-            <h4 style="margin:0 0 6px 0; color:#0f766e;">최종 결합: Pro-ligand + SAPIS</h4>
+            <h4 style="margin:0 0 6px 0; color:#0f766e;">최종 결합: Pro-ligand + SAPIENS</h4>
             <p style="font-size:0.83rem; color:#475569; margin:0; line-height:1.6;">
               <code>compute_ligand_sa()</code>가 금속 중심을 떼고 리간드 $HL_i$에만 <code>min(BR-SAScore, SAScore)</code>를 적용해 케토-에놀 오판(<code>Hacac 5.20 &rarr; 2.17</code>)까지 복구하며, 배위&middot;열안정성은 <code>SevenNet-0</code> 물리 지표(<code>%V_bur</code>, <code>BDE_min</code>, <code>E_coh</code>)로 보완합니다.
             </p>
@@ -1156,7 +1156,7 @@ flowchart TD
                   $\text{BR-frag} = \frac{5(-6.0) + 2(-0.47)}{7} = -4.420 \implies \text{raw} = -4.625 \implies 10 - 9\frac{-4.625+7.0}{7.0} = \mathbf{6.946}$ (<code>-0.257</code> 개선, 기존 27종 악화 0건)</li>
                 <li><strong>③ (오류 대조) <code>0.0</code> 덮어쓰기 함정:</strong> Cp 2개 조각을 <code>0.0</code>으로 덮어쓰면 Eq. (12) <code>&lt; 0</code> 필터에서 탈락해 분모가 $n_{\text{neg}}=5$로 축소됨.<br>
                   $\text{BR-frag} = \frac{5(-6.0)}{5} = -6.000 \implies \text{raw} = -6.205 \implies \mathbf{8.977}$ (<code>+1.774</code> 역전 악화)</li>
-                <li><strong>④ 완전 외삽 (Pro-ligand 분리 + <code>SAPIS</code>):</strong> <code>Ti</code> 중심을 분리한 <code>Me2NH</code>(<code>BR=1.02</code>)와 <code>HCp</code>(<code>BR=3.33</code>)는 모두 사전 내에 등재되어 <code>ligand_sa = 3.31</code>($\le 3.5$ 통과)을 산출하고, <code>SevenNet-0</code> 물리 지표가 금속-리간드 안정성을 결합해 미지 프리커서에서도 높은 외삽 정합성을 달성함.</li>
+                <li><strong>④ 완전 외삽 (Pro-ligand 분리 + <code>SAPIENS</code>):</strong> <code>Ti</code> 중심을 분리한 <code>Me2NH</code>(<code>BR=1.02</code>)와 <code>HCp</code>(<code>BR=3.33</code>)는 모두 사전 내에 등재되어 <code>ligand_sa = 3.31</code>($\le 3.5$ 통과)을 산출하고, <code>SevenNet-0</code> 물리 지표가 금속-리간드 안정성을 결합해 미지 프리커서에서도 높은 외삽 정합성을 달성함.</li>
               </ul>
               <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; text-align:center;">
                 __CPTI_2D_SVG__

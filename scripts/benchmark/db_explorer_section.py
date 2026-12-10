@@ -435,9 +435,9 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         mw_val = round(Descriptors.MolWt(m_obj), 2) if m_obj else None
         elem = _norm_elem(exp_rec.get("center_atom", "-"))
         diag_note = exp_rec.get("boundary_flag") or (
-            f"All SevenNet-0 & SAPIS physical/chemical gates passed (BDE={exp_rec.get('bde_min_kcal_mol')} kcal/mol, TMC={exp_rec.get('tmc_sa_7net')})"
+            f"All SevenNet-0 & SAPIENS physical/chemical gates passed (BDE={exp_rec.get('bde_min_kcal_mol')} kcal/mol, TMC={exp_rec.get('tmc_sa_7net')})"
             if exp_rec.get("pass_7net")
-            else ("All ETKDG SAPIS physical & chemical gates passed" if exp_rec.get("unified_pass") else "")
+            else ("All ETKDG SAPIENS physical & chemical gates passed" if exp_rec.get("unified_pass") else "")
         )
         has_7n = exp_rec.get("tmc_sa_7net") is not None
         vbur_best = exp_rec.get("vbur_rprobe_7net") if has_7n else exp_rec.get("vbur_d2_percent")
@@ -827,7 +827,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             rec["ens_per_model"] = ens_rec.get("per_model_sapis") or {}
             rec["ens_bde_med"] = ens_rec.get("bde_min_median_kcal_mol")
             rec["ens_n_models"] = int(ens_rec["n_models"])
-            # Use robust 4-uMLIP median as the primary displayed SAPIS score
+            # Use robust 4-uMLIP median as the primary displayed SAPIENS score
             rec["sapis_score"] = rec["ens_sapis"]
 
         # Attach experimental thermal decomposition temperature (T_dec) & molecular mechanism when available
@@ -892,7 +892,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                 parts = []
                 for g in g_reasons[:2]:
                     if g == "sa_gt_4" and rec["sapis_score"] is not None:
-                        parts.append(f"합성 난이도 초과 (SAPIS {rec['sapis_score']:.2f} > 4.0)")
+                        parts.append(f"합성 난이도 초과 (SAPIENS {rec['sapis_score']:.2f} > 4.0)")
                     else:
                         parts.append(gate_reason_labels.get(g, g))
                 rec["card_risk"] = ", ".join(parts)
@@ -901,7 +901,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             elif dt == "inhibitor" and rec["sapis_score"] is not None and lig_v is not None and float(rec["sapis_score"]) > float(lig_v) + 0.5:
                 rec["card_risk"] = f"BR-SAScore 사전 미등재 조각 패널티 (BR={rec['sapis_score']:.2f}, ligand_sa={float(lig_v):.2f})"
             elif rec["sapis_score"] is not None and rec["sapis_score"] > 4.0:
-                rec["card_risk"] = f"합성·물리 점수 초과 (SAPIS {rec['sapis_score']:.2f} > 4.0)"
+                rec["card_risk"] = f"합성·물리 점수 초과 (SAPIENS {rec['sapis_score']:.2f} > 4.0)"
             else:
                 rec["card_risk"] = "합성·물리 판정 기준 차단"
         elif rec.get("sapis_pass") is True:

@@ -95,10 +95,18 @@ def compute_chemical_coord_descriptors(smiles: str) -> Dict[str, float]:
     metal_hetero_frac = float(metal_hetero_bonds / total_center_bonds) if total_center_bonds > 0 else 0.0
     is_homoleptic_mc = 1.0 if (n_centers > 0 and total_center_bonds > 0 and metal_c_bonds == total_center_bonds) else 0.0
 
-    tm_atoms = [a for a in mol.GetAtoms() if is_d_block_atomic_num(a.GetAtomicNum())]
+    tm_atoms = [
+        a for a in mol.GetAtoms()
+        if is_d_block_atomic_num(a.GetAtomicNum()) and a.GetAtomicNum() not in (30, 48, 80)
+    ]
     is_homoleptic_tm_sp3 = 1.0 if any(
         len(a.GetNeighbors()) > 0
-        and all(nb.GetAtomicNum() == 6 and nb.GetHybridization() == Chem.HybridizationType.SP3 for nb in a.GetNeighbors())
+        and all(
+            nb.GetAtomicNum() == 6
+            and nb.GetHybridization() == Chem.HybridizationType.SP3
+            and (not nb.IsInRing())
+            for nb in a.GetNeighbors()
+        )
         for a in tm_atoms
     ) else 0.0
 
@@ -463,34 +471,30 @@ def compute_tmc_sa_score(
     vbur_val: float,
     v_min: float,
     is_coord_center: bool,
-    bde_val: Optional[float] = None,  # units: kcal/mol
-    ecoh_val: Optional[float] = None,  # units: eV/atom
-    ddim_val: Optional[float] = None,  # units: kcal/mol
+    bde_val: Optional[float] = None,  # units: kcal/mol (archived for risk flags, not decision penalty)
+    ecoh_val: Optional[float] = None,  # units: eV/atom (EXCLUDED: C-H/C-C dilution & halide bias)
+    ddim_val: Optional[float] = None,  # units: kcal/mol (archived for risk flags, not decision penalty)
     is_d_block: bool = False,
     ve_deficit: float = 0.0,
     chi_pauling: float = 2.0,
     center_h: int = 0,
 ) -> float:
     """
-    Compute continuous Transition-Metal Complex Synthetic Accessibility (``TMC-SA``)
-    combining detached pro-ligand synthetic complexity with smooth Fermi-Dirac physical
-    penalties for bond lability, steric overcrowding, and oligomerization.
+    Compute decoupled Transition-Metal Complex Synthetic Accessibility (``TMC-SA`` / Track 1).
 
     Physics/Algorithm:
-        $$\text{TMC-SA} = \operatorname{clip}\!\left(S_{\text{base}} + \text{pen}_{\text{labile}} + \text{pen}_{\text{crowd}} + \text{pen}_{\text{olig}} + \text{pen}_{\text{hydride}},\; 1.0,\; 10.0\right)$$
+        Decision vs. Physical Risk Flag Separation (v3 Refactored Protocol):
+          - ``e_coh`` (atomization energy per atom) is strictly EXCLUDED because strong
+            C-C/C-H bonds inflate inert organic negative controls (4.17-5.02 eV/atom) while
+            carbon-free inorganic precursors (halides/PF3: 2.96 eV/atom) are systematically
+            under-scored.
+          - Synthetic accessibility Pass/Reject is governed cleanly by Track 1 detached
+            pro-ligand SA (``base_sa <= 4.0``) + chemical/coordination gates, while 3D uMLIP
+            descriptors (``BDE_min``, ``Delta E_dimer``, ``%V_bur^D2``) operate as independent
+            multi-model consensus risk flags in :func:`compute_ensemble_sapis_metrics`.
     """
-    pen_crowd = 3.5 * sigmoid((vbur_val - 83.5) / 1.0) if is_coord_center else 0.0
-    if bde_val is not None and ecoh_val is not None and ddim_val is not None:
-        pen_bde = 3.5 * sigmoid((45.0 - bde_val) / 2.0)
-        pen_coh = 3.5 * sigmoid((3.10 - ecoh_val) / 0.12)
-        pen_labile = max(pen_bde, pen_coh)
-        pen_olig = (3.5 * sigmoid((v_min - vbur_val) / 2.0) * sigmoid((-1.5 - ddim_val) / 1.0)) if is_coord_center else 0.0
-        return round(min(10.0, max(1.0, base_sa + pen_labile + pen_crowd + pen_olig)), 3)
-
-    hydride_pen = 0.0
-    if (not is_d_block) and is_coord_center and (bde_val is not None) and (0.0 <= bde_val < 30.0) and (ve_deficit > 0.0) and (chi_pauling <= 2.05) and (center_h >= 1):
-        hydride_pen = 3.5 * sigmoid((35.0 - bde_val) / 2.0)
-    return round(min(10.0, max(1.0, base_sa + pen_crowd + hydride_pen)), 3)
+    _ = (vbur_val, v_min, is_coord_center, bde_val, ecoh_val, ddim_val, is_d_block, ve_deficit, chi_pauling, center_h)
+    return round(min(10.0, max(1.0, float(base_sa))), 3)
 
 
 def compute_ensemble_sapis_metrics(
@@ -504,76 +508,59 @@ def compute_ensemble_sapis_metrics(
     chi_pauling: float = 2.0,
     center_h: int = 0,
     sigma_high_kcal: float = 5.0,
-    sigma_med_kcal: float = 12.0,
+    sigma_med_kcal: float = 15.0,
+    bde_flag_threshold_kcal: float = 25.0,
+    dimer_flag_threshold_kcal: float = -25.0,
 ) -> Dict[str, Any]:
-    """Aggregate multi-uMLIP single-point physical metrics into a robust SAPIS ensemble score and UQ grade.
+    """Aggregate multi-uMLIP physical metrics into consensus risk flags and UQ grade (e_coh excluded).
 
     Physics/Algorithm:
-        Given per-model physical descriptors ``{model_name: {'bde_min', 'e_coh', 'de_dimer'}}``
-        evaluated on a shared relaxed 3D geometry (e.g., 4-uMLIP ensemble of
-        ``SevenNet-0``, ``MACE-OMol``, ``ORB-v3-omol``, and ``FAIRChem UMA-S``):
-          1. Computes outlier-robust median physical estimates
-             ``BDE_hat = median_m(BDE_min^(m))``, ``E_coh_hat = median_m(E_coh^(m))``,
-             ``dE_dimer_hat = median_m(dE_dimer^(m))`` (# units: kcal/mol, eV/atom, kcal/mol)
-             so a single-model crystal-bias underbinding outlier (e.g., SevenNet-0 on Mo(CO)6)
-             does not corrupt the representative score.
-          2. Evaluates representative ``sapis_median`` and per-model scores to report the
-             conservative uncertainty interval ``[sapis_min, sapis_max]``.
-          3. Quantifies epistemic uncertainty via ``sigma_bde = std_m(BDE_min^(m))`` and
-             ``iqr_bde = Q75 - Q25`` (# units: kcal/mol), assigning a 3-tier confidence grade:
-             ``High`` (<= 5.0), ``Medium`` (5.0-12.0), or ``Low (DFT Flag)`` (> 12.0).
-
-    Args:
-        base_sa: Track 1 ligand/organic synthetic accessibility score (1.0-10.0).
-        vbur_val: Buried volume percentage (%V_bur).
-        v_min: Adaptive minimum buried volume threshold (%).
-        is_coord_center: Whether the central atom is a coordination center.
-        model_metrics: Mapping from uMLIP model name to metric dict
-            (``bde_min`` in kcal/mol, ``e_coh`` in eV/atom, ``de_dimer`` in kcal/mol).
-        is_d_block: Whether the center is a d-block transition metal.
-        ve_deficit: Valence electron deficit (dimensionless).
-        chi_pauling: Pauling electronegativity of the central atom.
-        center_h: Number of hydrogens directly bonded to the central atom.
-        sigma_high_kcal: Upper std threshold for High confidence (# units: kcal/mol).
-        sigma_med_kcal: Upper std threshold for Medium confidence (# units: kcal/mol).
-
-    Returns:
-        Dictionary with median physical metrics, representative ``sapis_median``,
-        conservative interval ``[sapis_min, sapis_max]``, per-model scores,
-        ``sigma_bde_kcal_mol``, ``iqr_bde_kcal_mol``, ``confidence_grade``,
-        and ``dft_verification_flag``.
+        1. Divergence filter: rejects non-physical uMLIP single-point explosions
+           (e.g., MACE-MP-0 ``|BDE| > 300 kcal/mol`` or ``|Delta E_dimer| > 250 kcal/mol``).
+        2. Excludes ``e_coh`` from scoring and flagging (kept only as archived median).
+        3. Consensus physical risk flags (requiring >= 3/4 valid models, or majority if < 4):
+             - ``low_bde_thermal_risk``: BDE_min < 25.0 kcal/mol
+             - ``strong_dimer_nonvolatile_risk``: Delta E_dimer < -25.0 kcal/mol
+               (thermodynamic inversion of -T*DeltaS_trans+rot ~ +25-28 kcal/mol at 373 K)
+             - ``steric_overcrowded_risk``: %V_bur > 83.5%
+        4. Epistemic uncertainty grading from filtered ``sigma_bde`` (# units: kcal/mol):
+             - ``High`` (<= 5.0), ``Medium`` (5.0-15.0), ``Low (DFT Flag)`` (> 15.0).
     """
     bdes: List[float] = []
     ecohs: List[float] = []
     ddims: List[float] = []
     per_model_sapis: Dict[str, float] = {}
+    filtered_outliers: List[str] = []
 
     for m_name, m_vals in model_metrics.items():
         b_v = m_vals.get("bde_min")
         e_v = m_vals.get("e_coh")
         d_v = m_vals.get("de_dimer")
         if b_v is not None:
-            bdes.append(float(b_v))
+            bf = float(b_v)
+            if -50.0 <= bf <= 300.0:
+                bdes.append(bf)
+            else:
+                filtered_outliers.append(f"{m_name}:bde={bf:.1f}")
         if e_v is not None:
-            ecohs.append(float(e_v))
+            ef = float(e_v)
+            if 0.0 <= ef <= 20.0:
+                ecohs.append(ef)
         if d_v is not None:
-            ddims.append(float(d_v))
+            df = float(d_v)
+            if -250.0 <= df <= 250.0:
+                ddims.append(df)
+            else:
+                filtered_outliers.append(f"{m_name}:dimer={df:.1f}")
         per_model_sapis[m_name] = compute_tmc_sa_score(
             base_sa=base_sa,
             vbur_val=vbur_val,
             v_min=v_min,
             is_coord_center=is_coord_center,
-            bde_val=float(b_v) if b_v is not None else None,
-            ecoh_val=float(e_v) if e_v is not None else None,
-            ddim_val=float(d_v) if d_v is not None else None,
-            is_d_block=is_d_block,
-            ve_deficit=ve_deficit,
-            chi_pauling=chi_pauling,
-            center_h=center_h,
         )
 
     bde_med = float(np.median(bdes)) if bdes else None  # units: kcal/mol
-    ecoh_med = float(np.median(ecohs)) if ecohs else None  # units: eV/atom
+    ecoh_med = float(np.median(ecohs)) if ecohs else None  # units: eV/atom (archived only)
     ddim_med = float(np.median(ddims)) if ddims else None  # units: kcal/mol
 
     sapis_med = compute_tmc_sa_score(
@@ -581,13 +568,6 @@ def compute_ensemble_sapis_metrics(
         vbur_val=vbur_val,
         v_min=v_min,
         is_coord_center=is_coord_center,
-        bde_val=bde_med,
-        ecoh_val=ecoh_med,
-        ddim_val=ddim_med,
-        is_d_block=is_d_block,
-        ve_deficit=ve_deficit,
-        chi_pauling=chi_pauling,
-        center_h=center_h,
     )
 
     scores_list = list(per_model_sapis.values())
@@ -604,18 +584,29 @@ def compute_ensemble_sapis_metrics(
         sigma_bde = 0.0
         iqr_bde = 0.0
 
+    # Consensus physical risk flags (>= 3/4 valid models; if fewer than 4 valid models, >= max(2, len-1))
+    req_bde = 3 if len(bdes) >= 4 else max(2, len(bdes))
+    req_dim = 3 if len(ddims) >= 4 else max(2, len(ddims))
+    n_low_bde = sum(1 for v in bdes if v < bde_flag_threshold_kcal)
+    n_strong_dim = sum(1 for v in ddims if v < dimer_flag_threshold_kcal)
+
+    phys_risk_flags: List[str] = []
+    if len(bdes) >= 2 and n_low_bde >= req_bde:
+        phys_risk_flags.append("low_bde_thermal_risk")
+    if len(ddims) >= 2 and n_strong_dim >= req_dim:
+        phys_risk_flags.append("strong_dimer_nonvolatile_risk")
+    if is_coord_center and vbur_val > 83.5:
+        phys_risk_flags.append("steric_overcrowded_risk")
+
     n_m = len(scores_list)
     n_pass = sum(1 for v in scores_list if v <= 4.0)
     n_agree = max(n_pass, n_m - n_pass)
 
-    # Decision-aware 3-tier confidence grading:
-    # - High: unanimous verdict (N_agree == M) AND tight score spread (delta_SAPIS <= 0.30)
-    # - Low (DFT Flag): split verdict (N_agree <= M // 2, e.g. 2:2 Pass vs Fail)
-    # - Medium: majority consensus (e.g. 3/4 with 1-model outlier) OR unanimous with delta_SAPIS > 0.30
-    if n_m >= 2 and n_agree == n_m and sapis_spread <= 0.30:
+    # Physical epistemic UQ grading based on filtered BDE inter-model std (kcal/mol)
+    if len(bdes) >= 2 and sigma_bde <= sigma_high_kcal:
         conf_grade = "High"
         dft_flag = False
-    elif n_m >= 2 and n_agree <= (n_m // 2):
+    elif len(bdes) >= 2 and sigma_bde > sigma_med_kcal:
         conf_grade = "Low (DFT Flag)"
         dft_flag = True
     else:
@@ -624,6 +615,8 @@ def compute_ensemble_sapis_metrics(
 
     return {
         "n_models": len(model_metrics),
+        "n_valid_bde_models": len(bdes),
+        "n_valid_dimer_models": len(ddims),
         "sapis_median": sapis_med,
         "sapis_min": sapis_min,
         "sapis_max": sapis_max,
@@ -636,6 +629,10 @@ def compute_ensemble_sapis_metrics(
         "de_dimer_median_kcal_mol": round(ddim_med, 3) if ddim_med is not None else None,
         "sigma_bde_kcal_mol": round(sigma_bde, 3),
         "iqr_bde_kcal_mol": round(iqr_bde, 3),
+        "phys_risk_flags": phys_risk_flags,
+        "bde_flag_votes": f"{n_low_bde}/{len(bdes)}",
+        "dimer_flag_votes": f"{n_strong_dim}/{len(ddims)}",
+        "filtered_outliers": filtered_outliers,
         "confidence_grade": conf_grade,
         "dft_verification_flag": dft_flag,
     }

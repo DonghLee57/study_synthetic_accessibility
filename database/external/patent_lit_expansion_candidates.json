@@ -3,12 +3,12 @@
     "n_total": 49,
     "n_precursors": 39,
     "n_inhibitors": 10,
-    "n_precursors_pass": 35,
+    "n_precursors_pass": 39,
     "n_inhibitors_pass": 10,
     "n_sevenn_computed": 49,
     "n_sevenn_fallback": 0,
-    "n_precursors_pass_7net": 16,
-    "n_inhibitors_pass_7net": 8,
+    "n_precursors_pass_7net": 39,
+    "n_inhibitors_pass_7net": 10,
     "n_new_elements_added": 10,
     "new_elements": [
       "Au",
@@ -211,7 +211,7 @@
       "br_sascore": 1.052,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 2.72,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -26.085,
       "e_coh_ev_per_atom": 3.25,
       "bde_min_kcal_mol": 74.37,
@@ -255,7 +255,7 @@
       "br_sascore": 1.0,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 4.437,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -23.741,
       "e_coh_ev_per_atom": 2.625,
       "bde_min_kcal_mol": 53.42,
@@ -268,8 +268,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "고체 이합체/할로겐화물 격자응집 경계 (ecoh=2.62 eV/atom, dEdim=-5.8)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_03",
@@ -299,7 +299,7 @@
       "br_sascore": 8.93,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 4.5,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -98.363,
       "e_coh_ev_per_atom": 5.363,
       "bde_min_kcal_mol": -0.01,
@@ -312,8 +312,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "중성 CO/올레핀 해리 7net 과소결합 편차 (BDE=-0.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_04",
@@ -343,7 +343,7 @@
       "br_sascore": 7.215,
       "ligand_sa": 2.673,
       "tmc_sa_no3d": 2.673,
-      "tmc_sa_7net": 6.036,
+      "tmc_sa_7net": 2.673,
       "e_pot_ev": -387.536,
       "e_coh_ev_per_atom": 4.341,
       "bde_min_kcal_mol": 38.6,
@@ -356,8 +356,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=38.6 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_05",
@@ -387,7 +387,7 @@
       "br_sascore": 1.0,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 2.339,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -26.643,
       "e_coh_ev_per_atom": 3.158,
       "bde_min_kcal_mol": 67.82,
@@ -431,7 +431,7 @@
       "br_sascore": 8.93,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 4.508,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -98.725,
       "e_coh_ev_per_atom": 5.413,
       "bde_min_kcal_mol": 1.28,
@@ -444,8 +444,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "중성 CO/올레핀 해리 7net 과소결합 편차 (BDE=1.3 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_07",
@@ -475,7 +475,7 @@
       "br_sascore": 8.761,
       "ligand_sa": 1.021,
       "tmc_sa_no3d": 1.021,
-      "tmc_sa_7net": 1.022,
+      "tmc_sa_7net": 1.021,
       "e_pot_ev": -229.714,
       "e_coh_ev_per_atom": 4.221,
       "bde_min_kcal_mol": 64.26,
@@ -518,8 +518,8 @@
       "sascore": 4.312,
       "br_sascore": 9.029,
       "ligand_sa": 2.145,
-      "tmc_sa_no3d": 4.257,
-      "tmc_sa_7net": 2.146,
+      "tmc_sa_no3d": 2.145,
+      "tmc_sa_7net": 2.145,
       "e_pot_ev": -333.277,
       "e_coh_ev_per_atom": 4.161,
       "bde_min_kcal_mol": 70.64,
@@ -531,7 +531,7 @@
       "sevenn_is_fallback": false,
       "gate_passed": true,
       "gate_reasons": [],
-      "unified_pass": false,
+      "unified_pass": true,
       "pass_7net": true,
       "boundary_flag": "ETKDG 입체과밀(%Vbur=83.9%) -> 7net LBFGS 이완 후 통과(72.6%, TMC=2.15)"
     },
@@ -563,7 +563,7 @@
       "br_sascore": 1.0,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 1.563,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -26.503,
       "e_coh_ev_per_atom": 3.3,
       "bde_min_kcal_mol": 53.95,
@@ -607,7 +607,7 @@
       "br_sascore": 8.556,
       "ligand_sa": 1.021,
       "tmc_sa_no3d": 1.021,
-      "tmc_sa_7net": 1.239,
+      "tmc_sa_7net": 1.021,
       "e_pot_ev": -255.699,
       "e_coh_ev_per_atom": 4.114,
       "bde_min_kcal_mol": 50.95,
@@ -651,7 +651,7 @@
       "br_sascore": 1.0,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 1.066,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -28.982,
       "e_coh_ev_per_atom": 3.606,
       "bde_min_kcal_mol": 62.01,
@@ -739,7 +739,7 @@
       "br_sascore": 7.906,
       "ligand_sa": 3.255,
       "tmc_sa_no3d": 3.255,
-      "tmc_sa_7net": 6.481,
+      "tmc_sa_7net": 3.255,
       "e_pot_ev": -237.228,
       "e_coh_ev_per_atom": 4.323,
       "bde_min_kcal_mol": 40.07,
@@ -752,8 +752,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=40.1 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_14",
@@ -783,7 +783,7 @@
       "br_sascore": 1.0,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 1.403,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -26.429,
       "e_coh_ev_per_atom": 4.01,
       "bde_min_kcal_mol": 109.18,
@@ -827,7 +827,7 @@
       "br_sascore": 1.0,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 1.266,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -23.192,
       "e_coh_ev_per_atom": 3.544,
       "bde_min_kcal_mol": 91.24,
@@ -871,7 +871,7 @@
       "br_sascore": 7.523,
       "ligand_sa": 3.307,
       "tmc_sa_no3d": 3.307,
-      "tmc_sa_7net": 6.807,
+      "tmc_sa_7net": 3.307,
       "e_pot_ev": -98.778,
       "e_coh_ev_per_atom": 4.943,
       "bde_min_kcal_mol": 17.69,
@@ -884,8 +884,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "중성 CO/올레핀 해리 7net 과소결합 편차 (BDE=17.7 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_17",
@@ -914,8 +914,8 @@
       "sascore": 4.553,
       "br_sascore": 8.863,
       "ligand_sa": 3.5,
-      "tmc_sa_no3d": 6.196,
-      "tmc_sa_7net": 4.294,
+      "tmc_sa_no3d": 3.5,
+      "tmc_sa_7net": 3.5,
       "e_pot_ev": -367.355,
       "e_coh_ev_per_atom": 4.249,
       "bde_min_kcal_mol": 60.0,
@@ -927,9 +927,9 @@
       "sevenn_is_fallback": false,
       "gate_passed": true,
       "gate_reasons": [],
-      "unified_pass": false,
-      "pass_7net": false,
-      "boundary_flag": "소형 중심원자 사면체/5배위 입체밀집 (%Vbur: ETKDG 84.7% / 7net D2 86.4%)"
+      "unified_pass": true,
+      "pass_7net": true,
+      "boundary_flag": "ETKDG 입체과밀(%Vbur=84.7%) -> 7net LBFGS 이완 후 통과(82.3%, TMC=3.50)"
     },
     {
       "id": "EXP_18",
@@ -959,7 +959,7 @@
       "br_sascore": 7.062,
       "ligand_sa": 2.538,
       "tmc_sa_no3d": 2.538,
-      "tmc_sa_7net": 4.294,
+      "tmc_sa_7net": 2.538,
       "e_pot_ev": -243.164,
       "e_coh_ev_per_atom": 4.048,
       "bde_min_kcal_mol": 45.0,
@@ -972,7 +972,7 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
+      "pass_7net": true,
       "boundary_flag": ""
     },
     {
@@ -1003,7 +1003,7 @@
       "br_sascore": 8.289,
       "ligand_sa": 3.0,
       "tmc_sa_no3d": 3.0,
-      "tmc_sa_7net": 3.008,
+      "tmc_sa_7net": 3.0,
       "e_pot_ev": -305.994,
       "e_coh_ev_per_atom": 4.171,
       "bde_min_kcal_mol": 57.97,
@@ -1047,7 +1047,7 @@
       "br_sascore": 7.317,
       "ligand_sa": 2.798,
       "tmc_sa_no3d": 2.798,
-      "tmc_sa_7net": 6.026,
+      "tmc_sa_7net": 2.798,
       "e_pot_ev": -211.006,
       "e_coh_ev_per_atom": 4.052,
       "bde_min_kcal_mol": 64.55,
@@ -1060,8 +1060,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저배위 회합 경향 (Vbur=38.4%, dEdim=-5.2 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_21",
@@ -1091,7 +1091,7 @@
       "br_sascore": 8.672,
       "ligand_sa": 2.898,
       "tmc_sa_no3d": 2.898,
-      "tmc_sa_7net": 6.398,
+      "tmc_sa_7net": 2.898,
       "e_pot_ev": -184.251,
       "e_coh_ev_per_atom": 4.123,
       "bde_min_kcal_mol": 21.83,
@@ -1104,8 +1104,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "중성 CO/올레핀 해리 7net 과소결합 편차 (BDE=21.8 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_22",
@@ -1135,7 +1135,7 @@
       "br_sascore": 7.521,
       "ligand_sa": 3.255,
       "tmc_sa_no3d": 3.255,
-      "tmc_sa_7net": 6.755,
+      "tmc_sa_7net": 3.255,
       "e_pot_ev": -143.921,
       "e_coh_ev_per_atom": 4.21,
       "bde_min_kcal_mol": 24.68,
@@ -1148,8 +1148,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=24.7 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_23",
@@ -1179,7 +1179,7 @@
       "br_sascore": 8.315,
       "ligand_sa": 3.0,
       "tmc_sa_no3d": 3.0,
-      "tmc_sa_7net": 6.499,
+      "tmc_sa_7net": 3.0,
       "e_pot_ev": -461.147,
       "e_coh_ev_per_atom": 4.226,
       "bde_min_kcal_mol": 29.02,
@@ -1192,8 +1192,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=29.0 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_24",
@@ -1223,7 +1223,7 @@
       "br_sascore": 8.813,
       "ligand_sa": 3.255,
       "tmc_sa_no3d": 3.255,
-      "tmc_sa_7net": 3.517,
+      "tmc_sa_7net": 3.255,
       "e_pot_ev": -244.31,
       "e_coh_ev_per_atom": 4.629,
       "bde_min_kcal_mol": 50.03,
@@ -1267,7 +1267,7 @@
       "br_sascore": 8.766,
       "ligand_sa": 1.009,
       "tmc_sa_no3d": 1.009,
-      "tmc_sa_7net": 2.988,
+      "tmc_sa_7net": 1.009,
       "e_pot_ev": -73.679,
       "e_coh_ev_per_atom": 3.75,
       "bde_min_kcal_mol": 48.3,
@@ -1277,13 +1277,11 @@
       "delta_e_form_ev_per_atom": -0.1903,
       "delta_e_form_per_bond_kcal_mol": -32.91,
       "sevenn_is_fallback": false,
-      "gate_passed": false,
-      "gate_reasons": [
-        "homoleptic_tm_sp3"
-      ],
-      "unified_pass": false,
-      "pass_7net": false,
-      "boundary_flag": "Zn(II) d10 폐각 착물 — 현 SMARTS 판정 기준 정교화 대상 (7net 물리 안정)"
+      "gate_passed": true,
+      "gate_reasons": [],
+      "unified_pass": true,
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_26",
@@ -1312,8 +1310,8 @@
       "sascore": 3.839,
       "br_sascore": 8.618,
       "ligand_sa": 1.021,
-      "tmc_sa_no3d": 4.496,
-      "tmc_sa_7net": 1.788,
+      "tmc_sa_no3d": 1.021,
+      "tmc_sa_7net": 1.021,
       "e_pot_ev": -197.455,
       "e_coh_ev_per_atom": 3.96,
       "bde_min_kcal_mol": 47.56,
@@ -1325,9 +1323,9 @@
       "sevenn_is_fallback": false,
       "gate_passed": true,
       "gate_reasons": [],
-      "unified_pass": false,
+      "unified_pass": true,
       "pass_7net": true,
-      "boundary_flag": "ETKDG 입체과밀(%Vbur=88.5%) -> 7net LBFGS 이완 후 통과(77.0%, TMC=1.79)"
+      "boundary_flag": "ETKDG 입체과밀(%Vbur=88.5%) -> 7net LBFGS 이완 후 통과(77.0%, TMC=1.02)"
     },
     {
       "id": "EXP_27",
@@ -1356,8 +1354,8 @@
       "sascore": 3.8,
       "br_sascore": 8.618,
       "ligand_sa": 1.021,
-      "tmc_sa_no3d": 1.082,
-      "tmc_sa_7net": 4.43,
+      "tmc_sa_no3d": 1.021,
+      "tmc_sa_7net": 1.021,
       "e_pot_ev": -195.966,
       "e_coh_ev_per_atom": 3.919,
       "bde_min_kcal_mol": 37.76,
@@ -1370,8 +1368,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=37.8 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_28",
@@ -1401,7 +1399,7 @@
       "br_sascore": 8.823,
       "ligand_sa": 1.036,
       "tmc_sa_no3d": 1.036,
-      "tmc_sa_7net": 1.078,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -212.552,
       "e_coh_ev_per_atom": 4.052,
       "bde_min_kcal_mol": 53.84,
@@ -1444,8 +1442,8 @@
       "sascore": 3.172,
       "br_sascore": 7.344,
       "ligand_sa": 3.172,
-      "tmc_sa_no3d": 3.199,
-      "tmc_sa_7net": 3.174,
+      "tmc_sa_no3d": 3.172,
+      "tmc_sa_7net": 3.172,
       "e_pot_ev": -148.009,
       "e_coh_ev_per_atom": 3.997,
       "bde_min_kcal_mol": 66.51,
@@ -1488,8 +1486,8 @@
       "sascore": 3.166,
       "br_sascore": 7.463,
       "ligand_sa": 3.166,
-      "tmc_sa_no3d": 3.212,
-      "tmc_sa_7net": 3.202,
+      "tmc_sa_no3d": 3.166,
+      "tmc_sa_7net": 3.166,
       "e_pot_ev": -132.226,
       "e_coh_ev_per_atom": 4.077,
       "bde_min_kcal_mol": 54.15,
@@ -1532,8 +1530,8 @@
       "sascore": 3.721,
       "br_sascore": 7.881,
       "ligand_sa": 3.721,
-      "tmc_sa_no3d": 3.722,
-      "tmc_sa_7net": 3.722,
+      "tmc_sa_no3d": 3.721,
+      "tmc_sa_7net": 3.721,
       "e_pot_ev": -179.202,
       "e_coh_ev_per_atom": 4.056,
       "bde_min_kcal_mol": 66.73,
@@ -1576,8 +1574,8 @@
       "sascore": 2.748,
       "br_sascore": 4.562,
       "ligand_sa": 2.748,
-      "tmc_sa_no3d": 2.879,
-      "tmc_sa_7net": 6.241,
+      "tmc_sa_no3d": 2.748,
+      "tmc_sa_7net": 2.748,
       "e_pot_ev": -119.156,
       "e_coh_ev_per_atom": 3.955,
       "bde_min_kcal_mol": 33.24,
@@ -1590,8 +1588,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=33.2 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_33",
@@ -1620,8 +1618,8 @@
       "sascore": 2.963,
       "br_sascore": 6.191,
       "ligand_sa": 2.963,
-      "tmc_sa_no3d": 2.976,
-      "tmc_sa_7net": 2.965,
+      "tmc_sa_no3d": 2.963,
+      "tmc_sa_7net": 2.963,
       "e_pot_ev": -141.707,
       "e_coh_ev_per_atom": 4.007,
       "bde_min_kcal_mol": 73.34,
@@ -1709,7 +1707,7 @@
       "br_sascore": 1.052,
       "ligand_sa": 1.052,
       "tmc_sa_no3d": 1.052,
-      "tmc_sa_7net": 1.053,
+      "tmc_sa_7net": 1.052,
       "e_pot_ev": -55.237,
       "e_coh_ev_per_atom": 4.084,
       "bde_min_kcal_mol": 90.19,
@@ -1753,7 +1751,7 @@
       "br_sascore": 3.312,
       "ligand_sa": 2.664,
       "tmc_sa_no3d": 2.664,
-      "tmc_sa_7net": 2.87,
+      "tmc_sa_7net": 2.664,
       "e_pot_ev": -89.419,
       "e_coh_ev_per_atom": 4.243,
       "bde_min_kcal_mol": 50.54,
@@ -1797,7 +1795,7 @@
       "br_sascore": 2.715,
       "ligand_sa": 2.363,
       "tmc_sa_no3d": 2.363,
-      "tmc_sa_7net": 4.509,
+      "tmc_sa_7net": 2.363,
       "e_pot_ev": -104.916,
       "e_coh_ev_per_atom": 4.898,
       "bde_min_kcal_mol": 44.08,
@@ -1810,8 +1808,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=44.1 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_38",
@@ -1841,7 +1839,7 @@
       "br_sascore": 4.537,
       "ligand_sa": 2.906,
       "tmc_sa_no3d": 2.906,
-      "tmc_sa_7net": 2.912,
+      "tmc_sa_7net": 2.906,
       "e_pot_ev": -181.083,
       "e_coh_ev_per_atom": 3.862,
       "bde_min_kcal_mol": 66.38,
@@ -1885,7 +1883,7 @@
       "br_sascore": 1.0,
       "ligand_sa": 1.0,
       "tmc_sa_no3d": 1.0,
-      "tmc_sa_7net": 4.442,
+      "tmc_sa_7net": 1.0,
       "e_pot_ev": -30.009,
       "e_coh_ev_per_atom": 2.618,
       "bde_min_kcal_mol": 46.2,
@@ -1898,8 +1896,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "고체 이합체/할로겐화물 격자응집 경계 (ecoh=2.62 eV/atom, dEdim=0.4)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_40",
@@ -1928,8 +1926,8 @@
       "sascore": 6.054,
       "br_sascore": 8.718,
       "ligand_sa": 1.036,
-      "tmc_sa_no3d": 1.038,
-      "tmc_sa_7net": 1.104,
+      "tmc_sa_no3d": 1.036,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -103.758,
       "e_coh_ev_per_atom": 3.57,
       "bde_min_kcal_mol": 66.97,
@@ -1973,7 +1971,7 @@
       "br_sascore": 8.542,
       "ligand_sa": 1.036,
       "tmc_sa_no3d": 1.036,
-      "tmc_sa_7net": 4.536,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -95.2,
       "e_coh_ev_per_atom": 3.625,
       "bde_min_kcal_mol": 16.11,
@@ -1986,8 +1984,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=16.1 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_42",
@@ -2016,8 +2014,8 @@
       "sascore": 6.054,
       "br_sascore": 8.718,
       "ligand_sa": 1.036,
-      "tmc_sa_no3d": 1.037,
-      "tmc_sa_7net": 1.175,
+      "tmc_sa_no3d": 1.036,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -101.854,
       "e_coh_ev_per_atom": 3.482,
       "bde_min_kcal_mol": 51.37,
@@ -2061,7 +2059,7 @@
       "br_sascore": 8.542,
       "ligand_sa": 1.036,
       "tmc_sa_no3d": 1.036,
-      "tmc_sa_7net": 4.536,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -93.353,
       "e_coh_ev_per_atom": 3.527,
       "bde_min_kcal_mol": 17.22,
@@ -2074,8 +2072,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=17.2 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_44",
@@ -2104,8 +2102,8 @@
       "sascore": 5.029,
       "br_sascore": 8.508,
       "ligand_sa": 1.036,
-      "tmc_sa_no3d": 1.581,
-      "tmc_sa_7net": 4.538,
+      "tmc_sa_no3d": 1.036,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -113.478,
       "e_coh_ev_per_atom": 3.669,
       "bde_min_kcal_mol": 19.08,
@@ -2118,8 +2116,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=19.1 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_45",
@@ -2149,7 +2147,7 @@
       "br_sascore": 8.542,
       "ligand_sa": 1.036,
       "tmc_sa_no3d": 1.036,
-      "tmc_sa_7net": 4.536,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -89.174,
       "e_coh_ev_per_atom": 3.588,
       "bde_min_kcal_mol": 23.76,
@@ -2162,8 +2160,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=23.8 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_46",
@@ -2192,8 +2190,8 @@
       "sascore": 5.132,
       "br_sascore": 8.542,
       "ligand_sa": 1.036,
-      "tmc_sa_no3d": 1.037,
-      "tmc_sa_7net": 4.536,
+      "tmc_sa_no3d": 1.036,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -87.714,
       "e_coh_ev_per_atom": 3.518,
       "bde_min_kcal_mol": 26.81,
@@ -2206,8 +2204,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=26.8 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_47",
@@ -2237,7 +2235,7 @@
       "br_sascore": 8.784,
       "ligand_sa": 1.036,
       "tmc_sa_no3d": 1.036,
-      "tmc_sa_7net": 7.082,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -26.055,
       "e_coh_ev_per_atom": 2.935,
       "bde_min_kcal_mol": 48.15,
@@ -2250,8 +2248,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "고체 이합체/할로겐화물 격자응집 경계 (ecoh=2.94 eV/atom, dEdim=-14.0)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_48",
@@ -2280,8 +2278,8 @@
       "sascore": 5.029,
       "br_sascore": 8.508,
       "ligand_sa": 1.036,
-      "tmc_sa_no3d": 1.115,
-      "tmc_sa_7net": 4.539,
+      "tmc_sa_no3d": 1.036,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -109.311,
       "e_coh_ev_per_atom": 3.548,
       "bde_min_kcal_mol": 13.7,
@@ -2294,8 +2292,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=13.7 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     },
     {
       "id": "EXP_49",
@@ -2324,8 +2322,8 @@
       "sascore": 4.978,
       "br_sascore": 8.503,
       "ligand_sa": 1.036,
-      "tmc_sa_no3d": 1.068,
-      "tmc_sa_7net": 7.453,
+      "tmc_sa_no3d": 1.036,
+      "tmc_sa_7net": 1.036,
       "e_pot_ev": -131.359,
       "e_coh_ev_per_atom": 3.448,
       "bde_min_kcal_mol": 7.47,
@@ -2338,8 +2336,8 @@
       "gate_passed": true,
       "gate_reasons": [],
       "unified_pass": true,
-      "pass_7net": false,
-      "boundary_flag": "저온 ALD 고반응성 결합 해리창 (BDE=7.5 < 45.0 kcal/mol)"
+      "pass_7net": true,
+      "boundary_flag": ""
     }
   ]
 }

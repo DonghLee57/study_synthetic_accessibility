@@ -1,0 +1,206 @@
+{
+ "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": {
+  "ORB-v3-omol": -44176.82421875
+ },
+ "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": {
+  "ORB-v3-omol": -22370.171875
+ },
+ "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": {
+  "ORB-v3-omol": -22343.51953125
+ },
+ "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": {
+  "ORB-v3-omol": -13107.1240234375
+ },
+ "CC(=NC(C)(C)C)[N]([In]([CH3])[CH3])C(C)(C)C": {
+  "ORB-v3-omol": -21034.88671875
+ },
+ "CC(C)=CC=[C](C)[Ru][C](C)=CC=C(C)C": {
+  "ORB-v3-omol": -17450.701171875
+ },
+ "C1=CCC[C]([Ru]([C]2=CCCC=CCC2)[C]2=CCCC=CCC2)=CCC1": {
+  "ORB-v3-omol": -27997.83203125
+ },
+ "CC(C)[O][Ga]([CH3])[CH3]": {
+  "ORB-v3-omol": -59819.53515625
+ },
+ "CC(C)[O][Ga]([O]C(C)C)[O]C(C)C": {
+  "ORB-v3-omol": -68193.5703125
+ },
+ "CC(C)[O][In]([O]C(C)C)[O]C(C)C": {
+  "ORB-v3-omol": -20989.287109375
+ },
+ "CC(C)[O][Sn]([O]C(C)C)([O]C(C)C)[C](C)(C)C": {
+  "ORB-v3-omol": -25941.96875
+ },
+ "CC(C)(C)C(=O)C=C([O][Ru]([O]C(=CC(=O)C(C)(C)C)C(C)(C)C)[C]1=CCCC=CCC1)C(C)(C)C": {
+  "ORB-v3-omol": -42675.0859375
+ },
+ "CC(C)[O][Sn]([O]C(C)C)([O]C(C)C)[O]C(C)C": {
+  "ORB-v3-omol": -26920.146484375
+ },
+ "CC(C)[O][In]([O]C(C)(C)CN(C)C)[O]C(C)(C)CN(C)C": {
+  "ORB-v3-omol": -30418.162109375
+ },
+ "CC(C)(C)C(=O)C=C([O][Ru]([O]C(=CC(=O)C(C)(C)C)C(C)(C)C)[O]C(=CC(=O)C(C)(C)C)C(C)(C)C)C(C)(C)C": {
+  "ORB-v3-omol": -50010.34375
+ },
+ "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": {
+  "ORB-v3-omol": -18891.025390625
+ },
+ "CC(=NC(C)(C)C)[N]([In]([N](C(C)=NC(C)(C)C)C(C)(C)C)[N](C(C)=NC(C)(C)C)C(C)(C)C)C(C)(C)C": {
+  "ORB-v3-omol": -46246.515625
+ },
+ "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": {
+  "ORB-v3-omol": -12836.171875
+ },
+ "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -18627.5234375
+ },
+ "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": {
+  "ORB-v3-omol": -15249.6025390625
+ },
+ "CC1=CC=[C]([Ru][n]2cccc2)C1": {
+  "ORB-v3-omol": -14610.6376953125
+ },
+ "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": {
+  "ORB-v3-omol": -24678.345703125
+ },
+ "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": {
+  "ORB-v3-omol": -26620.76953125
+ },
+ "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": {
+  "ORB-v3-omol": -26648.17578125
+ },
+ "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": {
+  "ORB-v3-omol": -16319.59765625
+ },
+ "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": {
+  "ORB-v3-omol": -28582.517578125
+ },
+ "CCC1=CC=[C]([Ru][n]2cccc2)C1": {
+  "ORB-v3-omol": -15686.0595703125
+ },
+ "CCC1=CC=[C]([Ru][C](C)=CC=C(C)C)C1": {
+  "ORB-v3-omol": -17421.576171875
+ },
+ "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": {
+  "ORB-v3-omol": -17388.9765625
+ },
+ "CCO[N](C(=O)C(C)(C)C)[In]([CH3])[CH3]": {
+  "ORB-v3-omol": -20414.59765625
+ },
+ "CN(C)CC[CH2][In]([CH3])[CH3]": {
+  "ORB-v3-omol": -14212.6494140625
+ },
+ "CN(C)CC[CH2][In]([CH2]CCN(C)C)[CH2]CCN(C)C": {
+  "ORB-v3-omol": -25779.984375
+ },
+ "CN(C)CC[N]([Ga]([CH3])[CH3])C(C)(C)C": {
+  "ORB-v3-omol": -66131.09375
+ },
+ "CN(C)CC[N]([In]([CH3])[CH3])C(C)(C)C": {
+  "ORB-v3-omol": -18927.3203125
+ },
+ "CN(C)CC(C)(C)[O][In]([O]C(C)(C)CN(C)C)[O]C(C)(C)CN(C)C": {
+  "ORB-v3-omol": -35132.5703125
+ },
+ "CCO[N](C(=O)C(C)(C)C)[In]([N](OCC)C(=O)C(C)(C)C)[N](OCC)C(=O)C(C)(C)C": {
+  "ORB-v3-omol": -44385.38671875
+ },
+ "COC(C)(C)C[N]([In]([CH3])[CH3])C(C)(C)C": {
+  "ORB-v3-omol": -20538.892578125
+ },
+ "C[CH2][Ga]([Cl])[CH2]C": {
+  "ORB-v3-omol": -69209.5078125
+ },
+ "C[CH2][Ga]([CH3])[CH2]C": {
+  "ORB-v3-omol": -57770.90625
+ },
+ "C[CH2][Ga]([CH2]C)[CH2]C": {
+  "ORB-v3-omol": -58840.25390625
+ },
+ "C[CH2][In]([CH3])[CH3]": {
+  "ORB-v3-omol": -9498.275390625
+ },
+ "C[CH2][In]([CH2]C)[CH2]C": {
+  "ORB-v3-omol": -11636.7431640625
+ },
+ "C[CH2][In]([CH2]C)[N]([Si](C)(C)C)[Si](C)(C)C": {
+  "ORB-v3-omol": -33245.66796875
+ },
+ "C[N](C)[Hf]([C]1=CC=CC1)([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -17557.986328125
+ },
+ "C[N](C)[In]([CH3])[CH3]": {
+  "ORB-v3-omol": -11004.6689453125
+ },
+ "CN(C)CC[N]([Ga]([N](CCN(C)C)C(C)(C)C)[N](CCN(C)C)C(C)(C)C)C(C)(C)C": {
+  "ORB-v3-omol": -87128.75
+ },
+ "CN(C)CC[N]([In]([N](CCN(C)C)C(C)(C)C)[N](CCN(C)C)C(C)(C)C)C(C)(C)C": {
+  "ORB-v3-omol": -39924.78515625
+ },
+ "C[N](C)[Hf]([N](C)C)([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -15953.0
+ },
+ "C[N](C)[In]([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -16154.673828125
+ },
+ "C[C](C)(C)[Sn]([C](C)(C)C)([C](C)(C)C)[C](C)(C)C": {
+  "ORB-v3-omol": -23006.591796875
+ },
+ "C[N](C)[Zr]([C]1=CC=CC1)([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -17531.45703125
+ },
+ "C[N](C)[Ti]([C]1=CC=CC1)([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -39365.703125
+ },
+ "C[O][Zr]([CH3])([C]1=CC=C(C)C1)[C]1=CC=C(C)C1": {
+  "ORB-v3-omol": -18171.615234375
+ },
+ "C[O][Zr]([O]C)([O]C)[O]C": {
+  "ORB-v3-omol": -13816.3212890625
+ },
+ "[CH3][Ga]([CH3])[CH3]": {
+  "ORB-v3-omol": -55632.3359375
+ },
+ "C[N](C)[Ti]([N](C)C)([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -37761.04296875
+ },
+ "COC(C)(C)C[N]([In]([N](CC(C)(C)OC)C(C)(C)C)[N](CC(C)(C)OC)C(C)(C)C)C(C)(C)C": {
+  "ORB-v3-omol": -44757.125
+ },
+ "[CH3][Pt]([CH3])([CH3])[CH3]": {
+  "ORB-v3-omol": -7584.18310546875
+ },
+ "[CH3][Ga]([CH3])[NH2]": {
+  "ORB-v3-omol": -56069.90234375
+ },
+ "[CH3][In]([CH3])[CH3]": {
+  "ORB-v3-omol": -8428.984375
+ },
+ "[Cl][Ga]([Cl])[Cl]": {
+  "ORB-v3-omol": -89947.1484375
+ },
+ "[CH3][In]([CH3])[Cl]": {
+  "ORB-v3-omol": -19867.68359375
+ },
+ "[Cl][In]([Cl])[Cl]": {
+  "ORB-v3-omol": -42744.0859375
+ },
+ "C[N](C)[Zr]([N](C)C)([N](C)C)[N](C)C": {
+  "ORB-v3-omol": -15926.4267578125
+ },
+ "[CH3][Zr]([CH3])([CH3])[CH3]": {
+  "ORB-v3-omol": -5620.4482421875
+ },
+ "[NH2][Ga]([NH2])[NH2]": {
+  "ORB-v3-omol": -56944.7890625
+ },
+ "c1cc[n]([Ru][n]2cccc2)c1": {
+  "ORB-v3-omol": -13981.025390625
+ },
+ "C[Si](C)(C)[N]([In]([N]([Si](C)(C)C)[Si](C)(C)C)[N]([Si](C)(C)C)[Si](C)(C)C)[Si](C)(C)C": {
+  "ORB-v3-omol": -76462.90625
+ }
+}

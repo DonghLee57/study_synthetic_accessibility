@@ -303,10 +303,18 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
 
     c_atom = mol.GetAtomWithIdx(c_idx)
     nbrs = list(c_atom.GetNeighbors())
+    # Exclude Group 12 d10 closed-shell centers (Zn=30, Cd=48, Hg=80) which lack empty d-orbitals
+    # for beta-hydride elimination, and exclude ring-bound Cp/cyclic ligands.
     is_homoleptic_tm_sp3 = bool(
         is_tm
+        and c_z not in (30, 48, 80)
         and len(nbrs) > 0
-        and all(nb.GetAtomicNum() == 6 and nb.GetHybridization() == Chem.HybridizationType.SP3 for nb in nbrs)
+        and all(
+            nb.GetAtomicNum() == 6
+            and nb.GetHybridization() == Chem.HybridizationType.SP3
+            and (not nb.IsInRing())
+            for nb in nbrs
+        )
         and pi_hapticity == 0
     )
 
@@ -326,8 +334,15 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
         if is_coord and nb.GetAtomicNum() == 8 and nb.GetTotalNumHs() >= 1 and nb.GetDegree() <= 2
     )
     # Intrinsic Design 2 disproportionation detector: non-d-block main-group/metalloid center
-    # with homoatomic M-M catenation AND terminal hydride M-H (e.g., ClSiH2-SiH2Cl, Cl2SiH-SiHCl2).
-    catenated_mg_hydride = any(
+    # with homoatomic M-M catenation AND terminal hydride M-H.
+    # Excludes commercial disilane (Si2H6, exactly 2 Si atoms with only H neighbors), while
+    # retaining halogenated/substituted catenated silanes (ClSiH2-SiH2Cl), longer chains (Si3H8+),
+    # and heavier catenated main-group hydrides (Ge2H6, Sn2H6, Al/Ga hydrides).
+    is_plain_disilane = (
+        mol.GetNumHeavyAtoms() == 2
+        and all(a.GetAtomicNum() == 14 and a.GetTotalNumHs() == 3 for a in mol.GetAtoms() if a.GetAtomicNum() > 1)
+    )
+    catenated_mg_hydride = (not is_plain_disilane) and any(
         (not is_d_block_atomic_num(a.GetAtomicNum()))
         and (a.GetSymbol() not in MAIN_NONMETALS)
         and (a.GetTotalNumHs() >= 1)

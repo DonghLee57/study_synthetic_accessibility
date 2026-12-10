@@ -1045,7 +1045,7 @@
                   : 'background:#fee2e2;color:#b91c1c;border-color:#fca5a5;font-weight:700;');
               const gShort = r.ens_grade === 'High' ? 'High' : (r.ens_grade === 'Medium' ? 'Med' : 'Low');
               const agTxt = r.ens_agree ? `판정 합의 ${r.ens_agree}, ` : '';
-              const spTxt = (r.ens_spread != null) ? `ΔSAPIS = ${Number(r.ens_spread).toFixed(2)}, ` : '';
+              const spTxt = (r.ens_spread != null) ? `ΔSAPIENS = ${Number(r.ens_spread).toFixed(2)}, ` : '';
               const gTip = r.ens_grade === 'High'
                 ? `4-uMLIP 앙상블 신뢰도 높음 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
                 : (r.ens_grade === 'Medium'
@@ -1235,7 +1235,7 @@
       if (r.target_films) addRow('Target Films / Process', `${escapeHtmlStr(r.target_films)} (${escapeHtmlStr(r.process_type || '-')})`);
       if (r.jurisdictions || r.patent_references) addRow('Patent / Literature Expansion', `${r.jurisdictions ? '<strong>[' + escapeHtmlStr(r.jurisdictions) + ']</strong> ' : ''}${escapeHtmlStr(r.patent_references || '')}`);
       if (r.mechanism_note) addRow('Deposition / Chemical Note', escapeHtmlStr(r.mechanism_note));
-      if (r.diag_note) addRow('SAPIS Boundary Diagnostic', escapeHtmlStr(r.diag_note));
+      if (r.diag_note) addRow('SAPIENS Boundary Diagnostic', escapeHtmlStr(r.diag_note));
       if (r.vapor_pressure) addRow('Vapor Pressure / T_decomp', `${escapeHtmlStr(r.vapor_pressure)} &bull; >${escapeHtmlStr(r.t_decomp_c)} &deg;C`);
       if (r.starting_materials && r.starting_materials.length) addRow('Starting Materials & Route', `${escapeHtmlStr(r.starting_materials.join(' + '))} (${escapeHtmlStr(r.reaction_type)}, ${escapeHtmlStr(r.yield_pct)}% yield)`);
       if (r.vendors && r.vendors.length) addRow('Commercial Vendors', escapeHtmlStr(r.vendors.join(', ')));
@@ -1248,12 +1248,12 @@
       if (r.atomiclimits_process_count) addRow('AtomicLimits ALD Data', `Processes: ${r.atomiclimits_process_count} | Materials: ${escapeHtmlStr((r.atomiclimits_materials || []).join(', '))} | Co-reactants: ${escapeHtmlStr((r.atomiclimits_co_reactants || []).join(', '))} | DOIs: ${r.atomiclimits_doi_count}`);
       if (r.sascore != null) addRow('Phase 1 SA Scores', `SAScore: <strong>${r.sascore}</strong> | SCScore: <strong>${r.scscore}</strong> | SYBA: <strong>${r.syba}</strong> | BR-SAScore: <strong>${r.br_sascore}</strong> | RAscore: <strong>${r.rascore}</strong> | Ligand SA: <strong>${r.ligand_sa}</strong>`);
       if (r.bde_min != null) addRow('SevenNet-0 Physics (LBFGS)', `BDE_min: <strong>${r.bde_min} kcal/mol</strong> | %V_bur: <strong>${r.vbur}%</strong>${r.vbur_d2_7net != null ? ' (D2 ' + r.vbur_d2_7net + '%, ETKDG ' + r.vbur_etkdg + '%)' : ''} | dE_dimer: <strong>${r.de_dimer} kcal/mol</strong>${r.dg_dimer_373 != null ? ' (dG373 ' + r.dg_dimer_373 + ')' : ''} | e_coh: <strong>${r.e_coh} eV/atom</strong>${r.de_form_bond != null ? ' | dEf/vM: <strong>' + r.de_form_bond + ' kcal/mol</strong>' : ''}`);
-      if (r.tmc_sa_phys != null) addRow('Phase 2 Analytical Verdict', `SAPIS (7net): <strong>${r.tmc_sa_phys}</strong>${r.tmc_sa_no3d != null ? ' (ETKDG No-3D: ' + r.tmc_sa_no3d + ')' : ''} | Flag: <code>${escapeHtmlStr(r.domain_flag)}</code> | Pass: <strong>${r.phase2_pass}</strong>`);
+      if (r.tmc_sa_phys != null) addRow('Phase 2 Analytical Verdict', `SAPIENS (7net): <strong>${r.tmc_sa_phys}</strong>${r.tmc_sa_no3d != null ? ' (ETKDG No-3D: ' + r.tmc_sa_no3d + ')' : ''} | Flag: <code>${escapeHtmlStr(r.domain_flag)}</code> | Pass: <strong>${r.phase2_pass}</strong>`);
       if (r.ens_n_models >= 2) {
         const pmStr = Object.entries(r.ens_per_model || {}).map(([k, v]) => `${escapeHtmlStr(k)}: <strong>${Number(v).toFixed(2)}</strong>`).join(' | ');
         const gLabel = r.ens_grade === 'High' ? 'High' : (r.ens_grade === 'Medium' ? 'Med' : 'Low (DFT 검증 권장)');
         const agBadge = r.ens_agree ? ` | 합의: <strong>${escapeHtmlStr(r.ens_agree)}</strong>` : '';
-        addRow('4-uMLIP Ensemble (UQ)', `Median SAPIS: <strong>${Number(r.ens_sapis).toFixed(2)}</strong> [${Number(r.ens_min).toFixed(2)} ~ ${Number(r.ens_max).toFixed(2)}]${agBadge} | Confidence: <strong>${gLabel}</strong> (&sigma;<sub>BDE</sub> = ${r.ens_sigma_bde} kcal/mol, IQR = ${r.ens_iqr_bde} kcal/mol)<br><span style="font-size:0.76rem;color:#475569;">${pmStr}</span>`);
+        addRow('4-uMLIP Ensemble (UQ)', `Median SAPIENS: <strong>${Number(r.ens_sapis).toFixed(2)}</strong> [${Number(r.ens_min).toFixed(2)} ~ ${Number(r.ens_max).toFixed(2)}]${agBadge} | Confidence: <strong>${gLabel}</strong> (&sigma;<sub>BDE</sub> = ${r.ens_sigma_bde} kcal/mol, IQR = ${r.ens_iqr_bde} kcal/mol)<br><span style="font-size:0.76rem;color:#475569;">${pmStr}</span>`);
       }
       if (r.t_dec) {
         const td = r.t_dec;

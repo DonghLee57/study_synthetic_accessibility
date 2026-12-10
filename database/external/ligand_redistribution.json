@@ -1,0 +1,3514 @@
+{
+ "protocol": "Compute ligand-redistribution energies dE_redist for all heteroleptic DB precursors.\n\nEvery species (heteroleptic + homoleptic analogues) goes through one identical protocol:\n  1. 3 RDKit ETKDGv3 conformers (seeds 42/7/2026; coordination-template fallback),\n  2. SevenNet-0 LBFGS relaxation (fmax 0.04 eV/A, <=150 steps, FIRE safeguard);\n     unconverged species continued from the stored geometry (--mode refine: LBFGS 800 + FIRE 600),\n  3. lowest-energy conformer kept; MACE-OMol / MACE-MP-0 / ORB-v3-omol single points\n     on that SevenNet-0 geometry (same convention as the 4-uMLIP SAPIS ensemble).",
+ "records": [
+  {
+   "id": "PREC_SI_01",
+   "name": "DIPAS",
+   "source_set": "unified_160",
+   "smiles": "CC(C)N([SiH3])C(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_SI_02",
+   "name": "BTBAS",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)N[SiH2]NC(C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_SI_03",
+   "name": "3DMAS",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[SiH](N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_SI_04",
+   "name": "4DMAS",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Si](N(C)C)(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_SI_05",
+   "name": "TSA",
+   "source_set": "unified_160",
+   "smiles": "[SiH3]N([SiH3])[SiH3]",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_SI_06",
+   "name": "HCDS",
+   "source_set": "unified_160",
+   "smiles": "Cl[Si](Cl)(Cl)[Si](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_SI_07",
+   "name": "TEOS",
+   "source_set": "unified_160",
+   "smiles": "CCO[Si](OCC)(OCC)OCC",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_SI_08",
+   "name": "SAM.24",
+   "source_set": "unified_160",
+   "smiles": "CC(C)N(C(C)C)[SiH2]C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "PREC_HK_01",
+   "name": "TEMAH",
+   "source_set": "unified_160",
+   "smiles": "CCN(C)[Hf](N(C)CC)(N(C)CC)N(C)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Hf"
+  },
+  {
+   "id": "PREC_HK_02",
+   "name": "TDMAH",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Hf](N(C)C)(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Hf"
+  },
+  {
+   "id": "PREC_HK_03",
+   "name": "Hf(OtBu)4",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)O[Hf](OC(C)(C)C)(OC(C)(C)C)OC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Hf"
+  },
+  {
+   "id": "PREC_HK_04",
+   "name": "TEMAZ",
+   "source_set": "unified_160",
+   "smiles": "CCN(C)[Zr](N(C)CC)(N(C)CC)N(C)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Zr"
+  },
+  {
+   "id": "PREC_HK_05",
+   "name": "TDMAZ",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Zr](N(C)C)(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Zr"
+  },
+  {
+   "id": "PREC_HK_06",
+   "name": "ZMA",
+   "source_set": "unified_160",
+   "smiles": "CO[Zr](C)(C1=CC=C(C)C1)C2=CC=C(C)C2",
+   "applicable": true,
+   "center": "Zr",
+   "n_total": 4,
+   "reaction": "2/4 CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1 + 1/4 C[O][Zr]([O]C)([O]C)[O]C + 1/4 [CH3][Zr]([CH3])([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 16.64,
+    "MACE-OMol": 28.92,
+    "MACE-MP-0": 14.84,
+    "ORB-v3-omol": 27.39
+   },
+   "de_redist_median_kcal_mol": 28.16,
+   "de_redist_spread_kcal_mol": 1.53,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -1.472,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "C[O][Zr]([CH3])([C]1=CC=C(C)C1)[C]1=CC=C(C)C1": [
+     5,
+     5
+    ],
+    "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": [
+     2,
+     2,
+     5,
+     2
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 16.66,
+    "MACE-OMol": 47.97,
+    "MACE-MP-0": 18.31,
+    "ORB-v3-omol": 47.0
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "C[O][Zr]([CH3])([C]1=CC=C(C)C1)[C]1=CC=C(C)C1": [
+      5,
+      5
+     ],
+     "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": [
+      2,
+      2,
+      5,
+      2
+     ]
+    },
+    "MACE-OMol": {
+     "C[O][Zr]([CH3])([C]1=CC=C(C)C1)[C]1=CC=C(C)C1": [
+      5,
+      5
+     ],
+     "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": [
+      5,
+      1,
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "C[O][Zr]([CH3])([C]1=CC=C(C)C1)[C]1=CC=C(C)C1": [
+      3,
+      2
+     ],
+     "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": [
+      2,
+      2,
+      1,
+      2
+     ]
+    },
+    "ORB-v3-omol": {
+     "C[O][Zr]([CH3])([C]1=CC=C(C)C1)[C]1=CC=C(C)C1": [
+      5,
+      5
+     ],
+     "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": [
+      5,
+      1,
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "PREC_HK_07",
+   "name": "Cp(NMe2)3Zr",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Zr](N(C)C)(N(C)C)C1=CC=CC1",
+   "applicable": true,
+   "center": "Zr",
+   "n_total": 4,
+   "reaction": "1/4 C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1 + 3/4 C[N](C)[Zr]([N](C)C)([N](C)C)[N](C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 9.81,
+    "MACE-OMol": 13.37,
+    "MACE-MP-0": 6.54,
+    "ORB-v3-omol": 16.07
+   },
+   "de_redist_median_kcal_mol": 14.72,
+   "de_redist_spread_kcal_mol": 2.7,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.821,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "C[N](C)[Zr]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+     5
+    ],
+    "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+     2,
+     5,
+     5,
+     1
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 9.81,
+    "MACE-OMol": 17.96,
+    "MACE-MP-0": 4.7,
+    "ORB-v3-omol": 17.46
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "C[N](C)[Zr]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      2,
+      5,
+      5,
+      1
+     ]
+    },
+    "MACE-OMol": {
+     "C[N](C)[Zr]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      1,
+      5,
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "C[N](C)[Zr]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "ORB-v3-omol": {
+     "C[N](C)[Zr]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      1,
+      5,
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "PREC_TI_01",
+   "name": "TDMAT",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Ti](N(C)C)(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ti"
+  },
+  {
+   "id": "PREC_TI_02",
+   "name": "TTIP",
+   "source_set": "unified_160",
+   "smiles": "CC(C)O[Ti](OC(C)C)(OC(C)C)OC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ti"
+  },
+  {
+   "id": "PREC_TI_03",
+   "name": "CpTi(NMe2)3",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Ti](N(C)C)(N(C)C)C1=CC=CC1",
+   "applicable": true,
+   "center": "Ti",
+   "n_total": 4,
+   "reaction": "1/4 C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1 + 3/4 C[N](C)[Ti]([N](C)C)([N](C)C)[N](C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 5.48,
+    "MACE-OMol": 13.03,
+    "MACE-MP-0": 0.83,
+    "ORB-v3-omol": 18.56
+   },
+   "de_redist_median_kcal_mol": 15.79,
+   "de_redist_spread_kcal_mol": 5.53,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.821,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "C[N](C)[Ti]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+     5
+    ],
+    "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+     5,
+     1,
+     1,
+     5
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 4.77,
+    "MACE-OMol": 13.62,
+    "MACE-MP-0": 0.01,
+    "ORB-v3-omol": 16.48
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "C[N](C)[Ti]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      5,
+      2,
+      1,
+      3
+     ]
+    },
+    "MACE-OMol": {
+     "C[N](C)[Ti]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      1,
+      5,
+      5,
+      1
+     ]
+    },
+    "MACE-MP-0": {
+     "C[N](C)[Ti]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      2
+     ],
+     "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      1,
+      0,
+      0,
+      5
+     ]
+    },
+    "ORB-v3-omol": {
+     "C[N](C)[Ti]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      1,
+      1,
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "PREC_AL_01",
+   "name": "TMA",
+   "source_set": "unified_160",
+   "smiles": "C[Al](C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Al"
+  },
+  {
+   "id": "PREC_AL_02",
+   "name": "DMAH",
+   "source_set": "unified_160",
+   "smiles": "C[AlH]C",
+   "applicable": false,
+   "reason": "metal_hydride_implicit_H",
+   "center": "Al"
+  },
+  {
+   "id": "PREC_MET_01",
+   "name": "BTBMW",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[W](=NC(C)(C)C)(=NC(C)(C)C)N(C)C",
+   "applicable": false,
+   "reason": "mixed_charge_only",
+   "center": "W"
+  },
+  {
+   "id": "PREC_MET_02",
+   "name": "BTBMMo",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Mo](=NC(C)(C)C)(=NC(C)(C)C)N(C)C",
+   "applicable": false,
+   "reason": "mixed_charge_only",
+   "center": "Mo"
+  },
+  {
+   "id": "PREC_MET_03",
+   "name": "Ru(EtCp)2",
+   "source_set": "unified_160",
+   "smiles": "CCC1=CC=C([Ru]C2=CC=C(CC)C2)C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "PREC_MET_04",
+   "name": "Co(AMD)2",
+   "source_set": "unified_160",
+   "smiles": "CC(C)N=C(C)N(C(C)C)[Co]N(C(C)C)C(C)=NC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Co"
+  },
+  {
+   "id": "PREC_MET_05",
+   "name": "CCTBA",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)C12[CH]3[Co]1([C-]#[O+])([C-]#[O+])([C-]#[O+])[Co]23([C-]#[O+])([C-]#[O+])[C-]#[O+]",
+   "applicable": false,
+   "reason": "multinuclear_or_center_ambiguous",
+   "center": "Co"
+  },
+  {
+   "id": "PREC_MET_06",
+   "name": "TBTDET",
+   "source_set": "unified_160",
+   "smiles": "CCN(CC)[Ta](=NC(C)(C)C)(N(CC)CC)N(CC)CC",
+   "applicable": false,
+   "reason": "mixed_charge_only",
+   "center": "Ta"
+  },
+  {
+   "id": "PREC_EUV_01",
+   "name": "tBuSn(OiPr)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)O[Sn](C(C)(C)C)(OC(C)C)OC(C)C",
+   "applicable": true,
+   "center": "Sn",
+   "n_total": 4,
+   "reaction": "1/4 C[C](C)(C)[Sn]([C](C)(C)C)([C](C)(C)C)[C](C)(C)C + 3/4 CC(C)[O][Sn]([O]C(C)C)([O]C(C)C)[O]C(C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 1.1,
+    "MACE-OMol": 4.22,
+    "MACE-MP-0": -2.06,
+    "ORB-v3-omol": 4.86
+   },
+   "de_redist_median_kcal_mol": 2.66,
+   "de_redist_spread_kcal_mol": 6.92,
+   "n_models": 4,
+   "n_models_negative": 1,
+   "stat_mix_kcal_298": -0.821,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "INHIB-001",
+   "name": "DMADMS",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Si](C)(C)N(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "INHIB-002",
+   "name": "DMATMS",
+   "source_set": "unified_160",
+   "smiles": "C[Si](C)(C)N(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "INHIB-003",
+   "name": "BEMS",
+   "source_set": "unified_160",
+   "smiles": "CCN(C)[Si](C)(C)N(C)CC",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "INHIB-004",
+   "name": "HMDS",
+   "source_set": "unified_160",
+   "smiles": "C[Si](C)(C)N[Si](C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "INHIB-005",
+   "name": "TMSCl",
+   "source_set": "unified_160",
+   "smiles": "C[Si](C)(C)Cl",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "INHIB-006",
+   "name": "PA",
+   "source_set": "unified_160",
+   "smiles": "C#CCN",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-007",
+   "name": "AA",
+   "source_set": "unified_160",
+   "smiles": "C=CCN",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-008",
+   "name": "ODTS",
+   "source_set": "unified_160",
+   "smiles": "CCCCCCCCCCCCCCCCCC[Si](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "INHIB-009",
+   "name": "FDTS",
+   "source_set": "unified_160",
+   "smiles": "Cl[Si](Cl)(Cl)CCC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "INHIB-010",
+   "name": "1-DDT",
+   "source_set": "unified_160",
+   "smiles": "CCCCCCCCCCCCS",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-011",
+   "name": "OT",
+   "source_set": "unified_160",
+   "smiles": "CCCCCCCCS",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-012",
+   "name": "EtSH",
+   "source_set": "unified_160",
+   "smiles": "CCS",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-013",
+   "name": "BTA",
+   "source_set": "unified_160",
+   "smiles": "c1ccc2[nH]nnc2c1",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-014",
+   "name": "TTA",
+   "source_set": "unified_160",
+   "smiles": "Cc1ccc2[nH]nnc2c1",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-015",
+   "name": "IMID",
+   "source_set": "unified_160",
+   "smiles": "c1c[nH]cn1",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-016",
+   "name": "PYR",
+   "source_set": "unified_160",
+   "smiles": "c1cc[nH]n1",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "INHIB-017",
+   "name": "ODPA",
+   "source_set": "unified_160",
+   "smiles": "CCCCCCCCCCCCCCCCCCP(=O)(O)O",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "P"
+  },
+  {
+   "id": "INHIB-018",
+   "name": "Hacac",
+   "source_set": "unified_160",
+   "smiles": "CC(=O)CC(=O)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "EXT-ALD-030",
+   "name": "GaMe3",
+   "source_set": "unified_160",
+   "smiles": "C[Ga](C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-034",
+   "name": "InMe3",
+   "source_set": "unified_160",
+   "smiles": "C[In](C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-035",
+   "name": "GaEt3",
+   "source_set": "unified_160",
+   "smiles": "CC[Ga](CC)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-040",
+   "name": "AsH3",
+   "source_set": "unified_160",
+   "smiles": "[AsH3]",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "As"
+  },
+  {
+   "id": "EXT-ALD-053",
+   "name": "In(PrNMe2)Me2",
+   "source_set": "unified_160",
+   "smiles": "C[In](C)CCCN(C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 CN(C)CC[CH2][In]([CH2]CCN(C)C)[CH2]CCN(C)C + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 0.58,
+    "MACE-OMol": -0.5,
+    "MACE-MP-0": -1.14,
+    "ORB-v3-omol": -0.04
+   },
+   "de_redist_median_kcal_mol": -0.27,
+   "de_redist_spread_kcal_mol": 1.72,
+   "n_models": 4,
+   "n_models_negative": 3,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-074",
+   "name": "GaCl3",
+   "source_set": "unified_160",
+   "smiles": "Cl[Ga](Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-094",
+   "name": "InEt3",
+   "source_set": "unified_160",
+   "smiles": "CC[In](CC)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-100",
+   "name": "Ru(DMBD)(CO)3",
+   "source_set": "unified_160",
+   "smiles": "C=C(C)C(C)=C->[Ru](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-109",
+   "name": "InCl3",
+   "source_set": "unified_160",
+   "smiles": "Cl[In](Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-114",
+   "name": "Ru(CO)2(mhdk)2",
+   "source_set": "unified_160",
+   "smiles": "CC(C)C(=O)/C=C(\\C)/O[Ru](<-[C-]#[O+])(<-[C-]#[O+])O/C(C)=C\\C(=O)C(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-115",
+   "name": "RuO4",
+   "source_set": "unified_160",
+   "smiles": "O=[Ru](=O)(=O)=O",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-121",
+   "name": "Ga2(NMe2)6",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Ga-]1(N(C)C)[N+](C)(C)[Ga-](N(C)C)(N(C)C)[N+]1(C)C",
+   "applicable": false,
+   "reason": "multinuclear_or_center_ambiguous",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-122",
+   "name": "In(acac)3",
+   "source_set": "unified_160",
+   "smiles": "CC(=O)/C=C(\\C)/O[In](O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-123",
+   "name": "InCp",
+   "source_set": "unified_160",
+   "smiles": "[In]C1C=CC=C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-124",
+   "name": "In(iPrAMD)3",
+   "source_set": "unified_160",
+   "smiles": "CC(=NC(C)C)N(C(C)C)[In](N(C(C)C)C(C)=NC(C)C)N(C(C)C)C(C)=NC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-125",
+   "name": "InEt2(N(SiMe3)2)",
+   "source_set": "unified_160",
+   "smiles": "CC[In](CC)N([Si](C)(C)C)[Si](C)(C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "2/3 C[CH2][In]([CH2]C)[CH2]C + 1/3 C[Si](C)(C)[N]([In]([N]([Si](C)(C)C)[Si](C)(C)C)[N]([Si](C)(C)C)[Si](C)(C)C)[Si](C)(C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": -0.31,
+    "MACE-OMol": 4.28,
+    "MACE-MP-0": 1.79,
+    "ORB-v3-omol": 4.7
+   },
+   "de_redist_median_kcal_mol": 3.04,
+   "de_redist_spread_kcal_mol": 5.01,
+   "n_models": 4,
+   "n_models_negative": 1,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-126",
+   "name": "Ir(CpEt)(CHD)",
+   "source_set": "unified_160",
+   "smiles": "CCC1=CC=C([Ir]<-C2=CC=CCC2)C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ir"
+  },
+  {
+   "id": "EXT-ALD-127",
+   "name": "Ir(acac)3",
+   "source_set": "unified_160",
+   "smiles": "CC(=O)/C=C(\\C)/O[Ir](O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ir"
+  },
+  {
+   "id": "EXT-ALD-128",
+   "name": "Ru(IMBCH)",
+   "source_set": "unified_160",
+   "smiles": "Cc1ccc(C(C)C)cc1->[Ru]<-C1=CC=CCC1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-129",
+   "name": "As(NMe2)3",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[As](N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "As"
+  },
+  {
+   "id": "EXT-ALD-130",
+   "name": "Ga(acac)3",
+   "source_set": "unified_160",
+   "smiles": "CC(=O)/C=C(\\C)/O[Ga](O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-131",
+   "name": "In(EtCp)",
+   "source_set": "unified_160",
+   "smiles": "CCC1=CC=CC1[In]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-132",
+   "name": "Rh(acac)3",
+   "source_set": "unified_160",
+   "smiles": "CC(=O)/C=C(\\C)/O[Rh](O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Rh"
+  },
+  {
+   "id": "EXT-ALD-133",
+   "name": "[Ga(NMe2)3]2",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Ga-]1(N(C)C)[N+](C)(C)[Ga-](N(C)C)(N(C)C)[N+]1(C)C",
+   "applicable": false,
+   "reason": "multinuclear_or_center_ambiguous",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-134",
+   "name": "tBuAsH2",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)[AsH2]",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "As"
+  },
+  {
+   "id": "EXT-ALD-135",
+   "name": "GaCl",
+   "source_set": "unified_160",
+   "smiles": "Cl[Ga]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-136",
+   "name": "In(thd)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)C(=O)/C=C(\\C(C)(C)C)/O[In](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-138",
+   "name": "InCl",
+   "source_set": "unified_160",
+   "smiles": "Cl[In]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-139",
+   "name": "InMe2(edpa)",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)C(=O)N(OCC)[In](C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 CCO[N](C(=O)C(C)(C)C)[In]([N](OCC)C(=O)C(C)(C)C)[N](OCC)C(=O)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": -0.49,
+    "MACE-OMol": 4.05,
+    "MACE-MP-0": 0.09,
+    "ORB-v3-omol": 3.36
+   },
+   "de_redist_median_kcal_mol": 1.72,
+   "de_redist_spread_kcal_mol": 4.54,
+   "n_models": 4,
+   "n_models_negative": 1,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-140",
+   "name": "InMe3(NMe2Bu)",
+   "source_set": "unified_160",
+   "smiles": "C[In-](C)(C)[N+](C)(C)CCCC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-141",
+   "name": "Ir(CO)3(tBu3Cyp)",
+   "source_set": "unified_160",
+   "smiles": "[C-]#[O+]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ir"
+  },
+  {
+   "id": "EXT-ALD-142",
+   "name": "Ir(CpEt)(cod)",
+   "source_set": "unified_160",
+   "smiles": "CCC1=CC=C([Ir]<-C2=CCCC=CCC2)C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ir"
+  },
+  {
+   "id": "EXT-ALD-143",
+   "name": "Ir(CpMe)(CHD)",
+   "source_set": "unified_160",
+   "smiles": "CC1=CC=C([Ir]<-C2=CC=CCC2)C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ir"
+  },
+  {
+   "id": "EXT-ALD-145",
+   "name": "Ru(EBCHD)",
+   "source_set": "unified_160",
+   "smiles": "CCc1ccccc1->[Ru]<-C1=C(CC)CCC=C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-146",
+   "name": "Ru(TMM)(CO)3",
+   "source_set": "unified_160",
+   "smiles": "C=C1C[Ru](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-147",
+   "name": "Ga(CpMe5)",
+   "source_set": "unified_160",
+   "smiles": "CC1=C(C)C(C)([Ga])C(C)=C1C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-148",
+   "name": "Ga(NMe2)3",
+   "source_set": "unified_160",
+   "smiles": "CN(C)[Ga](N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-149",
+   "name": "Ga(iPr-triaz)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)/N=N/N(C(C)C)[Ga](N(C(C)C)/N=N/C(C)C)N(C(C)C)/N=N/C(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-150",
+   "name": "GaEt2Cl",
+   "source_set": "unified_160",
+   "smiles": "CC[Ga](Cl)CC",
+   "applicable": true,
+   "center": "Ga",
+   "n_total": 3,
+   "reaction": "2/3 C[CH2][Ga]([CH2]C)[CH2]C + 1/3 [Cl][Ga]([Cl])[Cl]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 3.25,
+    "MACE-OMol": 6.15,
+    "MACE-MP-0": 5.55,
+    "ORB-v3-omol": 6.67
+   },
+   "de_redist_median_kcal_mol": 5.85,
+   "de_redist_spread_kcal_mol": 3.42,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXT-ALD-151",
+   "name": "GaI3",
+   "source_set": "unified_160",
+   "smiles": "I[Ga](I)I",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-153",
+   "name": "In(iPrFMD)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)N=CN(C(C)C)[In](N(C(C)C)C=NC(C)C)N(C(C)C)C=NC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-154",
+   "name": "InEtMe2",
+   "source_set": "unified_160",
+   "smiles": "CC[In](C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 C[CH2][In]([CH2]C)[CH2]C + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 0.26,
+    "MACE-OMol": 0.37,
+    "MACE-MP-0": 0.46,
+    "ORB-v3-omol": 0.88
+   },
+   "de_redist_median_kcal_mol": 0.42,
+   "de_redist_spread_kcal_mol": 0.62,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXT-ALD-155",
+   "name": "InMe3(MeO(CH2)2NHtBu)",
+   "source_set": "unified_160",
+   "smiles": "C[In-](C)(C)[NH+](CCOC)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-156",
+   "name": "InMe3(THF)",
+   "source_set": "unified_160",
+   "smiles": "C[In-](C)(C)[O+]1CCCC1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-157",
+   "name": "Ru(CpEt)(pyr)",
+   "source_set": "unified_160",
+   "smiles": "CCC1=CC=C([Ru]N2C=CC=C2)C1",
+   "applicable": true,
+   "center": "Ru",
+   "n_total": 2,
+   "reaction": "1/2 c1cc[n]([Ru][n]2cccc2)c1 + 1/2 CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": -7.5,
+    "MACE-OMol": 0.86,
+    "MACE-MP-0": -22.29,
+    "ORB-v3-omol": 1.75
+   },
+   "de_redist_median_kcal_mol": 1.3,
+   "de_redist_spread_kcal_mol": 0.89,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.411,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "CCC1=CC=[C]([Ru][n]2cccc2)C1": [
+     3,
+     5
+    ],
+    "c1cc[n]([Ru][n]2cccc2)c1": [
+     0,
+     5
+    ],
+    "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+     5,
+     3
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": -7.52,
+    "MACE-OMol": 18.19,
+    "MACE-MP-0": 33.91,
+    "ORB-v3-omol": 24.41
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "CCC1=CC=[C]([Ru][n]2cccc2)C1": [
+      3,
+      5
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      0,
+      5
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      5,
+      3
+     ]
+    },
+    "MACE-OMol": {
+     "CCC1=CC=[C]([Ru][n]2cccc2)C1": [
+      5,
+      5
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      5,
+      5
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "CCC1=CC=[C]([Ru][n]2cccc2)C1": [
+      2,
+      1
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      2,
+      1
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      3,
+      3
+     ]
+    },
+    "ORB-v3-omol": {
+     "CCC1=CC=[C]([Ru][n]2cccc2)C1": [
+      5,
+      5
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      5,
+      5
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "EXT-ALD-158",
+   "name": "Ru(CpMe)(pyr)",
+   "source_set": "unified_160",
+   "smiles": "CC1=CC=C([Ru]N2C=CC=C2)C1",
+   "applicable": true,
+   "center": "Ru",
+   "n_total": 2,
+   "reaction": "1/2 c1cc[n]([Ru][n]2cccc2)c1 + 1/2 CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": -11.5,
+    "MACE-OMol": 0.5,
+    "MACE-MP-0": 17.3,
+    "ORB-v3-omol": 1.87
+   },
+   "de_redist_median_kcal_mol": 1.19,
+   "de_redist_spread_kcal_mol": 1.37,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.411,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "CC1=CC=[C]([Ru][n]2cccc2)C1": [
+     2,
+     5
+    ],
+    "c1cc[n]([Ru][n]2cccc2)c1": [
+     0,
+     5
+    ],
+    "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+     5,
+     3
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 18.58,
+    "MACE-OMol": -117.67,
+    "MACE-MP-0": -55.33,
+    "ORB-v3-omol": -107.84
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "CC1=CC=[C]([Ru][n]2cccc2)C1": [
+      5,
+      3
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      0,
+      5
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      3
+     ]
+    },
+    "MACE-OMol": {
+     "CC1=CC=[C]([Ru][n]2cccc2)C1": [
+      5,
+      5
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      5,
+      5
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "CC1=CC=[C]([Ru][n]2cccc2)C1": [
+      3,
+      1
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      2,
+      1
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      4,
+      2
+     ]
+    },
+    "ORB-v3-omol": {
+     "CC1=CC=[C]([Ru][n]2cccc2)C1": [
+      5,
+      5
+     ],
+     "c1cc[n]([Ru][n]2cccc2)c1": [
+      5,
+      5
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "EXT-ALD-159",
+   "name": "Ru(DMPD)2",
+   "source_set": "unified_160",
+   "smiles": "CC(=CC=C(C)C)[Ru]C(C)=CC=C(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-161",
+   "name": "Ru(tBuAMD)2(CO)2",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)N=C(C)N(C(C)(C)C)[Ru](<-[C-]#[O+])(<-[C-]#[O+])N(C(C)(C)C)C(C)=NC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-162",
+   "name": "Ru(thd)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)C(=O)/C=C(\\C(C)(C)C)/O[Ru](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-163",
+   "name": "RuCp(CO)2Et",
+   "source_set": "unified_160",
+   "smiles": "CC[Ru](<-[C-]#[O+])(<-[C-]#[O+])C1C=CC=C1",
+   "applicable": false,
+   "reason": "homoleptic_build_failed",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-164",
+   "name": "RuCp2",
+   "source_set": "unified_160",
+   "smiles": "C1=CC=C([Ru]C2=CC=CC2)C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-165",
+   "name": "(Et3Si)3As",
+   "source_set": "unified_160",
+   "smiles": "CC[Si](CC)(CC)[As]([Si](CC)(CC)CC)[Si](CC)(CC)CC",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-166",
+   "name": "(GaMe2NH2)3",
+   "source_set": "unified_160",
+   "smiles": "C[Ga-]1(C)[NH2+][Ga-](C)(C)[NH2+][Ga-](C)(C)[NH2+]1",
+   "applicable": false,
+   "reason": "multinuclear_or_center_ambiguous",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-167",
+   "name": "EtAsH2",
+   "source_set": "unified_160",
+   "smiles": "CC[AsH2]",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "As"
+  },
+  {
+   "id": "EXT-ALD-168",
+   "name": "Ga(OiPr)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)O[Ga](OC(C)C)OC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-169",
+   "name": "Ga(thd)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(C)C(=O)/C=C(\\C(C)(C)C)/O[Ga](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-171",
+   "name": "GaBr",
+   "source_set": "unified_160",
+   "smiles": "Br[Ga]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-172",
+   "name": "GaBr3",
+   "source_set": "unified_160",
+   "smiles": "Br[Ga](Br)Br",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-173",
+   "name": "GaEt2Me",
+   "source_set": "unified_160",
+   "smiles": "CC[Ga](C)CC",
+   "applicable": true,
+   "center": "Ga",
+   "n_total": 3,
+   "reaction": "2/3 C[CH2][Ga]([CH2]C)[CH2]C + 1/3 [CH3][Ga]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 0.19,
+    "MACE-OMol": -1.0,
+    "MACE-MP-0": -1.21,
+    "ORB-v3-omol": -0.96
+   },
+   "de_redist_median_kcal_mol": -0.98,
+   "de_redist_spread_kcal_mol": 1.4,
+   "n_models": 4,
+   "n_models_negative": 3,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-174",
+   "name": "GaI",
+   "source_set": "unified_160",
+   "smiles": "I[Ga]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-175",
+   "name": "GaMe2(NtBu(CH2)2NMe2)",
+   "source_set": "unified_160",
+   "smiles": "C[Ga](C)N(CCN(C)C)C(C)(C)C",
+   "applicable": true,
+   "center": "Ga",
+   "n_total": 3,
+   "reaction": "1/3 CN(C)CC[N]([Ga]([N](CCN(C)C)C(C)(C)C)[N](CCN(C)C)C(C)(C)C)C(C)(C)C + 2/3 [CH3][Ga]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 0.86,
+    "MACE-OMol": -2.8,
+    "MACE-MP-0": -3.29,
+    "ORB-v3-omol": -1.08
+   },
+   "de_redist_median_kcal_mol": -1.94,
+   "de_redist_spread_kcal_mol": 4.15,
+   "n_models": 4,
+   "n_models_negative": 3,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-176",
+   "name": "GaMe2(OiPr)",
+   "source_set": "unified_160",
+   "smiles": "C[Ga](C)OC(C)C",
+   "applicable": true,
+   "center": "Ga",
+   "n_total": 3,
+   "reaction": "1/3 CC(C)[O][Ga]([O]C(C)C)[O]C(C)C + 2/3 [CH3][Ga]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 0.9,
+    "MACE-OMol": 2.96,
+    "MACE-MP-0": -2.27,
+    "ORB-v3-omol": 2.79
+   },
+   "de_redist_median_kcal_mol": 1.84,
+   "de_redist_spread_kcal_mol": 5.23,
+   "n_models": 4,
+   "n_models_negative": 1,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-177",
+   "name": "GaMe2NH2",
+   "source_set": "unified_160",
+   "smiles": "C[Ga](C)N",
+   "applicable": true,
+   "center": "Ga",
+   "n_total": 3,
+   "reaction": "2/3 [CH3][Ga]([CH3])[CH3] + 1/3 [NH2][Ga]([NH2])[NH2]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": -2.18,
+    "MACE-OMol": 3.02,
+    "MACE-MP-0": -3.16,
+    "ORB-v3-omol": 1.89
+   },
+   "de_redist_median_kcal_mol": -0.15,
+   "de_redist_spread_kcal_mol": 6.18,
+   "n_models": 4,
+   "n_models_negative": 2,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-178",
+   "name": "GaMe3(CH3OCH2CH2NHtBu)",
+   "source_set": "unified_160",
+   "smiles": "C[Ga-](C)(C)[NH+](CCOC)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-179",
+   "name": "GaMe3[MeO(CH2)2NHtBu]",
+   "source_set": "unified_160",
+   "smiles": "C[Ga-](C)(C)[NH+](CCOC)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-181",
+   "name": "In(NMe2)Me2",
+   "source_set": "unified_160",
+   "smiles": "C[In](C)N(C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 C[N](C)[In]([N](C)C)[N](C)C + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 3.15,
+    "MACE-OMol": 12.01,
+    "MACE-MP-0": 2.52,
+    "ORB-v3-omol": 10.49
+   },
+   "de_redist_median_kcal_mol": 6.82,
+   "de_redist_spread_kcal_mol": 9.49,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXT-ALD-182",
+   "name": "In(dmamp)2(OiPr)",
+   "source_set": "unified_160",
+   "smiles": "CC(C)O[In](OC(C)(C)CN(C)C)OC(C)(C)CN(C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 CC(C)[O][In]([O]C(C)C)[O]C(C)C + 2/3 CN(C)CC(C)(C)[O][In]([O]C(C)(C)CN(C)C)[O]C(C)(C)CN(C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 1.64,
+    "MACE-OMol": 0.16,
+    "MACE-MP-0": 0.13,
+    "ORB-v3-omol": 0.45
+   },
+   "de_redist_median_kcal_mol": 0.3,
+   "de_redist_spread_kcal_mol": 1.51,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXT-ALD-183",
+   "name": "In(dmamp)3",
+   "source_set": "unified_160",
+   "smiles": "CC(C)(CN(C)C)O[In](OC(C)(C)CN(C)C)OC(C)(C)CN(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-184",
+   "name": "InClMe2",
+   "source_set": "unified_160",
+   "smiles": "C[In](C)Cl",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 [Cl][In]([Cl])[Cl] + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 2.65,
+    "MACE-OMol": 7.68,
+    "MACE-MP-0": 12.23,
+    "ORB-v3-omol": 7.66
+   },
+   "de_redist_median_kcal_mol": 7.67,
+   "de_redist_spread_kcal_mol": 9.58,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXT-ALD-186",
+   "name": "InMe2(NtBu(CH2)2NMe2)",
+   "source_set": "unified_160",
+   "smiles": "C[In](C)N(CCN(C)C)C(C)(C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 CN(C)CC[N]([In]([N](CCN(C)C)C(C)(C)C)[N](CCN(C)C)C(C)(C)C)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 2.78,
+    "MACE-OMol": -6.85,
+    "MACE-MP-0": 4.5,
+    "ORB-v3-omol": -6.1
+   },
+   "de_redist_median_kcal_mol": -1.66,
+   "de_redist_spread_kcal_mol": 11.35,
+   "n_models": 4,
+   "n_models_negative": 2,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": false
+  },
+  {
+   "id": "EXT-ALD-187",
+   "name": "InMe2(tBuAMD)",
+   "source_set": "unified_160",
+   "smiles": "CC(=NC(C)(C)C)N(C(C)(C)C)[In](C)C",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 CC(=NC(C)(C)C)[N]([In]([N](C(C)=NC(C)(C)C)C(C)(C)C)[N](C(C)=NC(C)(C)C)C(C)(C)C)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 3.06,
+    "MACE-OMol": 1.4,
+    "MACE-MP-0": 4.34,
+    "ORB-v3-omol": 1.35
+   },
+   "de_redist_median_kcal_mol": 2.23,
+   "de_redist_spread_kcal_mol": 2.99,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXT-ALD-188",
+   "name": "InN(SiMe3)2",
+   "source_set": "unified_160",
+   "smiles": "C[Si](C)(C)N([In])[Si](C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-189",
+   "name": "Ir(CpMe)(COD)",
+   "source_set": "unified_160",
+   "smiles": "CC1=CC=C([Ir]<-C2=CCCC=CCC2)C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ir"
+  },
+  {
+   "id": "EXT-ALD-190",
+   "name": "Ru(CpEt)(CpMe)",
+   "source_set": "unified_160",
+   "smiles": "CCC1=CC=C([Ru]C2=CC=C(C)C2)C1",
+   "applicable": true,
+   "center": "Ru",
+   "n_total": 2,
+   "reaction": "1/2 CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1 + 1/2 CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": -5.58,
+    "MACE-OMol": 1.45,
+    "MACE-MP-0": -18.19,
+    "ORB-v3-omol": 0.3
+   },
+   "de_redist_median_kcal_mol": 0.88,
+   "de_redist_spread_kcal_mol": 1.15,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.411,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+     5,
+     2
+    ],
+    "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+     5,
+     3
+    ],
+    "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+     5,
+     3
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": -5.57,
+    "MACE-OMol": 7.19,
+    "MACE-MP-0": 3.41,
+    "ORB-v3-omol": 7.11
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      2
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      3
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      5,
+      3
+     ]
+    },
+    "MACE-OMol": {
+     "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      5
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      5
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      2,
+      2
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      4,
+      2
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      3,
+      3
+     ]
+    },
+    "ORB-v3-omol": {
+     "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      5
+     ],
+     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
+      5,
+      5
+     ],
+     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "EXT-ALD-191",
+   "name": "Ru(CpEt)(DMPD)",
+   "source_set": "unified_160",
+   "smiles": "CCC1=CC=C([Ru]C(C)=CC=C(C)C)C1",
+   "applicable": true,
+   "center": "Ru",
+   "n_total": 2,
+   "reaction": "1/2 CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1 + 1/2 CC(C)=CC=[C](C)[Ru][C](C)=CC=C(C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 17.45,
+    "MACE-OMol": 39.6,
+    "MACE-MP-0": 6.06,
+    "ORB-v3-omol": 40.06
+   },
+   "de_redist_median_kcal_mol": 28.52,
+   "de_redist_spread_kcal_mol": 34.0,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.411,
+   "all_species_converged": true,
+   "depiction_flags": [
+    "acyclic_pi_ligand_eta1",
+    "pi_ring_slipped"
+   ],
+   "selected_hapticity": {
+    "CCC1=CC=[C]([Ru][C](C)=CC=C(C)C)C1": [
+     5
+    ],
+    "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
+     5,
+     3
+    ]
+   },
+   "usable_for_scoring": false,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXP_01",
+   "name": "MoO2Cl2",
+   "source_set": "patent_38",
+   "smiles": "O=[Mo](=O)(Cl)Cl",
+   "applicable": false,
+   "reason": "mixed_charge_only",
+   "center": "Mo"
+  },
+  {
+   "id": "EXP_02",
+   "name": "MoCl5",
+   "source_set": "patent_38",
+   "smiles": "Cl[Mo](Cl)(Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Mo"
+  },
+  {
+   "id": "EXP_03",
+   "name": "Mo(CO)6",
+   "source_set": "patent_38",
+   "smiles": "[C-]#[O+]->[Mo](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Mo"
+  },
+  {
+   "id": "EXP_04",
+   "name": "MoO2(thd)2",
+   "source_set": "patent_38",
+   "smiles": "CC(C)(C)C(=O)C=C(C(C)(C)C)O[Mo](=O)(=O)OC(=CC(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "mixed_charge_only",
+   "center": "Mo"
+  },
+  {
+   "id": "EXP_05",
+   "name": "WCl5",
+   "source_set": "patent_38",
+   "smiles": "Cl[W](Cl)(Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "W"
+  },
+  {
+   "id": "EXP_06",
+   "name": "W(CO)6",
+   "source_set": "patent_38",
+   "smiles": "[C-]#[O+]->[W](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "W"
+  },
+  {
+   "id": "EXP_07",
+   "name": "Nb(OEt)5",
+   "source_set": "patent_38",
+   "smiles": "CCO[Nb](OCC)(OCC)(OCC)OCC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Nb"
+  },
+  {
+   "id": "EXP_08",
+   "name": "TBTDEN",
+   "source_set": "patent_38",
+   "smiles": "CCN(CC)[Nb](=NC(C)(C)C)(N(CC)CC)N(CC)CC",
+   "applicable": false,
+   "reason": "mixed_charge_only",
+   "center": "Nb"
+  },
+  {
+   "id": "EXP_09",
+   "name": "NbCl5",
+   "source_set": "patent_38",
+   "smiles": "Cl[Nb](Cl)(Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Nb"
+  },
+  {
+   "id": "EXP_10",
+   "name": "PDMAT",
+   "source_set": "patent_38",
+   "smiles": "CN(C)[Ta](N(C)C)(N(C)C)(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ta"
+  },
+  {
+   "id": "EXP_11",
+   "name": "TaCl5",
+   "source_set": "patent_38",
+   "smiles": "Cl[Ta](Cl)(Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ta"
+  },
+  {
+   "id": "EXP_12",
+   "name": "CpHf(NMe2)3 (HyALD)",
+   "source_set": "patent_38",
+   "smiles": "CN(C)[Hf](N(C)C)(N(C)C)C1=CC=CC1",
+   "applicable": true,
+   "center": "Hf",
+   "n_total": 4,
+   "reaction": "1/4 C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1 + 3/4 C[N](C)[Hf]([N](C)C)([N](C)C)[N](C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 8.23,
+    "MACE-OMol": 16.42,
+    "MACE-MP-0": 4.17,
+    "ORB-v3-omol": 13.73
+   },
+   "de_redist_median_kcal_mol": 15.08,
+   "de_redist_spread_kcal_mol": 2.69,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.821,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "C[N](C)[Hf]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+     5
+    ],
+    "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+     5,
+     2,
+     1,
+     5
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 8.23,
+    "MACE-OMol": 16.05,
+    "MACE-MP-0": 9.09,
+    "ORB-v3-omol": 15.99
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "C[N](C)[Hf]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      5,
+      2,
+      1,
+      5
+     ]
+    },
+    "MACE-OMol": {
+     "C[N](C)[Hf]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      1,
+      5,
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "C[N](C)[Hf]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      0,
+      5,
+      0,
+      0
+     ]
+    },
+    "ORB-v3-omol": {
+     "C[N](C)[Hf]([C]1=CC=CC1)([N](C)C)[N](C)C": [
+      5
+     ],
+     "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
+      5,
+      5,
+      1,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "EXP_13",
+   "name": "MeCpHf(NMe2)3",
+   "source_set": "patent_38",
+   "smiles": "CC1=CC=CC1[Hf](N(C)C)(N(C)C)N(C)C",
+   "applicable": true,
+   "center": "Hf",
+   "n_total": 4,
+   "reaction": "1/4 CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C + 3/4 C[N](C)[Hf]([N](C)C)([N](C)C)[N](C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 8.44,
+    "MACE-OMol": 12.88,
+    "MACE-MP-0": 0.61,
+    "ORB-v3-omol": 13.6
+   },
+   "de_redist_median_kcal_mol": 13.24,
+   "de_redist_spread_kcal_mol": 0.72,
+   "n_models": 2,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.821,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C": [
+     5
+    ],
+    "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+     2,
+     5,
+     1,
+     5
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 8.0,
+    "MACE-OMol": 15.36,
+    "MACE-MP-0": 4.77,
+    "ORB-v3-omol": 16.82
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C": [
+      5
+     ],
+     "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      2,
+      2,
+      1,
+      5
+     ]
+    },
+    "MACE-OMol": {
+     "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C": [
+      5
+     ],
+     "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      1,
+      5,
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C": [
+      5
+     ],
+     "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      2,
+      2,
+      2,
+      0
+     ]
+    },
+    "ORB-v3-omol": {
+     "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C": [
+      5
+     ],
+     "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      1,
+      5,
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  },
+  {
+   "id": "EXP_14",
+   "name": "HfCl4",
+   "source_set": "patent_38",
+   "smiles": "Cl[Hf](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Hf"
+  },
+  {
+   "id": "EXP_15",
+   "name": "TiCl4",
+   "source_set": "patent_38",
+   "smiles": "Cl[Ti](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ti"
+  },
+  {
+   "id": "EXP_16",
+   "name": "CpCo(CO)2",
+   "source_set": "patent_38",
+   "smiles": "C1=CC=CC1[Co](<-[C-]#[O+])<-[C-]#[O+]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Co"
+  },
+  {
+   "id": "EXP_17",
+   "name": "Co(tBu2DAD)2",
+   "source_set": "patent_38",
+   "smiles": "CC(C)(C)N1=CC=N(C(C)(C)C)[Co]12N(C(C)(C)C)=CC=N2C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Co"
+  },
+  {
+   "id": "EXP_18",
+   "name": "Ni(dmamp)2",
+   "source_set": "patent_38",
+   "smiles": "CC(C)(CN(C)C)O[Ni]OC(C)(C)CN(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ni"
+  },
+  {
+   "id": "EXP_19",
+   "name": "Ni(iPr-AMD)2",
+   "source_set": "patent_38",
+   "smiles": "CC(C)N=C(C)N(C(C)C)[Ni]N(C(C)C)C(C)=NC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ni"
+  },
+  {
+   "id": "EXP_20",
+   "name": "Cu(dmap)2",
+   "source_set": "patent_38",
+   "smiles": "CC(O[Cu]OC(C)CN(C)C)CN(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Cu"
+  },
+  {
+   "id": "EXP_21",
+   "name": "Cu(hfac)(vtms)",
+   "source_set": "patent_38",
+   "smiles": "C=C[Si](C)(C)C->[Cu]1OC(=CC(=O1)C(F)(F)F)C(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Cu"
+  },
+  {
+   "id": "EXP_22",
+   "name": "MeCpPtMe3",
+   "source_set": "patent_38",
+   "smiles": "CC1=CC=CC1[Pt](C)(C)C",
+   "applicable": true,
+   "center": "Pt",
+   "n_total": 4,
+   "reaction": "1/4 CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C + 3/4 [CH3][Pt]([CH3])([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 8.56,
+    "MACE-OMol": 34.25,
+    "MACE-MP-0": 9.26,
+    "ORB-v3-omol": 27.69
+   },
+   "de_redist_median_kcal_mol": null,
+   "de_redist_spread_kcal_mol": null,
+   "n_models": 0,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.821,
+   "all_species_converged": true,
+   "depiction_flags": [
+    "pi_hapticity_unresolved"
+   ],
+   "selected_hapticity": {
+    "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": [
+     2
+    ],
+    "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+     2,
+     1,
+     2,
+     0
+    ]
+   },
+   "usable_for_scoring": false,
+   "sign_consensus": false,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 8.56,
+    "MACE-OMol": 59.97,
+    "MACE-MP-0": 2.9,
+    "ORB-v3-omol": 55.46
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": [
+      2
+     ],
+     "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      2,
+      1,
+      2,
+      0
+     ]
+    },
+    "MACE-OMol": {
+     "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": [
+      5
+     ],
+     "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      1,
+      2,
+      5,
+      0
+     ]
+    },
+    "MACE-MP-0": {
+     "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": [
+      0
+     ],
+     "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    "ORB-v3-omol": {
+     "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": [
+      5
+     ],
+     "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
+      1,
+      4,
+      2,
+      0
+     ]
+    }
+   },
+   "models_valid_hapticity": [],
+   "usability_rule": null
+  },
+  {
+   "id": "EXP_23",
+   "name": "La(iPrAMD)3",
+   "source_set": "patent_38",
+   "smiles": "CC(C)N=C(C)N(C(C)C)[La](N(C(C)C)C(C)=NC(C)C)N(C(C)C)C(C)=NC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "La"
+  },
+  {
+   "id": "EXP_24",
+   "name": "Y(MeCp)3",
+   "source_set": "patent_38",
+   "smiles": "CC1=CC=CC1[Y](C1=CC=CC1C)C1=CC=CC1C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Y"
+  },
+  {
+   "id": "EXP_25",
+   "name": "ZnEt2 (DEZ)",
+   "source_set": "patent_38",
+   "smiles": "CC[Zn]CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Zn"
+  },
+  {
+   "id": "EXP_26",
+   "name": "Ge(NMe2)4",
+   "source_set": "patent_38",
+   "smiles": "CN(C)[Ge](N(C)C)(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ge"
+  },
+  {
+   "id": "EXP_27",
+   "name": "Sn(NMe2)4 (TDMASn)",
+   "source_set": "patent_38",
+   "smiles": "CN(C)[Sn](N(C)C)(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sn"
+  },
+  {
+   "id": "EXP_28",
+   "name": "TiBA (Al(iBu)3)",
+   "source_set": "patent_38",
+   "smiles": "CC(C)C[Al](CC(C)C)CC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Al"
+  },
+  {
+   "id": "EXP_29",
+   "name": "TMSDEA",
+   "source_set": "patent_38",
+   "smiles": "CCN(CC)[Si](C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXP_30",
+   "name": "MSTFA",
+   "source_set": "patent_38",
+   "smiles": "CN(C(=O)C(F)(F)F)[Si](C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXP_31",
+   "name": "BSTFA",
+   "source_set": "patent_38",
+   "smiles": "FC(F)(F)C(=N[Si](C)(C)C)O[Si](C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXP_32",
+   "name": "TBDMSCl",
+   "source_set": "patent_38",
+   "smiles": "CC(C)(C)[Si](C)(C)Cl",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXP_33",
+   "name": "HMDSO",
+   "source_set": "patent_38",
+   "smiles": "C[Si](C)(C)O[Si](C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXP_34",
+   "name": "PPA",
+   "source_set": "patent_38",
+   "smiles": "O=P(O)(O)c1ccccc1",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "P"
+  },
+  {
+   "id": "EXP_35",
+   "name": "MPA",
+   "source_set": "patent_38",
+   "smiles": "CP(=O)(O)O",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "P"
+  },
+  {
+   "id": "EXP_36",
+   "name": "Hhfac",
+   "source_set": "patent_38",
+   "smiles": "O=C(CC(=O)C(F)(F)F)C(F)(F)F",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "EXP_37",
+   "name": "2-MBI",
+   "source_set": "patent_38",
+   "smiles": "Sc1nc2ccccc2[nH]1",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "EXP_38",
+   "name": "PFDT",
+   "source_set": "patent_38",
+   "smiles": "FC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)CCS",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "C"
+  },
+  {
+   "id": "EXP_39",
+   "name": "IrF6",
+   "source_set": "patent_38",
+   "smiles": "F[Ir](F)(F)(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ir"
+  },
+  {
+   "id": "EXP_40",
+   "name": "[IrCl(PF3)2]2",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Ir]1(<-P(F)(F)F)Cl[Ir](<-P(F)(F)F)(<-P(F)(F)F)Cl1",
+   "applicable": false,
+   "reason": "multinuclear_or_center_ambiguous",
+   "center": "Ir"
+  },
+  {
+   "id": "EXP_41",
+   "name": "Ir(PF3)4H",
+   "source_set": "patent_38",
+   "smiles": "[H][Ir](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "applicable": false,
+   "reason": "metal_hydride_implicit_H",
+   "center": "Ir"
+  },
+  {
+   "id": "EXP_42",
+   "name": "[RhCl(PF3)2]2",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Rh]1(<-P(F)(F)F)Cl[Rh](<-P(F)(F)F)(<-P(F)(F)F)Cl1",
+   "applicable": false,
+   "reason": "multinuclear_or_center_ambiguous",
+   "center": "Rh"
+  },
+  {
+   "id": "EXP_43",
+   "name": "Rh(PF3)4H",
+   "source_set": "patent_38",
+   "smiles": "[H][Rh](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "applicable": false,
+   "reason": "metal_hydride_implicit_H",
+   "center": "Rh"
+  },
+  {
+   "id": "EXP_44",
+   "name": "Ru(PF3)5",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Ru](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXP_45",
+   "name": "Pt(PF3)4",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Pt](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Pt"
+  },
+  {
+   "id": "EXP_46",
+   "name": "Ni(PF3)4",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Ni](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ni"
+  },
+  {
+   "id": "EXP_47",
+   "name": "AuCl(PF3)",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Au]Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Au"
+  },
+  {
+   "id": "EXP_48",
+   "name": "Fe(PF3)5",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Fe](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Fe"
+  },
+  {
+   "id": "EXP_49",
+   "name": "Mo(PF3)6",
+   "source_set": "patent_38",
+   "smiles": "F[P](F)(F)->[Mo](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Mo"
+  },
+  {
+   "id": "ZEN_01",
+   "name": "TDEAH (Hf(NEt2)4)",
+   "source_set": "zenodo_2026_12",
+   "smiles": "CCN(CC)[Hf](N(CC)CC)(N(CC)CC)N(CC)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Hf"
+  },
+  {
+   "id": "ZEN_02",
+   "name": "VO(OiPr)3",
+   "source_set": "zenodo_2026_12",
+   "smiles": "CC(C)O[V](=O)(OC(C)C)OC(C)C",
+   "applicable": false,
+   "reason": "mixed_charge_only",
+   "center": "V"
+  },
+  {
+   "id": "ZEN_03",
+   "name": "LiOtBu",
+   "source_set": "zenodo_2026_12",
+   "smiles": "[Li]OC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Li"
+  },
+  {
+   "id": "ZEN_04",
+   "name": "BiMe3",
+   "source_set": "zenodo_2026_12",
+   "smiles": "C[Bi](C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Bi"
+  },
+  {
+   "id": "ZEN_05",
+   "name": "SbPh3",
+   "source_set": "zenodo_2026_12",
+   "smiles": "c1ccc([Sb](c2ccccc2)c2ccccc2)cc1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sb"
+  },
+  {
+   "id": "ZEN_06",
+   "name": "ZnMe2 (DMZ)",
+   "source_set": "zenodo_2026_12",
+   "smiles": "C[Zn]C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Zn"
+  },
+  {
+   "id": "ZEN_07",
+   "name": "Ge(OMe)4",
+   "source_set": "zenodo_2026_12",
+   "smiles": "CO[Ge](OC)(OC)OC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ge"
+  },
+  {
+   "id": "ZEN_08",
+   "name": "GeCl4",
+   "source_set": "zenodo_2026_12",
+   "smiles": "Cl[Ge](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ge"
+  },
+  {
+   "id": "ZEN_09",
+   "name": "SnEt4",
+   "source_set": "zenodo_2026_12",
+   "smiles": "CC[Sn](CC)(CC)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sn"
+  },
+  {
+   "id": "ZEN_10",
+   "name": "B(NMe2)3 (TDMB)",
+   "source_set": "zenodo_2026_12",
+   "smiles": "CN(C)B(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "B"
+  },
+  {
+   "id": "ZEN_11",
+   "name": "P(NMe2)3 (TDMP)",
+   "source_set": "zenodo_2026_12",
+   "smiles": "CN(C)P(N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "P"
+  },
+  {
+   "id": "ZEN_12",
+   "name": "BEt3 (TEB)",
+   "source_set": "zenodo_2026_12",
+   "smiles": "CCB(CC)CC",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "B"
+  },
+  {
+   "id": "EXT-ALD-033",
+   "name": "AlCl3",
+   "source_set": "db_explorer_74",
+   "smiles": "Cl[Al](Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Al"
+  },
+  {
+   "id": "EXT-ALD-036",
+   "name": "La(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[La](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "La"
+  },
+  {
+   "id": "EXT-ALD-037",
+   "name": "Ta(OEt)5",
+   "source_set": "db_explorer_74",
+   "smiles": "CCO[Ta](OCC)(OCC)(OCC)OCC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ta"
+  },
+  {
+   "id": "EXT-ALD-038",
+   "name": "Te(SiMe3)2",
+   "source_set": "db_explorer_74",
+   "smiles": "C[Si](C)(C)[Te][Si](C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-039",
+   "name": "ZrCl4",
+   "source_set": "db_explorer_74",
+   "smiles": "Cl[Zr](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Zr"
+  },
+  {
+   "id": "EXT-ALD-042",
+   "name": "Mn(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Mn](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Mn"
+  },
+  {
+   "id": "EXT-ALD-044",
+   "name": "LiN(SiMe3)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Li]N([Si](C)(C)C)[Si](C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Li"
+  },
+  {
+   "id": "EXT-ALD-046",
+   "name": "FeCp2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Fe](C1C=CC=C1)C1C=CC=C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Fe"
+  },
+  {
+   "id": "EXT-ALD-047",
+   "name": "Sn(dmamp)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Sn](OC(C)(C)CN(C)C)OC(C)(C)CN(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sn"
+  },
+  {
+   "id": "EXT-ALD-048",
+   "name": "Ca(thd)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Ca](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ca"
+  },
+  {
+   "id": "EXT-ALD-049",
+   "name": "Sr(thd)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Sr](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sr"
+  },
+  {
+   "id": "EXT-ALD-050",
+   "name": "WF6",
+   "source_set": "db_explorer_74",
+   "smiles": "F[W](F)(F)(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "W"
+  },
+  {
+   "id": "EXT-ALD-051",
+   "name": "Y(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Y](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Y"
+  },
+  {
+   "id": "EXT-ALD-052",
+   "name": "Ag(fod)(PEt3)",
+   "source_set": "db_explorer_74",
+   "smiles": "CCP(CC)CC->[Ag]O/C(C(C)(C)C)=C\\C(=O)C(F)(F)C(F)(F)C(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ag"
+  },
+  {
+   "id": "EXT-ALD-054",
+   "name": "Si2H6",
+   "source_set": "db_explorer_74",
+   "smiles": "[SiH3][SiH3]",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-056",
+   "name": "Te(OEt)4",
+   "source_set": "db_explorer_74",
+   "smiles": "CCO[Te](OCC)(OCC)OCC",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Te"
+  },
+  {
+   "id": "EXT-ALD-057",
+   "name": "CoCp2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Co](C1C=CC=C1)C1C=CC=C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Co"
+  },
+  {
+   "id": "EXT-ALD-059",
+   "name": "Ni(acac)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Ni](O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ni"
+  },
+  {
+   "id": "EXT-ALD-060",
+   "name": "NiCp2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Ni](C1C=CC=C1)C1C=CC=C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ni"
+  },
+  {
+   "id": "EXT-ALD-061",
+   "name": "Yb(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Yb](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Yb"
+  },
+  {
+   "id": "EXT-ALD-062",
+   "name": "Cu(acac)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Cu](O/C(C)=C\\C(C)=O)O/C(C)=C\\C(C)=O",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Cu"
+  },
+  {
+   "id": "EXT-ALD-063",
+   "name": "NaOtBu",
+   "source_set": "db_explorer_74",
+   "smiles": "[Na]OC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Na"
+  },
+  {
+   "id": "EXT-ALD-064",
+   "name": "Te(SiEt3)2",
+   "source_set": "db_explorer_74",
+   "smiles": "CC[Si](CC)(CC)[Te][Si](CC)(CC)CC",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-065",
+   "name": "Er(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Er](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Er"
+  },
+  {
+   "id": "EXT-ALD-068",
+   "name": "Se(SiMe3)2",
+   "source_set": "db_explorer_74",
+   "smiles": "C[Si](C)(C)[Se][Si](C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-069",
+   "name": "SnCl4",
+   "source_set": "db_explorer_74",
+   "smiles": "Cl[Sn](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sn"
+  },
+  {
+   "id": "EXT-ALD-070",
+   "name": "Sr(CpiPr3)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Sr](CC(C)C1=C(C(C)C)C=C(C(C)C)C1)CC(C)C1=C(C(C)C)C=C(C(C)C)C1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sr"
+  },
+  {
+   "id": "EXT-ALD-071",
+   "name": "TiF4",
+   "source_set": "db_explorer_74",
+   "smiles": "F[Ti](F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ti"
+  },
+  {
+   "id": "EXT-ALD-073",
+   "name": "Fe(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Fe](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Fe"
+  },
+  {
+   "id": "EXT-ALD-075",
+   "name": "Pb(N(SiMe3)2)2",
+   "source_set": "db_explorer_74",
+   "smiles": "C[Si](C)(C)N([Si](C)(C)C)[Pb]N([Si](C)(C)C)[Si](C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Pb"
+  },
+  {
+   "id": "EXT-ALD-076",
+   "name": "Sb(OEt)3",
+   "source_set": "db_explorer_74",
+   "smiles": "CCO[Sb](OCC)OCC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sb"
+  },
+  {
+   "id": "EXT-ALD-077",
+   "name": "Sc(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Sc](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sc"
+  },
+  {
+   "id": "EXT-ALD-078",
+   "name": "SnI4",
+   "source_set": "db_explorer_74",
+   "smiles": "I[Sn](I)(I)I",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sn"
+  },
+  {
+   "id": "EXT-ALD-079",
+   "name": "Ti(OMe)4",
+   "source_set": "db_explorer_74",
+   "smiles": "CO[Ti](OC)(OC)OC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ti"
+  },
+  {
+   "id": "EXT-ALD-080",
+   "name": "V(NEtMe)4",
+   "source_set": "db_explorer_74",
+   "smiles": "CCN(C)[V](N(C)CC)(N(C)CC)N(C)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "V"
+  },
+  {
+   "id": "EXT-ALD-083",
+   "name": "[Cu(sBuAMD)]2",
+   "source_set": "db_explorer_74",
+   "smiles": "CCC(C)N=C(C)N(C(C)CC)[Cu]",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Cu"
+  },
+  {
+   "id": "EXT-ALD-084",
+   "name": "Co(thd)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Co](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Co"
+  },
+  {
+   "id": "EXT-ALD-086",
+   "name": "KOtBu",
+   "source_set": "db_explorer_74",
+   "smiles": "[K]OC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "K"
+  },
+  {
+   "id": "EXT-ALD-087",
+   "name": "Ni(dmamb)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Ni](OC(C)(CC)CN(C)C)OC(C)(CC)CN(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ni"
+  },
+  {
+   "id": "EXT-ALD-088",
+   "name": "Ni(tBu2AMD)2",
+   "source_set": "db_explorer_74",
+   "smiles": "CC(=NC(C)(C)C)N(C(C)(C)C)[Ni]N(C(C)(C)C)C(C)=NC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ni"
+  },
+  {
+   "id": "EXT-ALD-089",
+   "name": "Si(OtBu)3OH",
+   "source_set": "db_explorer_74",
+   "smiles": "CC(C)(C)O[Si](O)(OC(C)(C)C)OC(C)(C)C",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-090",
+   "name": "TaF5",
+   "source_set": "db_explorer_74",
+   "smiles": "F[Ta](F)(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ta"
+  },
+  {
+   "id": "EXT-ALD-091",
+   "name": "BH3(NHMe2)",
+   "source_set": "db_explorer_74",
+   "smiles": "C[NH+](C)[BH3-]",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "B"
+  },
+  {
+   "id": "EXT-ALD-092",
+   "name": "CdMe2",
+   "source_set": "db_explorer_74",
+   "smiles": "C[Cd]C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Cd"
+  },
+  {
+   "id": "EXT-ALD-093",
+   "name": "Cu(hfac)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Cu](O/C(C(F)(F)F)=C\\C(=O)C(F)(F)F)O/C(C(F)(F)F)=C\\C(=O)C(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Cu"
+  },
+  {
+   "id": "EXT-ALD-095",
+   "name": "La(iPrFMD)3",
+   "source_set": "db_explorer_74",
+   "smiles": "CC(C)N=CN(C(C)C)[La](N(C(C)C)C=NC(C)C)N(C(C)C)C=NC(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "La"
+  },
+  {
+   "id": "EXT-ALD-096",
+   "name": "Mg(thd)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Mg](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Mg"
+  },
+  {
+   "id": "EXT-ALD-097",
+   "name": "Pb(dmamp)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Pb](OC(C)(C)CN(C)C)OC(C)(C)CN(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Pb"
+  },
+  {
+   "id": "EXT-ALD-098",
+   "name": "Pb(thd)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Pb](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Pb"
+  },
+  {
+   "id": "EXT-ALD-099",
+   "name": "Pd(hfac)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Pd](O/C(C(F)(F)F)=C\\C(=O)C(F)(F)F)O/C(C(F)(F)F)=C\\C(=O)C(F)(F)F",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Pd"
+  },
+  {
+   "id": "EXT-ALD-101",
+   "name": "Sb(NMe2)3",
+   "source_set": "db_explorer_74",
+   "smiles": "CN(C)[Sb](N(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sb"
+  },
+  {
+   "id": "EXT-ALD-102",
+   "name": "Se(SiEt3)2",
+   "source_set": "db_explorer_74",
+   "smiles": "CC[Si](CC)(CC)[Se][Si](CC)(CC)CC",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-104",
+   "name": "ZnCl2",
+   "source_set": "db_explorer_74",
+   "smiles": "Cl[Zn]Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Zn"
+  },
+  {
+   "id": "EXT-ALD-105",
+   "name": "Zr(OtBu)4",
+   "source_set": "db_explorer_74",
+   "smiles": "CC(C)(C)O[Zr](OC(C)(C)C)(OC(C)(C)C)OC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Zr"
+  },
+  {
+   "id": "EXT-ALD-106",
+   "name": "Cu(thd)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Cu](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Cu"
+  },
+  {
+   "id": "EXT-ALD-107",
+   "name": "Gd(thd)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Gd](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)O/C(=C/C(=O)C(C)(C)C)C(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Gd"
+  },
+  {
+   "id": "EXT-ALD-108",
+   "name": "Ge(OEt)4",
+   "source_set": "db_explorer_74",
+   "smiles": "CCO[Ge](OCC)(OCC)OCC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ge"
+  },
+  {
+   "id": "EXT-ALD-110",
+   "name": "La(CpiPr)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[La](CC(C)C1=CC=CC1)(CC(C)C1=CC=CC1)CC(C)C1=CC=CC1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "La"
+  },
+  {
+   "id": "EXT-ALD-111",
+   "name": "Mg(EtCp)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Mg](CCC1=CC=CC1)CCC1=CC=CC1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Mg"
+  },
+  {
+   "id": "EXT-ALD-112",
+   "name": "Mn(EtCp)2",
+   "source_set": "db_explorer_74",
+   "smiles": "[Mn](CCC1=CC=CC1)CCC1=CC=CC1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Mn"
+  },
+  {
+   "id": "EXT-ALD-116",
+   "name": "SbCl3",
+   "source_set": "db_explorer_74",
+   "smiles": "Cl[Sb](Cl)Cl",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Sb"
+  },
+  {
+   "id": "EXT-ALD-117",
+   "name": "SiCl2H2",
+   "source_set": "db_explorer_74",
+   "smiles": "Cl[SiH2]Cl",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-118",
+   "name": "SiCl4",
+   "source_set": "db_explorer_74",
+   "smiles": "Cl[Si](Cl)(Cl)Cl",
+   "applicable": false,
+   "reason": "covalent_nonmetal_center",
+   "center": "Si"
+  },
+  {
+   "id": "EXT-ALD-137",
+   "name": "In(triaz)3",
+   "source_set": "db_explorer_74",
+   "smiles": "CN=NN(C)[In](N(C)N=NC)N(C)N=NC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-152",
+   "name": "In(dpguan)3",
+   "source_set": "db_explorer_74",
+   "smiles": "CN(C)C(=NC(C)C)N(C(C)C)[In](N(C(C)C)C(=NC(C)C)N(C)C)N(C(C)C)C(=NC(C)C)N(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "In"
+  },
+  {
+   "id": "EXT-ALD-170",
+   "name": "Ga(triaz)3",
+   "source_set": "db_explorer_74",
+   "smiles": "CN=NN(C)[Ga](N(C)N=NC)N(C)N=NC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-180",
+   "name": "GaNp3",
+   "source_set": "db_explorer_74",
+   "smiles": "CC(C)(C)C[Ga](CC(C)(C)C)CC(C)(C)C",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ga"
+  },
+  {
+   "id": "EXT-ALD-185",
+   "name": "InMe2(NtBu(CH2)2(CH3)2OMe)",
+   "source_set": "db_explorer_74",
+   "smiles": "C[In](C)N(C(C)(C)C)CC(C)(C)OC",
+   "applicable": true,
+   "center": "In",
+   "n_total": 3,
+   "reaction": "1/3 COC(C)(C)C[N]([In]([N](CC(C)(C)OC)C(C)(C)C)[N](CC(C)(C)OC)C(C)(C)C)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 12.88,
+    "MACE-OMol": 12.01,
+    "MACE-MP-0": 10.87,
+    "ORB-v3-omol": 12.18
+   },
+   "de_redist_median_kcal_mol": 12.09,
+   "de_redist_spread_kcal_mol": 2.01,
+   "n_models": 4,
+   "n_models_negative": 0,
+   "stat_mix_kcal_298": -0.651,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {},
+   "usable_for_scoring": true,
+   "sign_consensus": true
+  },
+  {
+   "id": "EXT-ALD-192",
+   "name": "Ru(CpEtMe)2",
+   "source_set": "db_explorer_74",
+   "smiles": "CCC1=C(C)C=CC1[Ru]C1C=CC(C)=C1CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-196",
+   "name": "Ru(Me2pyr)2",
+   "source_set": "db_explorer_74",
+   "smiles": "CC1=CC(C)=C([Ru]C2=C(C)C=C(C)N2)N1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-200",
+   "name": "Ru(od)3",
+   "source_set": "db_explorer_74",
+   "smiles": "[Ru](O/C(CC)=C\\C(=O)CC)(O/C(CC)=C\\C(=O)CC)O/C(CC)=C\\C(=O)CC",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-201",
+   "name": "Ru(thd)2(cod)",
+   "source_set": "db_explorer_74",
+   "smiles": "[Ru](O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)(O/C(=C/C(=O)C(C)(C)C)C(C)(C)C)C1=CCCC=CCC1",
+   "applicable": false,
+   "reason": "homoleptic",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-204",
+   "name": "RuCp(CO)2((CH2)3N(CH3)2)",
+   "source_set": "db_explorer_74",
+   "smiles": "CN(C)CCC[Ru](C1C=CC=C1)(<-[C-]#[O+])<-[C-]#[O+]",
+   "applicable": false,
+   "reason": "homoleptic_build_failed",
+   "center": "Ru"
+  },
+  {
+   "id": "EXT-ALD-205",
+   "name": "RuCp(CpCH(Me)(NMe2))",
+   "source_set": "db_explorer_74",
+   "smiles": "CC(N(C)C)C1=CC=CC1[Ru]C1C=CC=C1",
+   "applicable": true,
+   "center": "Ru",
+   "n_total": 2,
+   "reaction": "1/2 C1=C[CH]([Ru][CH]2C=CC=C2)C=C1 + 1/2 CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C",
+   "de_redist_kcal_mol": {
+    "SevenNet-0": 11.54,
+    "MACE-OMol": -1.15,
+    "MACE-MP-0": 22.81,
+    "ORB-v3-omol": -1.4
+   },
+   "de_redist_median_kcal_mol": -1.27,
+   "de_redist_spread_kcal_mol": 0.25,
+   "n_models": 2,
+   "n_models_negative": 2,
+   "stat_mix_kcal_298": -0.411,
+   "all_species_converged": true,
+   "depiction_flags": [],
+   "selected_hapticity": {
+    "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": [
+     3,
+     5
+    ],
+    "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": [
+     5,
+     3
+    ],
+    "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": [
+     5,
+     2
+    ]
+   },
+   "usable_for_scoring": true,
+   "sign_consensus": true,
+   "energy_protocol": "per_model_relaxed",
+   "de_redist_single_point_kcal_mol": {
+    "SevenNet-0": 11.53,
+    "MACE-OMol": -41.1,
+    "MACE-MP-0": -20.0,
+    "ORB-v3-omol": -39.42
+   },
+   "hapticity_by_model": {
+    "SevenNet-0": {
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": [
+      3,
+      5
+     ],
+     "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": [
+      5,
+      3
+     ],
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": [
+      5,
+      2
+     ]
+    },
+    "MACE-OMol": {
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": [
+      5,
+      5
+     ],
+     "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": [
+      5,
+      5
+     ],
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": [
+      5,
+      5
+     ]
+    },
+    "MACE-MP-0": {
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": [
+      5,
+      4
+     ],
+     "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": [
+      2,
+      2
+     ],
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": [
+      5,
+      4
+     ]
+    },
+    "ORB-v3-omol": {
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": [
+      5,
+      5
+     ],
+     "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": [
+      5,
+      5
+     ],
+     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": [
+      5,
+      5
+     ]
+    }
+   },
+   "models_valid_hapticity": [
+    "MACE-OMol",
+    "ORB-v3-omol"
+   ],
+   "usability_rule": "omol_pair"
+  }
+ ]
+}

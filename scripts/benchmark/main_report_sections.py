@@ -998,7 +998,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
         f"전체 102종 프리커서 TPR {_u_sum['precursors_all_tpr_pct']:.1f}% [{_u_sum['precursors_all_tp']}], "
         f"40종 Negative Control TNR {_u_sum['negative_all_tnr_pct']:.1f}% [{_u_sum['negative_all_tn']}] "
         f"(핵심 55종 기준: 프리커서 25/27 [92.6%], Neg TNR 10/10 [100.0%]; "
-        f"단, 대조군 TNR은 대조군 실패 유형별로 작성된 SMARTS 규칙에 의한 in-sample 값이며 SAPIS 점수 단독으로는 "
+        f"단, 대조군 TNR은 대조군 실패 유형별로 작성된 SMARTS 규칙에 의한 in-sample 값이며 SAPIENS 점수 단독으로는 "
         f"{_u_audit['score_only_tn']}/{_u_audit['n_neg']}만 기각, AS-ALD 인히비터 TPR {_u_audit['inhibitors_tpr_pct']:.1f}% [{_u_audit['inhibitors_tp']}])"
     )
 
@@ -1027,9 +1027,9 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
         _defb = _r.get("delta_e_form_per_bond_kcal_mol")
         _defb_str = f" | dE_f/bond={_defb:+.1f} kcal" if _defb is not None else ""
         _bde_str = f" | BDE={_r['bde_min_kcal_mol']:.1f} kcal/mol" if _r["bde_min_kcal_mol"] is not None else ""
-        _verdict = "PASS" if _r["unified_pass"] else f"REJECT ({', '.join(_r['gate_reasons']) or 'SAPIS>4.0'})"
+        _verdict = "PASS" if _r["unified_pass"] else f"REJECT ({', '.join(_r['gate_reasons']) or 'SAPIENS>4.0'})"
         _grp_disp = _grp.replace("Audited Precursor", "Core Precursor")
-        _tip = f"{_nm} [{_r['id']}] | {_grp_disp} | %V_bur={_vbur:.1f}% (R_probe={_rprobe:.2f} A, V_min^univ={_vmin:.0f}%, {_vsrc}) | SAPIS={_sa_val:.2f} | {_verdict}{_bde_str}{_defb_str}"
+        _tip = f"{_nm} [{_r['id']}] | {_grp_disp} | %V_bur={_vbur:.1f}% (R_probe={_rprobe:.2f} A, V_min^univ={_vmin:.0f}%, {_vsrc}) | SAPIENS={_sa_val:.2f} | {_verdict}{_bde_str}{_defb_str}"
 
         if "Audited Precursor" in _grp:
             _plot160_points_svg.append(
@@ -1192,7 +1192,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     phase2_step4_summary_joined = f"""
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px;">
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #10b981; border-radius:6px; padding:16px;">
-                    <div style="font-size:0.8rem; font-weight:700; color:#64748b;">전체 Precursor TPR (102종, SAPIS)</div>
+                    <div style="font-size:0.8rem; font-weight:700; color:#64748b;">전체 Precursor TPR (102종, SAPIENS)</div>
                     <div style="font-size:1.75rem; font-weight:800; color:#059669; margin:4px 0;">{_u_sum['baseline_sascore_precursors_tpr_pct']:.1f}% &rarr; {_u_sum['precursors_all_tpr_pct']:.1f}%</div>
                     <div style="font-size:0.8rem; color:#475569;"><strong>{_u_sum['precursors_all_tp']} Pass</strong> (핵심 {_u_sum['audited_precursors_tp']} [{_u_sum['audited_precursors_tpr_pct']:.1f}%] &middot; 확장 {_u_sum['expanded_precursors_tp']} [{_u_sum['expanded_precursors_tpr_pct']:.1f}%]; FNR {_u_sum['precursors_all_fnr_pct']:.1f}%). 동일 구조 중복 {len(_u_audit['duplicates'])}건({_u_dup_label}) 제외 시 {_u_audit['precursors_dedup_tp']} [{_u_audit['precursors_dedup_tpr_pct']:.1f}%]. AS-ALD 인히비터는 <strong>{_u_audit['inhibitors_tp']} [{_u_audit['inhibitors_tpr_pct']:.1f}%]</strong>로 낮음.</div>
                   </div>
@@ -1200,7 +1200,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #6366f1; border-radius:6px; padding:16px;">
                     <div style="font-size:0.8rem; font-weight:700; color:#64748b;">6대 실패 메커니즘 Negative Control TNR (40종)</div>
                     <div style="font-size:1.75rem; font-weight:800; color:#4338ca; margin:4px 0;">{_u_sum['baseline_sascore_neg_tnr_pct']:.1f}% &rarr; {_u_sum['negative_all_tnr_pct']:.1f}%</div>
-                    <div style="font-size:0.8rem; color:#475569;"><strong>{_u_sum['negative_all_tn']} 차단</strong> (FPR {_u_sum['negative_all_fpr_pct']:.1f}%; 미차단: {_neg_fp_label}). <strong>주의:</strong> 연속 SAPIS 점수만으로는 {_u_audit['score_only_tn']}/{_u_audit['n_neg']} [{_u_audit['score_only_tnr_pct']:.1f}%]만 기각되며, 나머지 {_u_audit['gate_only_tn']}종은 6대 실패 메커니즘에 1:1 대응하도록 작성된 SMARTS/위상 판정 규칙이 기각합니다(규칙과 대조군이 같은 설계에서 나온 in-sample 결과).</div>
+                    <div style="font-size:0.8rem; color:#475569;"><strong>{_u_sum['negative_all_tn']} 차단</strong> (FPR {_u_sum['negative_all_fpr_pct']:.1f}%; 미차단: {_neg_fp_label}). <strong>주의:</strong> 연속 SAPIENS 점수만으로는 {_u_audit['score_only_tn']}/{_u_audit['n_neg']} [{_u_audit['score_only_tnr_pct']:.1f}%]만 기각되며, 나머지 {_u_audit['gate_only_tn']}종은 6대 실패 메커니즘에 1:1 대응하도록 작성된 SMARTS/위상 판정 규칙이 기각합니다(규칙과 대조군이 같은 설계에서 나온 in-sample 결과).</div>
                   </div>
 
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; border-radius:6px; padding:16px;">
@@ -1216,16 +1216,16 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                   </div>
                 </div>
 
-                <!-- View 1: Unified 160-Molecule Evaluation Space (%V_bur(R_probe) vs SAPIS + Coord Risk) -->
+                <!-- View 1: Unified 160-Molecule Evaluation Space (%V_bur(R_probe) vs SAPIENS + Coord Risk) -->
                 <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:16px; margin-bottom:20px; position:relative;">
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                     <div style="font-weight:700; font-size:1.02rem; color:#0f172a;">
-                      [Unified Plot 1] 통합 160종 물리-배위 위험 공간 (%V<sub>bur</sub>(R<sub>probe</sub>) vs SAPIS + Coord Risk)
+                      [Unified Plot 1] 통합 160종 물리-배위 위험 공간 (%V<sub>bur</sub>(R<sub>probe</sub>) vs SAPIENS + Coord Risk)
                     </div>
                     <span class="badge badge-2g" style="font-size:0.75rem;">Physical-Property Framework &bull; {_u_ds['sevenn_relaxed_count']} SevenNet &bull; 102 Precursors &bull; 18 Inhibitors &bull; 40 Negative Controls</span>
                   </div>
                   <p style="font-size:0.82rem; color:#475569; margin:0 0 10px 0; line-height:1.5;">
-                    원소 공유반지름 비례 프로브 구($R_{{\text{{probe}}}}(Z_M)=R_{{\text{{cov}}}}(Z_M)+1.85\text{{ Å}}$), 보편 하한 $V_{{\min}}^{{\text{{univ}}}}(\eta_{{\pi}})$, 리간드 환경 연동 다중상태 전이금속 배위 벡터($R_{{\text{{eff}}}}$, $\chi_{{\text{{eff}}}}$, $CN_{{\text{{eff}}}}$, $N_{{\text{{ve}}}}$), 주족 하이드라이드 반응성 판정 기준, 및 범용 MLIAP인 SevenNet({_u_ds['sevenn_relaxed_count']}종 전수 LBFGS) 결합 해리 에너지를 <strong>SAPIS (Synthetic Accessibility of Precursors & Inhibitors for Semiconductors)</strong> 단일 수식으로 결합한 <strong>전체 160종 통합 판정</strong> 결과입니다. <strong>Precursor {_u_sum['precursors_all_tp']} ({_u_sum['precursors_all_tpr_pct']:.1f}%)</strong> 통과 및 <strong>Negative Control {_u_sum['negative_all_tn']} ({_u_sum['negative_all_tnr_pct']:.1f}%)</strong> 분별력을 보입니다. ($0\text{{--}}44\%$ 영역은 비이합체 단량체 통과·응집 시 <code>pen_olig</code> 부과 구간이며, $&gt;83.5\%$는 무조건 과밀 장벽 구간입니다.)
+                    원소 공유반지름 비례 프로브 구($R_{{\text{{probe}}}}(Z_M)=R_{{\text{{cov}}}}(Z_M)+1.85\text{{ Å}}$), 보편 하한 $V_{{\min}}^{{\text{{univ}}}}(\eta_{{\pi}})$, 리간드 환경 연동 다중상태 전이금속 배위 벡터($R_{{\text{{eff}}}}$, $\chi_{{\text{{eff}}}}$, $CN_{{\text{{eff}}}}$, $N_{{\text{{ve}}}}$), 주족 하이드라이드 반응성 판정 기준, 및 범용 MLIAP인 SevenNet({_u_ds['sevenn_relaxed_count']}종 전수 LBFGS) 결합 해리 에너지를 <strong>SAPIENS (Synthetic Accessibility of Precursors and Inhibitors Extended to Novel Species)</strong> 단일 수식으로 결합한 <strong>전체 160종 통합 판정</strong> 결과입니다. <strong>Precursor {_u_sum['precursors_all_tp']} ({_u_sum['precursors_all_tpr_pct']:.1f}%)</strong> 통과 및 <strong>Negative Control {_u_sum['negative_all_tn']} ({_u_sum['negative_all_tnr_pct']:.1f}%)</strong> 분별력을 보입니다. ($0\text{{--}}44\%$ 영역은 비이합체 단량체 통과·응집 시 <code>pen_olig</code> 부과 구간이며, $&gt;83.5\%$는 무조건 과밀 장벽 구간입니다.)
                   </p>
                   <div id="step4-plot-tooltip" style="display:none; position:fixed; z-index:9999; background:#0f172a; color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:0.76rem; font-family:'JetBrains Mono', monospace; pointer-events:none; box-shadow:0 4px 12px rgba(0,0,0,0.2);"></div>
                   <svg viewBox="0 0 820 400" style="width:100%; height:auto; display:block; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">
@@ -1239,7 +1239,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                     <rect x="{_opt_x1:.1f}" y="{_opt_y_4:.1f}" width="{_opt_x2 - _opt_x1:.1f}" height="{_opt_y_bot - _opt_y_4:.1f}" fill="#dcfce7" fill-opacity="0.62" />
                     <!-- Overcrowding zone (> 83.5%, Y <= 4.0) -->
                     <rect x="{_opt_x2:.1f}" y="{_opt_y_4:.1f}" width="{_opt_x_max - _opt_x2:.1f}" height="{_opt_y_bot - _opt_y_4:.1f}" fill="#fef3c7" fill-opacity="0.65" />
-                    <text x="80" y="{_opt_y_top + 18:.1f}" font-size="11" font-weight="700" fill="#b91c1c">Rejection Zone (SAPIS &gt; 4.0 or Intrinsic Coordination/Topology Gate Triggered)</text>
+                    <text x="80" y="{_opt_y_top + 18:.1f}" font-size="11" font-weight="700" fill="#b91c1c">Rejection Zone (SAPIENS &gt; 4.0 or Intrinsic Coordination/Topology Gate Triggered)</text>
                     <text x="{_opt_x0 + 8:.1f}" y="{_opt_y_bot - 8:.1f}" font-size="9.5" font-weight="700" fill="#1d4ed8">Monomeric Zone (Oligomer Check)</text>
                     <text x="{_opt_x_adapt + 4:.1f}" y="{_opt_y_bot - 22:.1f}" font-size="9.5" font-weight="700" fill="#0f766e">&pi;-haptic 34%</text>
                     <text x="{_opt_x1 + 8:.1f}" y="{_opt_y_bot - 8:.1f}" font-size="10.5" font-weight="700" fill="#15803d">Optimal Pass Window (44~83.5%, Risk &lt;= 4.0)</text>
@@ -1268,7 +1268,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                     <text x="62" y="{_svg_y_risk(4)+4:.1f}" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">4.0</text>
                     <text x="62" y="{_svg_y_risk(2)+4:.1f}" font-size="11" text-anchor="end" fill="#475569">2.0</text>
                     <text x="62" y="{_svg_y_risk(0)+4:.1f}" font-size="11" text-anchor="end" fill="#475569">0.0</text>
-                    <text x="20" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 20 185)">Composite Risk (SAPIS + 4 &times; Coord Gate)</text>
+                    <text x="20" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 20 185)">Composite Risk (SAPIENS + 4 &times; Coord Gate)</text>
                     <!-- Data points (All 160 molecules) -->
                     {_plot160_svg_joined}
                   </svg>
@@ -1347,7 +1347,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                           <td>{_u_sum['baseline_sascore_neg_tnr_pct']/100.0:.3f} (도메인 불일치)</td>
                         </tr>
                         <tr style="background:#f0fdf4;">
-                          <td><strong>SAPIS (Synthetic Accessibility of Precursors & Inhibitors for Semiconductors) + Coord/Topology Gate</strong></td>
+                          <td><strong>SAPIENS (Synthetic Accessibility of Precursors and Inhibitors Extended to Novel Species) + Coord/Topology Gate</strong></td>
                           <td>Pro-ligand SA + R<sub>cov</sub>-비례 프로브 V<sub>min</sub><sup>univ</sup> + 주기율표 물성 규칙</td>
                           <td><strong>TPR {_u_sum['precursors_all_tpr_pct']:.1f}% ({_u_sum['precursors_all_tp']})</strong></td>
                           <td><strong>TNR {_u_sum['negative_all_tnr_pct']:.1f}% ({_u_sum['negative_all_tn']})</strong></td>
@@ -1401,7 +1401,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                           <th>표본 수</th>
                           <th>SAScore 차단 (TNR)</th>
                           <th>SYBA 차단 (TNR)</th>
-                          <th>SAPIS + Coord Gate 차단 (TNR)</th>
+                          <th>SAPIENS + Coord Gate 차단 (TNR)</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1607,12 +1607,12 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                       통합 LOFMO 외삽 평가 결과 해석 및 향후 물리 정밀화 방향
                     </div>
                     <p style="font-size:0.82rem; color:#064e3b; margin:0 0 10px 0; line-height:1.55;">
-                      통합 160종 데이터셋의 무작위 <code>CV-5</code>에서는 지도학습(<code>LogisticRegression</code> Bal.Acc <strong>{_u_ml['LogisticRegression']['cv5_balanced_acc']:.3f}</strong>, <code>SVC_RBF</code> <strong>{_u_ml['SVC_RBF']['cv5_balanced_acc']:.3f}</strong>)이 높은 내삽 성능을 보이지만, 학습에 포함되지 않은 신규 실패 메커니즘 1종을 통째로 제외하는 <strong>LOFMO 외삽</strong>에서는 지도학습이 <code>0.000~0.024</code>로 급락합니다. 양성(Positive) 물리 다양체만 학습하는 <strong><code>OneClassSVM_RBF</code>({_u_lofmo['OneClassSVM_RBF']['mean_unseen_tnr']:.3f})</strong>만이 진정한 LOFMO 조건에서 미지 실패군을 상당 부분 차단합니다. 물리·배위 판정 기준의 <code>{_u_sum['negative_all_tn']}</code> TNR은 규칙 작성 시 6개 메커니즘을 모두 참고한 <strong>in-sample</strong> 값이며, 연속 SAPIS 점수 단독 TNR은 <code>{_u_audit['score_only_tn']}/{_u_audit['n_neg']}</code>에 그칩니다. 규칙의 실제 일반화 성능은 규칙 작성에 쓰이지 않은 새 음성대조군(예: 실험적으로 휘발·열안정성 실패가 보고된 실제 금속 착물)으로 별도 검증해야 합니다. 외삽 일반화를 더욱 강화하기 위한 후속 연구 축은 다음과 같습니다:
+                      통합 160종 데이터셋의 무작위 <code>CV-5</code>에서는 지도학습(<code>LogisticRegression</code> Bal.Acc <strong>{_u_ml['LogisticRegression']['cv5_balanced_acc']:.3f}</strong>, <code>SVC_RBF</code> <strong>{_u_ml['SVC_RBF']['cv5_balanced_acc']:.3f}</strong>)이 높은 내삽 성능을 보이지만, 학습에 포함되지 않은 신규 실패 메커니즘 1종을 통째로 제외하는 <strong>LOFMO 외삽</strong>에서는 지도학습이 <code>0.000~0.024</code>로 급락합니다. 양성(Positive) 물리 다양체만 학습하는 <strong><code>OneClassSVM_RBF</code>({_u_lofmo['OneClassSVM_RBF']['mean_unseen_tnr']:.3f})</strong>만이 진정한 LOFMO 조건에서 미지 실패군을 상당 부분 차단합니다. 물리·배위 판정 기준의 <code>{_u_sum['negative_all_tn']}</code> TNR은 규칙 작성 시 6개 메커니즘을 모두 참고한 <strong>in-sample</strong> 값이며, 연속 SAPIENS 점수 단독 TNR은 <code>{_u_audit['score_only_tn']}/{_u_audit['n_neg']}</code>에 그칩니다. 규칙의 실제 일반화 성능은 규칙 작성에 쓰이지 않은 새 음성대조군(예: 실험적으로 휘발·열안정성 실패가 보고된 실제 금속 착물)으로 별도 검증해야 합니다. 외삽 일반화를 더욱 강화하기 위한 후속 연구 축은 다음과 같습니다:
                     </p>
                     <ul style="font-size:0.81rem; color:#064e3b; margin:0; padding-left:18px; line-height:1.6;">
                       <li><strong>스핀·전하 인지 MLIP / DFT 결합</strong>: <code>SevenNet-0</code>(MPtrj 무기 결정 학습)은 중성 <code>CO</code>·$\pi$-아렌 리간드 해리에서 음의 BDE(<code>Ir(CO)3(tBu3Cyp) -8.8</code>, <code>Ru(IMBCH) -15.1 kcal/mol</code>)를 산출할 수 있으므로, 분자 스핀·전하를 학습한 <code>MACE-OMol</code> 또는 <code>g-xTB</code>/$\omega\text{{B97M-V}}$로 전자구조 정밀도를 보강합니다.</li>
-                      <li><strong>4종 이종 uMLIP 앙상블 기반 로버스트 지표 및 불확실성 정량화(UQ)</strong>: 백금족(<code>Ir</code>·<code>Rh</code>·<code>Ru</code>) 할라이드·카보닐 착체 등 외삽 영역의 단일 모델 과신을 방지하기 위해, <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>MACE-MP-0</code>·<code>ORB-v3-omol</code> 4종 단일점 물리량의 중앙값($\widehat{{\mathrm{{BDE}}}}_{{\min}}$, $\widehat{{\Delta E}}_{{\text{{dimer}}}}$)으로 대표 점수 $\widehat{{\mathrm{{SAPIS}}}}$와 보수적 구간 $[\mathrm{{SAPIS}}_{{\min}},\, \mathrm{{SAPIS}}_{{\max}}]$을 산출하고, 판정 합의 수($N_{{\mathrm{{agree}}}}$)와 점수 폭($\Delta\mathrm{{SAPIS}}$) 기준 3등급 신뢰도(<code>High</code>: $4/4$ 만장일치 &amp; $\Delta\mathrm{{SAPIS}} \le 0.30$, <code>Med</code>: $3/4$ 다수결 또는 $\Delta\mathrm{{SAPIS}} &gt; 0.30$, <code>Low</code>: $2/4$ 판정 분열 시 <em>정밀 DFT 검증 권장</em>)를 부여합니다(209종 전수 반영 완료).</li>
-                      <li><strong>점수식 직접 결합형 $\Delta E_f^{{\text{{std}}}}/v_M$·$\Delta G_{{\text{{dimer}}}}$·$P_{{\text{{vap}}}}$ 보정</strong>: 전체 160종 전수 MLIP 이완을 통해 정량 검증된 $\Delta E_f^{{\text{{std}}}}/v_M$ 및 $\Delta G_{{\text{{dimer}}}}(373\,\text{{K}})$을 향후 연속 스코어 <code>SAPIS</code> 페널티 및 증기압($P_{{\text{{vap}}}}$) 항에 정규 결합합니다.</li>
+                      <li><strong>4종 이종 uMLIP 앙상블 기반 로버스트 지표 및 불확실성 정량화(UQ)</strong>: 백금족(<code>Ir</code>·<code>Rh</code>·<code>Ru</code>) 할라이드·카보닐 착체 등 외삽 영역의 단일 모델 과신을 방지하기 위해, <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>MACE-MP-0</code>·<code>ORB-v3-omol</code> 4종 단일점 물리량의 중앙값($\widehat{{\mathrm{{BDE}}}}_{{\min}}$, $\widehat{{\Delta E}}_{{\text{{dimer}}}}$)으로 대표 점수 $\widehat{{\mathrm{{SAPIENS}}}}$와 보수적 구간 $[\mathrm{{SAPIENS}}_{{\min}},\, \mathrm{{SAPIENS}}_{{\max}}]$을 산출하고, 판정 합의 수($N_{{\mathrm{{agree}}}}$)와 점수 폭($\Delta\mathrm{{SAPIENS}}$) 기준 3등급 신뢰도(<code>High</code>: $4/4$ 만장일치 &amp; $\Delta\mathrm{{SAPIENS}} \le 0.30$, <code>Med</code>: $3/4$ 다수결 또는 $\Delta\mathrm{{SAPIENS}} &gt; 0.30$, <code>Low</code>: $2/4$ 판정 분열 시 <em>정밀 DFT 검증 권장</em>)를 부여합니다(209종 전수 반영 완료).</li>
+                      <li><strong>점수식 직접 결합형 $\Delta E_f^{{\text{{std}}}}/v_M$·$\Delta G_{{\text{{dimer}}}}$·$P_{{\text{{vap}}}}$ 보정</strong>: 전체 160종 전수 MLIP 이완을 통해 정량 검증된 $\Delta E_f^{{\text{{std}}}}/v_M$ 및 $\Delta G_{{\text{{dimer}}}}(373\,\text{{K}})$을 향후 연속 스코어 <code>SAPIENS</code> 페널티 및 증기압($P_{{\text{{vap}}}}$) 항에 정규 결합합니다.</li>
                       <li><strong>외삽 표준 프로토콜 상시화</strong>: 무작위 CV-5가 아닌 <strong>Leave-One-Element-Out (LOEO)</strong> 및 <strong>LOFMO</strong>를 정규 외삽 검증 프로토콜로 유지합니다.</li>
                     </ul>
                   </div>
@@ -1620,7 +1620,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
 
     phase1_phase2_tuning_joined = f"""
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:0.84rem; color:#14532d; line-height:1.6;">
-              <strong>통합 물리-배위 평가 프레임워크(<code>SAPIS</code>: Synthetic Accessibility of Precursors &amp; Inhibitors for Semiconductors) 최종 검증 요약:</strong>
+              <strong>통합 물리-배위 평가 프레임워크(<code>SAPIENS</code>: Synthetic Accessibility of Precursors and Inhibitors Extended to Novel Species) 최종 검증 요약:</strong>
               공유반지름 정규화 프로브 구($R_{{\text{{probe}}}}(Z_M) = R_{{\text{{cov}}}} + 1.85\,\text{{Å}}$), 상태-의존 유효 반지름 $R_{{\text{{eff}}}}(M\mid\text{{env}})$, 극성·하이드라이드 가중 $\%V_{{\text{{bur}}}}^{{\text{{D2}}}}$, 개방 원추각 $\theta_{{\max}}^{{\text{{void}}}}$, 직교 표준 생성에너지($\Delta E_f^{{\text{{std}}}}/v_M$, {_d4_89['n_total']}종 AUROC <code>{_d4_89['delta_e_form_per_bond']['auroc']:.3f}</code>) 및 주족 연쇄/&pi;-공액 하이드라이드 판정 기준을 결합하여, <strong>160종 통합 벤치마크에서 프리커서 {_u_sum['precursors_all_tp']} ({_u_sum['precursors_all_tpr_pct']:.1f}%), 합성 불가 대조군 TNR {_u_sum['negative_all_tn']} ({_u_sum['negative_all_tnr_pct']:.1f}%)</strong>을 달성하였습니다.
             </div>
 
@@ -1649,7 +1649,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
 
             <div class="card" style="margin-bottom:0;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-                <h3 class="card-title" style="margin-bottom:0;">SAPIS 4대 물리 Descriptor 수학적 정의 및 연속 페널티 경계</h3>
+                <h3 class="card-title" style="margin-bottom:0;">SAPIENS 4대 물리 Descriptor 수학적 정의 및 연속 페널티 경계</h3>
                 <span class="badge badge-prec" style="font-size:0.82rem;">SevenNet-0 LBFGS + 4-uMLIP Ensemble</span>
               </div>
               <div style="overflow-x:auto;">
