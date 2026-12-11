@@ -65,6 +65,21 @@ except Exception:
     BRSAScorer = None
 
 
+def _track1_base_sa(
+    phys_rec: Optional[Dict[str, Any]],
+    lig_sa: float,
+    target_type: str,
+    is_coord_center: bool,
+) -> float:
+    """Track 1 SA shared by the coordination gate and TMC-SA (BR-SAScore for non-coordinating inhibitors)."""
+    if phys_rec is not None and "ligand_sa" in phys_rec:
+        base_sa = float(phys_rec["ligand_sa"])
+        if target_type == "Inhibitor" and not is_coord_center:
+            base_sa = float(phys_rec.get("br_sascore", base_sa))
+        return base_sa
+    return lig_sa
+
+
 def _build_unified_entries(
     p2_rows: List[Dict[str, Any]],
     exp_db: Dict[str, Any],
@@ -174,7 +189,8 @@ def main() -> None:
         else:
             lig_sa = compute_ligand_sa(smi, sa_val, br_val, br_scorer=br_scorer)
 
-        gate = evaluate_coord_chem_gate(smi, lig_sa, desc, topo, include_design2=True)
+        base_sa = _track1_base_sa(phys_rec, lig_sa, entry["target_type"], is_coord_center)
+        gate = evaluate_coord_chem_gate(smi, base_sa, desc, topo, include_design2=True)
         v_min = universal_vbur_lower_bound(int(topo["pi_hapticity_index"]))
 
         if phys_rec is not None:
@@ -201,9 +217,6 @@ def main() -> None:
             vbur_source = "RDKit-ETKDGv3-Design2State"
 
         if phys_rec is not None and "ligand_sa" in phys_rec:
-            base_sa = float(phys_rec["ligand_sa"])
-            if entry["target_type"] == "Inhibitor" and not is_coord_center:
-                base_sa = float(phys_rec.get("br_sascore", base_sa))
             tmc_sa = compute_tmc_sa_score(base_sa, vbur_val, v_min, is_coord_center, bde_val=bde_val, ecoh_val=ecoh_val, ddim_val=ddim_val)
         else:
             center_h = mol.GetAtomWithIdx(int(topo["center_idx"])).GetTotalNumHs()

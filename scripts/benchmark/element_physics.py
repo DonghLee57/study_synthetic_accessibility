@@ -579,7 +579,11 @@ def compute_stat_mech_tdelta_s_dimer(pos: np.ndarray, syms: List[str], temperatu
     s_trans_d = s_trans_m + 1.5 * R_KCAL_MOL_K * math.log(2.0)
     ds_trans = s_trans_d - 2.0 * s_trans_m
 
-    if np.sum(masses > 0) >= 2 and eigvals[0] > 1.0e-48:
+    is_linear = eigvals[0] < 1.0e-3 * eigvals[2]  # I_A ~ 0 relative to I_B = I_C
+    if np.sum(masses > 0) >= 2 and is_linear and eigvals[2] > 1.0e-48:
+        theta_r_lin = (H_SI ** 2) / (8.0 * (math.pi ** 2) * eigvals[2] * KB_SI)  # units: K
+        s_rot_m = R_KCAL_MOL_K * (math.log(max(temperature_k / theta_r_lin, 1.0)) + 1.0)
+    elif np.sum(masses > 0) >= 2 and eigvals[0] > 1.0e-48:
         theta_r = (H_SI ** 2) / (8.0 * (math.pi ** 2) * eigvals * KB_SI)  # units: K
         q_rot_m = math.sqrt(math.pi) / math.sqrt(theta_r[0] * theta_r[1] * theta_r[2]) * (temperature_k ** 1.5)
         s_rot_m = R_KCAL_MOL_K * (math.log(max(q_rot_m, 1.0)) + 1.5)

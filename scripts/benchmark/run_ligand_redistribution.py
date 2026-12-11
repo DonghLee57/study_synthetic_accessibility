@@ -237,7 +237,9 @@ def run_hapto(workers: int) -> None:
         ligs = cp_ligands(mol, c)
         if not ligs or sp.get("hapticity_searched"):
             continue
+        # pos/syms kept in RDKit atom order: an accepted eta5 variant overwrites sp["pos"] in build_variant order
         sp["eta1_reference"] = {"e_sevenn_ev": sp["e_sevenn_ev"], "fmax": sp["fmax"],
+                                "syms": sp["syms"], "pos": sp["pos"],
                                 "hapticity": measure_hapticity(sp["syms"], np.asarray(sp["pos"]), c,
                                                                [l["ring"] for l in ligs])}
         sp["hapticity_candidates"] = []
@@ -290,6 +292,21 @@ def _pi_reactions() -> List[Dict[str, Any]]:
     return out
 
 
+def _eta1_pos(sp: Dict[str, Any]) -> List[List[float]]:
+    """Return the species' eta1 minimum coordinates in RDKit atom order.
+
+    After ``--mode hapto`` an accepted eta5 variant replaces ``sp["pos"]`` with coordinates in
+    ``build_variant`` order; the eta1 minimum is then stored in ``sp["eta1_reference"]``.
+    """
+    ref = sp.get("eta1_reference") or {}
+    if "pos" in ref:
+        return ref["pos"]
+    if not sp.get("hapticity_searched") or sp["e_sevenn_ev"] == ref.get("e_sevenn_ev"):
+        return sp["pos"]
+    raise ValueError(f"eta1 coordinates of {sp.get('smiles')} were overwritten by --mode hapto; "
+                     "re-run --mode sevenn/refine or pass an --eta1-source saved before hapto")
+
+
 def run_permodel_prep(eta1_source: str) -> None:
     """Write shared starting geometries for per-model relaxation of every species in pi-complex reactions.
 
@@ -309,7 +326,7 @@ def run_permodel_prep(eta1_source: str) -> None:
         mol = Chem.AddHs(Chem.MolFromSmiles(smi))
         c = find_central_atom_intrinsic(mol)[0]
         ligs = cp_ligands(mol, c)
-        pos = np.asarray(ref[smi]["pos"], dtype=float)
+        pos = np.asarray(_eta1_pos(ref[smi]), dtype=float)
         variants: List[Tuple[int, ...]] = [()]
         n = len(ligs)
         for k in range(n, max(0, n - 3), -1):

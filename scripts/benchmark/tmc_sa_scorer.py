@@ -439,6 +439,7 @@ def compute_ligand_sa(
             rw.RemoveAtom(c_idx)
         frags = Chem.GetMolFrags(rw.GetMol(), asMols=True, sanitizeFrags=False)
         lig_scores: List[float] = []
+        n_unscored = 0  # organic fragments whose sanitization or scoring failed
         for frag in frags:
             try:
                 for a in frag.GetAtoms():
@@ -457,12 +458,20 @@ def compute_ligand_sa(
                             pass
                     l_mol = Chem.MolFromSmiles(l_smi)
                     if l_mol is not None:
-                        cand.append(float(sascorer.calculateScore(l_mol)))
+                        try:
+                            cand.append(float(sascorer.calculateScore(l_mol)))
+                        except Exception:
+                            pass
                     if cand:
                         lig_scores.append(min(cand))
+                    else:
+                        n_unscored += 1
             except Exception:
-                pass
-        return round(max(lig_scores), 3) if lig_scores else 1.00
+                n_unscored += 1
+        if lig_scores:
+            return round(max(lig_scores), 3)
+        # 1.00 only when every ligand is a simple inorganic one; failed scoring falls back to sa_val
+        return 1.00 if n_unscored == 0 else round(sa_val, 3)
     return round(min(sa_val, br_val) if br_val < 9.9 else sa_val, 3)
 
 
@@ -585,8 +594,8 @@ def compute_ensemble_sapis_metrics(
         iqr_bde = 0.0
 
     # Consensus physical risk flags (>= 3/4 valid models; if fewer than 4 valid models, >= max(2, len-1))
-    req_bde = 3 if len(bdes) >= 4 else max(2, len(bdes))
-    req_dim = 3 if len(ddims) >= 4 else max(2, len(ddims))
+    req_bde = 3 if len(bdes) >= 4 else max(2, len(bdes) - 1)
+    req_dim = 3 if len(ddims) >= 4 else max(2, len(ddims) - 1)
     n_low_bde = sum(1 for v in bdes if v < bde_flag_threshold_kcal)
     n_strong_dim = sum(1 for v in ddims if v < dimer_flag_threshold_kcal)
 

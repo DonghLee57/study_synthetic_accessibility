@@ -26,12 +26,19 @@ import sys
 from typing import Any, Dict, List, Tuple
 
 import BRSAScore
+import matplotlib
+from matplotlib import cm as _mpl_cm
 from rdkit import Chem
 from rdkit.Chem import RDConfig, rdDepictor, rdMolDescriptors
 from rdkit.Chem.Draw import rdMolDraw2D
 
 sys.path.insert(0, os.path.join(RDConfig.RDContribDir, "SA_Score"))
 import sascorer  # type: ignore
+
+# BRSAScore 0.1.1 ``contribution_to_svg`` calls ``matplotlib.cm.get_cmap``, removed in matplotlib 3.9;
+# route it to the colormap registry (same colormap objects).
+if not hasattr(_mpl_cm, "get_cmap"):
+    _mpl_cm.get_cmap = matplotlib.colormaps.get_cmap
 
 # Exact literature citations & dataset constants (Chen & Jung, J. Cheminform. 2024, 16:83)
 BR_PAPER_DOI = "10.1186/s13321-024-00879-0"

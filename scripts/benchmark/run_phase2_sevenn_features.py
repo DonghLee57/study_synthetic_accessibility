@@ -87,31 +87,19 @@ BONDI_RADII = {
     'Cu': 2.00, 'Zn': 1.39, 'La': 2.50, 'Y': 2.40, 'Br': 1.85, 'I': 1.98,
 }
 
-METAL_SET = {
-    'Ti', 'Zr', 'Hf', 'Al', 'Ga', 'Ge', 'In', 'As', 'Ru', 'Rh', 'Ir',
-    'Co', 'Ni', 'Pt', 'W', 'Mo', 'Nb', 'Ta', 'Sn', 'Cu', 'Zn', 'La', 'Y', 'Si',
-}
+_EXTRA_ISOLATED_ATOM_ENERGIES = {}
 
-def find_central_atom_idx(mol):
-    """Identify the central metal or metalloid atom in precursor."""
-    atoms = mol.GetAtoms()
-    for a in atoms:
-        sym = a.GetSymbol()
-        if sym in METAL_SET and sym != 'Si':
-            return a.GetIdx(), sym
-    for a in atoms:
-        if a.GetSymbol() == 'Si':
-            return a.GetIdx(), 'Si'
-    max_deg = -1
-    best_idx = 0
-    best_sym = 'C'
-    for a in atoms:
-        deg = a.GetDegree()
-        if deg > max_deg:
-            max_deg = deg
-            best_idx = a.GetIdx()
-            best_sym = a.GetSymbol()
-    return best_idx, best_sym
+
+def isolated_atom_energy(sym: str, calc) -> float:
+    """Isolated-atom energy (eV): tabulated SevenNet-0 value, else computed once with ``calc`` in a 50 A box."""
+    if sym in ISOLATED_ATOM_ENERGIES:
+        return ISOLATED_ATOM_ENERGIES[sym]
+    key = (sym, id(calc))
+    if key not in _EXTRA_ISOLATED_ATOM_ENERGIES:
+        atom = Atoms(sym, positions=[[0.0, 0.0, 0.0]], cell=[50.0, 50.0, 50.0], pbc=[False, False, False])
+        atom.calc = calc
+        _EXTRA_ISOLATED_ATOM_ENERGIES[key] = float(atom.get_potential_energy())
+    return _EXTRA_ISOLATED_ATOM_ENERGIES[key]
 
 def calc_buried_volume(mol, center_idx, radius=3.5, grid_step=0.25):
     """
@@ -419,12 +407,15 @@ def compute_dimerization_energy(
 
 def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
     """Evaluate SevenNet-0 BFGS/LBFGS relaxed conformer, fragment BDE, %V_bur, and dimer energy."""
+    from element_physics import find_central_atom_intrinsic, is_coordination_center_atom
+
     if frag_cache is None:
         frag_cache = {}
-    mol = Chem.MolFromSmiles(smi)
-    if not mol:
+    mol_heavy = Chem.MolFromSmiles(smi)
+    if not mol_heavy:
         return None
-    mol = Chem.AddHs(mol)
+    mol = Chem.AddHs(mol_heavy)  # AddHs appends H atoms, so heavy-atom indices are unchanged
+    fallback_fields = []
 
     params = AllChem.ETKDGv3()
     params.randomSeed = 42
@@ -439,7 +430,6 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         params2.randomSeed = 42
         embed_res = AllChem.EmbedMolecule(mol, params2)
     if embed_res < 0:
-        from element_physics import find_central_atom_intrinsic
         from tmc_sa_scorer import build_coordination_template_3d
         c_idx = find_central_atom_intrinsic(mol)[0]
         tpl = build_coordination_template_3d(mol, c_idx)
@@ -476,15 +466,18 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         mono_fmax = 999.0
 
     # 2. Cohesion energy per atom (e_coh, eV/atom)
-    if not np.isnan(e_eq):
-        sum_isolated = sum(ISOLATED_ATOM_ENERGIES.get(sym, -1.0) for sym in symbols)
+    try:
+        if np.isnan(e_eq):
+            raise ValueError("monomer relaxation failed")
+        sum_isolated = sum(isolated_atom_energy(sym, calc) for sym in symbols)
         binding_e = sum_isolated - e_eq
         e_coh = float(binding_e / len(symbols))
-    else:
+    except Exception:
         e_coh = 4.10
+        fallback_fields.append("e_coh")
 
-    # 3. Identify central metal/metalloid atom
-    center_idx, center_sym = find_central_atom_idx(mol)
+    # 3. Identify central coordination atom (same intrinsic rule as the stored ``center_atom``)
+    center_idx, center_sym, _ = find_central_atom_intrinsic(mol_heavy)
 
     # 4. 3D Steric Buried Volume (%V_bur) on SevenNet-relaxed coordinates
     vbur = calc_buried_volume(mol, center_idx, radius=3.5, grid_step=0.25)
@@ -502,7 +495,11 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
             sym1, sym2 = symbols[a1], symbols[a2]
             if sym1 == 'H' or sym2 == 'H':
                 continue
-            is_core_bond = (a1 == center_idx or a2 == center_idx or sym1 in METAL_SET or sym2 in METAL_SET)
+            is_core_bond = (
+                a1 == center_idx or a2 == center_idx
+                or is_coordination_center_atom(sym1, mol.GetAtomWithIdx(a1).GetAtomicNum())
+                or is_coordination_center_atom(sym2, mol.GetAtomWithIdx(a2).GetAtomicNum())
+            )
             if not is_core_bond and not (sym1 in {'N', 'O', 'S', 'Cl'} and sym2 in {'N', 'O', 'S', 'Cl'}):
                 continue
             sig = tuple(sorted([ranks[a1], ranks[a2]]))
@@ -578,6 +575,8 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
                 except Exception:
                     pass
     bde_min = float(min(bdes)) if bdes else 60.0
+    if not bdes:
+        fallback_fields.append("bde_min")
     if "fragment_dissociation" in bde_modes and "constrained_ring_stretch" in bde_modes:
         bde_mode_label = "hybrid_fragment_and_ring"
     elif bde_modes:
@@ -610,6 +609,13 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         dE_dimer = 15.0
         dimer_init_gap = 0.0
         dimer_steps = 0
+    if is_fallback or dimer_meta["dimer_best_pose"] == "safe_fallback":
+        fallback_fields.append("delta_e_dimer_kcal_mol")
+    if np.isnan(e_eq):
+        fallback_fields.append("e_eq")
+    # Placeholder values above are kept numeric for existing consumers; flag them so they are not
+    # mistaken for computed results (callers skip/recompute ``is_fallback`` records).
+    is_fallback = bool(fallback_fields)
 
     # 7. Molecular volume & Radius of gyration on relaxed coordinates
     masses = [mol.GetAtomWithIdx(i).GetMass() for i in range(mol.GetNumAtoms())]
@@ -627,6 +633,7 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         "symbols": symbols,
         "center_atom": center_sym,
         "is_fallback": is_fallback,
+        "fallback_fields": fallback_fields,
         "mono_relax_steps": mono_steps,
         "mono_fmax_ev_ang": mono_fmax,
         "dimer_init_gap_ang": dimer_init_gap,

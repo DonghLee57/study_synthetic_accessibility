@@ -63,10 +63,12 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
     if mol_nh is None:
         return {"id": rid, "name": name, "smiles": smi, "ok": False, "error": "invalid_smiles"}
 
+    fallback_fields: List[str] = []
     try:
         br_val = round(float(_WORKER_BR.calculateScore(smi)[0]), 2)
     except Exception:
         br_val = 6.0
+        fallback_fields.append("br_sascore")
     try:
         t1_val = round(float(compute_ligand_sa(smi, sa_val=br_val, br_val=br_val, br_scorer=_WORKER_BR)), 2)
     except Exception:
@@ -102,7 +104,8 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
         "smiles": smi,
         "formula": rdMolDescriptors.CalcMolFormula(mol_nh),
         "ok": True,
-        "is_fallback": bool(p_data.get("is_fallback", False)),
+        "is_fallback": bool(p_data.get("is_fallback", False)) or bool(fallback_fields),
+        "fallback_fields": fallback_fields + list(p_data.get("fallback_fields", [])),
         "br_sascore": br_val,
         "track1_ligand_sa": t1_val,
         "bde_min_kcal_mol": float(p_data["bde_min"]),

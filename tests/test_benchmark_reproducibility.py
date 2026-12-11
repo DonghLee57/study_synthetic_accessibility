@@ -460,10 +460,18 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             os.path.join("scripts", "benchmark", "run_phase2_sevenn_features.py"),
             "repo_run_phase2_sevenn_features",
         )
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from element_physics import is_coordination_center_atom
+        from rdkit import Chem as _Chem
+
+        _pt = _Chem.GetPeriodicTable()
         for el in focus_elements:
             self.assertIn(el, sevenn_mod.ISOLATED_ATOM_ENERGIES)
             self.assertIn(el, sevenn_mod.BONDI_RADII)
-            self.assertIn(el, sevenn_mod.METAL_SET)
+            # METAL_SET whitelist was replaced by the intrinsic coordination-center rule
+            self.assertTrue(is_coordination_center_atom(el, _pt.GetAtomicNumber(el)))
 
         curated_path = os.path.join(PROJECT_ROOT, "database", "external", "curated_target_element_identifiers.json")
         with open(curated_path, "r", encoding="utf-8") as f:

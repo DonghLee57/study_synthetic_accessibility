@@ -247,6 +247,11 @@ python -m unittest discover tests
 python scripts/benchmark/audit_reproduce_all.py
 ```
 
+**Version pins that matter for exact reproduction**
+- `scikit-learn==1.8.0`: stored RF CV/LOOCV metrics (`benchmark_phase2_tuned_comparison.json`, mechanistic ML in `test_22`) reproduce exactly only on 1.8.0. On 1.9.0 the same `random_state` gives 56/369 different numbers. numpy version (1.26 vs 2.5) has no effect.
+- BRSAScore 0.1.1 calls `matplotlib.cm.get_cmap` (removed in matplotlib 3.9); `br_sascore_theory_section.py` maps it to `matplotlib.colormaps.get_cmap`.
+- Known environment-only test failures on Python 3.12: `test_05` (RAscore model pickled with xgboost 1.7.6) and `test_09` (`aizynthfinder` pins numpy 1.26 / rdkit 2023.9).
+
 ### 4.2 Web Artifact & Literature Compilation
 ```bash
 # 1. Verify core DOIs and download open-access PDFs
