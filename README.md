@@ -248,7 +248,8 @@ python scripts/benchmark/audit_reproduce_all.py
 ```
 
 **Version pins that matter for exact reproduction**
-- `scikit-learn==1.8.0`: stored RF CV/LOOCV metrics (`benchmark_phase2_tuned_comparison.json`, mechanistic ML in `test_22`) reproduce exactly only on 1.8.0. On 1.9.0 the same `random_state` gives 56/369 different numbers. numpy version (1.26 vs 2.5) has no effect.
+- `scikit-learn==1.8.0`: stored RF metrics (`benchmark_phase2_tuned_comparison.json`, mechanistic ML in `test_22`) reproduce exactly only on 1.8.0; 1.9.0 and 1.10.0 (identical to each other) change 56/369 numbers. Two causes: (1) RandomForest `class_weight="balanced"` now draws a weight-proportional bootstrap, which shifts the 0.5-threshold operating point (recall about -0.10, specificity up, AUROC unchanged); (2) `GroupKFold` (no shuffle) now stable-sorts group sizes, so tied metals/ligands land in different folds, which alone moves `lomo5` AUROC by about 0.05.
+- Decision (2026-12-11): models A (`test_12`) and B (`test_22`) are supporting analyses, not the SAPIENS verdict. Keep the 1.8.0 pin and the tests as they are; no further tuning. Findings to reuse if they are reworked: with identical folds 1.8 and 1.10 are equivalent; `class_weight=None` plus a threshold chosen inside the training folds matches or beats `balanced`; maximising balanced accuracy for the threshold is no better than a fixed target specificity and is noisier; group-split metrics depend on the arbitrary fold tie-break, so compare them over repeated or leave-one-group-out splits; with FP controlled (specificity 0.8) the phys-only model A has little screening value.
 - BRSAScore 0.1.1 calls `matplotlib.cm.get_cmap` (removed in matplotlib 3.9); `br_sascore_theory_section.py` maps it to `matplotlib.colormaps.get_cmap`.
 - Known environment-only test failures on Python 3.12: `test_05` (RAscore model pickled with xgboost 1.7.6) and `test_09` (`aizynthfinder` pins numpy 1.26 / rdkit 2023.9).
 

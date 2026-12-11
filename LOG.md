@@ -17,3 +17,7 @@
 - `scikit-learn` 1.9.0 -> 1.8.0 (only matcalc >=1.6.1 and sevenn depend on it; Free_Energy code does not import sklearn). Check in a throwaway venv: sklearn 1.8.0 reproduces all 369 stored test_12 numbers; sklearn 1.9.0 with numpy 1.26.4 still gives 56 mismatches.
 - test_24: added `matplotlib.cm.get_cmap` shim in `br_sascore_theory_section.py`.
 - `pytest tests`: 43 passed, 2 failed (test_05, test_09; environment-only, accepted). Pins recorded in README §4.1.
+
+## 2026-12-11 — scikit-learn 1.8 / 1.9 / 1.10 and models A/B
+
+- 20-seed, nested-threshold, fixed-fold and RF-config comparisons (scratchpad scripts, not kept). Causes and the decision moved to README §4.1 (version pins).
