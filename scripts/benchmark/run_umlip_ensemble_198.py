@@ -4,7 +4,7 @@
 Evaluates the 198 benchmark & patent-expansion molecules (160 unified benchmark +
 38 patent/literature expansion) across four heterogeneous uMLIPs on identical
 3D geometries:
-  1. ``SevenNet-0`` (precomputed LBFGS-relaxed baseline in DB JSONs)
+  1. active SevenNet model (``mlip.ACTIVE``; precomputed LBFGS-relaxed features in database/mlip/<tag>)
   2. ``MACE-OMol`` (OMol25 molecular/organometallic equivariant GNN, via ``.venv_mace``)
   3. ``MACE-MP-0`` (MPtrj universal equivariant GNN, via ``.venv_mace``)
   4. ``ORB-v3`` (non-equivariant fast GNN, via ``.venv_orb``)
@@ -29,12 +29,13 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+import mlip  # noqa: E402
 
 EV_TO_KCAL: float = 23.060548  # units: (kcal/mol) / eV
 
 GEOMS_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_geoms_198.json")
-MACE_OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_mace_198.json")
-ORB_OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_orb_198.json")
+MACE_OUT_PATH = mlip.data_path("ensemble_sp_198.json", "mace")
+ORB_OUT_PATH = mlip.data_path("ensemble_sp_198.json", "orb-v3-omol")
 FINAL_OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "umlip_ensemble_198.json")
 
 
@@ -93,7 +94,7 @@ def export_shared_geometries() -> None:
         pat_raw = json.load(fh)
     pat38 = pat_raw.get("records", pat_raw.get("candidates", pat_raw))
 
-    with open(os.path.join(PROJECT_ROOT, "database", "external", "patent_expansion_sevenn_features.json"), "r", encoding="utf-8") as fh:
+    with open(mlip.data_path("features_patent_expansion_49.json"), "r", encoding="utf-8") as fh:
         pat7_raw = json.load(fh)
     pat7_list = pat7_raw.get("records", pat7_raw.get("results", pat7_raw))
     if isinstance(pat7_list, dict):
@@ -149,7 +150,7 @@ def export_shared_geometries() -> None:
         })
 
     # Include curated 12 non-Si Zenodo 2026 ALD precursors (ZEN_01..ZEN_12)
-    zen_path = os.path.join(PROJECT_ROOT, "database", "external", "zenodo_2026_external_validation.json")
+    zen_path = mlip.data_path("zenodo_external_validation.json")
     if os.path.exists(zen_path):
         with open(zen_path, "r", encoding="utf-8") as fh:
             zen_data = json.load(fh)
@@ -177,7 +178,7 @@ def export_shared_geometries() -> None:
             })
 
     # Include all 74 DB Explorer backfilled SMILES-bearing precursors (EXT-ALD-033 .. EXT-ALD-205)
-    bf74_path = os.path.join(PROJECT_ROOT, "database", "external", "db_explorer_backfill_74_sevenn.json")
+    bf74_path = mlip.data_path("features_db_backfill_74.json")
     if os.path.exists(bf74_path):
         with open(bf74_path, "r", encoding="utf-8") as fh:
             bf74_data = json.load(fh)
@@ -395,7 +396,7 @@ def run_eval_orb() -> None:
 
 
 def run_aggregate() -> None:
-    """Aggregate SevenNet-0 + MACE-OMol + MACE-MP-0 + ORB-v3 into database/external/umlip_ensemble_198.json."""
+    """Aggregate the active SevenNet model + MACE-OMol + MACE-MP-0 + ORB-v3 into database/external/umlip_ensemble_198.json."""
     from tmc_sa_scorer import compute_ensemble_sapis_metrics
 
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
@@ -413,7 +414,7 @@ def run_aggregate() -> None:
         model_metrics: Dict[str, Dict[str, Optional[float]]] = {}
         s7 = rec.get("sevenn_0") or {}
         if any(v is not None for v in s7.values()):
-            model_metrics["SevenNet-0"] = s7
+            model_metrics[mlip.label()] = s7
         m_entry = mace_res.get(rid, {})
         if "MACE-OMol" in m_entry:
             model_metrics["MACE-OMol"] = m_entry["MACE-OMol"]
@@ -444,7 +445,7 @@ def run_aggregate() -> None:
 
     payload = {
         "metadata": {
-            "models": ["SevenNet-0", "MACE-OMol", "MACE-MP-0", orb_model_name],
+            "models": [mlip.label(), "MACE-OMol", "MACE-MP-0", orb_model_name],
             "n_molecules": len(out_records),
             "confidence_summary": grade_counts,
         },

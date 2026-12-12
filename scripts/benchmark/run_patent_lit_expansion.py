@@ -20,6 +20,7 @@ EXTERNAL_DIR = os.path.join(PROJECT_ROOT, "external")
 for p in (CURRENT_DIR, os.path.join(EXTERNAL_DIR, "br_sascore")):
     if p not in sys.path:
         sys.path.insert(0, p)
+import mlip  # noqa: E402
 
 from element_physics import (  # noqa: E402
     MAIN_NONMETALS,
@@ -588,7 +589,7 @@ def build_expansion_dataset(
                 ex_prec_el[c_el] += 1
 
     br_scorer = BRSAScorer() if BRSAScorer is not None else None
-    sevenn_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_expansion_sevenn_features.json")
+    sevenn_path = mlip.data_path("features_patent_expansion_49.json")
     sevenn_by_id: Dict[str, Dict[str, Any]] = {}
     if os.path.exists(sevenn_path):
         with open(sevenn_path, "r", encoding="utf-8") as fh:

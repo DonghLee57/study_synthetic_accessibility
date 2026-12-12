@@ -31,6 +31,8 @@ if PROJECT_ROOT not in sys.path:
 sys.path.append(os.path.join(RDConfig.RDContribDir, "SA_Score"))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "external", "scscore"))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "external", "reasyn"))
+sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
+import mlip  # noqa: E402
 
 import sascorer
 from scscore.standalone_model_numpy import SCScorer
@@ -406,7 +408,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         with open(p1_path, "r", encoding="utf-8") as f:
             p1_rows = json.load(f)["results"]
 
-        p2_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_physical_features.json")
+        p2_path = mlip.data_path("features_phase2_55.json")
         with open(p2_path, "r", encoding="utf-8") as f:
             p2_json = json.load(f)
 
@@ -468,7 +470,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
         _pt = _Chem.GetPeriodicTable()
         for el in focus_elements:
-            self.assertIn(el, sevenn_mod.ISOLATED_ATOM_ENERGIES)
+            self.assertIn(el, mlip.element_refs()["isolated_atom_ev"])
             self.assertIn(el, sevenn_mod.BONDI_RADII)
             # METAL_SET whitelist was replaced by the intrinsic coordination-center rule
             self.assertTrue(is_coordination_center_atom(el, _pt.GetAtomicNumber(el)))
@@ -492,7 +494,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         master_focus_with_smi = {r["center_element"] for r in master if r.get("center_element") in focus_elements and r.get("smiles")}
         self.assertEqual(master_focus_with_smi, focus_elements)
 
-        exp_sevenn_path = os.path.join(PROJECT_ROOT, "database", "external", "expanded_elements_sevenn_features.json")
+        exp_sevenn_path = mlip.data_path("features_expanded_elements_75.json")
         if os.path.exists(exp_sevenn_path):
             with open(exp_sevenn_path, "r", encoding="utf-8") as f:
                 exp_sevenn = json.load(f)
@@ -506,7 +508,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                 for key in ("e_pot_ev", "e_coh_ev_per_atom", "bde_min_kcal_mol", "vbur_percent", "delta_e_dimer_kcal_mol"):
                     self.assertTrue(math.isfinite(float(feat[key])), f"Non-finite {key} for {feat['id']}")
 
-        exp_neg_sevenn_path = os.path.join(PROJECT_ROOT, "database", "external", "expanded_neg_sevenn_features.json")
+        exp_neg_sevenn_path = mlip.data_path("features_expanded_neg_30.json")
         if os.path.exists(exp_neg_sevenn_path):
             with open(exp_neg_sevenn_path, "r", encoding="utf-8") as f:
                 exp_neg_sevenn = json.load(f)
@@ -559,7 +561,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
     def test_16_refinement_and_rxn_check(self):
         """Verify Item 1 adaptive V_min, Item 4 pi-hapticity/chelate gate, and Item 2 SevenNet-0 reaction energies."""
-        path = os.path.join(PROJECT_ROOT, "database", "benchmark_refinement_and_rxn_check.json")
+        path = mlip.data_path("refinement_and_rxn_check.json")
         self.assertTrue(os.path.exists(path), "Missing database/benchmark_refinement_and_rxn_check.json")
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -575,9 +577,9 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(exp75["unflagged_count"], 75)
 
         rxns = {r["id"]: r for r in data["item_2_reaction_energy_check"]["reactions"]}
-        self.assertLess(rxns["SYN_TEOS"]["delta_e_kcal_mol"]["SevenNet-0"], 0.0)
-        self.assertLess(rxns["SYN_TDMAT"]["delta_e_with_solid_licl_kcal_mol"]["SevenNet-0"], -100.0)
-        self.assertLess(rxns["SYN_TEMAH"]["delta_e_with_solid_licl_kcal_mol"]["SevenNet-0"], -100.0)
+        self.assertLess(rxns["SYN_TEOS"]["delta_e_kcal_mol"][mlip.label()], 0.0)
+        self.assertLess(rxns["SYN_TDMAT"]["delta_e_with_solid_licl_kcal_mol"][mlip.label()], -100.0)
+        self.assertLess(rxns["SYN_TEMAH"]["delta_e_with_solid_licl_kcal_mol"][mlip.label()], -100.0)
 
     def test_17_expanded_neg_control_validation(self):
         """Verify Proposal 5 failure-mechanism-stratified 40 Negative Control & 160-cohort validation."""
@@ -855,7 +857,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         )
 
         unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-        neb_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_decomp_neb_benchmark.json")
+        neb_path = mlip.data_path("decomp_neb_benchmark.json")
         stats = evaluate_mechanistic_ml_models(unified_path, neb_path)
 
         self.assertEqual(stats["n_precs"], 102)
@@ -921,10 +923,10 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         )
 
         unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-        neb_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_decomp_neb_benchmark.json")
+        neb_path = mlip.data_path("decomp_neb_benchmark.json")
         exp_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json")
 
-        exp_7n_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_expansion_sevenn_features.json")
+        exp_7n_path = mlip.data_path("features_patent_expansion_49.json")
         with open(exp_7n_path, "r", encoding="utf-8") as fh:
             exp_7n_data = json.load(fh)
         self.assertEqual(exp_7n_data["metadata"]["total_molecules_computed"], 49)

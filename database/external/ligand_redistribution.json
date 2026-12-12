@@ -128,14 +128,14 @@
    "n_total": 4,
    "reaction": "2/4 CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1 + 1/4 C[O][Zr]([O]C)([O]C)[O]C + 1/4 [CH3][Zr]([CH3])([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 16.64,
+    "SevenNet-Omni (MatPES-PBE)": 22.83,
     "MACE-OMol": 28.92,
     "MACE-MP-0": 14.84,
     "ORB-v3-omol": 27.39
    },
-   "de_redist_median_kcal_mol": 28.16,
-   "de_redist_spread_kcal_mol": 1.53,
-   "n_models": 2,
+   "de_redist_median_kcal_mol": 27.39,
+   "de_redist_spread_kcal_mol": 6.09,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -1.472,
    "all_species_converged": true,
@@ -146,32 +146,32 @@
      5
     ],
     "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": [
-     2,
-     2,
      5,
-     2
+     2,
+     1,
+     5
     ]
    },
    "usable_for_scoring": true,
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 16.66,
+    "SevenNet-Omni (MatPES-PBE)": 23.77,
     "MACE-OMol": 47.97,
     "MACE-MP-0": 18.31,
     "ORB-v3-omol": 47.0
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "C[O][Zr]([CH3])([C]1=CC=C(C)C1)[C]1=CC=C(C)C1": [
       5,
       5
      ],
      "CC1=CC=[C]([Zr]([C]2=CC=C(C)C2)([C]2=CC=C(C)C2)[C]2=CC=C(C)C2)C1": [
-      2,
-      2,
       5,
-      2
+      1,
+      5,
+      5
      ]
     },
     "MACE-OMol": {
@@ -212,10 +212,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "PREC_HK_07",
@@ -227,14 +228,14 @@
    "n_total": 4,
    "reaction": "1/4 C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1 + 3/4 C[N](C)[Zr]([N](C)C)([N](C)C)[N](C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 9.81,
+    "SevenNet-Omni (MatPES-PBE)": 11.45,
     "MACE-OMol": 13.37,
     "MACE-MP-0": 6.54,
     "ORB-v3-omol": 16.07
    },
-   "de_redist_median_kcal_mol": 14.72,
-   "de_redist_spread_kcal_mol": 2.7,
-   "n_models": 2,
+   "de_redist_median_kcal_mol": 13.37,
+   "de_redist_spread_kcal_mol": 4.62,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.821,
    "all_species_converged": true,
@@ -244,31 +245,31 @@
      5
     ],
     "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
-     2,
+     1,
      5,
      5,
-     1
+     5
     ]
    },
    "usable_for_scoring": true,
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 9.81,
+    "SevenNet-Omni (MatPES-PBE)": 11.48,
     "MACE-OMol": 17.96,
     "MACE-MP-0": 4.7,
     "ORB-v3-omol": 17.46
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "C[N](C)[Zr]([C]1=CC=CC1)([N](C)C)[N](C)C": [
       5
      ],
      "C1=CC[C]([Zr]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
-      2,
+      1,
       5,
       5,
-      1
+      5
      ]
     },
     "MACE-OMol": {
@@ -306,10 +307,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "PREC_TI_01",
@@ -339,14 +341,14 @@
    "n_total": 4,
    "reaction": "1/4 C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1 + 3/4 C[N](C)[Ti]([N](C)C)([N](C)C)[N](C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 5.48,
+    "SevenNet-Omni (MatPES-PBE)": 12.61,
     "MACE-OMol": 13.03,
     "MACE-MP-0": 0.83,
     "ORB-v3-omol": 18.56
    },
-   "de_redist_median_kcal_mol": 15.79,
-   "de_redist_spread_kcal_mol": 5.53,
-   "n_models": 2,
+   "de_redist_median_kcal_mol": 13.03,
+   "de_redist_spread_kcal_mol": 5.95,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.821,
    "all_species_converged": true,
@@ -357,30 +359,30 @@
     ],
     "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
      5,
+     5,
      1,
-     1,
-     5
+     1
     ]
    },
    "usable_for_scoring": true,
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 4.77,
+    "SevenNet-Omni (MatPES-PBE)": 12.66,
     "MACE-OMol": 13.62,
     "MACE-MP-0": 0.01,
     "ORB-v3-omol": 16.48
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "C[N](C)[Ti]([C]1=CC=CC1)([N](C)C)[N](C)C": [
       5
      ],
      "C1=CC[C]([Ti]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
-      5,
-      2,
       1,
-      3
+      5,
+      5,
+      1
      ]
     },
     "MACE-OMol": {
@@ -418,10 +420,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "PREC_AL_01",
@@ -505,13 +508,13 @@
    "n_total": 4,
    "reaction": "1/4 C[C](C)(C)[Sn]([C](C)(C)C)([C](C)(C)C)[C](C)(C)C + 3/4 CC(C)[O][Sn]([O]C(C)C)([O]C(C)C)[O]C(C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 1.1,
+    "SevenNet-Omni (MatPES-PBE)": 6.0,
     "MACE-OMol": 4.22,
     "MACE-MP-0": -2.06,
     "ORB-v3-omol": 4.86
    },
-   "de_redist_median_kcal_mol": 2.66,
-   "de_redist_spread_kcal_mol": 6.92,
+   "de_redist_median_kcal_mol": 4.54,
+   "de_redist_spread_kcal_mol": 8.06,
    "n_models": 4,
    "n_models_negative": 1,
    "stat_mix_kcal_298": -0.821,
@@ -729,13 +732,13 @@
    "n_total": 3,
    "reaction": "1/3 CN(C)CC[CH2][In]([CH2]CCN(C)C)[CH2]CCN(C)C + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 0.58,
+    "SevenNet-Omni (MatPES-PBE)": 0.3,
     "MACE-OMol": -0.5,
     "MACE-MP-0": -1.14,
     "ORB-v3-omol": -0.04
    },
    "de_redist_median_kcal_mol": -0.27,
-   "de_redist_spread_kcal_mol": 1.72,
+   "de_redist_spread_kcal_mol": 1.44,
    "n_models": 4,
    "n_models_negative": 3,
    "stat_mix_kcal_298": -0.651,
@@ -845,21 +848,21 @@
    "n_total": 3,
    "reaction": "2/3 C[CH2][In]([CH2]C)[CH2]C + 1/3 C[Si](C)(C)[N]([In]([N]([Si](C)(C)C)[Si](C)(C)C)[N]([Si](C)(C)C)[Si](C)(C)C)[Si](C)(C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": -0.31,
+    "SevenNet-Omni (MatPES-PBE)": 6.55,
     "MACE-OMol": 4.28,
     "MACE-MP-0": 1.79,
     "ORB-v3-omol": 4.7
    },
-   "de_redist_median_kcal_mol": 3.04,
-   "de_redist_spread_kcal_mol": 5.01,
+   "de_redist_median_kcal_mol": 4.49,
+   "de_redist_spread_kcal_mol": 4.76,
    "n_models": 4,
-   "n_models_negative": 1,
+   "n_models_negative": 0,
    "stat_mix_kcal_298": -0.651,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {},
    "usable_for_scoring": true,
-   "sign_consensus": false
+   "sign_consensus": true
   },
   {
    "id": "EXT-ALD-126",
@@ -979,21 +982,21 @@
    "n_total": 3,
    "reaction": "1/3 CCO[N](C(=O)C(C)(C)C)[In]([N](OCC)C(=O)C(C)(C)C)[N](OCC)C(=O)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": -0.49,
+    "SevenNet-Omni (MatPES-PBE)": 5.85,
     "MACE-OMol": 4.05,
     "MACE-MP-0": 0.09,
     "ORB-v3-omol": 3.36
    },
-   "de_redist_median_kcal_mol": 1.72,
-   "de_redist_spread_kcal_mol": 4.54,
+   "de_redist_median_kcal_mol": 3.71,
+   "de_redist_spread_kcal_mol": 5.76,
    "n_models": 4,
-   "n_models_negative": 1,
+   "n_models_negative": 0,
    "stat_mix_kcal_298": -0.651,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {},
    "usable_for_scoring": true,
-   "sign_consensus": false
+   "sign_consensus": true
   },
   {
    "id": "EXT-ALD-140",
@@ -1086,13 +1089,13 @@
    "n_total": 3,
    "reaction": "2/3 C[CH2][Ga]([CH2]C)[CH2]C + 1/3 [Cl][Ga]([Cl])[Cl]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 3.25,
+    "SevenNet-Omni (MatPES-PBE)": 8.37,
     "MACE-OMol": 6.15,
     "MACE-MP-0": 5.55,
     "ORB-v3-omol": 6.67
    },
-   "de_redist_median_kcal_mol": 5.85,
-   "de_redist_spread_kcal_mol": 3.42,
+   "de_redist_median_kcal_mol": 6.41,
+   "de_redist_spread_kcal_mol": 2.82,
    "n_models": 4,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.651,
@@ -1130,21 +1133,21 @@
    "n_total": 3,
    "reaction": "1/3 C[CH2][In]([CH2]C)[CH2]C + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 0.26,
+    "SevenNet-Omni (MatPES-PBE)": -0.17,
     "MACE-OMol": 0.37,
     "MACE-MP-0": 0.46,
     "ORB-v3-omol": 0.88
    },
    "de_redist_median_kcal_mol": 0.42,
-   "de_redist_spread_kcal_mol": 0.62,
+   "de_redist_spread_kcal_mol": 1.05,
    "n_models": 4,
-   "n_models_negative": 0,
+   "n_models_negative": 1,
    "stat_mix_kcal_298": -0.651,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {},
    "usable_for_scoring": true,
-   "sign_consensus": true
+   "sign_consensus": false
   },
   {
    "id": "EXT-ALD-155",
@@ -1174,54 +1177,54 @@
    "n_total": 2,
    "reaction": "1/2 c1cc[n]([Ru][n]2cccc2)c1 + 1/2 CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1",
    "de_redist_kcal_mol": {
-    "SevenNet-0": -7.5,
+    "SevenNet-Omni (MatPES-PBE)": 1.64,
     "MACE-OMol": 0.86,
     "MACE-MP-0": -22.29,
     "ORB-v3-omol": 1.75
    },
-   "de_redist_median_kcal_mol": 1.3,
+   "de_redist_median_kcal_mol": 1.64,
    "de_redist_spread_kcal_mol": 0.89,
-   "n_models": 2,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.411,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {
     "CCC1=CC=[C]([Ru][n]2cccc2)C1": [
-     3,
+     5,
      5
     ],
     "c1cc[n]([Ru][n]2cccc2)c1": [
-     0,
+     5,
      5
     ],
     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
      5,
-     3
+     5
     ]
    },
    "usable_for_scoring": true,
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": -7.52,
+    "SevenNet-Omni (MatPES-PBE)": 0.86,
     "MACE-OMol": 18.19,
     "MACE-MP-0": 33.91,
     "ORB-v3-omol": 24.41
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "CCC1=CC=[C]([Ru][n]2cccc2)C1": [
-      3,
+      5,
       5
      ],
      "c1cc[n]([Ru][n]2cccc2)c1": [
-      0,
+      5,
       5
      ],
      "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
       5,
-      3
+      5
      ]
     },
     "MACE-OMol": {
@@ -1268,10 +1271,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "EXT-ALD-158",
@@ -1283,54 +1287,54 @@
    "n_total": 2,
    "reaction": "1/2 c1cc[n]([Ru][n]2cccc2)c1 + 1/2 CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1",
    "de_redist_kcal_mol": {
-    "SevenNet-0": -11.5,
+    "SevenNet-Omni (MatPES-PBE)": 0.94,
     "MACE-OMol": 0.5,
     "MACE-MP-0": 17.3,
     "ORB-v3-omol": 1.87
    },
-   "de_redist_median_kcal_mol": 1.19,
+   "de_redist_median_kcal_mol": 0.94,
    "de_redist_spread_kcal_mol": 1.37,
-   "n_models": 2,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.411,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {
     "CC1=CC=[C]([Ru][n]2cccc2)C1": [
-     2,
+     5,
      5
     ],
     "c1cc[n]([Ru][n]2cccc2)c1": [
-     0,
+     5,
      5
     ],
     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
      5,
-     3
+     5
     ]
    },
    "usable_for_scoring": true,
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 18.58,
+    "SevenNet-Omni (MatPES-PBE)": 0.59,
     "MACE-OMol": -117.67,
     "MACE-MP-0": -55.33,
     "ORB-v3-omol": -107.84
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "CC1=CC=[C]([Ru][n]2cccc2)C1": [
       5,
-      3
+      5
      ],
      "c1cc[n]([Ru][n]2cccc2)c1": [
-      0,
+      5,
       5
      ],
      "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
       5,
-      3
+      5
      ]
     },
     "MACE-OMol": {
@@ -1377,10 +1381,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "EXT-ALD-159",
@@ -1500,13 +1505,13 @@
    "n_total": 3,
    "reaction": "2/3 C[CH2][Ga]([CH2]C)[CH2]C + 1/3 [CH3][Ga]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 0.19,
+    "SevenNet-Omni (MatPES-PBE)": 0.75,
     "MACE-OMol": -1.0,
     "MACE-MP-0": -1.21,
     "ORB-v3-omol": -0.96
    },
    "de_redist_median_kcal_mol": -0.98,
-   "de_redist_spread_kcal_mol": 1.4,
+   "de_redist_spread_kcal_mol": 1.96,
    "n_models": 4,
    "n_models_negative": 3,
    "stat_mix_kcal_298": -0.651,
@@ -1535,21 +1540,21 @@
    "n_total": 3,
    "reaction": "1/3 CN(C)CC[N]([Ga]([N](CCN(C)C)C(C)(C)C)[N](CCN(C)C)C(C)(C)C)C(C)(C)C + 2/3 [CH3][Ga]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 0.86,
+    "SevenNet-Omni (MatPES-PBE)": -0.26,
     "MACE-OMol": -2.8,
     "MACE-MP-0": -3.29,
     "ORB-v3-omol": -1.08
    },
    "de_redist_median_kcal_mol": -1.94,
-   "de_redist_spread_kcal_mol": 4.15,
+   "de_redist_spread_kcal_mol": 3.03,
    "n_models": 4,
-   "n_models_negative": 3,
+   "n_models_negative": 4,
    "stat_mix_kcal_298": -0.651,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {},
    "usable_for_scoring": true,
-   "sign_consensus": false
+   "sign_consensus": true
   },
   {
    "id": "EXT-ALD-176",
@@ -1561,13 +1566,13 @@
    "n_total": 3,
    "reaction": "1/3 CC(C)[O][Ga]([O]C(C)C)[O]C(C)C + 2/3 [CH3][Ga]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 0.9,
+    "SevenNet-Omni (MatPES-PBE)": 4.23,
     "MACE-OMol": 2.96,
     "MACE-MP-0": -2.27,
     "ORB-v3-omol": 2.79
    },
-   "de_redist_median_kcal_mol": 1.84,
-   "de_redist_spread_kcal_mol": 5.23,
+   "de_redist_median_kcal_mol": 2.88,
+   "de_redist_spread_kcal_mol": 6.5,
    "n_models": 4,
    "n_models_negative": 1,
    "stat_mix_kcal_298": -0.651,
@@ -1587,15 +1592,15 @@
    "n_total": 3,
    "reaction": "2/3 [CH3][Ga]([CH3])[CH3] + 1/3 [NH2][Ga]([NH2])[NH2]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": -2.18,
+    "SevenNet-Omni (MatPES-PBE)": 3.6,
     "MACE-OMol": 3.02,
     "MACE-MP-0": -3.16,
     "ORB-v3-omol": 1.89
    },
-   "de_redist_median_kcal_mol": -0.15,
-   "de_redist_spread_kcal_mol": 6.18,
+   "de_redist_median_kcal_mol": 2.46,
+   "de_redist_spread_kcal_mol": 6.76,
    "n_models": 4,
-   "n_models_negative": 2,
+   "n_models_negative": 1,
    "stat_mix_kcal_298": -0.651,
    "all_species_converged": true,
    "depiction_flags": [],
@@ -1631,12 +1636,12 @@
    "n_total": 3,
    "reaction": "1/3 C[N](C)[In]([N](C)C)[N](C)C + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 3.15,
+    "SevenNet-Omni (MatPES-PBE)": 3.83,
     "MACE-OMol": 12.01,
     "MACE-MP-0": 2.52,
     "ORB-v3-omol": 10.49
    },
-   "de_redist_median_kcal_mol": 6.82,
+   "de_redist_median_kcal_mol": 7.16,
    "de_redist_spread_kcal_mol": 9.49,
    "n_models": 4,
    "n_models_negative": 0,
@@ -1657,21 +1662,21 @@
    "n_total": 3,
    "reaction": "1/3 CC(C)[O][In]([O]C(C)C)[O]C(C)C + 2/3 CN(C)CC(C)(C)[O][In]([O]C(C)(C)CN(C)C)[O]C(C)(C)CN(C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 1.64,
+    "SevenNet-Omni (MatPES-PBE)": -0.14,
     "MACE-OMol": 0.16,
     "MACE-MP-0": 0.13,
     "ORB-v3-omol": 0.45
    },
-   "de_redist_median_kcal_mol": 0.3,
-   "de_redist_spread_kcal_mol": 1.51,
+   "de_redist_median_kcal_mol": 0.15,
+   "de_redist_spread_kcal_mol": 0.59,
    "n_models": 4,
-   "n_models_negative": 0,
+   "n_models_negative": 1,
    "stat_mix_kcal_298": -0.651,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {},
    "usable_for_scoring": true,
-   "sign_consensus": true
+   "sign_consensus": false
   },
   {
    "id": "EXT-ALD-183",
@@ -1692,13 +1697,13 @@
    "n_total": 3,
    "reaction": "1/3 [Cl][In]([Cl])[Cl] + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 2.65,
+    "SevenNet-Omni (MatPES-PBE)": 6.82,
     "MACE-OMol": 7.68,
     "MACE-MP-0": 12.23,
     "ORB-v3-omol": 7.66
    },
    "de_redist_median_kcal_mol": 7.67,
-   "de_redist_spread_kcal_mol": 9.58,
+   "de_redist_spread_kcal_mol": 5.41,
    "n_models": 4,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.651,
@@ -1718,12 +1723,12 @@
    "n_total": 3,
    "reaction": "1/3 CN(C)CC[N]([In]([N](CCN(C)C)C(C)(C)C)[N](CCN(C)C)C(C)(C)C)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 2.78,
+    "SevenNet-Omni (MatPES-PBE)": 3.75,
     "MACE-OMol": -6.85,
     "MACE-MP-0": 4.5,
     "ORB-v3-omol": -6.1
    },
-   "de_redist_median_kcal_mol": -1.66,
+   "de_redist_median_kcal_mol": -1.17,
    "de_redist_spread_kcal_mol": 11.35,
    "n_models": 4,
    "n_models_negative": 2,
@@ -1744,13 +1749,13 @@
    "n_total": 3,
    "reaction": "1/3 CC(=NC(C)(C)C)[N]([In]([N](C(C)=NC(C)(C)C)C(C)(C)C)[N](C(C)=NC(C)(C)C)C(C)(C)C)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 3.06,
+    "SevenNet-Omni (MatPES-PBE)": 4.47,
     "MACE-OMol": 1.4,
     "MACE-MP-0": 4.34,
     "ORB-v3-omol": 1.35
    },
-   "de_redist_median_kcal_mol": 2.23,
-   "de_redist_spread_kcal_mol": 2.99,
+   "de_redist_median_kcal_mol": 2.87,
+   "de_redist_spread_kcal_mol": 3.12,
    "n_models": 4,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.651,
@@ -1788,14 +1793,14 @@
    "n_total": 2,
    "reaction": "1/2 CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1 + 1/2 CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1",
    "de_redist_kcal_mol": {
-    "SevenNet-0": -5.58,
+    "SevenNet-Omni (MatPES-PBE)": 2.06,
     "MACE-OMol": 1.45,
     "MACE-MP-0": -18.19,
     "ORB-v3-omol": 0.3
    },
-   "de_redist_median_kcal_mol": 0.88,
-   "de_redist_spread_kcal_mol": 1.15,
-   "n_models": 2,
+   "de_redist_median_kcal_mol": 1.45,
+   "de_redist_spread_kcal_mol": 1.76,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.411,
    "all_species_converged": true,
@@ -1803,39 +1808,39 @@
    "selected_hapticity": {
     "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
      5,
-     2
+     5
     ],
     "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
      5,
-     3
+     5
     ],
     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
      5,
-     3
+     5
     ]
    },
    "usable_for_scoring": true,
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": -5.57,
+    "SevenNet-Omni (MatPES-PBE)": -1.2,
     "MACE-OMol": 7.19,
     "MACE-MP-0": 3.41,
     "ORB-v3-omol": 7.11
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "CCC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
       5,
-      2
+      5
      ],
      "CC1=CC=[C]([Ru][C]2=CC=C(C)C2)C1": [
       5,
-      3
+      5
      ],
      "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
       5,
-      3
+      5
      ]
     },
     "MACE-OMol": {
@@ -1882,10 +1887,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "EXT-ALD-191",
@@ -1897,20 +1903,19 @@
    "n_total": 2,
    "reaction": "1/2 CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1 + 1/2 CC(C)=CC=[C](C)[Ru][C](C)=CC=C(C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 17.45,
+    "SevenNet-Omni (MatPES-PBE)": -0.09,
     "MACE-OMol": 39.6,
     "MACE-MP-0": 6.06,
     "ORB-v3-omol": 40.06
    },
-   "de_redist_median_kcal_mol": 28.52,
-   "de_redist_spread_kcal_mol": 34.0,
+   "de_redist_median_kcal_mol": 22.83,
+   "de_redist_spread_kcal_mol": 40.15,
    "n_models": 4,
-   "n_models_negative": 0,
+   "n_models_negative": 1,
    "stat_mix_kcal_298": -0.411,
    "all_species_converged": true,
    "depiction_flags": [
-    "acyclic_pi_ligand_eta1",
-    "pi_ring_slipped"
+    "acyclic_pi_ligand_eta1"
    ],
    "selected_hapticity": {
     "CCC1=CC=[C]([Ru][C](C)=CC=C(C)C)C1": [
@@ -1918,11 +1923,11 @@
     ],
     "CCC1=CC=[C]([Ru][C]2=CC=C(CC)C2)C1": [
      5,
-     3
+     5
     ]
    },
    "usable_for_scoring": false,
-   "sign_consensus": true
+   "sign_consensus": false
   },
   {
    "id": "EXP_01",
@@ -2033,14 +2038,14 @@
    "n_total": 4,
    "reaction": "1/4 C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1 + 3/4 C[N](C)[Hf]([N](C)C)([N](C)C)[N](C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 8.23,
+    "SevenNet-Omni (MatPES-PBE)": 12.31,
     "MACE-OMol": 16.42,
     "MACE-MP-0": 4.17,
     "ORB-v3-omol": 13.73
    },
-   "de_redist_median_kcal_mol": 15.08,
-   "de_redist_spread_kcal_mol": 2.69,
-   "n_models": 2,
+   "de_redist_median_kcal_mol": 13.73,
+   "de_redist_spread_kcal_mol": 4.11,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.821,
    "all_species_converged": true,
@@ -2050,9 +2055,9 @@
      5
     ],
     "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
-     5,
-     2,
      1,
+     5,
+     5,
      5
     ]
    },
@@ -2060,19 +2065,19 @@
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 8.23,
+    "SevenNet-Omni (MatPES-PBE)": 12.35,
     "MACE-OMol": 16.05,
     "MACE-MP-0": 9.09,
     "ORB-v3-omol": 15.99
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "C[N](C)[Hf]([C]1=CC=CC1)([N](C)C)[N](C)C": [
       5
      ],
      "C1=CC[C]([Hf]([C]2=CC=CC2)([C]2=CC=CC2)[C]2=CC=CC2)=C1": [
       5,
-      2,
+      5,
       1,
       5
      ]
@@ -2112,10 +2117,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "EXP_13",
@@ -2127,14 +2133,14 @@
    "n_total": 4,
    "reaction": "1/4 CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C + 3/4 C[N](C)[Hf]([N](C)C)([N](C)C)[N](C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 8.44,
+    "SevenNet-Omni (MatPES-PBE)": 9.03,
     "MACE-OMol": 12.88,
     "MACE-MP-0": 0.61,
     "ORB-v3-omol": 13.6
    },
-   "de_redist_median_kcal_mol": 13.24,
-   "de_redist_spread_kcal_mol": 0.72,
-   "n_models": 2,
+   "de_redist_median_kcal_mol": 12.88,
+   "de_redist_spread_kcal_mol": 4.57,
+   "n_models": 3,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.821,
    "all_species_converged": true,
@@ -2144,9 +2150,9 @@
      5
     ],
     "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
-     2,
-     5,
      1,
+     1,
+     5,
      5
     ]
    },
@@ -2154,19 +2160,19 @@
    "sign_consensus": true,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 8.0,
+    "SevenNet-Omni (MatPES-PBE)": 11.62,
     "MACE-OMol": 15.36,
     "MACE-MP-0": 4.77,
     "ORB-v3-omol": 16.82
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "CC1=CC=C[CH]1[Hf]([N](C)C)([N](C)C)[N](C)C": [
       5
      ],
      "CC1=CC=C[CH]1[Hf]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
-      2,
-      2,
+      1,
+      5,
       1,
       5
      ]
@@ -2206,10 +2212,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   },
   {
    "id": "EXP_14",
@@ -2293,7 +2300,7 @@
    "n_total": 4,
    "reaction": "1/4 CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C + 3/4 [CH3][Pt]([CH3])([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 8.56,
+    "SevenNet-Omni (MatPES-PBE)": 22.08,
     "MACE-OMol": 34.25,
     "MACE-MP-0": 9.26,
     "ORB-v3-omol": 27.69
@@ -2309,33 +2316,33 @@
    ],
    "selected_hapticity": {
     "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": [
-     2
+     5
     ],
     "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
-     2,
      1,
-     2,
-     0
+     0,
+     4,
+     2
     ]
    },
    "usable_for_scoring": false,
    "sign_consensus": false,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 8.56,
+    "SevenNet-Omni (MatPES-PBE)": 22.55,
     "MACE-OMol": 59.97,
     "MACE-MP-0": 2.9,
     "ORB-v3-omol": 55.46
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]": [
-      2
+      5
      ],
      "CC1=CC=C[CH]1[Pt]([CH]1C=CC=C1C)([CH]1C=CC=C1C)[CH]1C=CC=C1C": [
-      2,
       1,
       2,
+      3,
       0
      ]
     },
@@ -3340,13 +3347,13 @@
    "n_total": 3,
    "reaction": "1/3 COC(C)(C)C[N]([In]([N](CC(C)(C)OC)C(C)(C)C)[N](CC(C)(C)OC)C(C)(C)C)C(C)(C)C + 2/3 [CH3][In]([CH3])[CH3]",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 12.88,
+    "SevenNet-Omni (MatPES-PBE)": 12.81,
     "MACE-OMol": 12.01,
     "MACE-MP-0": 10.87,
     "ORB-v3-omol": 12.18
    },
    "de_redist_median_kcal_mol": 12.09,
-   "de_redist_spread_kcal_mol": 2.01,
+   "de_redist_spread_kcal_mol": 1.94,
    "n_models": 4,
    "n_models_negative": 0,
    "stat_mix_kcal_298": -0.651,
@@ -3411,54 +3418,54 @@
    "n_total": 2,
    "reaction": "1/2 C1=C[CH]([Ru][CH]2C=CC=C2)C=C1 + 1/2 CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C",
    "de_redist_kcal_mol": {
-    "SevenNet-0": 11.54,
+    "SevenNet-Omni (MatPES-PBE)": 0.1,
     "MACE-OMol": -1.15,
     "MACE-MP-0": 22.81,
     "ORB-v3-omol": -1.4
    },
-   "de_redist_median_kcal_mol": -1.27,
-   "de_redist_spread_kcal_mol": 0.25,
-   "n_models": 2,
+   "de_redist_median_kcal_mol": -1.15,
+   "de_redist_spread_kcal_mol": 1.5,
+   "n_models": 3,
    "n_models_negative": 2,
    "stat_mix_kcal_298": -0.411,
    "all_species_converged": true,
    "depiction_flags": [],
    "selected_hapticity": {
     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": [
-     3,
+     5,
      5
     ],
     "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": [
      5,
-     3
+     5
     ],
     "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": [
      5,
-     2
+     5
     ]
    },
    "usable_for_scoring": true,
-   "sign_consensus": true,
+   "sign_consensus": false,
    "energy_protocol": "per_model_relaxed",
    "de_redist_single_point_kcal_mol": {
-    "SevenNet-0": 11.53,
+    "SevenNet-Omni (MatPES-PBE)": 1.02,
     "MACE-OMol": -41.1,
     "MACE-MP-0": -20.0,
     "ORB-v3-omol": -39.42
    },
    "hapticity_by_model": {
-    "SevenNet-0": {
+    "SevenNet-Omni (MatPES-PBE)": {
      "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1)N(C)C": [
-      3,
+      5,
       5
      ],
      "C1=C[CH]([Ru][CH]2C=CC=C2)C=C1": [
       5,
-      3
+      5
      ],
      "CC(C1=CC=C[CH]1[Ru][CH]1C=CC=C1C(C)N(C)C)N(C)C": [
       5,
-      2
+      5
      ]
     },
     "MACE-OMol": {
@@ -3505,10 +3512,11 @@
     }
    },
    "models_valid_hapticity": [
+    "SevenNet-Omni (MatPES-PBE)",
     "MACE-OMol",
     "ORB-v3-omol"
    ],
-   "usability_rule": "omol_pair"
+   "usability_rule": "valid_models_ge3"
   }
  ]
 }

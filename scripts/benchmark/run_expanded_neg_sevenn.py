@@ -18,24 +18,25 @@ import time
 from typing import Dict, List, Set
 
 import torch
-from sevenn.calculator import SevenNetCalculator
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+import mlip  # noqa: E402
 
 from run_phase2_sevenn_features import compute_precursor_physical_features  # noqa: E402
 
-BASE_SEVENN_PATH = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_physical_features.json")
+BASE_SEVENN_PATH = mlip.data_path("features_phase2_55.json")
 NEG_DB_PATH = os.path.join(PROJECT_ROOT, "database", "expanded_negative_controls.json")
-OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "expanded_neg_sevenn_features.json")
+OUT_PATH = mlip.data_path("features_expanded_neg_30.json")
 
 
 def _write_payload(results: List[dict], elapsed_s: float) -> None:
     payload = {
         "metadata": {
-            "framework": "SevenNet (7net-0 LBFGS Relaxed) + Cavallo SambVca Sphere",
+            "framework": f"{mlip.label()} LBFGS Relaxed + Cavallo SambVca Sphere",
+            "mlip": mlip.ACTIVE,
             "selection_mode": "all_expanded_negative_controls",
             "target_ids": [r["id"] for r in results],
             "total_molecules_computed": len(results),
@@ -74,7 +75,7 @@ def main(num_threads: int = 4, resume: bool = True) -> None:
     selected = [r for r in neg_records if r["id"] not in base_ids]
     print(f"Selected {len(selected)} expanded negative controls (cached={len(cached_by_id)}, to_compute={len(selected) - len(cached_by_id)}).", flush=True)
 
-    calc = SevenNetCalculator(model="7net-0", device="cpu")
+    calc = mlip.make_calculator()
     frag_cache: Dict[str, float] = {}
     results: List[dict] = []
     t_start = time.time()

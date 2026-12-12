@@ -25,6 +25,7 @@ from rdkit.Chem import Crippen, Descriptors, Lipinski, RDConfig, rdMolDescriptor
 sys.path.insert(0, os.path.join(RDConfig.RDContribDir, "SA_Score"))
 import sascorer  # type: ignore
 
+import mlip
 from element_physics import (
     calc_buried_volume_sphere,
     calc_design2_steric_electronic_metrics,
@@ -389,9 +390,8 @@ def relax_3d_structure_with_sevenn(
     """
     from ase import Atoms
     from ase.optimize import LBFGS
-    from sevenn.calculator import SevenNetCalculator
 
-    calc = sevenn_calc if sevenn_calc is not None else SevenNetCalculator(model="7net-0", device="cpu")
+    calc = sevenn_calc if sevenn_calc is not None else mlip.make_calculator()
     atoms = Atoms(symbols=syms, positions=np.asarray(pos, dtype=float))
     atoms.calc = calc
     opt = LBFGS(atoms, logfile=None)

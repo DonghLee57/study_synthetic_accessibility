@@ -7,7 +7,7 @@ benchmark pathways for volatile semiconductor precursors already present in
 the project database (`benchmark_unified_latest_160.json`).
 
 Outputs:
-  - database/external/sevenn_decomp_neb_benchmark.json
+  - database/mlip/<tag>/decomp_neb_benchmark.json (tag = mlip.ACTIVE)
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ import numpy as np
 import torch
 from ase import Atoms
 from ase.calculators.singlepoint import SinglePointCalculator
+from ase.io import Trajectory
 from ase.mep import NEB, idpp_interpolate
 from ase.optimize import FIRE
 from ase.vibrations import Vibrations
@@ -37,6 +38,7 @@ PROJECT_ROOT = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 )
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
+import mlip  # noqa: E402
 
 from run_phase2_sevenn_features import relax_atoms_sevenn  # noqa: E402
 
@@ -1045,17 +1047,41 @@ def compute_core_vibrations(
     }
 
 
+NEB_METHOD = ("ASE improvedtangent NEB + CI-NEB (IDPP initial path, FIRE optimizer, "
+              "energy-weighted springs)")
+
+
+def energy_weighted_springs(energies: np.ndarray, k_min: float, k_max: float) -> List[float]:
+    """Energy-weighted spring constants (Henkelman & Jonsson, JCP 113, 9978 (2000); ORCA NEB).
+
+    Spring i joins images i and i+1 and uses E_i' = max(E_i, E_i+1). Springs above the higher
+    endpoint stiffen linearly up to k_max at the highest image, so images gather near the TS.
+    """
+    e = np.asarray(energies, dtype=float)
+    e_ref = max(e[0], e[-1])
+    e_max = float(e.max())
+    e_spring = np.maximum(e[:-1], e[1:])
+    if e_max - e_ref < 1e-12:
+        return [k_min] * len(e_spring)
+    w = np.clip((e_spring - e_ref) / (e_max - e_ref), 0.0, 1.0)
+    return [float(k) for k in k_min + (k_max - k_min) * w]
+
+
 def run_single_ci_neb(
     spec: ReactionBenchmarkSpec,
     calc: SevenNetCalculator,
-    n_intermediate: int = 5,
+    n_intermediate: int = 9,
     k_spring: float = 0.10,
-    neb_steps: int = 75,
-    cineb_steps: int = 120,
+    k_spring_max: Optional[float] = 1.0,
+    neb_steps: int = 300,
+    cineb_steps: int = 400,
     neb_fmax: float = 0.15,
     cineb_fmax: float = 0.07,
     maxstep: float = 0.05,
     check_endpoints_only: bool = False,
+    plateau_window: int = 50,
+    plateau_tol_kcal: float = 0.1,
+    plateau_fmax: float = 0.10,
 ) -> Dict[str, Any]:
     """Construct endpoints, run IDPP + NEB + CI-NEB, and diagnose transition state."""
     t0 = time.perf_counter()
@@ -1137,15 +1163,44 @@ def run_single_ci_neb(
         )
         idpp_interpolate(neb, traj=None, log=None, fmax=0.10, steps=150)
 
-    opt_neb = FIRE(neb, maxstep=maxstep, logfile=None)
-    opt_neb.run(fmax=neb_fmax, steps=neb_steps)
-    nsteps_neb = int(opt_neb.nsteps)
-    fmax_after_neb = float(opt_neb.fmax if hasattr(opt_neb, "fmax") else np.nan)
+    # The images share one calculator, so re-reading forces/energies would recompute every image:
+    # keep the band forces of the optimizer's own call (NEB stores the image energies itself).
+    band_forces: Dict[str, np.ndarray] = {}
+    _neb_get_forces = neb.get_forces
+
+    def _get_forces_cached(*args, **kwargs):
+        band_forces["f"] = _neb_get_forces(*args, **kwargs)
+        if k_spring_max is not None:  # springs for the next step follow the current energies
+            neb.k = energy_weighted_springs(neb.energies, k_spring, k_spring_max)
+        return band_forces["f"]
+
+    neb.get_forces = _get_forces_cached
+
+    def _optimize_band(fmax: float, steps: int, use_plateau: bool) -> Tuple[int, str, float]:
+        """FIRE on the band. Stops at fmax, or (plateau) when the barrier has moved by at most
+        plateau_tol_kcal over the last plateau_window steps while the band fmax <= plateau_fmax."""
+        opt = FIRE(neb, maxstep=maxstep, logfile=None)
+        barrier_hist: List[float] = []
+        reason = "max_steps"
+        for _ in opt.irun(fmax=fmax, steps=steps):
+            f_band = float(np.max(np.linalg.norm(band_forces["f"], axis=1)))
+            e_img = neb.energies
+            barrier_hist.append(float(max(e_img[1:-1]) - e_img[0]) * EV_TO_KCAL_MOL)  # units: kcal/mol
+            if f_band <= fmax:
+                reason = "fmax"
+                break
+            recent = barrier_hist[-plateau_window:]
+            if (use_plateau and len(barrier_hist) > plateau_window and f_band <= plateau_fmax
+                    and max(recent) - min(recent) <= plateau_tol_kcal):
+                reason = "barrier_plateau"
+                break
+        return int(opt.nsteps), reason, barrier_hist[-1]
+
+    # Plain NEB first so the band relaxes (removes the seed-image spike) before the climb
+    nsteps_neb, stop_neb, ea_plain_kcal = _optimize_band(neb_fmax, neb_steps, use_plateau=False)
 
     neb.climb = True
-    opt_ci = FIRE(neb, maxstep=maxstep, logfile=None)
-    opt_ci.run(fmax=cineb_fmax, steps=cineb_steps)
-    nsteps_ci = int(opt_ci.nsteps)
+    nsteps_ci, stop_ci, _ = _optimize_band(cineb_fmax, cineb_steps, use_plateau=True)
 
     # Read residual NEB forces and image energies cleanly
     neb_forces = neb.get_forces()
@@ -1227,7 +1282,10 @@ def run_single_ci_neb(
             "nsteps_neb": nsteps_neb,
             "nsteps_cineb": nsteps_ci,
             "final_neb_fmax_ev_A": round(final_neb_fmax, 4),
-            "converged_cineb": bool(final_neb_fmax <= cineb_fmax + 1e-6),
+            "converged_cineb": bool(final_neb_fmax <= cineb_fmax + 1e-6 or stop_ci == "barrier_plateau"),
+            "stop_neb": stop_neb,
+            "stop_cineb": stop_ci,
+            "ea_plain_neb_kcal_mol": round(ea_plain_kcal, 2),
             "ts_image_index": ts_idx,
             "n_images_total": len(images),
             "wall_time_s": elapsed_s,
@@ -1311,6 +1369,34 @@ def summarize_results(results: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def export_band_trajs(bench_path: str, out_dir: str, calc: SevenNetCalculator) -> Dict[str, float]:
+    """Write each reaction's final band to <out_dir>/<reaction_id>.traj (IS ... FS).
+
+    Every image carries the MLIP single-point energy and forces on the stored positions.
+    Returns, per reaction, max |recomputed - stored| relative image energy in kcal/mol.
+    """
+    with open(bench_path, "r", encoding="utf-8") as fh:
+        data = json.load(fh)
+    os.makedirs(out_dir, exist_ok=True)
+    max_dev: Dict[str, float] = {}
+    for rxn in data["reactions"]:
+        band = rxn["band_trajectory"]
+        energies_ev: List[float] = []
+        with Trajectory(os.path.join(out_dir, f"{rxn['spec']['reaction_id']}.traj"), "w") as traj:
+            for im in band["images"]:
+                at = Atoms(symbols=band["symbols"], positions=im["positions_A"],
+                           cell=[50.0, 50.0, 50.0], pbc=[False, False, False])
+                at.calc = calc
+                e_ev, f_ev_a = at.get_potential_energy(), at.get_forces()
+                at.calc = SinglePointCalculator(at, energy=e_ev, forces=f_ev_a)
+                traj.write(at)
+                energies_ev.append(e_ev)
+        rel_kcal = (np.array(energies_ev) - energies_ev[0]) * EV_TO_KCAL_MOL
+        stored_kcal = np.array([im["energy_rel_kcal_mol"] for im in band["images"]])
+        max_dev[rxn["spec"]["reaction_id"]] = float(np.max(np.abs(rel_kcal - stored_kcal)))
+    return max_dev
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Run SevenNet-0 CI-NEB decomposition benchmark on DB precursors."
@@ -1324,14 +1410,12 @@ def main() -> None:
     parser.add_argument(
         "--images",
         type=int,
-        default=5,
-        help="Number of intermediate NEB images (default: 5, total 7).",
+        default=9,
+        help="Number of intermediate NEB images (default: 9, total 11).",
     )
     parser.add_argument(
         "--output",
-        default=os.path.join(
-            PROJECT_ROOT, "database", "external", "sevenn_decomp_neb_benchmark.json"
-        ),
+        default=mlip.data_path("decomp_neb_benchmark.json"),
         help="Output JSON path.",
     )
     parser.add_argument(
@@ -1348,20 +1432,26 @@ def main() -> None:
     parser.add_argument(
         "--neb-steps",
         type=int,
-        default=75,
-        help="Max regular NEB optimization steps before climbing (default: 75).",
+        default=300,
+        help="Max regular NEB optimization steps before climbing (default: 300; stops at fmax 0.15).",
     )
     parser.add_argument(
         "--cineb-steps",
         type=int,
-        default=130,
-        help="Max CI-NEB climbing steps (default: 130).",
+        default=400,
+        help="Max CI-NEB climbing steps (default: 400; stops at fmax 0.07 or on a barrier plateau).",
     )
     parser.add_argument(
         "--k-spring",
         type=float,
         default=0.10,
         help="NEB spring constant (eV/A^2, default: 0.10).",
+    )
+    parser.add_argument(
+        "--k-spring-max",
+        type=float,
+        default=1.0,
+        help="Energy-weighted springs: k rises from --k-spring to this value at the highest image (eV/A^2; default: 1.0).",
     )
     parser.add_argument(
         "--maxstep",
@@ -1380,19 +1470,27 @@ def main() -> None:
         action="store_true",
         help="Only verify existing output JSON schema without recomputing.",
     )
+    parser.add_argument(
+        "--export-traj",
+        default=None,
+        help="Write the bands stored in --output as ASE .traj files (with MLIP energies/forces) to this directory.",
+    )
     args = parser.parse_args()
 
     if args.merge_parts:
         by_id: Dict[str, Any] = {}
+        settings: Optional[Dict[str, Any]] = None
         for part_path in args.merge_parts:
             with open(part_path, "r", encoding="utf-8") as fh:
                 part_data = json.load(fh)
             for rxn in part_data.get("reactions", []):
                 by_id[rxn["spec"]["reaction_id"]] = rxn
+            settings = part_data.get("settings", settings)
         ordered = [by_id[s.reaction_id] for s in BENCHMARK_SPECS if s.reaction_id in by_id]
         merged_payload = {
-            "model": "SevenNet-0 (7net-0)",
-            "method": "ASE improvedtangent NEB + CI-NEB (IDPP initial path, FIRE optimizer)",
+            "model": f"{mlip.label()} ({mlip.ACTIVE})",
+            "method": NEB_METHOD,
+            "settings": settings,
             "summary": summarize_results(ordered),
             "reactions": ordered,
         }
@@ -1411,7 +1509,14 @@ def main() -> None:
         return
 
     torch.set_num_threads(args.threads)
-    calc = SevenNetCalculator(model="7net-0", device="cpu")
+    calc = mlip.make_calculator()
+
+    if args.export_traj:
+        max_dev = export_band_trajs(args.output, args.export_traj, calc)
+        for rxn_id, dev in max_dev.items():
+            print(f"  {rxn_id}: max |dE_rel| recomputed vs stored = {dev:.3f} kcal/mol")
+        print("Wrote", len(max_dev), "trajectories to:", args.export_traj)
+        return
 
     specs = BENCHMARK_SPECS
     if args.reactions:
@@ -1441,6 +1546,7 @@ def main() -> None:
             calc=calc,
             n_intermediate=args.images,
             k_spring=args.k_spring,
+            k_spring_max=args.k_spring_max,
             neb_steps=args.neb_steps,
             cineb_steps=args.cineb_steps,
             maxstep=args.maxstep,
@@ -1459,8 +1565,15 @@ def main() -> None:
         )
 
     payload = {
-        "model": "SevenNet-0 (7net-0)",
-        "method": "ASE improvedtangent NEB + CI-NEB (IDPP initial path, FIRE optimizer)",
+        "model": f"{mlip.label()} ({mlip.ACTIVE})",
+        "method": NEB_METHOD,
+        "settings": {
+            "n_intermediate_images": args.images, "k_spring": args.k_spring, "k_spring_max": args.k_spring_max, "maxstep_A": args.maxstep,
+            "neb_steps": args.neb_steps, "neb_fmax_ev_A": 0.15,
+            "cineb_steps": args.cineb_steps, "cineb_fmax_ev_A": 0.07,
+            "plateau_rule": "CI-NEB also counts as converged when the barrier moves <= 0.1 kcal/mol "
+                            "over 50 steps while band fmax <= 0.10 eV/A",
+        },
         "summary": summarize_results(results),
         "reactions": results,
     }

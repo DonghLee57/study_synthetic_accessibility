@@ -125,8 +125,13 @@ synth_acc/
 │   │   ├── atomiclimits_precursors_extracted.json # 814 precursors after alias merge (all reactant fields A-D)
 │   │   ├── curated_target_element_identifiers.json # 75 RDKit-validated SMILES/formula/CAS entries (Ir, Rh, As, Ga, In, Ru)
 │   │   ├── expanded_semiconductor_precursors_master.json # 205 entries: 27 baseline + 93 top AtomicLimits + 85 Ir/Rh/As/Ga/In/Ru
-│   │   ├── expanded_elements_sevenn_features.json # SevenNet-0 LBFGS physical features for expanded focus-element precursors
 │   │   └── (atomiclimits_raw.json)     # Raw dump, local only / gitignored (redistribution terms unconfirmed); get with --fetch
+│   ├── mlip/                           # Results computed by one MLIP, one folder per model tag (see §4.1 "MLIP results")
+│   │   ├── 7net-0/                     # SevenNet-0 archive: element_refs, features_*.json, NEB, Zenodo, redistribution, derived/
+│   │   ├── 7net-omni_matpes_pbe/       # SevenNet-Omni, modal matpes_pbe (same file names)
+│   │   │   └── neb_traj/               # Final CI-NEB bands as ASE .traj (MLIP energy+forces per image) + energy_diagrams.png
+│   │   ├── mace/                       # MACE-OMol + MACE-MP-0 single points (ensemble, ligand redistribution)
+│   │   └── orb-v3-omol/                # ORB-v3-omol single points
 │   └── br_sascore_inputs/              # Formatted inputs ready for BR-SAScore dictionary generator
 │       ├── semi_bb.csv                 # Commercial semiconductor building block SMILES for BFrag (score = 0.0)
 │       └── semi_rxn.csv                # Semiconductor synthesis reactions for RFrag
@@ -252,6 +257,14 @@ python scripts/benchmark/audit_reproduce_all.py
 - Decision (2026-12-11): models A (`test_12`) and B (`test_22`) are supporting analyses, not the SAPIENS verdict. Keep the 1.8.0 pin and the tests as they are; no further tuning. Findings to reuse if they are reworked: with identical folds 1.8 and 1.10 are equivalent; `class_weight=None` plus a threshold chosen inside the training folds matches or beats `balanced`; maximising balanced accuracy for the threshold is no better than a fixed target specificity and is noisier; group-split metrics depend on the arbitrary fold tie-break, so compare them over repeated or leave-one-group-out splits; with FP controlled (specificity 0.8) the phys-only model A has little screening value.
 - BRSAScore 0.1.1 calls `matplotlib.cm.get_cmap` (removed in matplotlib 3.9); `br_sascore_theory_section.py` maps it to `matplotlib.colormaps.get_cmap`.
 - Known environment-only test failures on Python 3.12: `test_05` (RAscore model pickled with xgboost 1.7.6) and `test_09` (`aizynthfinder` pins numpy 1.26 / rdkit 2023.9).
+
+**MLIP results (`database/mlip/<tag>/`)**
+- `scripts/benchmark/mlip.py` is the registry: tag -> calculator settings, `data_path(name, tag)`, `element_refs(tag)`, `make_calculator(tag)`. The active model is `PRECURSOR_MLIP` (environment variable), else `mlip.DEFAULT`. Example: `PRECURSOR_MLIP=7net-omni_matpes_pbe python scripts/benchmark/run_phase2_sevenn_features.py`.
+- Every file computed with one MLIP goes to its tag folder under the same name for every tag (`element_refs.json`, `features_phase2_55.json`, `features_expanded_elements_75.json`, `features_expanded_neg_30.json`, `features_patent_expansion_49.json`, `features_db_backfill_74.json`, `decomp_neb_benchmark.json`, `zenodo_external_validation.json`, `refinement_and_rxn_check.json`, `ligand_redistribution_*.json`). Multi-model aggregates (`benchmark_unified_latest_160.json`, `umlip_ensemble_198.json`, `ligand_redistribution.json`) stay in `database/` and `database/external/` and are rebuilt from the active model.
+- Element references (isolated atoms, standard states) belong to the MLIP: `python scripts/benchmark/mlip.py refs --mlip <tag>` recomputes them. The 7net-0 tables, formerly hard-coded, are archived in `7net-0/element_refs.json`; `compute_element_refs` reproduces them within 2 meV.
+- Decision (2026-12-12): `mlip.DEFAULT = "7net-omni_matpes_pbe"` (CLAUDE.md physics rule). 7net-0 per-model files stay in `7net-0/`; `7net-0/derived/` keeps the aggregates as they were with 7net-0, for comparison. The switch does not fix the suspicious dE_dimer values (eta1 Ru SMILES); see LOG 2026-12-12.
+- Decision (2026-12-12): NEB protocol = 11 images, plain NEB (<= 300 steps, fmax 0.15) then CI-NEB (<= 400 steps, fmax 0.07, or a barrier plateau: <= 0.1 kcal/mol over 50 steps at band fmax <= 0.10), with energy-weighted springs (k 0.1 -> 1.0 eV/A^2 at the top image, Henkelman-Jonsson 2000). Uniform springs skip short-displacement barriers (H transfer in TEOS: 13-21 vs 59 kcal/mol) and then the climbing image runs away; the plain-NEB barrier is not a substitute for CI (differs by up to 14 kcal/mol). omni result: CI converged 5/8, MAE 8.56 kcal/mol; HCDS, TTIP-acetone, TDMAT do not converge, and CpZr has its maximum at the FS endpoint (no internal barrier). `--export-traj <dir>` writes the stored bands as `.traj`.
+- MACE/ORB single points were taken on the shared ETKDG geometries (`external/ensemble_geoms_198.json`) and on the 7net-0 ligand-redistribution species; they are not recomputed when the SevenNet model changes. `mace-torch` and `orb-models` are not installed in the shared venv (they would downgrade e3nn / huggingface-hub).
 
 ### 4.2 Web Artifact & Literature Compilation
 ```bash

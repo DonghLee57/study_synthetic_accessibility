@@ -15,9 +15,11 @@ from typing import Any, Dict, List, Optional
 
 from rdkit import Chem, RDLogger
 
+import mlip
+
 RDLogger.DisableLog("rdApp.*")
 
-MODEL_ORDER = ("SevenNet-0", "MACE-OMol", "MACE-MP-0", "ORB-v3-omol")
+MODEL_ORDER = (mlip.label(), "MACE-OMol", "MACE-MP-0", "ORB-v3-omol")
 STABLE_KCAL = 3.0  # units: kcal/mol; |dG_est| below this is treated as within uMLIP uncertainty
 
 REASON_KO = {
@@ -181,7 +183,7 @@ def build_redistribution_technical_html(result_path: str) -> str:
                   <th>프리커서</th>
                   <th style="text-align:center;">중심</th>
                   <th>동종 생성물 (계수 &times; 화학식)</th>
-                  <th style="text-align:center;">SevenNet-0</th>
+                  <th style="text-align:center;">{MODEL_ORDER[0]}</th>
                   <th style="text-align:center;">MACE-OMol</th>
                   <th style="text-align:center;">MACE-MP-0</th>
                   <th style="text-align:center;">ORB-v3-omol</th>

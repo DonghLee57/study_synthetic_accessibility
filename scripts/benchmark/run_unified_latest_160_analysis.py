@@ -29,6 +29,7 @@ from rdkit.Chem import RDConfig, rdMolDescriptors
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(RDConfig.RDContribDir, "SA_Score"))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
+import mlip  # noqa: E402
 
 import sascorer  # type: ignore
 from syba.syba import SybaClassifier  # type: ignore
@@ -145,9 +146,9 @@ def main() -> None:
     p2_rows = load_json(os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json"))["molecules_evaluated"]
     exp_db = load_json(os.path.join(PROJECT_ROOT, "database", "benchmark_expanded_models_db.json"))
     neg_db = load_json(os.path.join(PROJECT_ROOT, "database", "expanded_negative_controls.json"))
-    exp_7n = load_json(os.path.join(PROJECT_ROOT, "database", "external", "expanded_elements_sevenn_features.json"))["features"]
+    exp_7n = load_json(mlip.data_path("features_expanded_elements_75.json"))["features"]
 
-    neg_7n_path = os.path.join(PROJECT_ROOT, "database", "external", "expanded_neg_sevenn_features.json")
+    neg_7n_path = mlip.data_path("features_expanded_neg_30.json")
     neg_7n_list = load_json(neg_7n_path)["features"] if os.path.exists(neg_7n_path) else []
 
     entries, phys_by_id = _build_unified_entries(
@@ -203,7 +204,7 @@ def main() -> None:
             ecoh_val: Optional[float] = float(phys_rec["e_coh_ev_per_atom"])
             epot_val: Optional[float] = float(phys_rec["e_pot_ev"])
             dcomp_legacy_val: Optional[float] = float(phys_rec["delta_e_complex_kcal_mol"])
-            vbur_source = "SevenNet-0-LBFGS+Design2State"
+            vbur_source = f"{mlip.label()}-LBFGS+Design2State"
             syms_mol = geom.get("syms") or [a.GetSymbol() for a in Chem.AddHs(mol).GetAtoms()]
             form_metrics = compute_formation_energy_metrics(epot_val, syms_mol, int(geom["center_degree"]))
             de_form_atom: Optional[float] = float(form_metrics["delta_e_form_ev_per_atom"])
@@ -350,7 +351,7 @@ def main() -> None:
         "per_unseen_mechanism_tnr": {m: round(mech_summary[m]["unified_tnr_pct"] / 100.0, 4) for m in unique_mechs},
     }
 
-    refine_res = load_json(os.path.join(PROJECT_ROOT, "database", "benchmark_refinement_and_rxn_check.json"))
+    refine_res = load_json(mlip.data_path("refinement_and_rxn_check.json"))
     out = {
         "dataset_summary": {
             "total_molecules": len(records),
@@ -360,7 +361,7 @@ def main() -> None:
             "expanded_precursors": len(prec_exp),
             "inhibitors_total": len(inhib_all),
             "negative_controls_total": len(neg_all),
-            "sevenn_relaxed_count": sum(1 for r in records if r["vbur_source"].startswith("SevenNet-0")),
+            "sevenn_relaxed_count": sum(1 for r in records if r["vbur_source"].startswith(mlip.label())),
             "etkdg_3d_count": sum(1 for r in records if r["vbur_source"].startswith("RDKit-ETKDGv3")),
             "feature_count": len(feature_names),
             "feature_names": feature_names,

@@ -24,6 +24,7 @@ if BENCH_DIR not in sys.path:
 import element_physics  # noqa: E402
 import run_ligand_redistribution  # noqa: E402
 import run_phase2_sevenn_features as p2  # noqa: E402
+import mlip  # noqa: E402
 import tmc_sa_scorer  # noqa: E402
 
 PB_AMIDE = "C[Si](C)(C)N([Si](C)(C)C)[Pb]N([Si](C)(C)C)[Si](C)(C)C"
@@ -56,16 +57,17 @@ def test_phase2_center_atom_is_intrinsic(smi, expected):
     assert out["symbols"][out["center_idx"]] == expected
 
 
-# 2. Elements missing from ISOLATED_ATOM_ENERGIES must not fall back to -1.0 eV
+# 2. Elements missing from the stored isolated-atom energies must not fall back to -1.0 eV
 def test_phase2_e_coh_uses_calculator_for_missing_elements():
     calc = _lj()
     out = p2.compute_precursor_physical_features(NA_TBUO, calc, frag_cache={})
     syms = out["symbols"]
-    assert "Na" not in p2.ISOLATED_ATOM_ENERGIES
+    stored = mlip.element_refs()["isolated_atom_ev"]
+    assert "Na" not in stored
     na = Atoms("Na", positions=[[0.0, 0.0, 0.0]], cell=[50.0] * 3, pbc=False)
     na.calc = _lj()
     e_na = float(na.get_potential_energy())  # LJ single atom: 0.0 eV
-    e_iso = sum(e_na if s == "Na" else p2.ISOLATED_ATOM_ENERGIES[s] for s in syms)
+    e_iso = sum(e_na if s == "Na" else stored[s] for s in syms)
     expected = (e_iso - out["e_eq"]) / len(syms)
     assert out["e_coh"] == pytest.approx(expected, abs=2e-3)
 

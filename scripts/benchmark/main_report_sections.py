@@ -16,6 +16,7 @@ from rdkit import Chem
 from rdkit.Chem import Descriptors, rdDepictor, rdMolDescriptors
 from rdkit.Chem.Draw import rdMolDraw2D
 
+import mlip
 from html_common import load_meta
 from validity_audit import compute_validity_audit
 
@@ -573,7 +574,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     with open("database/external/expanded_semiconductor_precursors_master.json", "r", encoding="utf-8") as f:
         expanded_prec_db = json.load(f)
 
-    exp_sevenn_path = "database/external/expanded_elements_sevenn_features.json"
+    exp_sevenn_path = mlip.data_path("features_expanded_elements_75.json")
     if os.path.exists(exp_sevenn_path):
         with open(exp_sevenn_path, "r", encoding="utf-8") as f:
             exp_sevenn_by_id = {r["id"]: r for r in json.load(f).get("features", []) if r.get("id")}
@@ -981,18 +982,18 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     neg_rejected_note = ", ".join(neg_rejected_names[:3]) + (" 등" if len(neg_rejected_names) > 3 else "")
 
     # Load refinement reaction energy check for Step 4
-    refine_path = os.path.join("database", "benchmark_refinement_and_rxn_check.json")
+    refine_path = mlip.data_path("refinement_and_rxn_check.json")
     with open(refine_path, "r", encoding="utf-8") as f:
         refine_res = json.load(f)
 
     _ref_v2 = refine_res["items_1_and_4"]["cohort_55_v2"]
     _ref_exp75 = refine_res["items_1_and_4"]["expanded_75_topology"]
     _ref_rxns = refine_res["item_2_reaction_energy_check"]["reactions"]
-    _rxn_teos = _ref_rxns[0]["delta_e_kcal_mol"]["SevenNet-0"]
-    _rxn_tdmat_g = _ref_rxns[1]["delta_e_kcal_mol"]["SevenNet-0"]
-    _rxn_tdmat_s = _ref_rxns[1]["delta_e_with_solid_licl_kcal_mol"]["SevenNet-0"]
-    _rxn_temah_g = _ref_rxns[2]["delta_e_kcal_mol"]["SevenNet-0"]
-    _rxn_temah_s = _ref_rxns[2]["delta_e_with_solid_licl_kcal_mol"]["SevenNet-0"]
+    _rxn_teos = _ref_rxns[0]["delta_e_kcal_mol"][mlip.label()]
+    _rxn_tdmat_g = _ref_rxns[1]["delta_e_kcal_mol"][mlip.label()]
+    _rxn_tdmat_s = _ref_rxns[1]["delta_e_with_solid_licl_kcal_mol"][mlip.label()]
+    _rxn_temah_g = _ref_rxns[2]["delta_e_kcal_mol"][mlip.label()]
+    _rxn_temah_s = _ref_rxns[2]["delta_e_with_solid_licl_kcal_mol"][mlip.label()]
 
     phase2_banner_metrics = (
         f"전체 102종 프리커서 TPR {_u_sum['precursors_all_tpr_pct']:.1f}% [{_u_sum['precursors_all_tp']}], "

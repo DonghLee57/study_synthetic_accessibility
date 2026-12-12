@@ -26,9 +26,10 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+import mlip  # noqa: E402
 
-OUT_JSON = os.path.join(PROJECT_ROOT, "database", "external", "db_explorer_backfill_74_sevenn.json")
-CKPT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "_db_backfill_74_ckpt.jsonl")
+OUT_JSON = mlip.data_path("features_db_backfill_74.json")
+CKPT_PATH = mlip.data_path("_db_backfill_74_ckpt.jsonl")  # per-MLIP: never reuse another model's cache
 
 _WORKER_CALC = None
 _WORKER_BR = None
@@ -38,9 +39,8 @@ def _init_worker() -> None:
     global _WORKER_CALC, _WORKER_BR
     torch.set_num_threads(2)
     from BRSAScore import SAScorer
-    from sevenn.calculator import SevenNetCalculator
 
-    _WORKER_CALC = SevenNetCalculator(model="7net-0", device="cpu")
+    _WORKER_CALC = mlip.make_calculator()
     _WORKER_BR = SAScorer()
 
 
@@ -132,6 +132,14 @@ def main() -> None:
     recs = json.loads(m.group(1).replace("<\\/", "</"))["records"]
 
     tasks: List[Tuple[str, str, str, str]] = []
+    ref_path = mlip.data_path("features_db_backfill_74.json", "7net-0")
+    if mlip.ACTIVE != "7net-0" and os.path.exists(ref_path):
+        # index.html already carries the 7net-0 backfill, so recompute exactly that molecule set
+        with open(ref_path, "r", encoding="utf-8") as fh:
+            ref = json.load(fh)
+        for r in ref["records"] + ref.get("failed", []):
+            tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), str(r["smiles"])))
+        recs = []
     for r in recs:
         if r.get("db_type") in ("reaction", "reagent", "negative"):
             continue
@@ -154,11 +162,12 @@ def main() -> None:
                     pass
 
     pending = [t for t in tasks if t[0] not in results_by_id]
-    print(f"Computing SevenNet-0 3D + Tiered Dimer for {len(pending)}/{len(tasks)} missing DB Explorer precursors (6 workers, {len(results_by_id)} cached)...", flush=True)
+    n_workers = 2 if torch.cuda.is_available() else 6  # each worker holds its own model copy on the GPU
+    print(f"Computing {mlip.label()} 3D + Tiered Dimer for {len(pending)}/{len(tasks)} missing DB Explorer precursors ({n_workers} workers, {len(results_by_id)} cached)...", flush=True)
 
     done_cnt = len(results_by_id)
     if pending:
-        with ProcessPoolExecutor(max_workers=6, initializer=_init_worker) as pool:
+        with ProcessPoolExecutor(max_workers=n_workers, initializer=_init_worker) as pool:
             futs = {pool.submit(_eval_one, t): t for t in pending}
             with open(CKPT_PATH, "a", encoding="utf-8") as ckpt_fh:
                 for fut in as_completed(futs):
@@ -183,7 +192,8 @@ def main() -> None:
     failed = [results_by_id[t[0]] for t in tasks if t[0] in results_by_id and not results_by_id[t[0]].get("ok")]
     payload = {
         "metadata": {
-            "description": "SevenNet-0 3D LBFGS + BDE_min + %V_bur^D2 + Void-Aligned Tiered Dimer backfill for all 74 remaining SMILES-bearing precursors in DB Explorer",
+            "mlip": mlip.ACTIVE,
+            "description": f"{mlip.label()} 3D LBFGS + BDE_min + %V_bur^D2 + Void-Aligned Tiered Dimer backfill for all 74 remaining SMILES-bearing precursors in DB Explorer",
             "total_requested": len(tasks),
             "total_succeeded": len(ordered),
             "total_failed": len(failed),

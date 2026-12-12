@@ -13,6 +13,8 @@ import numpy as np
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
 
+import mlip  # noqa: E402
+
 from run_sevenn_decomp_neb_benchmark import (  # noqa: E402
     BENCHMARK_SPECS,
     REACTION_BUILDERS,
@@ -86,9 +88,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertTrue(summary["ttip_selectivity"]["correct_channel_order"])
 
     def test_saved_benchmark_artifact_integrity(self) -> None:
-        bench_path = os.path.join(
-            PROJECT_ROOT, "database", "external", "sevenn_decomp_neb_benchmark.json"
-        )
+        bench_path = mlip.data_path("decomp_neb_benchmark.json")
         self.assertTrue(os.path.exists(bench_path), f"Missing {bench_path}")
         with open(bench_path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
@@ -104,11 +104,13 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertEqual(cpzr["ts_diagnostics"]["core_vibrations"]["n_imag_modes_gt20cm1"], 1)
         for rxn in data["reactions"]:
             self.assertTrue(rxn["status"]["valid_fs_topology"])
-            self.assertEqual(len(rxn["energies_kcal_mol"]["band_profile_rel_kcal_mol"]), 7)
+            n_images = rxn["status"]["n_images_total"]
+            self.assertEqual(n_images, data["settings"]["n_intermediate_images"] + 2)
+            self.assertEqual(len(rxn["energies_kcal_mol"]["band_profile_rel_kcal_mol"]), n_images)
             self.assertTrue(rxn["spec"]["lit_doi"].startswith("10."))
             traj = rxn.get("band_trajectory")
             self.assertIsNotNone(traj)
-            self.assertEqual(len(traj["images"]), 7)
+            self.assertEqual(len(traj["images"]), n_images)
             self.assertGreater(traj["total_arc_length_A"], 0.5)
             n_atoms = len(traj["symbols"])
             self.assertGreaterEqual(n_atoms, 8)
@@ -117,9 +119,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
                 self.assertEqual(len(im["positions_A"]), n_atoms)
 
     def test_neb_html_section_kinetics_and_render(self) -> None:
-        neb_path = os.path.join(
-            PROJECT_ROOT, "database", "external", "sevenn_decomp_neb_benchmark.json"
-        )
+        neb_path = mlip.data_path("decomp_neb_benchmark.json")
         unified_path = os.path.join(
             PROJECT_ROOT, "database", "benchmark_unified_latest_160.json"
         )
@@ -150,8 +150,10 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         payload_raw = build_neb_trajectory_payload_json(neb_path, unified_path)
         payload = json.loads(payload_raw.replace("<\\/", "</"))
         self.assertEqual(len(payload["reactions"]), 8)
+        with open(neb_path, "r", encoding="utf-8") as fh:
+            n_images = json.load(fh)["settings"]["n_intermediate_images"] + 2
         for item in payload["reactions"]:
-            self.assertEqual(len(item["images"]), 7)
+            self.assertEqual(len(item["images"]), n_images)
             self.assertEqual(item["images"][0]["reaction_coord_norm"], 0.0)
             self.assertEqual(item["images"][-1]["reaction_coord_norm"], 1.0)
             self.assertEqual(len(item["best_basis"]), 3)

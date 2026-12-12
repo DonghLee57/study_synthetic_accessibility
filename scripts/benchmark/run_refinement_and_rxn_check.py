@@ -29,6 +29,7 @@ from rdkit.Chem import AllChem, rdMolDescriptors
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
+import mlip  # noqa: E402
 
 from tmc_sa_scorer import sigmoid
 
@@ -197,9 +198,8 @@ def _licl_rocksalt_energy_per_fu(calc: Any) -> float:
 
 def check_item2_reaction_energies() -> Dict[str, Any]:
     """Item 2: Compare SevenNet-0 vs MACE-MP0 on balanced synthesis reactions."""
-    from sevenn.calculator import SevenNetCalculator
 
-    calcs: Dict[str, Any] = {"SevenNet-0": SevenNetCalculator(model="7net-0", device="cpu")}
+    calcs: Dict[str, Any] = {mlip.label(): mlip.make_calculator()}
     mace_status = "unavailable"
     try:
         from mace.calculators import mace_mp
@@ -321,7 +321,7 @@ def main() -> None:
         "item_2_reaction_energy_check": rxn_check,
     }
 
-    out_path = os.path.join(PROJECT_ROOT, "database", "benchmark_refinement_and_rxn_check.json")
+    out_path = mlip.data_path("refinement_and_rxn_check.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
 

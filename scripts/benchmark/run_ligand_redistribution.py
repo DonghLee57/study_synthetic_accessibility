@@ -33,15 +33,24 @@ ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
+import mlip  # noqa: E402
+
 EXT = os.path.join(ROOT, "database", "external")
 GEOMS_IN = os.path.join(EXT, "ensemble_geoms_198.json")
-SPECIES_OUT = os.path.join(EXT, "ligand_redistribution_species.json")
-MACE_OUT = os.path.join(EXT, "ligand_redistribution_mace.json")
-ORB_OUT = os.path.join(EXT, "ligand_redistribution_orb.json")
+# SevenNet species geometries/energies of the active MLIP; MACE/ORB single points were taken on the
+# 7net-0 species geometries (database/mlip/7net-0) and are reused as they are.
+SPECIES_OUT = mlip.data_path("ligand_redistribution_species.json")
+MACE_OUT = mlip.data_path("ligand_redistribution_sp.json", "mace")
+ORB_OUT = mlip.data_path("ligand_redistribution_sp.json", "orb-v3-omol")
 RESULT_OUT = os.path.join(EXT, "ligand_redistribution.json")
 PERMODEL_STARTS = os.path.join(EXT, "ligand_redistribution_permodel_starts.json")
-PERMODEL_OUT = os.path.join(EXT, "ligand_redistribution_permodel_{tag}.json")
-PERMODEL_TAGS = {"SevenNet-0": "sevenn", "MACE-OMol": "mace_omol", "MACE-MP-0": "mace_mp", "ORB-v3-omol": "orb"}
+SEVENN_MODEL = mlip.label()  # display name of the active SevenNet model in per-model results
+PERMODEL_OUT = {
+    SEVENN_MODEL: mlip.data_path("ligand_redistribution_permodel.json"),
+    "MACE-OMol": mlip.data_path("ligand_redistribution_permodel_mace_omol.json", "mace"),
+    "MACE-MP-0": mlip.data_path("ligand_redistribution_permodel_mace_mp.json", "mace"),
+    "ORB-v3-omol": mlip.data_path("ligand_redistribution_permodel.json", "orb-v3-omol"),
+}
 EV_TO_KCAL = 23.0605
 SEEDS = (42, 7, 2026)
 
@@ -65,10 +74,9 @@ def _reactions() -> List[Dict[str, Any]]:
 def _init_worker() -> None:
     global _CALC
     import torch
-    from sevenn.calculator import SevenNetCalculator
 
     torch.set_num_threads(2)
-    _CALC = SevenNetCalculator(model="7net-0", device="cpu")
+    _CALC = mlip.make_calculator()
 
 
 def _embed(smi: str, seed: int):
@@ -347,9 +355,8 @@ _PM_OMOL = False
 
 
 def _pm_make_calc(model: str):
-    if model == "SevenNet-0":
-        from sevenn.calculator import SevenNetCalculator
-        return SevenNetCalculator(model="7net-0", device="cpu"), False
+    if model == SEVENN_MODEL:
+        return mlip.make_calculator(), False
     if model == "MACE-OMol":
         from mace.calculators import mace_omol
         return mace_omol(model="extra_large", device="cpu", default_dtype="float64"), True
@@ -406,7 +413,7 @@ def run_permodel_relax(model: str, workers: int) -> None:
     """Relax every shared start with one model; keep each species' lowest converged minimum."""
     with open(PERMODEL_STARTS, "r", encoding="utf-8") as fh:
         starts = json.load(fh)["species"]
-    out_path = PERMODEL_OUT.format(tag=PERMODEL_TAGS[model])
+    out_path = PERMODEL_OUT[model]
     done: Dict[str, Any] = {}
     if os.path.exists(out_path):
         with open(out_path, "r", encoding="utf-8") as fh:
@@ -505,7 +512,7 @@ def run_aggregate() -> None:
     with open(SPECIES_OUT, "r", encoding="utf-8") as fh:
         data = json.load(fh)
     energies: Dict[str, Dict[str, Optional[float]]] = {
-        s["smiles"]: {"SevenNet-0": s["e_sevenn_ev"]} for s in data["species"] if s.get("ok")
+        s["smiles"]: {SEVENN_MODEL: s["e_sevenn_ev"]} for s in data["species"] if s.get("ok")
     }
     conv = {s["smiles"]: bool(s.get("converged")) for s in data["species"] if s.get("ok")}
     # species with Cp-type rings: searched=False until --mode hapto has run (non-Cp species default True)
@@ -517,7 +524,7 @@ def run_aggregate() -> None:
             with open(path, "r", encoding="utf-8") as fh:
                 for smi, row in json.load(fh).items():
                     energies.setdefault(smi, {}).update(row)
-    models = ["SevenNet-0", "MACE-OMol", "MACE-MP-0", "ORB-v3-omol"]
+    models = [SEVENN_MODEL, "MACE-OMol", "MACE-MP-0", "ORB-v3-omol"]
     out = []
     # re-enumerate so classification fixes (e.g. cod as L-type) apply without re-relaxing
     for r in _reactions():
@@ -579,7 +586,7 @@ def _apply_permodel(out: List[Dict[str, Any]], models: List[str]) -> None:
     """
     pm: Dict[str, Dict[str, Any]] = {}
     for m in models:
-        path = PERMODEL_OUT.format(tag=PERMODEL_TAGS[m])
+        path = PERMODEL_OUT[m]
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as fh:
                 pm[m] = json.load(fh)
@@ -632,7 +639,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["sevenn", "refine", "hapto", "permodel-prep", "permodel-relax", "eval-mace", "eval-orb", "aggregate"], required=True)
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--model", choices=list(PERMODEL_TAGS), default="SevenNet-0")
+    ap.add_argument("--model", choices=list(PERMODEL_OUT), default=SEVENN_MODEL)
     ap.add_argument("--eta1-source", default=SPECIES_OUT, help="species JSON holding eta1 minima in RDKit atom order")
     a = ap.parse_args()
     {"sevenn": lambda: run_sevenn(a.workers), "refine": lambda: run_refine(a.workers), "hapto": lambda: run_hapto(a.workers),

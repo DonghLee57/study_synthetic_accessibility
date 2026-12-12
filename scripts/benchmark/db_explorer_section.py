@@ -15,6 +15,7 @@ from typing import Any, Dict
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 
+import mlip
 from html_common import (
     canon_smi as _canon_smi,
     norm_chem_key as _norm_chem_key,
@@ -545,7 +546,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         })
 
     # Integrate curated 12 non-Si Zenodo 2026 ALD precursors (Kwak & Kang, 2026; 26 -> 31 elements)
-    zen_path = os.path.join("database", "external", "zenodo_2026_external_validation.json")
+    zen_path = mlip.data_path("zenodo_external_validation.json")
     zen_id_alias: Dict[str, str] = {}
     if os.path.exists(zen_path):
         with open(zen_path, "r", encoding="utf-8") as fh:
@@ -638,7 +639,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             })
 
     # Attach SevenNet-0 3D + Tiered Dimer backfill for all 74 previously uncomputed SMILES-bearing precursors
-    bf74_path = os.path.join("database", "external", "db_explorer_backfill_74_sevenn.json")
+    bf74_path = mlip.data_path("features_db_backfill_74.json")
     if os.path.exists(bf74_path):
         with open(bf74_path, "r", encoding="utf-8") as fh:
             bf74_recs = json.load(fh).get("records", [])

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HTML and SVG section builders for Section 17 / Storyline Step 5 (CI-NEB Kinetics).
 
-Consumes `database/external/sevenn_decomp_neb_benchmark.json` and
+Consumes `database/mlip/<tag>/decomp_neb_benchmark.json` (NEB_BENCH_PATH) and
 `database/benchmark_unified_latest_160.json` to compute Arrhenius 1% decomposition
 temperatures, barrier-to-temperature uncertainty propagation, and Pearson
 correlations against experimental ALD/CVD T_decomp ranges without hardcoded drift.
@@ -14,6 +14,10 @@ import math
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+
+import mlip
+
+NEB_BENCH_PATH = mlip.data_path("decomp_neb_benchmark.json")  # active MLIP's NEB benchmark
 
 R_KCAL_MOL_K: float = 1.98720425864083e-3  # units: kcal/(mol*K)
 

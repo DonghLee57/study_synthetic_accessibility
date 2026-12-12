@@ -48,6 +48,7 @@ from mechanistic_ml_model import (
 )
 from redistribution_html_section import build_redistribution_technical_html
 from neb_html_section import (
+    NEB_BENCH_PATH as neb_bench_path,
     build_neb_storyline_html,
     build_neb_technical_html,
     build_neb_trajectory_payload_json,
@@ -88,7 +89,6 @@ def build_full_report_html() -> str:
     main_placeholders, shared_ctx = build_main_report_sections()
     db_placeholders = build_db_explorer_and_sankey(shared_ctx)
 
-    neb_bench_path = os.path.join("database", "external", "sevenn_decomp_neb_benchmark.json")
     unified_bench_path = os.path.join("database", "benchmark_unified_latest_160.json")
     expansion_cand_path = os.path.join("database", "external", "patent_lit_expansion_candidates.json")
 

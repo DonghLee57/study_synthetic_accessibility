@@ -13,7 +13,7 @@ fixed element whitelists (``METAL_SET``, ``CENTER_ATOMIC_NUMS``) by deriving:
      V_min^univ(pi_true) = 44.0 - 3.0 * min(3, pi_true).
   3. Thermochemical Descriptor 4 replacement: Standard-State Formation Energy
      per Coordination Bond (Delta E_f^std / v_M) computed relative to consistent
-     SevenNet-0 elemental reference chemical potentials mu_Z^std.
+     elemental reference chemical potentials mu_Z^std of the active MLIP (mlip.py).
   4. Statistical-mechanics gas-phase dimerization free energy
      Delta G_dimer(T) = Delta E_dimer - T * Delta S_dimer^trans+rot(m, I, T).
 """
@@ -25,11 +25,11 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 from ase import Atoms
-from ase.build import bulk, molecule
 from ase.data import atomic_masses, atomic_numbers, covalent_radii
-from ase.optimize import LBFGS
 from rdkit import Chem
 from rdkit.Chem import AllChem, rdMolDescriptors
+
+import mlip
 
 PT = Chem.GetPeriodicTable()
 
@@ -58,19 +58,8 @@ BONDI_VDW_RADII: Dict[str, float] = {
 
 MAIN_NONMETALS = {"H", "C", "N", "O", "F", "P", "S", "Cl", "Br", "I"}
 
-# SevenNet-0 (7net-0) elemental standard-state chemical potentials mu_Z^std (units: eV/atom)
-# Evaluated consistently via bulk crystals (diamond/fcc/bcc/hcp/ortho/rhomb) & 50 A diatomic/P4 gases.
-SEVENN_STANDARD_ELEMENT_REFS_EV: Dict[str, float] = {
-    "Al": -3.719203, "As": -4.626450, "Au": -3.227677, "Br": -1.455892, "C": -9.086049,
-    "Cl": -1.710204, "Co": -7.070953, "Cr": -9.496262, "Cu": -4.096194,
-    "F": -1.922669, "Fe": -8.364052, "Ga": -1.032459, "Ge": -4.569924, "H": -3.322610,
-    "Hf": -9.952309, "I": -1.288664, "In": -2.704830, "Ir": -8.847458,
-    "La": -4.919512, "Mo": -10.679195, "N": -8.241588, "Nb": -10.091097,
-    "Ni": -5.767138, "O": -4.898368, "P": -1.910730, "Pt": -6.034290,
-    "Rh": -7.326056, "Ru": -9.254974, "S": -3.573154, "Si": -5.400962,
-    "Sn": -3.945925, "Ta": -11.834443, "Ti": -7.817384, "W": -12.751690,
-    "Y": -6.449141, "Zn": -1.254205, "Zr": -8.570562,
-}
+# Elemental standard-state chemical potentials mu_Z^std (eV/atom) come from the active MLIP:
+# ``mlip.element_refs()["standard_state_ev"]`` (database/mlip/<tag>/element_refs.json).
 
 # Physical constants for statistical mechanics and unit conversions
 EV_TO_KCAL_MOL: float = 23.060548  # units: (kcal/mol) / eV
@@ -608,7 +597,7 @@ def compute_formation_energy_metrics(
         $$\\Delta E_{f}^{\\text{std}} = E_{\\text{pot}}^{\\text{MLIP}} - \\sum_Z n_Z \\mu_Z^{\\text{std}}, \\qquad
           \\frac{\\Delta E_{f}^{\\text{std}}}{v_M} = \\frac{\\Delta E_{f}^{\\text{std}} \\times 23.060548}{\\max(1, \\deg(M))}$$
     """
-    ref_map = refs_ev if refs_ev is not None else SEVENN_STANDARD_ELEMENT_REFS_EV
+    ref_map = refs_ev if refs_ev is not None else mlip.element_refs()["standard_state_ev"]
     e_ref_sum = sum(ref_map[s] for s in syms)  # units: eV
     de_form_ev = float(e_pot_ev) - e_ref_sum  # units: eV
     de_form_kcal = de_form_ev * EV_TO_KCAL_MOL  # units: kcal/mol
@@ -618,60 +607,3 @@ def compute_formation_energy_metrics(
         "delta_e_form_kcal_mol": round(de_form_kcal, 2),
         "delta_e_form_per_bond_kcal_mol": round(de_form_kcal / v_m, 2),
     }
-
-
-def compute_sevenn_element_refs() -> Dict[str, float]:
-    """Recompute ``SEVENN_STANDARD_ELEMENT_REFS_EV`` on-the-fly with ``SevenNetCalculator('7net-0')``."""
-    from sevenn.calculator import SevenNetCalculator
-
-    calc = SevenNetCalculator("7net-0")
-    refs: Dict[str, float] = {}
-    for sym, formula in [("H", "H2"), ("N", "N2"), ("O", "O2"), ("F", "F2"), ("Cl", "Cl2"), ("S", "S2")]:
-        at = molecule(formula)
-        at.set_cell([50.0, 50.0, 50.0])
-        at.set_pbc([False, False, False])
-        at.calc = calc
-        LBFGS(at, logfile=None).run(fmax=0.02, steps=50)
-        refs[sym] = round(float(at.get_potential_energy()) / len(at), 6)
-
-    for sym, bl in [("Br", 2.28), ("I", 2.67)]:
-        at = Atoms(sym + "2", positions=[[0.0, 0.0, 0.0], [0.0, 0.0, bl]], cell=[50.0, 50.0, 50.0], pbc=False)
-        at.calc = calc
-        LBFGS(at, logfile=None).run(fmax=0.02, steps=40)
-        refs[sym] = round(float(at.get_potential_energy()) / 2.0, 6)
-
-    d = 2.21 / np.sqrt(2.0)
-    p4 = Atoms("P4", positions=[[d, d, d], [d, -d, -d], [-d, d, -d], [-d, -d, d]], cell=[50.0, 50.0, 50.0], pbc=False)
-    p4.calc = calc
-    LBFGS(p4, logfile=None).run(fmax=0.02, steps=40)
-    refs["P"] = round(float(p4.get_potential_energy()) / 4.0, 6)
-
-    for sym, struct, kw in [
-        ("C", "diamond", {"a": 3.567}),
-        ("Si", "diamond", {"a": 5.431}),
-        ("Al", "fcc", {"a": 4.05}),
-        ("Cu", "fcc", {"a": 3.615}),
-        ("Ir", "fcc", {"a": 3.839}),
-        ("Rh", "fcc", {"a": 3.803}),
-        ("W", "bcc", {"a": 3.165}),
-        ("Mo", "bcc", {"a": 3.147}),
-        ("Ta", "bcc", {"a": 3.301}),
-        ("Cr", "bcc", {"a": 2.885}),
-        ("Ti", "hcp", {"a": 2.951, "covera": 1.587}),
-        ("Zr", "hcp", {"a": 3.232, "covera": 1.593}),
-        ("Hf", "hcp", {"a": 3.196, "covera": 1.581}),
-        ("Co", "hcp", {"a": 2.507, "covera": 1.623}),
-        ("Ru", "hcp", {"a": 2.706, "covera": 1.582}),
-        ("Sn", "diamond", {"a": 6.489}),
-        ("Ga", "orthorhombic", {"a": 4.519, "b": 7.657, "c": 4.526}),
-    ]:
-        at = bulk(sym, struct, **kw)
-        at.calc = calc
-        refs[sym] = round(float(at.get_potential_energy()) / len(at), 6)
-
-    for sym in ["In", "As"]:
-        at = bulk(sym)
-        at.calc = calc
-        refs[sym] = round(float(at.get_potential_energy()) / len(at), 6)
-
-    return refs

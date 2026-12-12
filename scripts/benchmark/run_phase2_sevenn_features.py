@@ -10,7 +10,7 @@ Focused strictly on Precursor Physical SA Pillars (excluding surface selectivity
  5. Thermodynamic complexation feasibility proxy (Delta E_complex, kcal/mol)
  6. Molecular radius of gyration (Rg, A) & van der Waals volume (V_mol, A^3)
 
-Saves calculated physical features to database/external/sevenn_physical_features.json.
+Saves calculated physical features to database/mlip/<tag>/features_phase2_55.json (tag: mlip.ACTIVE).
 """
 
 import os
@@ -33,47 +33,9 @@ from sevenn.calculator import SevenNetCalculator
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import mlip
 
-# Isolated single-atom reference energies in SevenNet-0 (eV)
-ISOLATED_ATOM_ENERGIES = {
-    'H': -0.9187,
-    'C': -2.0688,
-    'N': -2.8482,
-    'O': -1.9414,
-    'F': -1.6172,
-    'Si': -1.3102,
-    'P': -1.9107,
-    'S': -0.8525,
-    'Cl': -0.6802,
-    'Ti': -2.7495,
-    'Al': -0.8508,
-    'Cu': -0.6695,
-    'Zr': -2.7250,
-    'Ru': -2.6209,
-    'Hf': -3.6573,
-    'Ta': -3.9477,
-    'W': -4.2950,
-    'Co': -1.6691,
-    'Mo': -4.5894,
-    'Sn': -0.9625,
-    'Br': -0.6409,
-    'I': -0.6888,
-    # Expanded III-V / PGM ALD elements computed in 50 A non-PBC box via SevenNet-0 (eV)
-    'Ga': -0.5708,
-    'As': -1.3476,
-    'Rh': -1.9016,
-    'In': -0.7678,
-    'Ir': -1.9783,
-    # Patent & Literature Expansion elements computed in 50 A non-PBC box via SevenNet-0 (eV)
-    'Nb': -3.3007,
-    'Ni': -0.8649,
-    'Pt': -1.1319,
-    'La': -1.0035,
-    'Y': -2.6029,
-    'Zn': 0.0391,
-    'Ge': -0.9444,
-}
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # van der Waals radii (units: A): Bondi (1964, DOI 10.1021/j100785a001),
 # Mantina et al. (2009, DOI 10.1021/jp8111556) for Ga (1.87), Ge (2.11), As (1.85), In (1.93),
@@ -91,9 +53,10 @@ _EXTRA_ISOLATED_ATOM_ENERGIES = {}
 
 
 def isolated_atom_energy(sym: str, calc) -> float:
-    """Isolated-atom energy (eV): tabulated SevenNet-0 value, else computed once with ``calc`` in a 50 A box."""
-    if sym in ISOLATED_ATOM_ENERGIES:
-        return ISOLATED_ATOM_ENERGIES[sym]
+    """Isolated-atom energy (eV): stored value of the active MLIP, else computed once with ``calc`` in a 50 A box."""
+    stored = mlip.element_refs()["isolated_atom_ev"]
+    if sym in stored:
+        return stored[sym]
     key = (sym, id(calc))
     if key not in _EXTRA_ISOLATED_ATOM_ENERGIES:
         atom = Atoms(sym, positions=[[0.0, 0.0, 0.0]], cell=[50.0, 50.0, 50.0], pbc=[False, False, False])
@@ -417,18 +380,25 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
     mol = Chem.AddHs(mol_heavy)  # AddHs appends H atoms, so heavy-atom indices are unchanged
     fallback_fields = []
 
+    def _embed(*args, **kwargs) -> int:
+        # RDKit >= 2026.09 raises on inconsistent bounds (e.g. dative Ru<-arene) instead of returning -1
+        try:
+            return AllChem.EmbedMolecule(mol, *args, **kwargs)
+        except RuntimeError:
+            return -1
+
     params = AllChem.ETKDGv3()
     params.randomSeed = 42
-    embed_res = AllChem.EmbedMolecule(mol, params)
+    embed_res = _embed(params)
     if embed_res < 0:
-        embed_res = AllChem.EmbedMolecule(mol, useRandomCoords=True, randomSeed=42)
+        embed_res = _embed(useRandomCoords=True, randomSeed=42)
     if embed_res < 0:
         params2 = AllChem.ETKDGv3()
         params2.useRandomCoords = True
         params2.ignoreSmoothingFailures = True
         params2.enforceChirality = False
         params2.randomSeed = 42
-        embed_res = AllChem.EmbedMolecule(mol, params2)
+        embed_res = _embed(params2)
     if embed_res < 0:
         from tmc_sa_scorer import build_coordination_template_3d
         c_idx = find_central_atom_intrinsic(mol)[0]
@@ -659,8 +629,9 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
 
 
 def run_recalculation():
+    tag = mlip.ACTIVE
     print("=" * 80)
-    print("PHASE 2 RECALCULATION: RELAXED SEVENNET-0 + NON-OVERLAPPING DIMER + FRAGMENT BDE")
+    print(f"PHASE 2 RECALCULATION: RELAXED {mlip.label(tag)} + NON-OVERLAPPING DIMER + FRAGMENT BDE")
     print("=" * 80)
 
     torch.set_num_threads(4)
@@ -670,8 +641,8 @@ def run_recalculation():
     molecules = phase1_data["results"]
     print(f"Loaded {len(molecules)} molecules from Phase 1 baseline (torch threads={torch.get_num_threads()}).")
 
-    print("Initializing SevenNet-0 Calculator on CPU...")
-    calc = SevenNetCalculator(model='7net-0', device='cpu')
+    print(f"Initializing {mlip.label(tag)} calculator...")
+    calc = mlip.make_calculator(tag)
 
     features_list = []
     frag_cache = {}
@@ -729,13 +700,13 @@ def run_recalculation():
     fallback_cnt = sum(1 for r in features_list if r["is_fallback"])
     print(f"\nSuccessfully recalculated physical features for 55 molecules in {t_total:.1f}s (fallbacks={fallback_cnt}, cached_frags={len(frag_cache)}).")
 
-    out_dir = os.path.join(PROJECT_ROOT, "database", "external")
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "sevenn_physical_features.json")
+    os.makedirs(mlip.data_dir(tag), exist_ok=True)
+    out_path = mlip.data_path("features_phase2_55.json", tag)
 
     out_payload = {
         "metadata": {
-            "framework": "SevenNet (7net-0 LBFGS Relaxed) + Cavallo SambVca Sphere",
+            "framework": f"{mlip.label(tag)} LBFGS Relaxed + Cavallo SambVca Sphere",
+            "mlip": tag,
             "relaxation_method": "ASE LBFGS (Monomer fmax=0.04 eV/A, <=100 steps; Dimer fmax=0.04 eV/A, <=35 steps)",
             "dimer_shift_rule": "z_shift = z_span + 2.8 A along thinnest principal axis (non-overlapping gap >= 2.8 A)",
             "bde_method": "Relaxed separated fragment dissociation E(ML_{n-1})+E(L)-E(ML_n) for acyclic bonds; FixAtoms exocyclic-shifted stretch for cyclic bonds",

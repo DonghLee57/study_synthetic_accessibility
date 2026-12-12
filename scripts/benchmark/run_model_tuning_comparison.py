@@ -45,6 +45,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
+import mlip  # noqa: E402
 
 from tmc_sa_scorer import sigmoid
 
@@ -52,7 +53,7 @@ from tmc_sa_scorer import sigmoid
 def load_merged_data():
     """Merge Phase 1 baseline (with fixed BR-SAScore) and latest Phase 2 SevenNet features."""
     phase1_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase1_baseline.json")
-    phase2_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_physical_features.json")
+    phase2_path = mlip.data_path("features_phase2_55.json")
 
     with open(phase1_path, "r", encoding="utf-8") as f:
         p1 = json.load(f)["results"]
