@@ -11,7 +11,7 @@
             반도체 프리커서에 대한 SA 모델 평가와 물리 Descriptor 결합 분석 요약
           </h2>
           <p style="font-size:0.95rem; color:#334155; line-height:1.65; margin:0 0 16px 0;">
-            신약 개발용으로 학습된 기존 SA Model은 반도체 소재의 특성을 반영하지 못합니다. 그 결과 실제 양산에 쓰이는 반도체 프리커서의 92.6%를 False Negative로 오분류하고, 반대로 공정에 쓸 수 없는 불안정·부적합 대조군의 90.0%(Baseline Consensus 기준)를 False Positive로 통과시키는 이중 오류를 보입니다. 본 리포트는 이러한 오분류 원인을 규명하고, 범용 MLIAP인 SevenNet 기반 3차원 분자 구조 최적화·결합 해리 에너지(BDE)·이합체 응집 안정성 계산과 화학 반응 규칙(SMARTS)을 결합한 물리 기반 평가 결과(<!-- PHASE2_BANNER_METRICS -->), 소규모 데이터셋 Cross-Validation의 일반화 한계, 및 8대 분해 경로 CI-NEB 활성화 장벽과 ALD 공정 열분해 온도($T_{\text{decomp}}$)의 속도론적 연계성을 정리합니다.
+            신약 개발용으로 학습된 기존 SA Model은 반도체 소재의 특성을 반영하지 못합니다. 그 결과 실제 양산에 쓰이는 반도체 프리커서의 92.6%를 False Negative로 오분류하고, 반대로 공정에 쓸 수 없는 불안정·부적합 대조군의 90.0%(Baseline Consensus 기준)를 False Positive로 통과시키는 이중 오류를 보입니다. 본 리포트는 이러한 오분류 원인을 규명하고, 범용 MLIAP인 SevenNet 기반 3차원 분자 구조 최적화·결합 해리 에너지(BDE)·이합체 형성 에너지(&Delta;E<sub>dimer</sub>) 계산과 화학 반응 규칙(SMARTS)을 결합한 물리 기반 평가 결과(<!-- PHASE2_BANNER_METRICS -->), 소규모 데이터셋 Cross-Validation의 일반화 한계, 및 8대 분해 경로 CI-NEB 활성화 장벽과 ALD 공정 열분해 온도($T_{\text{decomp}}$)의 속도론적 연계성을 정리합니다.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="#storyline-step1" class="btn-pdf" style="text-decoration:none;">Step 1. 반도체 프리커서 SA 모델 평가 기준 &darr;</a>
@@ -34,53 +34,11 @@
             데이터셋 구성 및 단계별 분할 명세 (Dataset Composition &amp; Evaluation Split Breakdown)
           </div>
           <p style="font-size:0.85rem; color:#475569; line-height:1.6; margin:0 0 12px 0;">
-            본 연구에서 구축·활용하는 기본 문헌 카탈로그(304건)에 한·중·일·미·대만 특허·Carbon-Free <code>PF<sub>3</sub></code> 및 중심금속별 문헌 확장 후보(49종)를 더한 <strong>총 353건 원본 카탈로그</strong>(Zenodo 2026 확장 12종 별도)의 검증 분리, 전수 SevenNet/ETKDGv3 3D 구조 처리, 및 교차 DB 정준 중복 제거(Unified DB Explorer: <strong>304개 비중복 정준 엔티티</strong>, Zenodo 순신규 7종 포함) 체계는 아래 흐름도(Sankey Diagram)와 명세표로 엄격히 구분됩니다.
+            리포트에 나오는 데이터셋 규모는 아래 7개 계층 중 하나를 가리킵니다. 각 수치 옆의 코드(<code>R</code>&middot;<code>C</code>&middot;<code>S</code>&middot;<code>U</code>&middot;<code>E</code>&middot;<code>P</code>&middot;<code>Z</code>)로 모집단을 구분하며, 표의 규모와 구성은 DB 파일에서 자동 집계합니다(<code>scripts/benchmark/dataset_tiers.py</code>).
+            특히 <strong>정준 DB(C 334종)는 기본 카탈로그 합계(304건)에서 이중역할 시약 10건·표기 별칭 2건을 병합하고 특허 확장 고유 42종을 더한 집합(304 − 12 + 42)</strong>이며, 성능 수치는 대부분 분류 평가셋 <code>E</code>(160종) 또는 3D 앙상블 <code>U</code>(295종) 기준입니다.
           </p>
 <!-- DATASET_SANKEY_PLACEHOLDER -->
-          <div style="overflow-x:auto;">
-            <table class="report-table" style="font-size:0.81rem;">
-              <thead>
-                <tr style="background:#f1f5f9;">
-                  <th style="width:24%;">계층 및 데이터셋 명칭</th>
-                  <th style="width:12%; text-align:center;">표본 규모</th>
-                  <th style="width:36%;">세부 구성 내역</th>
-                  <th style="width:28%;">용도 및 모델 학습·검증 범위</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>1. 원본 데이터 수집 &mdash; 기본 카탈로그</strong><br><span style="font-size:0.75rem; color:#64748b;">(프리커서 카탈로그 &middot; 선택적 증착 인히비터 &middot; 합성 불가 대조군 &middot; 출발 시약 및 합성 반응)</span></td>
-                  <td style="text-align:center;"><strong>304건</strong></td>
-                  <td>프리커서 카탈로그 <strong>205종</strong>(핵심 검증셋 27 + AtomicLimits 93 + 확장 85), 선택적 증착 인히비터 <strong>18종</strong>, 합성 불가 대조군 <strong>40종</strong>, 출발 시약 및 합성 반응 <strong>41건</strong>(시약 29종 + 반응 12건)</td>
-                  <td>기본 문헌 데이터베이스. 시약 29종·반응 12건은 데이터 누수 없는(Leakage-Free) 사전 구축 및 반응 에너지 검증에만 사용하며 분류 평가셋에서 제외</td>
-                </tr>
-                <tr style="background:#f8fafc;">
-                  <td><strong>2. 통합 분류 평가셋</strong><br><span style="font-size:0.75rem; color:#64748b;">(합성 가능 양성군 120 + 합성 불가 대조군 40)</span></td>
-                  <td style="text-align:center;"><strong>160종</strong><br><span style="font-size:0.74rem; color:#059669;">(양성 120 : 대조 40)</span></td>
-                  <td><strong>합성 가능 양성군 120종</strong> = 프리커서 <strong>102종</strong>(핵심 27 + 확장 원소 <code>Ir/Rh/As/Ga/In/Ru</code> 75) + 선택적 증착 인히비터 <strong>18종</strong><br><strong>합성 불가 대조군 40종</strong> = 기본 대조군 10 + 6대 메커니즘 층화 30</td>
-                  <td>SAPIENS 및 배위 판정 기준 전수 추론(160종), 교차검증(CV-5) 및 미지 금속군 외삽(LOFMO) 평가, <code>OneClassSVM_RBF</code> 학습(양성군 120종만 사용)</td>
-                </tr>
-                <tr>
-                  <td><strong>3. 벤치마크 3D 최적화</strong><br><span style="font-size:0.75rem; color:#64748b;">(SevenNet-0 LBFGS 3D &middot; 4종 uMLIP 앙상블)</span></td>
-                  <td style="text-align:center;"><strong>160종 (100%)</strong><br><span style="font-size:0.74rem; color:#0284c7;">(양성 120 : 대조 40)</span></td>
-                  <td>통합 분류 평가셋 <strong>160종 전수</strong>에 대해 SevenNet-0 3D 구조 최적화 및 4종 uMLIP 앙상블(<code>SevenNet-0</code> &middot; <code>MACE-OMol</code> &middot; <code>MACE-MP-0</code> &middot; <code>ORB-v3-omol</code>) 단일점 물리량(BDE, E<sub>coh</sub>, &Delta;E<sub>dimer</sub>) 완비</td>
-                  <td>입체 차폐(<code>%V<sub>bur</sub></code>, <code>%V<sub>bur</sub><sup>D2</sup></code>, <code>&theta;<sub>max</sub><sup>void</sup></code>), 표준 생성에너지 및 4종 앙상블 신뢰도(Confidence) 평가</td>
-                </tr>
-                <tr style="background:#f8fafc;">
-                  <td><strong>4. 참조·사전 전용 데이터</strong><br><span style="font-size:0.75rem; color:#64748b;">(분류 평가셋 제외)</span></td>
-                  <td style="text-align:center;"><strong>144건</strong></td>
-                  <td>AtomicLimits 참조 목록 <strong>93건</strong>(특허 SMILES 역충전 14건 포함) + 메타정보 <strong>10건</strong> + 출발 시약 사전 <strong>29종</strong> + 합성 반응 검증 <strong>12건</strong></td>
-                  <td><code>BR-SAScore</code> 도메인 빌딩블록 사전 확장 및 문헌 반응 에너지(&Delta;E<sub>rxn</sub>) 참조 전용으로 활용하며 분류 성능 집계에서 엄격히 분리</td>
-                </tr>
-                <tr style="background:#fffbeb;">
-                  <td><strong>5. 특허·문헌 확장 후보 &rarr; 합성 가능 양성군 편입 (+49)</strong><br><span style="font-size:0.75rem; color:#92400e;">(특허·문헌 스크리닝셋 &rarr; 확장 후보 3D 최적화 &rarr; 양성군 총 169종)</span></td>
-                  <td style="text-align:center;"><strong>+49건</strong><br><span style="font-size:0.74rem; color:#059669;">(3D 최적화 49/49)</span></td>
-                  <td><strong>프리커서 39종 + 선택적 증착 인히비터 10종</strong>(중심 원소 <code>16 &rarr; 26</code>종 확장). AtomicLimits 미수록 SMILES <code>14</code>종 역충전 + 순신규 <code>35</code>종 등록, 전수 3D 최적화 및 4종 uMLIP 앙상블 완비</td>
-                  <td>DB 탐색기 정준 중복 제거(이중역할 시약 <code>10</code>종 &middot; <code>Ga</code> 이형 <code>2</code>쌍 &middot; AtomicLimits <code>14</code>종 병합 &rarr; <strong>총 <code>304</code>개 유일 엔티티</strong>, Zenodo 순신규 7종 포함) 및 확장 스크리닝 검증</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+<!-- DATASET_TIERS_PLACEHOLDER -->
         </div>
 
         <!-- Step 1: Evaluation Metrics & Confusion Matrix -->
@@ -191,7 +149,7 @@
                     <td><strong>2G (Surrogate &amp; Domain ML)</strong><br><span style="font-size:0.75rem; color:#64748b;">2018 ~ 2022</span></td>
                     <td><strong style="color:#7c3aed;">SCScore, RAscore, RetroGNN, MPScore</strong></td>
                     <td>화학 반응 전후(출발물&rarr;생성물)의 복잡도 순서를 학습하거나(SCScore), 역합성 탐색 결과를 AI로 빠르게 근사 학습하며(RAscore, RetroGNN), 화학자가 매긴 합성 난이도 점수를 분자 지문으로 예측하는(MPScore) 초기 머신러닝 방식</td>
-                    <td><strong style="color:#b91c1c;">Early-Stage Reactant·유기 소재 편향 &amp; BDE 미반영</strong>: 열역학 BDE를 고려하지 못해 열분해성(TiEt4)·폭발성(ZrMe4) 분자를 통과시키며, MPScore 역시 유기 케이지/고분자 빌딩블록 중심으로 학습되어 무기 할로겐화물·착물 제약을 미반영</td>
+                    <td><strong style="color:#b91c1c;">Early-Stage Reactant·유기 소재 편향 &amp; BDE 미반영</strong>: 열역학 BDE를 고려하지 못해 열분해성(TiEt4)·폭발성(ZrMe4) 분자를 통과시키며, MPScore 역시 유기 케이지/고분자 빌딩블록 중심으로 학습되어 무기 할로겐화물·Precursor 제약을 미반영</td>
                   </tr>
                   <tr>
                     <td><strong>3G (GNN / Decoupled)</strong><br><span style="font-size:0.75rem; color:#64748b;">2022 ~ 2024</span></td>
@@ -203,7 +161,7 @@
                     <td><strong>4G (Retrosynthesis &amp; Pathway Generative)</strong><br><span style="font-size:0.75rem; color:#64748b;">2020 ~ 2026</span></td>
                     <td><strong style="color:#d97706;">AiZynthFinder, Retro*, SynNet, ChemProjector, SynFormer, SynFlowNet, RxnFlow, BioNeMo ReaSyn</strong></td>
                     <td>단순 점수 계산을 넘어 실제 합성 경로를 찾아주는 방식. 목표 분자를 거꾸로 쪼개며 상용 시약까지 역추적하거나(AiZynthFinder, Retro*), 구매 가능한 시약과 검증된 화학 반응 규칙만을 조합해 합성 가능한 경로와 분자를 직접 생성(SynNet, ChemProjector, SynFormer, SynFlowNet, RxnFlow, BioNeMo ReaSyn)</td>
-                    <td><strong style="color:#b91c1c;">무기 배위 Template 및 외부 가중치 부재</strong>: 내장 유기 Template(72~115종)과 USPTO 50k 반응망에 전이금속 배위 규칙이 없어 금속 착물 코어 경로 도출 불가(0건). 유기 Pro-ligand ($HL_i$) 경로 생성·탐색에만 유효</td>
+                    <td><strong style="color:#b91c1c;">무기 배위 Template 및 외부 가중치 부재</strong>: 내장 유기 Template(72~115종)과 USPTO 50k 반응망에 전이금속 배위 규칙이 없어 금속 Precursor 코어 경로 도출 불가(0건). 유기 Pro-ligand ($HL_i$) 경로 생성·탐색에만 유효</td>
                   </tr>
                 </tbody>
               </table>
@@ -243,7 +201,7 @@
                   <div style="font-size:0.78rem; font-weight:700; color:#d97706; margin-bottom:4px; text-transform:uppercase;">Guide 3 &bull; 2-Track Synthesis Design</div>
                   <strong style="color:#b45309; font-size:0.95rem;">유기 리간드 경로 생성 + 금속 배위 결합</strong>
                   <div style="font-size:0.8rem; color:#334155; margin-top:8px; line-height:1.55;">
-                    &bull; <strong>역할 분리 전략</strong>: 4G 생성 모델(<code>RxnFlow</code>, <code>BioNeMo ReaSyn</code>, <code>SynFormer</code>)은 유기 반응 규칙만 보유해 금속 착물 코어 경로를 직접 만들지 못하므로, 유기 리간드($HL_i$) 합성 경로 생성에만 집중 적용함.<br>
+                    &bull; <strong>역할 분리 전략</strong>: 4G 생성 모델(<code>RxnFlow</code>, <code>BioNeMo ReaSyn</code>, <code>SynFormer</code>)은 유기 반응 규칙만 보유해 금속 Precursor 코어 경로를 직접 만들지 못하므로, 유기 리간드($HL_i$) 합성 경로 생성에만 집중 적용함.<br>
                     &bull; <strong>최종 합성 검증</strong>: 생성된 리간드 후보와 목표 금속(Hf, Zr, Ru, Ir, Ga, In 등)의 착물 형성 반응 에너지($\Delta G_{\text{syn}}$) 및 물리 Descriptor를 결합해 실제 합성 가능한 신규 프리커서를 도출함.
                   </div>
                 </div>
@@ -369,7 +327,7 @@ flowchart TD
                   <span class="badge badge-success" style="font-size:0.75rem;">Track 1 Pro-Ligand 엔진 선정 근거</span>
                 </div>
                 <p style="font-size:0.84rem; color:#475569; line-height:1.6; margin:0 0 12px 0;">
-                  18종 오픈소스 모델 평가 결과, 유기 반응 정책 기반 4G/CASP 모델은 무기 배위 반응 규칙 부재로 <code>0.0%</code> 경로 완성률에 그치고, 2G <code>SCScore</code>는 열역학적 불안정 착물까지 무차별 통과시키며, 1G <code>SAScore</code>·3G <code>GASA</code>·<code>SYBA</code>는 비의약 원소(OOV) 및 무기 괄호 표기에서 표현 붕괴가 발생합니다. 반면 <strong>BR-SAScore (Building-block &amp; Reaction Decoupled SAScore)</strong>는 구조적 해시 사전 기반과 단편 분리 특성 덕분에 본 연구의 반도체 프리커서 DB 확장 및 <code>SAPIENS</code> 파이프라인에 가장 적합한 합성성 엔진으로 선정됩니다.
+                  18종 오픈소스 모델 평가 결과, 유기 반응 정책 기반 4G/CASP 모델은 무기 배위 반응 규칙 부재로 <code>0.0%</code> 경로 완성률에 그치고, 2G <code>SCScore</code>는 열역학적 불안정 Precursor까지 무차별 통과시키며, 1G <code>SAScore</code>·3G <code>GASA</code>·<code>SYBA</code>는 비의약 원소(OOV) 및 무기 괄호 표기에서 표현 붕괴가 발생합니다. 반면 <strong>BR-SAScore (Building-block &amp; Reaction Decoupled SAScore)</strong>는 구조적 해시 사전 기반과 단편 분리 특성 덕분에 본 연구의 반도체 프리커서 DB 확장 및 <code>SAPIENS</code> 파이프라인에 가장 적합한 합성성 엔진으로 선정됩니다.
                 </p>
 
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:12px;">
@@ -386,7 +344,7 @@ flowchart TD
                     <div style="font-weight:700; color:#15803d; margin-bottom:6px;">2. 반도체 프리커서 DB 확장 및 2-Track 결합에 최적인 이유</div>
                     &bull; <strong>사전 확장성(Transparent Dictionary Extensibility):</strong> <code>SCScore</code>(DNN)·<code>RAscore</code>(XGBoost)·<code>GASA</code>(GAT)·<code>DeepSA</code>(Transformer)와 달리 신경망 재학습이나 가중치 재배포 없이 <code>_fscores</code> 해시 사전에 반도체 시약 단편(알킬아미드·실란·할라이드·Cp/아미디네이트 등 29종)을 <code>max(existing, -0.47)</code> 규칙으로 즉각 확장할 수 있으며, 기존 유기 단편의 분포 왜곡이나 점수 악화가 발생하지 않습니다(27종 중 악화 0종, 시약 28/29 통과).<br>
                     &bull; <strong>대칭적 프리커서 리간드 친화성:</strong> $M(\text{NMe}_2)_4$, $M(\text{CpEt})_2$처럼 동일 리간드가 반복 배위된 반도체 프리커서 구조에서 <code>score3</code> 대칭성 보정과 <code>fscore &lt; 0</code> 평균 구조가 정합적으로 작동합니다.<br>
-                    &bull; <strong>Pro-Ligand ($HL_i$) 분리형 Track 1 역할 최적화:</strong> 금속-리간드 결합 안정성과 입체·응집 물리는 Track 2(<code>SevenNet</code> BDE, $\%V_{\text{bur}}^{\text{D2}}$, $\Delta E_{\text{dimer}}$, $\Delta E_f^{\text{std}}/v_M$)가 전담하므로, <code>BR-SAScore</code>는 착물에서 해리한 유기 프로-리간드($HL_i$)의 출발 원료 접근성만 누수 없이 정밀 평가하는 역할에 최적화되어 있습니다.
+                    &bull; <strong>Pro-Ligand ($HL_i$) 분리형 Track 1 역할 최적화:</strong> 금속-리간드 결합 안정성과 입체 차폐·이합체 형성 물리는 Track 2(<code>SevenNet</code> BDE, $\%V_{\text{bur}}^{\text{D2}}$, $\Delta E_{\text{dimer}}$, $\Delta E_f^{\text{std}}/v_M$)가 전담하므로, <code>BR-SAScore</code>는 Precursor에서 해리한 유기 프로-리간드($HL_i$)의 출발 원료 접근성만 누수 없이 정밀 평가하는 역할에 최적화되어 있습니다.
                   </div>
                 </div>
               </div>
@@ -465,7 +423,7 @@ flowchart TD
                 <div style="font-weight:700; color:#0284c7; font-size:0.88rem; margin-bottom:4px;">Descriptor 2. State-Dependent %V<sub>bur</sub>, %V<sub>bur</sub><sup>D2</sup> &amp; &theta;<sub>max</sub><sup>void</sup></div>
                 <div style="font-family:'JetBrains Mono'; font-size:0.8rem; color:#0f172a; margin-bottom:6px;">$$R_{\text{eff}}(M\mid\text{env}) = R_{\text{cov}}[1 - 0.06\max(0,\overline{\Delta\chi}_{ML}) + 0.025(CN_{\text{eff}}-4)]$$</div>
                 <div style="font-size:0.8rem; color:#64748b; line-height:1.45;">
-                  <strong>물리적 의미</strong>: 중심 원자 공유반지름에 반데르발스 껍질($1.85\,\text{\AA}$)을 더한 정규화 프로브 구 $R_{\text{probe}}(Z_M)$와 산화·배위수($CN_{\text{eff}}$)에 따라 수축·팽창하는 유효 반지름 $R_{\text{eff}}(M\mid\text{env})$ 위에서 단량체 입체 보호도를 평가합니다. 말단 $M\text{--}H$ 가중치를 소거($w_{MH}=0$)한 극성-가중 매몰부피 $\%V_{\text{bur}}^{\text{D2}}$와 200방향 Fibonacci $S^2$ 개방 원추각 $\theta_{\max}^{\text{void}}$는 4주기 Si 착물과 대형 전이금속 착물을 동일 법칙으로 정규화하고 하이드라이드의 허위 차폐 착시를 배제합니다.
+                  <strong>물리적 의미</strong>: 중심 원자 공유반지름에 반데르발스 껍질($1.85\,\text{\AA}$)을 더한 정규화 프로브 구 $R_{\text{probe}}(Z_M)$와 산화·배위수($CN_{\text{eff}}$)에 따라 수축·팽창하는 유효 반지름 $R_{\text{eff}}(M\mid\text{env})$ 위에서 단량체 입체 보호도를 평가합니다. 말단 $M\text{--}H$ 가중치를 소거($w_{MH}=0$)한 극성-가중 매몰부피 $\%V_{\text{bur}}^{\text{D2}}$와 200방향 Fibonacci $S^2$ 개방 원추각 $\theta_{\max}^{\text{void}}$는 4주기 Si Precursor과 대형 전이금속 Precursor를 동일 법칙으로 정규화하고 하이드라이드의 허위 차폐 착시를 배제합니다.
                 </div>
               </div>
 
@@ -489,7 +447,7 @@ flowchart TD
             <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:6px; padding:14px; margin-top:14px;">
               <div style="font-weight:700; color:#0369a1; font-size:0.9rem; margin-bottom:4px;">Smooth Sigmoid Penalty 및 Data Leakage-Free 균일 평가 설계:</div>
               <div style="font-size:0.84rem; color:#334155; line-height:1.5;">
-                계단식 임계값 대신 연속 미분 가능한 로지스틱 시그모이드 페널티 함수(Smooth Sigmoid Barrier)를 적용한 <strong>Synthetic Accessibility of Precursors and Inhibitors Extended to Novel Species (<code>SAPIENS</code> &le; 4.0)</strong> 체계로 정량화합니다. 착물에서 해리한 유기 프로-리간드($HL_i$)의 합성 복잡도와 무기 배위 물리 페널티를 분리 결합하며, 정답 라벨 분기나 분자 ID 하드코딩을 배제한 Data Leakage-Free 균일 판정과 일반 SMARTS 규칙(-COOH / 불활성 알케인) 병용 결과 및 한계를 함께 검증합니다.
+                계단식 임계값 대신 연속 미분 가능한 로지스틱 시그모이드 페널티 함수(Smooth Sigmoid Barrier)를 적용한 <strong>Synthetic Accessibility of Precursors and Inhibitors Extended to Novel Species (<code>SAPIENS</code> &le; 4.0)</strong> 체계로 정량화합니다. Precursor에서 해리한 유기 프로-리간드($HL_i$)의 합성 복잡도와 무기 배위 물리 페널티를 분리 결합하며, 정답 라벨 분기나 분자 ID 하드코딩을 배제한 Data Leakage-Free 균일 판정과 일반 SMARTS 규칙(-COOH / 불활성 알케인) 병용 결과 및 한계를 함께 검증합니다.
               </div>
             </div>
           </div>
@@ -522,8 +480,8 @@ flowchart TD
             </div>
             <div class="card" style="padding:14px 16px; border-left:4px solid #d97706; margin:0; cursor:pointer;" onclick="jumpToTechnicalSection('patent-literature-expansion')">
               <div style="font-size:0.74rem; font-weight:700; color:#d97706;">심화 검증 &rarr; Part II-6</div>
-              <div style="font-weight:700; font-size:0.88rem; color:#0f172a; margin-top:2px;">5극 특허·문헌 38종 확장 스크리닝</div>
-              <div style="font-size:0.78rem; color:#64748b; margin-top:4px;">원소 16&rarr;24종 확장 · 4-uMLIP 검증</div>
+              <div style="font-weight:700; font-size:0.88rem; color:#0f172a; margin-top:2px;">5극 특허·문헌 49종(P) 확장 스크리닝</div>
+              <div style="font-size:0.78rem; color:#64748b; margin-top:4px;">원소 16&rarr;26종 확장 · uMLIP 검증</div>
             </div>
             <div class="card" style="padding:14px 16px; border-left:4px solid #7c3aed; margin:0; cursor:pointer;" onclick="jumpToTechnicalSection('precursor-inverse-model-synthesis')">
               <div style="font-size:0.74rem; font-weight:700; color:#7c3aed;">역설계 &rarr; Part IV-8</div>

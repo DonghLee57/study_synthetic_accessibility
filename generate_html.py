@@ -12,12 +12,8 @@ and writes ``index.html`` and ``synthetic_accessibility_report.html``.
 
 from __future__ import annotations
 
-import base64
-import io
-import os
-import sys
+import base64, io, os, re, sys
 from typing import Dict
-
 from PIL import Image
 
 BENCH_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "benchmark")
@@ -55,17 +51,19 @@ from neb_html_section import (
 
 
 def _encode_schematic_data_uri(image_path: str, quality: int = 58, max_width: int = 980) -> str:
-    """Encode a static schematic image as a compact inline WebP data URI."""
+    """Encode a static schematic (SVG vector or raster WebP) as an inline data URI."""
+    if image_path.lower().endswith(".svg"):
+        with open(image_path, "r", encoding="utf-8") as fh:
+            svg = re.sub(r"<!--.*?-->|<\?xml[^>]*\?>|<!DOCTYPE[^>]*>|<metadata>.*?</metadata>", "", fh.read(), flags=re.S).strip()
+        svg = re.sub(r"(\d+\.\d)\d+", r"\1", re.sub(r">\s+<", "><", re.sub(r"\s{2,}", " ", svg))).replace("xlink:href=", "href=")
+        return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
     with Image.open(image_path) as img:
         rgb = img.convert("RGB")
         if rgb.width > max_width:
-            new_h = int(round(rgb.height * (max_width / rgb.width)))
-            rgb = rgb.resize((max_width, new_h), Image.Resampling.LANCZOS)
+            rgb = rgb.resize((max_width, int(round(rgb.height * (max_width / rgb.width)))), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         rgb.save(buf, format="WEBP", quality=quality, method=6)
-    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
-    return f"data:image/webp;base64,{b64}"
-
+    return f"data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
 
 def _read_template_asset(filename: str) -> str:
     """Read a modular template asset from ``scripts/benchmark/templates``."""
@@ -153,38 +151,41 @@ def build_full_report_html() -> str:
         "<!-- GLOSSARY_PLACEHOLDER -->": glossary_html,
         "<!-- INTRO_PLACEHOLDER -->": intro_html,
         "<!-- SEMICONDUCTOR_DOMAIN_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec01_fig01_semiconductor_domain.png")
+            os.path.join("docs", "architecture", "pres_sec01_fig01_semiconductor_domain.svg")
         ),
         "<!-- SA_MODELS_LINEAGE_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec02_fig01_sa_lineage_dropout.png")
+            os.path.join("docs", "architecture", "pres_sec02_fig01_sa_lineage_dropout.svg")
         ),
         "<!-- LIGAND_STATS_136_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec03_fig01_ligand_stats_all.png")
+            os.path.join("docs", "architecture", "pres_sec03_fig01_ligand_stats_all.svg")
         ),
         "<!-- BR_SASCORE_TRACK1_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec03_fig02_br_sascore_selection.png")
+            os.path.join("docs", "architecture", "pres_sec03_fig02_br_sascore_selection.svg")
         ),
         "<!-- BR_SASCORE_SCHEMATIC_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec03_fig03_br_sascore_workflow.png")
+            os.path.join("docs", "architecture", "pres_sec03_fig03_br_sascore_workflow.svg")
         ),
         "<!-- SAPIS_VANILLA_VS_2TRACK_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_209.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig01_vanilla_vs_sapis_209.svg")
         ),
         "<!-- SAPIS_TRACK2_PHYSICS_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig02_track2_physics.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig02_track2_physics.svg")
         ),
         "<!-- SAPIS_CPZR_QA_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig02b_cpzr_qa_walkthrough.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig02b_cpzr_qa_walkthrough.svg")
         ),
         "<!-- SAPIS_SCORE_DIST_160_DATA_URI -->": _encode_schematic_data_uri(
-            os.path.join("docs", "architecture", "pres_sec04_fig03_decision_space_209.png")
+            os.path.join("docs", "architecture", "pres_sec04_fig03_decision_space_209.svg")
+        ),
+        "<!-- SAPIS_DECISION_SPACE_OPT_B_DATA_URI -->": _encode_schematic_data_uri(
+            os.path.join("docs", "architecture", "pres_sec04_fig04_decision_space_option_b.svg")
         ),
         "__NEB_TRAJECTORY_JSON_PLACEHOLDER__": neb_trajectory_json,
     }
     for token, content in section_replacements.items():
         html_doc = html_doc.replace(token, content)
 
-    return compress_html_report(html_doc)
+    return re.sub(r"\n{2,}", "\n", re.sub(r"\n[ \t]+", "\n", re.sub(r"<!--[\s\S]*?-->", "", compress_html_report(html_doc))))
 
 
 def main() -> None:
@@ -194,7 +195,6 @@ def main() -> None:
         with open(out_name, "w", encoding="utf-8") as fh:
             fh.write(final_html)
     print("Generated clean light-theme index.html & synthetic_accessibility_report.html successfully!")
-
 
 if __name__ == "__main__":
     main()

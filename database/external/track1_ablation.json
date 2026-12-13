@@ -1,0 +1,635 @@
+{
+ "description": "Ablation of the 1st synthetic filter (Track 1) on the 267-entry precursor validation cohort.",
+ "pass_threshold": 4.0,
+ "n": {
+  "pos": 227,
+  "neg": 40
+ },
+ "passes": {
+  "whole_sa": {
+   "pos": 53,
+   "neg": 22
+  },
+  "whole_br": {
+   "pos": 45,
+   "neg": 20
+  },
+  "lig_sa": {
+   "pos": 176,
+   "neg": 35
+  },
+  "lig_br": {
+   "pos": 142,
+   "neg": 36
+  },
+  "lig_min": {
+   "pos": 220,
+   "neg": 40
+  }
+ },
+ "rule_gate_only_rejects": {
+  "pos": 1,
+  "neg": 40
+ },
+ "ensemble_score_gt4": {
+  "pos": 8,
+  "neg": 0
+ },
+ "br_flips": [
+  {
+   "id": "PREC_SI_05",
+   "name": "TSA",
+   "lig_sa": 6.67,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "N"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "PREC_SI_08",
+   "name": "SAM.24",
+   "lig_sa": 7.33,
+   "lig_br": 3.44,
+   "lig_min": 2.15,
+   "sa_gt4_fragments": [
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "PREC_HK_06",
+   "name": "ZMA",
+   "lig_sa": 7.33,
+   "lig_br": 3.7,
+   "lig_min": 3.25,
+   "sa_gt4_fragments": [
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "PREC_AL_01",
+   "name": "TMA",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "PREC_AL_02",
+   "name": "DMAH",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-030",
+   "name": "GaMe3",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-034",
+   "name": "InMe3",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-053",
+   "name": "In(PrNMe2)Me2",
+   "lig_sa": 7.33,
+   "lig_br": 3.84,
+   "lig_min": 1.91,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-121",
+   "name": "Ga2(NMe2)6",
+   "lig_sa": 6.51,
+   "lig_br": 1.02,
+   "lig_min": 1.02,
+   "sa_gt4_fragments": [
+    "C[NH2+]C",
+    "C[NH2+]C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-125",
+   "name": "InEt2(N(SiMe3)2)",
+   "lig_sa": 7.33,
+   "lig_br": 1.01,
+   "lig_min": 1.01,
+   "sa_gt4_fragments": [
+    "N",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-133",
+   "name": "[Ga(NMe2)3]2",
+   "lig_sa": 6.51,
+   "lig_br": 1.02,
+   "lig_min": 1.02,
+   "sa_gt4_fragments": [
+    "C[NH2+]C",
+    "C[NH2+]C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-139",
+   "name": "InMe2(edpa)",
+   "lig_sa": 7.33,
+   "lig_br": 3.33,
+   "lig_min": 2.56,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-154",
+   "name": "InEtMe2",
+   "lig_sa": 7.33,
+   "lig_br": 1.01,
+   "lig_min": 1.01,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-166",
+   "name": "(GaMe2NH2)3",
+   "lig_sa": 8.48,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "[NH4+]",
+    "C",
+    "C",
+    "[NH4+]",
+    "C",
+    "C",
+    "[NH4+]"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-173",
+   "name": "GaEt2Me",
+   "lig_sa": 7.33,
+   "lig_br": 1.01,
+   "lig_min": 1.01,
+   "sa_gt4_fragments": [
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-175",
+   "name": "GaMe2(NtBu(CH2)2NMe2)",
+   "lig_sa": 7.33,
+   "lig_br": 2.33,
+   "lig_min": 2.14,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-176",
+   "name": "GaMe2(OiPr)",
+   "lig_sa": 7.33,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-177",
+   "name": "GaMe2NH2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "N"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-181",
+   "name": "In(NMe2)Me2",
+   "lig_sa": 7.33,
+   "lig_br": 1.02,
+   "lig_min": 1.02,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-184",
+   "name": "InClMe2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-186",
+   "name": "InMe2(NtBu(CH2)2NMe2)",
+   "lig_sa": 7.33,
+   "lig_br": 2.33,
+   "lig_min": 2.14,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-187",
+   "name": "InMe2(tBuAMD)",
+   "lig_sa": 7.33,
+   "lig_br": 6.61,
+   "lig_min": 3.03,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-188",
+   "name": "InN(SiMe3)2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C",
+    "N",
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_21",
+   "name": "Cu(hfac)(vtms)",
+   "lig_sa": 7.33,
+   "lig_br": 7.02,
+   "lig_min": 2.9,
+   "sa_gt4_fragments": [
+    "C=C",
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_22",
+   "name": "MeCpPtMe3",
+   "lig_sa": 7.33,
+   "lig_br": 3.7,
+   "lig_min": 3.25,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_40",
+   "name": "[IrCl(PF3)2]2",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_41",
+   "name": "Ir(PF3)4H",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_42",
+   "name": "[RhCl(PF3)2]2",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_43",
+   "name": "Rh(PF3)4H",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_44",
+   "name": "Ru(PF3)5",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_45",
+   "name": "Pt(PF3)4",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_46",
+   "name": "Ni(PF3)4",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_47",
+   "name": "AuCl(PF3)",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_48",
+   "name": "Fe(PF3)5",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXP_49",
+   "name": "Mo(PF3)6",
+   "lig_sa": 5.02,
+   "lig_br": 1.04,
+   "lig_min": 1.04,
+   "sa_gt4_fragments": [
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F",
+    "FP(F)F"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "ZEN_04",
+   "name": "BiMe3",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "ZEN_06",
+   "name": "ZnMe2 (DMZ)",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-038",
+   "name": "Te(SiMe3)2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-044",
+   "name": "LiN(SiMe3)2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "N",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-068",
+   "name": "Se(SiMe3)2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-075",
+   "name": "Pb(N(SiMe3)2)2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C",
+    "C",
+    "N",
+    "C",
+    "C",
+    "C",
+    "N",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-091",
+   "name": "BH3(NHMe2)",
+   "lig_sa": 6.51,
+   "lig_br": 1.02,
+   "lig_min": 1.02,
+   "sa_gt4_fragments": [
+    "C[NH2+]C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-092",
+   "name": "CdMe2",
+   "lig_sa": 7.33,
+   "lig_br": 1.0,
+   "lig_min": 1.0,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  },
+  {
+   "id": "EXT-ALD-185",
+   "name": "InMe2(NtBu(CH2)2(CH3)2OMe)",
+   "lig_sa": 7.33,
+   "lig_br": 4.15,
+   "lig_min": 2.68,
+   "sa_gt4_fragments": [
+    "C",
+    "C"
+   ],
+   "tiny_fragment_artifact": true
+  }
+ ],
+ "br_flips_tiny_fragment": 44
+}

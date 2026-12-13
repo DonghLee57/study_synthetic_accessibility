@@ -18,10 +18,10 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "gl-phys",
         "phys",
         "반도체 공정·물리 지표",
-        "%V_bur / BDE_min / E_coh",
-        "Buried Volume / Minimum Bond Dissociation Energy / Cohesive Energy",
-        "금속 중심 주변의 입체적 보호 정도(%V_bur), 가장 약한 금속–리간드 결합 세기(BDE_min), 분자 간 응집 에너지(E_coh)를 뜻하는 3D 물리 지표입니다.",
-        "유기 SA 모델이 구별하지 못하는 금속 착체의 열분해 안정성, 이합체화(고분자화) 위험, 휘발성을 정량 검증하기 위해 SevenNet-0 구조 최적화로부터 직접 계산합니다.",
+        "%V_bur / BDE_min / ΔE_dimer",
+        "Buried Volume / Minimum Bond Dissociation Energy / Dimerization Energy",
+        "금속 중심 주변의 입체적 보호 정도(%V_bur), 가장 약한 금속–리간드 결합 세기(BDE_min), 두 분자가 이합체를 이룰 때의 에너지 변화(ΔE_dimer)를 뜻하는 3D 물리 지표입니다. v3에서 원자당 응집 에너지(E_coh)는 C–C/C–H 결합 희석과 할라이드 편향 때문에 판정·플래그에서 제외했습니다.",
+        "유기 SA 모델이 구별하지 못하는 금속 Precursor의 열분해 안정성, 이합체화(고분자화) 위험, 휘발성을 정량 검증하기 위해 SevenNet-0 구조 최적화로부터 직접 계산합니다.",
     ),
     (
         "gl-addhs-chiral",
@@ -115,6 +115,16 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "동일한 화학 물질이라도 고리 닫힘이나 배위 결합 표기 방식에 따라 여러 SMILES 문자열이 만들어질 수 있어, 그래프 기반 SA 점수가 달라지는 원인이 됩니다.",
     ),
     (
+        "gl-umlip-ensemble",
+        "phys",
+        "반도체 공정·물리 지표",
+        "uMLIP 앙상블",
+        "Universal Machine-Learned Interatomic Potential Ensemble",
+        "같은 3D 구조에 범용 기계학습 원자간 퍼텐셜 4개 모델(SevenNet-0, MACE-OMol, MACE-MP-0, ORB-v3-omol)을 함께 적용해 물리 지표를 계산하는 방식입니다.",
+        "물리 값은 모델 간 중앙값(uMLIP 앙상블 중앙값)을 쓰고, 2차 물리 필터의 경고 플래그는 4개 모델 중 3개 이상이 합의할 때만 부여합니다. "
+        "리포트에서는 모델 개수를 이름 앞에 붙인 변형 표기 대신 'uMLIP 앙상블'로 통일하며(폐기 표기 목록은 docs/TERMINOLOGY_DICTIONARY.md), 3D 계산 대상 집합은 데이터셋 코드 U(295종)로 표기합니다.",
+    ),
+    (
         "gl-hapticity",
         "chem",
         "배위화학·SMILES",
@@ -175,6 +185,26 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "SMILES에서 이를 단좌 개방형으로 둘지 dative bond(->)로 고리를 닫을지에 따라 고리 수와 Morgan Radius 1~2 지문이 바뀌어 SAScore가 크게 달라집니다.",
     ),
     (
+        "gl-log-odds",
+        "sa",
+        "SA 모델·해싱",
+        "Log-odds ratio (로그오즈비)",
+        "Logarithmic Odds Ratio (SYBA Fragment Score)",
+        "어떤 사건(또는 분자 조각)이 두 집단 중 어느 쪽에서 상대적으로 더 자주 나타나는지를 오즈(Odds = p / (1 - p))의 비율에 자연로그(ln)를 취해 정량화한 통계 지표입니다.",
+        "SYBA(2020)에서는 특정 Morgan 조각 f가 합성 가능한 분자군(ZINC15, S+)에서 등장할 확률 P(f | S+)와 합성 불가능한 가상 분자군(S-)에서 등장할 확률 P(f | S-)의 비 ln[P(f | S+) / P(f | S-)]로 계산됩니다. "
+        "값이 양수(> 0)이면 합성 가능한 분자에 친숙한 조각, 음수(< 0)이면 비합성 가상 구조에 치우친 조각, 0이면 두 집단 간 차이가 없음을 뜻합니다. "
+        "단, ZINC15 의약품 DB에는 전이금속과 결합한 시클로펜타디에닐(Cp) 고리가 거의 없어 P(f | S+) -> 0이 되므로, 실제 양산 프리커서 조각도 큰 음수(예: -17.31)로 오판되는 도메인 편향이 발생합니다.",
+    ),
+    (
+        "gl-terminology-std",
+        "sa",
+        "SA 모델·해싱",
+        "표준 용어 통일 규칙 (Precursor / False Positive / SAPIENS)",
+        "Canonical Project Terminology Standard",
+        "리포트·발표·도식 전반의 표기 일관성을 위해 후보 금속-리간드 분자는 'Precursor', 불안정 대조군 오판은 'False Positive', 통합 모델명은 'SAPIENS'로 통일합니다.",
+        "단, 금속 중심과 리간드가 결합하는 반응 공정 자체를 뜻할 때는 '착물화(complexation)' 또는 '착물 형성'을 유지하고, 외부 벤치마크(tmQM TMC) 등 고유 문헌 명칭과 구분하여 사용합니다.",
+    ),
+    (
         "gl-proligand",
         "chem",
         "배위화학·SMILES",
@@ -183,6 +213,16 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "금속에 배위된 음이온 리간드에 수소(H)를 붙여 중성 유기 분자 형태로 되돌린 리간드 원형(예: -NMe2 -> Me2NH, -Cp -> HCp)입니다.",
         "실제 공정용 프리커서 합성에서는 금속 할라이드/알킬 출발물질과 이 중성 프로리간드를 반응시켜 프리커서를 만듭니다. "
         "따라서 금속 중심을 제거하고 프로리간드만 분리해 평가(compute_ligand_sa)하면 금속 OOV 붕괴 없이 실제 유기 리간드 합성 난이도를 정확히 측정할 수 있습니다.",
+    ),
+    (
+        "term-fn",
+        "sa",
+        "평가 지표·통계",
+        "False Negative (FN)",
+        "False Negative (Type II Error in Synthesis Screening)",
+        "실제로 합성과 박막 증착이 가능한 유효한 반도체 Precursor를 모델이 합성 불가로 잘못 기각하는 오류입니다.",
+        "기존 SAScore처럼 의약화학 데이터 편향으로 인해 시판 출발 시약이나 반도체용 금속–리간드 골격을 낮게 평가해 탈락시키는 경우가 대표적입니다. "
+        "SAPIENS는 BR-SAScore 분리 조회와 프로리간드 분리를 통해 False Negative를 대폭 줄여 유효 프리커서 통과율 96.5%(219/227)를 달성했습니다.",
     ),
 ]
 

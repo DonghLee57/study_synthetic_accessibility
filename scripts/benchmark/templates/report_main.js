@@ -1047,10 +1047,10 @@
               const agTxt = r.ens_agree ? `판정 합의 ${r.ens_agree}, ` : '';
               const spTxt = (r.ens_spread != null) ? `ΔSAPIENS = ${Number(r.ens_spread).toFixed(2)}, ` : '';
               const gTip = r.ens_grade === 'High'
-                ? `4-uMLIP 앙상블 신뢰도 높음 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
+                ? `uMLIP 앙상블 신뢰도 높음 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
                 : (r.ens_grade === 'Medium'
-                  ? `4-uMLIP 앙상블 신뢰도 보통 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
-                  : `4-uMLIP 앙상블 판정 분열 — 정밀 DFT 검증 권장 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`);
+                  ? `uMLIP 앙상블 신뢰도 보통 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
+                  : `uMLIP 앙상블 판정 분열 — 정밀 DFT 검증 권장 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`);
               confBadge = `<span class="db-mini-pill" style="${gStyle}" title="${gTip}">${gShort}</span>`;
             }
             let verdictBadge = '<span class="db-mini-pill" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1;">참고 DB</span>';
@@ -1253,7 +1253,7 @@
         const pmStr = Object.entries(r.ens_per_model || {}).map(([k, v]) => `${escapeHtmlStr(k)}: <strong>${Number(v).toFixed(2)}</strong>`).join(' | ');
         const gLabel = r.ens_grade === 'High' ? 'High' : (r.ens_grade === 'Medium' ? 'Med' : 'Low (DFT 검증 권장)');
         const agBadge = r.ens_agree ? ` | 합의: <strong>${escapeHtmlStr(r.ens_agree)}</strong>` : '';
-        addRow('4-uMLIP Ensemble (UQ)', `Median SAPIENS: <strong>${Number(r.ens_sapis).toFixed(2)}</strong> [${Number(r.ens_min).toFixed(2)} ~ ${Number(r.ens_max).toFixed(2)}]${agBadge} | Confidence: <strong>${gLabel}</strong> (&sigma;<sub>BDE</sub> = ${r.ens_sigma_bde} kcal/mol, IQR = ${r.ens_iqr_bde} kcal/mol)<br><span style="font-size:0.76rem;color:#475569;">${pmStr}</span>`);
+        addRow('uMLIP Ensemble (UQ)', `Median SAPIENS: <strong>${Number(r.ens_sapis).toFixed(2)}</strong> [${Number(r.ens_min).toFixed(2)} ~ ${Number(r.ens_max).toFixed(2)}]${agBadge} | Confidence: <strong>${gLabel}</strong> (&sigma;<sub>BDE</sub> = ${r.ens_sigma_bde} kcal/mol, IQR = ${r.ens_iqr_bde} kcal/mol)<br><span style="font-size:0.76rem;color:#475569;">${pmStr}</span>`);
       }
       if (r.t_dec) {
         const td = r.t_dec;

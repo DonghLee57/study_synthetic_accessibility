@@ -650,7 +650,7 @@ def build_inverse_design_technical_html(
                   <th style="width:175px;">역설계 모델 계열</th>
                   <th>대표 프레임워크 &amp; 작동 원리</th>
                   <th>탐색 공간 / 제약 강제력</th>
-                  <th>반도체 착물 실측 한계 (본 연구 감사)</th>
+                  <th>반도체 Precursor 실측 한계 (본 연구 감사)</th>
                   <th>권장 역할 (다중충실도 내)</th>
                 </tr>
               </thead>
@@ -672,7 +672,7 @@ def build_inverse_design_technical_html(
                 <tr>
                   <td><strong>Family III<br>다목적 진화&middot;능동학습</strong></td>
                   <td><code>NSGA-II</code> + 능동학습 (Duan&ndash;Nandy&ndash;Kulik 2022)<br>이산 $(M, L_1, L_2)$ 염색체 파레토 프론트 탐색</td>
-                  <td>수백만~수천만 착물 그래프<br>(유전 연산자 기반 조합 변이)</td>
+                  <td>수백만~수천만 Precursor 그래프<br>(유전 연산자 기반 조합 변이)</td>
                   <td>정적 <code>BDE</code>만으로는 <code>Cp(NMe2)3Zr</code>($E_a=34.67$ vs BDE $69.96$) 같은 협동 $\\beta$-H 분해 오판 (Section 17)</td>
                   <td><code>M &times; L</code> 조합 공간 내 전역 파레토 최적화 엔진으로 흡수</td>
                 </tr>
@@ -708,7 +708,7 @@ def build_inverse_design_technical_html(
             <div class="versus-card" style="border-left:4px solid #0284c7;">
               <div class="versus-header" style="color:#0369a1;">Tier 0 &rarr; Tier 1: 문법 제약 및 초고속 대리 스크리닝 (&lt; 1 s)</div>
               <ul style="font-size:0.82rem; color:#334155; line-height:1.6; padding-left:18px; margin:0;">
-                <li><strong>Tier 0 (배위&middot;화학량론 문법)</strong>: 16종 중심 원자의 주 산화수 $V_M$와 {inv_stats['n_mono_ligs']}종 1가 리간드 조합 중 $N_{{\\text{{ve}}}} \\le 18$(전이금속) / $12$(주족)를 만족하는 <strong>{inv_stats['n_candidates']:,}종</strong>만을 생성하여 무효 착물을 원천 차단합니다.</li>
+                <li><strong>Tier 0 (배위&middot;화학량론 문법)</strong>: 16종 중심 원자의 주 산화수 $V_M$와 {inv_stats['n_mono_ligs']}종 1가 리간드 조합 중 $N_{{\\text{{ve}}}} \\le 18$(전이금속) / $12$(주족)를 만족하는 <strong>{inv_stats['n_candidates']:,}종</strong>만을 생성하여 무효 Precursor를 원천 차단합니다.</li>
                 <li><strong>Tier 1 (불확실성&middot;LCB 결합 대리모델)</strong>: Random Forest 120-트리 앙상블의 $\\hat{{\\mu}}_k \\pm \\hat{{\\sigma}}_k$와 프로-리간드 실측 <code>SAScore</code>를 동시 평가해 무할로겐&middot;말단리간드 물성창 충족 후보(<strong>{inv_stats['n_hard_pass']:,}종</strong>) 및 신뢰 구간 상위 이종 리간드 파레토 정예군을 즉시 추출합니다.</li>
               </ul>
             </div>
@@ -748,7 +748,7 @@ def build_inverse_design_technical_html(
                   </thead>
                   <tbody>
                     <tr>
-                      <td rowspan="2" style="font-weight:700;">5-CV<br><span style="font-size:0.7rem; color:#64748b;">착물 분할</span></td>
+                      <td rowspan="2" style="font-weight:700;">5-CV<br><span style="font-size:0.7rem; color:#64748b;">Precursor 분할</span></td>
                       <td>이산 Bag(L)</td>
                       <td style="text-align:center;">{cv5['discrete']['median_pct']:.2f}%</td>
                       <td style="text-align:center;">{cv5['discrete']['top5_count']}/{cv5['discrete']['n']} ({cv5['discrete']['top5_pct']:.1f}%)</td>

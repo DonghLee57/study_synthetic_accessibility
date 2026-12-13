@@ -308,7 +308,7 @@ flowchart TD
                     &bull; TMA(1.21), DMAH(1.01) 등 자연발화성(Pyrophoric) 위험성 미반영.
                   </td>
                   <td style="font-size:0.8rem; line-height:1.45; color:#166534;">
-                    <strong>입체 장해 착체 Complexity 감지:</strong><br>
+                    <strong>입체 장해 Precursor Complexity 감지:</strong><br>
                     &bull; ZMA(2.72), Co(AMD)2(2.38), CCTBA(2.32), Ru(EtCp)2(2.27) 등 Subgraph 밀도 증가에 따른 점수 상승 관측.
                   </td>
                   <td style="font-size:0.8rem; line-height:1.45;">
@@ -331,7 +331,7 @@ flowchart TD
                     &bull; DIPAS, TEMAH, CCTBA(+2.28) 등 23종(+2.28~+11.98)은 양수 판정.
                   </td>
                   <td style="font-size:0.8rem; line-height:1.45;">
-                    Cp·다핵 착체 배제. 비환식 아미노실란 선별에만 제한적 활용.
+                    Cp·다핵 Precursor 배제. 비환식 아미노실란 선별에만 제한적 활용.
                   </td>
                 </tr>
 
@@ -400,7 +400,7 @@ flowchart TD
                   <td style="text-align:center; font-family:'JetBrains Mono'; font-weight:700; color:#10b981;">100.0% Vocab<br><span style="color:#b91c1c; font-size:0.72rem;">0.0% Core Route</span></td>
                   <td style="font-size:0.8rem; line-height:1.45; color:#991b1b;">
                     <strong>Organic Reaction Manifold Constraint:</strong><br>
-                    &bull; Tokenizer Vocabulary는 118원소를 수용하나, 115종 SynFormer Reaction Index $[R_0, R_{114}]$ 내 금속 원자가 없어 무기 착물 경로 생성 불가.
+                    &bull; Tokenizer Vocabulary는 118원소를 수용하나, 115종 SynFormer Reaction Index $[R_0, R_{114}]$ 내 금속 원자가 없어 무기 Precursor 경로 생성 불가.
                   </td>
                   <td style="font-size:0.8rem; line-height:1.45; color:#166534;">
                     <strong>118-Element Lossless Tokenization:</strong><br>
@@ -521,9 +521,9 @@ flowchart TD
                 </div>
               </div>
               <div style="margin-top:12px; font-size:0.85rem; line-height:1.6; background:#fef2f2; border:1px solid #fee2e2; border-radius:6px; padding:12px 16px;">
-                <strong style="color:#991b1b;">&bull; 실측 분석: 비환식 프리커서 통과 vs. 샌드위치 착체 급감 원인 (Cp Collapse):</strong><br>
+                <strong style="color:#991b1b;">&bull; 실측 분석: 비환식 프리커서 통과 vs. 샌드위치 Precursor 급감 원인 (Cp Collapse):</strong><br>
                 1. <strong>비환식 아미노실란/알콕사이드의 적합성:</strong> DIPAS(+10.56), BTBAS(+11.18), TEMAH(+10.56), CCTBA(+2.28) 등 23종은 $+2.28 \sim +11.98$의 양수를 기록했습니다. 이들 리간드의 알킬아민 및 에테르 단편이 ZINC 의약 DB에 대량 존재하여 양성 확률 $P(f \mid \text{Synthesizable})$이 우세하기 때문입니다.<br>
-                2. <strong>사이클로펜타디에닐(Cp) 착체의 큰 음수 붕괴:</strong> $\text{CpTi(NMe}_2)_3$ (<strong>-24.98</strong>), $\text{CpZr(NMe}_2)_3$ (<strong>-24.98</strong>), $\text{ZMA}$ (<strong>-18.21</strong>), $\text{Ru(EtCp)}_2$ (<strong>-17.31</strong>)은 큰 음수 점수로 분류되었습니다. ZINC 의약품에는 전이금속에 배위된 탄소 5원환 단편이 부재하여 $P(f \mid \text{ZINC}) \to 0$인 반면, 무작위 생성 음성 세트의 비정상 고리 토폴로지와 유사하다고 판단하기 때문입니다.
+                2. <strong>사이클로펜타디에닐(Cp) Precursor의 큰 음수 붕괴:</strong> $\text{CpTi(NMe}_2)_3$ (<strong>-24.98</strong>), $\text{CpZr(NMe}_2)_3$ (<strong>-24.98</strong>), $\text{ZMA}$ (<strong>-18.21</strong>), $\text{Ru(EtCp)}_2$ (<strong>-17.31</strong>)은 큰 음수 점수로 분류되었습니다. ZINC 의약품에는 전이금속에 배위된 탄소 5원환 단편이 부재하여 $P(f \mid \text{ZINC}) \to 0$인 반면, 무작위 생성 음성 세트의 비정상 고리 토폴로지와 유사하다고 판단하기 때문입니다.
               </div>
             </div>
 
@@ -554,7 +554,7 @@ flowchart TD
                 <strong style="color:#c2410c;">&bull; 실측 및 반사실적 검증 결론: max(existing, -0.47) 보정 후에도 3/27에 머물며 2-Track 리간드 분리가 필요한 원인:</strong><br>
                 1. <strong>엄격 시약 사전(Leakage-Free, <code>max(existing, -0.47)</code>) 실측 (11.1%, 3/27 통과, 악화 0종):</strong> <code>BRSAScore.calculateScore</code>는 반경 2 ($r=2$, <code>vs[0][1] == 2</code>) 단편 중 <strong>점수가 음수인 단편(<code>fscore &lt; 0</code>)들의 평균</strong>만 산출합니다(공식 <code>BScores_emolecules.pkl.gz</code>는 244,572개 항목이 $-3.0 \sim +3.0$ 범위를 가지며 중앙값은 $-2.54$, 양수 항목은 65개, 정확히 $0.0$인 키는 0개). 따라서 시약 단편을 <code>max(existing, -0.47)</code>(또는 $-0.1, -0.01$)로 갱신하면 유기 단편이 음수 평균 내에 유지되어 <strong>점수가 악화되는 프리커서가 단 1종도 없으며</strong>(예: <code>Cp(NMe2)3Zr</code> 7.20 &rarr; <strong>6.95</strong>, <code>CpTi(NMe2)3</code> 7.20 &rarr; <strong>6.95</strong>, <code>Co(AMD)2</code> 8.29 &rarr; <strong>7.91</strong>), 그럼에도 반응 후 새로 형성된 $\text{M-N, M-O, M-C}$ 결합 중심의 반경 2 단편은 어떤 시약에도 존재하지 않아 $-6.0$ 페널티를 유지하므로 Pass Rate는 <strong>3/27 (11.1%: TSA, TMA, DMAH)</strong>로 불변입니다. (반면 시약 단편을 단순 $0.0$으로 덮어쓰면 유기 단편이 분모 $N_{f&lt;0}$에서 빠져 3종 <code>CpZr, CpTi, Co(AMD)2</code> 점수가 악화됩니다.)<br>
                 2. <strong>생성물 암기 누수 대조군 (100.0%, 27/27; 구버전 24/27):</strong> 타깃 프리커서 생성물 자체의 단편을 $0.0$으로 사전 등록하면 금속 배위 단편까지 모두 평균에서 빠져(<code>score1 = 0</code>) 27종 전수가 $1.0 \sim 1.9$점으로 통과하나, 이는 테스트셋 생성물을 암기(Circular Data Leakage)한 결과이므로 미지의 신규 프리커서에는 전혀 일반화되지 않습니다.<br>
-                3. <strong>구조적 해법 (2-Track SAPIENS):</strong> 따라서 온전한 유기금속 착물에 1G/3G 단편 사전을 직접 적용하는 방식을 배제하고, 착물을 금속 코어($MX_m$)와 유기 프로-리간드($HL_i$)로 분해하여 리간드 합성성은 `BR-SAScore`($HL_i$)로 평가하고 금속 배위 열역학은 DFT($\Delta G_{\text{syn}}^{\text{DFT}}$)로 결합하는 <strong>Section 8의 2-Track SAPIENS 아키텍처</strong>가 정합적인 해법입니다.
+                3. <strong>구조적 해법 (2-Track SAPIENS):</strong> 따라서 온전한 유기금속 Precursor에 1G/3G 단편 사전을 직접 적용하는 방식을 배제하고, Precursor를 금속 코어($MX_m$)와 유기 프로-리간드($HL_i$)로 분해하여 리간드 합성성은 `BR-SAScore`($HL_i$)로 평가하고 금속 배위 열역학은 DFT($\Delta G_{\text{syn}}^{\text{DFT}}$)로 결합하는 <strong>Section 8의 2-Track SAPIENS 아키텍처</strong>가 정합적인 해법입니다.
               </div>
             </div>
 
@@ -640,7 +640,7 @@ flowchart TD
               </div>
               <div style="margin-top:12px; font-size:0.85rem; line-height:1.6; background:#f0fdf4; border:1px solid #dcfce7; border-radius:6px; padding:12px 16px;">
                 <strong style="color:#166534;">&bull; 실측 분석: 전 원소 수용 vs. 반응 경로 이탈 원인 (Universal Vocab vs. Organic Manifold):</strong><br>
-                1. <strong>118종 전 원소 Tokenizer 무손실 복원:</strong> 자체 구현된 <code>tokenize_smiles</code> 실측 결과, <code>_smiles_vocab</code>에 수소부터 오가네손까지 118개 원소 기호가 포함되어 있어 27종 프리커서 전이금속 착물($[\text{Ti}], [\text{Zr}], [\text{Hf}], [\text{Ru}], [\text{W}], [\text{Mo}], [\text{Al}], [\text{Co}], [\text{Sn}]$) 전수에 대해 <strong>UNK 토큰 0건(100% 무손실 복원)</strong>을 입증하였습니다.<br>
+                1. <strong>118종 전 원소 Tokenizer 무손실 복원:</strong> 자체 구현된 <code>tokenize_smiles</code> 실측 결과, <code>_smiles_vocab</code>에 수소부터 오가네손까지 118개 원소 기호가 포함되어 있어 27종 프리커서 전이금속 Precursor($[\text{Ti}], [\text{Zr}], [\text{Hf}], [\text{Ru}], [\text{W}], [\text{Mo}], [\text{Al}], [\text{Co}], [\text{Sn}]$) 전수에 대해 <strong>UNK 토큰 0건(100% 무손실 복원)</strong>을 입증하였습니다.<br>
                 2. <strong>반응 매니폴드의 유기 편향 한계:</strong> 그러나 ReaSyn의 반응 추론 공간 $[R_0, R_{114}]$은 에스터화, 아미드 커플링, 환원적 아민화 등 115개 유기 반응에 갇혀 있습니다. 무기 염 복분해 반응 공간이 정의되어 있지 않으므로, 온전한 프리커서 분자를 입력하면 디스크리트 플로우가 유효 경로를 생성하지 못합니다.<br>
                 3. <strong>ReaSyn-Semi 구축 제안:</strong> Tokenizer의 손실 없는 전 원소 Representation을 그대로 유지하고, SynFormer 115 템플릿을 반도체 전용 염 복분해 및 배위 반응 템플릿으로 교체 훈련한 전용 모델 구축이 가장 유망합니다.
               </div>
@@ -710,7 +710,7 @@ flowchart TD
                   <td><strong>전이금속 착물(TMC) 리간드 분해형 SA</strong><br><span style="font-size:0.78rem; color:#64748b;">MIT Kulik 교수팀 (2022)</span></td>
                   <td>JACS Au<br><span style="font-size:0.75rem; color:#64748b;">DOI: 10.1021/jacsau.2c00547</span></td>
                   <td>
-                    착물 합성성은 리간드 자체 합성 가능성의 곱셈적 결합(\(P_{\text{synth}} = \prod P_i \times P_{\text{coord}}\))이며, 리간드 교환(Scrambling) 방지를 위해 금속당 서로 다른 리간드를 최대 2종으로 제한.
+                    Precursor 합성성은 리간드 자체 합성 가능성의 곱셈적 결합(\(P_{\text{synth}} = \prod P_i \times P_{\text{coord}}\))이며, 리간드 교환(Scrambling) 방지를 위해 금속당 서로 다른 리간드를 최대 2종으로 제한.
                   </td>
                   <td style="text-align:center;">
                     <a href="downloaded_papers/Kulik_TMC_SA_2022.xml" onclick="smartOpenPaper(event, 'downloaded_papers/Kulik_TMC_SA_2022.xml', 'https://doi.org/10.1021/jacsau.2c00547')" target="_blank" class="btn-pdf" style="padding:4px 8px; font-size:0.75rem;">전문 XML 열람</a>
@@ -767,7 +767,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
             <div class="versus-card" style="border-top: 3px solid var(--accent-rose);">
               <h5 style="color:var(--accent-rose); font-size:1.02rem; margin-bottom:8px;">Track B: 전이금속·란타넘족 유기금속 프리커서 (Hf, Zr, Ti, Mo, W, Ru, Co, Al)</h5>
               <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:10px;">
-                <strong>대상:</strong> High-$k$ 유전체($\text{HfO}_2, \text{ZrO}_2$), 메탈 판정 기준·배선($\text{TiN}, \text{Mo}, \text{Ru}, \text{Co}, \text{W}$)용 Cp, 아미디네이트(AMD), 구아니디네이트, $\beta$-다이케토네이트 착물.<br>
+                <strong>대상:</strong> High-$k$ 유전체($\text{HfO}_2, \text{ZrO}_2$), 메탈 판정 기준·배선($\text{TiN}, \text{Mo}, \text{Ru}, \text{Co}, \text{W}$)용 Cp, 아미디네이트(AMD), 구아니디네이트, $\beta$-다이케토네이트 Precursor.<br>
                 <strong>해결책:</strong> <strong>계층적 프로리간드 분해 + 착물화 규칙 결합 수식($\text{SA}_{\text{TMC}}$)</strong>을 적용합니다.
               </p>
               <div class="math-callout" style="margin:8px 0; padding:12px 16px;">
@@ -786,14 +786,14 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
       <div style="margin:28px 0 16px 0; padding:14px 20px; background:linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border:1px solid #cbd5e1; border-left:5px solid #059669; border-radius:8px;">
         <div style="font-size:0.76rem; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.04em;">Part II</div>
         <div style="font-size:1.22rem; font-weight:800; color:#0f172a; margin-top:2px;">SAPIENS 물리·배위 모델 및 외삽 일반화 검증</div>
-        <div style="font-size:0.84rem; color:#475569; margin-top:3px;">160종 통합 벤치마크, 전이금속 다중 배위수 통계, 중심원자–리간드 메커니즘 일반화 및 5극 특허 38종 확장</div>
+        <div style="font-size:0.84rem; color:#475569; margin-top:3px;">160종 통합 벤치마크, 전이금속 다중 배위수 통계, 중심원자–리간드 메커니즘 일반화 및 5극 특허·문헌 49종(P) 확장</div>
       </div>
       <section id="phase1-phase2-benchmark">
         <div class="section-header">
-          <div class="section-tag">Part II - Section 03 &bull; Unified 160-Molecule SAPIENS &amp; 4-uMLIP Validation</div>
+          <div class="section-tag">Part II - Section 03 &bull; Unified 160-Molecule SAPIENS &amp; uMLIP Validation</div>
           <h2 class="section-title">통합 160종 물리-배위 모델(SAPIENS) 및 4대 물리 Descriptor 검증</h2>
           <p class="section-desc">
-            160종 통합 평가 데이터셋(프리커서 102종 + 인히비터 18종 + 6대 실패 메커니즘 대조군 40종) 및 4종 uMLIP 앙상블 기반 SAPIENS 물리-배위 프레임워크의 판정 정밀도와 직교 물리 지표를 검증합니다.
+            160종 통합 평가 데이터셋(프리커서 102종 + 인히비터 18종 + 6대 실패 메커니즘 대조군 40종) 및 uMLIP 앙상블 기반 SAPIENS 물리-배위 프레임워크의 판정 정밀도와 직교 물리 지표를 검증합니다.
           </p>
         </div>
         <!-- PHASE1_PHASE2_TUNING_PLACEHOLDER -->
@@ -828,7 +828,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
           <div class="section-tag">Part II - Section 06 &bull; Global Patent &amp; Metal-Centered Literature Expansion</div>
           <h2 class="section-title">한&middot;중&middot;일&middot;미&middot;대만 특허 분석 및 중심금속원자 기반 신규 프리커서&middot;인히비터 DB 확장 검토</h2>
           <p class="section-desc">
-            현행 <code>102</code>종 프리커서·<code>18</code>종 인히비터 DB의 중심원소 편중(<code>Ga/In/Ru 62.7%</code>, <code>Nb/Ni/Cu/Ge/La/Y/Pt/Zn 0종</code>)을 해소하기 위해 한국(<code>KR</code>)·일본(<code>JP</code>)·중국(<code>CN</code>)·미국(<code>US/WO</code>)·대만(<code>TW</code>) 특허군과 <code>Chem. Rev.</code>·<code>Chem. Mater.</code> 중심금속 리뷰를 분석해 <strong>중복 없는 신규 38종(프리커서 28종 + ASD 인히비터 10종)</strong>을 도출하고 <code>SAPIENS</code> 체계로 실측 스크리닝합니다.
+            현행 <code>102</code>종 프리커서·<code>18</code>종 인히비터 DB의 중심원소 편중(<code>Ga/In/Ru 62.7%</code>, <code>Nb/Ni/Cu/Ge/La/Y/Pt/Zn 0종</code>)을 해소하기 위해 한국(<code>KR</code>)·일본(<code>JP</code>)·중국(<code>CN</code>)·미국(<code>US/WO</code>)·대만(<code>TW</code>) 특허군과 <code>Chem. Rev.</code>·<code>Chem. Mater.</code> 중심금속 리뷰를 분석해 <strong>중복 없는 신규 49종(P: 프리커서 39종 + ASD 인히비터 10종)</strong>을 도출하고 <code>SAPIENS</code> 체계로 실측 스크리닝합니다.
           </p>
         </div>
 
@@ -914,7 +914,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
                   <td style="text-align:center; font-family:'JetBrains Mono'; font-size:0.8rem;">2022</td>
                   <td>JACS Au / Chem. Sci.<br><a href="https://doi.org/10.1021/jacsau.2c00547" target="_blank" style="font-size:0.75rem; font-family:'JetBrains Mono';">10.1021/jacsau.2c00547</a></td>
                   <td>다목적 유전 알고리즘 (NSGA-II) + AL</td>
-                  <td>3,250만 개 전이금속 착물 공간에서 파레토 프론트 역설계 및 리간드 단위 합성성 종속 관계 증명.</td>
+                  <td>3,250만 개 전이금속 Precursor 공간에서 파레토 프론트 역설계 및 리간드 단위 합성성 종속 관계 증명.</td>
                 </tr>
               </tbody>
             </table>
@@ -969,13 +969,13 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
               <div class="timeline-content">
                 <h4 style="color:#d97706; font-size:1.02rem; margin-bottom:6px;">물성 3: 상태-의존 3D 입체 차폐율($\%V_{\text{bur}}, \%V_{\text{bur}}^{\text{D2}}, \theta_{\max}^{\text{void}}$) 및 단량체 안정성 ($\Delta G_{\text{dimer}}$)</h4>
                 <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.6;">
-                  배위 불포화 금속 착물은 상온에서 브릿징 리간드를 통해 올리고머($M_2L_{2n}$)를 형성하여 증기압이 급락합니다. 따라서 공유반지름 기반 정규화 프로브 구($R_{\text{cov}}+1.85\,\text{\AA}$)의 $\%V_{\text{bur}}$이 $V_{\min}^{\text{univ}}(\eta_{\pi}) \sim 83.5\%$ 창에 위치해야 하며, 동시에 산화수·배위수 의존 유효 반지름 $R_{\text{eff}}(M\mid\text{env})$ 위에서 말단 $\text{M--H}$ 기여도를 소거($w_{MH}=0$)한 극성 가중 매몰부피 $\%V_{\text{bur}}^{\text{D2}}$와 200방향 Fibonacci 구면 개방 원추각 $\theta_{\max}^{\text{void}}$로 입체-전자 방어를 다면 검증합니다:
+                  배위 불포화 금속 Precursor는 상온에서 브릿징 리간드를 통해 올리고머($M_2L_{2n}$)를 형성하여 증기압이 급락합니다. 따라서 공유반지름 기반 정규화 프로브 구($R_{\text{cov}}+1.85\,\text{\AA}$)의 $\%V_{\text{bur}}$이 $V_{\min}^{\text{univ}}(\eta_{\pi}) \sim 83.5\%$ 창에 위치해야 하며, 동시에 산화수·배위수 의존 유효 반지름 $R_{\text{eff}}(M\mid\text{env})$ 위에서 말단 $\text{M--H}$ 기여도를 소거($w_{MH}=0$)한 극성 가중 매몰부피 $\%V_{\text{bur}}^{\text{D2}}$와 200방향 Fibonacci 구면 개방 원추각 $\theta_{\max}^{\text{void}}$로 입체-전자 방어를 다면 검증합니다:
                 </p>
                 <div class="math-callout">
                   $$ \begin{aligned} \%V_{\text{bur}}^{\text{D2}} &= \frac{\sum_{j \in \text{Lig}} w_j(\chi_j) \left(V_{\text{atom}, j} \cap V_{\text{sphere}}(R_{\text{eff}}(M\mid\text{env})+1.85\,\text{\AA})\right)}{V_{\text{sphere}}(R_{\text{eff}}+1.85\,\text{\AA})} \times 100\% \\ \Delta G_{\text{dimer}}(T) &= \Delta E_{\text{dimer}} - T\Delta S_{\text{dimer}}^{\text{trans+rot}}(T) > 0\text{ kcal/mol} \end{aligned} $$
                 </div>
                 <p style="color:var(--text-muted); font-size:0.84rem; margin-top:6px;">
-                  <strong>전산 연계 툴:</strong> <code>Architector</code> 3D 착물 자동 조립 &rarr; <code>SambVca-2.1</code> 구면 수치 적분.
+                  <strong>전산 연계 툴:</strong> <code>Architector</code> 3D Precursor 자동 조립 &rarr; <code>SambVca-2.1</code> 구면 수치 적분.
                 </p>
               </div>
             </div>
@@ -1033,7 +1033,7 @@ flowchart TD
 
     subgraph S1 ["Stage 1: Synthesis-Path Generative Engine (Inorganic GFlowNet / BioNeMo ReaSyn)"]
         G1["상용 출발물질 DB (29종 Building Blocks)<br>및 12종 공인 무기·Pro-ligand 템플릿"]
-        G2["경로 내재화 분자 표집 (Trajectory Balance / CoR)<br>매 스텝 반응 규칙 기반 착물·리간드 후보 생성"]
+        G2["경로 내재화 분자 표집 (Trajectory Balance / CoR)<br>매 스텝 반응 규칙 기반 Precursor·리간드 후보 생성"]
         G1 --> G2
     end
 
@@ -1092,7 +1092,7 @@ flowchart TD
                 &bull; <strong>표면 종단기:</strong> 아미노/이미노기($-\text{NH}_2^*, =\text{NH}^*$), 질소 고립전자쌍($:\text{N}_{\text{surf}}$), 배위 불포화 양이온 사이트($\text{Ti}^{3+}, \text{Si}^{3+}$).<br>
                 &bull; <strong>지배 반응 메커니즘:</strong> <strong>루이스 산-염기 배위 부가체 형성 및 아민 교환 반응 (Transamination)</strong>.<br>
                 $$ \begin{aligned} M L_n(g) + \text{Slab-N:}^* &\longrightarrow \text{Slab-N:}\rightarrow M L_n^* \\ &\longrightarrow \text{Slab-NH-}M L_{n-1}^* + H L(g) \end{aligned} $$
-                &bull; <strong>설계 핵심:</strong> 중심 금속의 루이스 산도(FIA / HIA)가 강할수록 표면 질소 고립전자쌍과의 초기 배위 착체($\Delta G_{\text{coord}}$) 형성이 빨라져 핵생성 지연(Incubation)이 제거됩니다.
+                &bull; <strong>설계 핵심:</strong> 중심 금속의 루이스 산도(FIA / HIA)가 강할수록 표면 질소 고립전자쌍과의 초기 배위 Precursor($\Delta G_{\text{coord}}$) 형성이 빨라져 핵생성 지연(Incubation)이 제거됩니다.
               </p>
             </div>
 
@@ -1316,7 +1316,7 @@ flowchart TD
                   <td><strong>매몰 부피 비율<br>($\%V_{\text{bur}}$)</strong></td>
                   <td>중심 금속 주위 리간드 입체 장애 차폐도</td>
                   <td>$58\% \le \%V_{\text{bur}} \le 82\%$<br>(단량체 유지 및 배위 반경 창)</td>
-                  <td><code>Architector</code> 3D 착물 조립 &rarr; <code>SambVca-2.1</code> 구면 수치 적분</td>
+                  <td><code>Architector</code> 3D Precursor 조립 &rarr; <code>SambVca-2.1</code> 구면 수치 적분</td>
                   <td>~ 1.5 s / 분자</td>
                   <td>GFlowNet Reward Function 내 Gaussian Window Penalty 반영</td>
                 </tr>
@@ -1388,7 +1388,7 @@ flowchart TD
           <div class="section-tag">Part V - Section 09 &bull; Multi-Fidelity DFT Synergy &amp; VASP Automation Stack</div>
           <h2 class="section-title">DFT 물성 연계 프레임워크 및 VASP 기반 무인 계산 자동화 스택</h2>
           <p class="section-desc">
-            2D SA 스크리닝 통과 후보에 대해 착물 합성 자유에너지, 단량체-이합체 평형, BDE, 증기압을 평가하는 5대 DFT 지배 방정식과 VASP 4계층 자동화 파이프라인을 통합 제시합니다.
+            2D SA 스크리닝 통과 후보에 대해 Precursor 합성 자유에너지, 단량체-이합체 평형, BDE, 증기압을 평가하는 5대 DFT 지배 방정식과 VASP 4계층 자동화 파이프라인을 통합 제시합니다.
           </p>
         </div>
         <!-- Interactive Mermaid Multi-Fidelity Workflow Card: Click to Expand Popup Modal -->
@@ -1403,7 +1403,7 @@ flowchart TD
 flowchart TD
     L0["<b>Stage 0: 4G 생성 및 3G SA 초고속 필터링 (1 ms 미만)</b><br>BR-SAScore, RxnFlow 및 BioNeMo ReaSyn으로 합성 가능한 리간드(HL)·실란 후보 100,000개 생성"] --> L1
     L1["<b>Stage 1: 반경험적 양자역학 GFN2-xTB 3D 입체 스크리닝 (1 s)</b><br>3D 구조 최적화 및 매몰 부피 Vbur 58-82 percent 리간드 입체 충돌 필터링"] --> L2
-    L2["<b>Stage 2: 분자 DFT 착물 합성 열역학 검증 (5 min, B3LYP-D3/def2-TZVP)</b><br>착물 형성 자유에너지 dG_syn 음수 및 단량체 vs 이합체화 dG_dimer 양수 평가"] --> L3
+    L2["<b>Stage 2: 분자 DFT Precursor 합성 열역학 검증 (5 min, B3LYP-D3/def2-TZVP)</b><br>착물 형성 자유에너지 dG_syn 음수 및 단량체 vs 이합체화 dG_dimer 양수 평가"] --> L3
     L3["<b>Stage 3: 분자 DFT 열안정성 및 휘발성 윈도우 평가 (COSMO-RS / NEB)</b><br>최약 결합 해리 BDE 35 kcal 이상, 베타-수소 제거 장벽 dG_decomp 및 증기압 예측"] --> L4
     L4["<b>Stage 4: Slab DFT 및 MLIP 웨이퍼 표면 반응성 검증</b><br>-OH/-NH2 표면 화학흡착 dG_ALD -15 kcal 이하 및 부산물 탈착 장벽 계산"] --> AL
     AL["<b>Stage 5: Active Learning 피드백 루프 (QM-Augmented SA)</b><br>DFT 계산 결과(dG_syn, BDE)를 BR-SAScore Fragment Weight 및 RxnFlow Reward Function에 역반영"] -.->|"Reward Function Update"| L0
@@ -1499,9 +1499,9 @@ flowchart TD
     subgraph L0 ["0. SA 및 경로 생성"]
         A1["BR-SAScore / RxnFlow / BioNeMo ReaSyn<br>합성 가능 후보 SMILES"]
     end
-    subgraph L1 ["Layer 1: 3D 착물 및 슬랩 빌더"]
+    subgraph L1 ["Layer 1: 3D Precursor 및 슬랩 빌더"]
         B1["molSimplify / Architector<br>유기금속 3D 배위 구조 생성"]
-        B2["Pymatgen / CatKit<br>진공 박스 및 웨이퍼 Slab+흡착물 POSCAR"]
+        B2["Pymatgen / CatKit<br>진공 박스 및 웨이퍼 Slab+흡Precursor POSCAR"]
     end
     subgraph L2 ["Layer 2: MLIP 사전 이완"]
         C1["SevenNet-0 / MACE-MP-0<br>ASE 기반 초고속 사전 최적화<br>(VASP 이온 스텝 80 percent 단축)"]
@@ -1634,7 +1634,7 @@ flowchart TD
                 &nbsp;&nbsp;- <code>IDIPOL = 3</code>, <code>LDIPOL = .TRUE.</code> ($z$축 법선 방향 비대칭 슬랩의 표면 쌍극자 보정)<br>
                 &nbsp;&nbsp;- <code>AMIX = 0.2</code>, <code>BMIX = 0.0001</code>, <code>AMIX_MAG = 0.8</code>, <code>BMIX_MAG = 0.0001</code> (진공 영역 전하 출렁임 <code>BRMIX</code> 에러 예방)<br>
                 &nbsp;&nbsp;- <code>EDIFF = 1E-6</code> (단위: <code>eV</code>), <code>EDIFFG = -0.02</code> (단위: <code>eV/Å</code>, 힘 기준 수렴)<br>
-                &nbsp;&nbsp;- <strong>진동수 및 영점 에너지(ZPE):</strong> 흡착물과 표면 반응 부위 원자만 <code>T T T</code>로 활성화한 뒤 <code>IBRION = 5</code>, <code>NFREE = 2</code>, <code>POTIM = 0.015</code> (단위: <code>Å</code>)로 부분 헤시안(Partial Hessian) 계산
+                &nbsp;&nbsp;- <strong>진동수 및 영점 에너지(ZPE):</strong> 흡Precursor과 표면 반응 부위 원자만 <code>T T T</code>로 활성화한 뒤 <code>IBRION = 5</code>, <code>NFREE = 2</code>, <code>POTIM = 0.015</code> (단위: <code>Å</code>)로 부분 헤시안(Partial Hessian) 계산
               </p>
             </div>
           </div>
@@ -1660,7 +1660,7 @@ flowchart TD
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Stage 1<br>3D 착물 &amp; 슬랩 생성</strong></td>
+                  <td><strong>Stage 1<br>3D Precursor &amp; 슬랩 생성</strong></td>
                   <td>
                     <div><strong>Option A:</strong> <code>molSimplify</code></div>
                     <div><strong>Option B:</strong> <code>Architector</code></div>
@@ -1674,7 +1674,7 @@ flowchart TD
                     &bull; D: 표면 대칭성 그래프 기반 자동 흡착
                   </td>
                   <td>
-                    &bull; A: 가볍고 빠름, 다핵 착물 처리 제한<br>
+                    &bull; A: 가볍고 빠름, 다핵 Precursor 처리 제한<br>
                     &bull; B: $d/f$-블록 이종리간드 정확성 최고, 계산 시간 소요<br>
                     &bull; C: 슬랩 표준 도구, 비정질 표면 수동 처리 필요<br>
                     &bull; D: 촉매/흡착 자동화 강력, 설정 학습 필요
@@ -1845,7 +1845,7 @@ flowchart TD
                   <td>Layer 1: 3D Builder</td>
                   <td>쉬움 (CLI / Python)</td>
                   <td>해당 없음</td>
-                  <td>우수 (착물 3D 자동 빌드)</td>
+                  <td>우수 (Precursor 3D 자동 빌드)</td>
                   <td>안정적 (MIT Kulik 그룹)</td>
                   <td><strong>A</strong> (빠른 프로토타이핑)</td>
                 </tr>
@@ -1856,7 +1856,7 @@ flowchart TD
                   <td>해당 없음</td>
                   <td><strong>최고 (d/f-블록 이종리간드 전수탐색)</strong></td>
                   <td>활발 (LANL)</td>
-                  <td><strong>A+</strong> (Hf/Zr 정밀 착물 구축)</td>
+                  <td><strong>A+</strong> (Hf/Zr 정밀 Precursor 구축)</td>
                 </tr>
                 <tr>
                   <td><strong>CatKit</strong></td>
@@ -1915,7 +1915,7 @@ flowchart TD
     subgraph S1 ["Stage 1: 분자 입력 및 전처리 (Input Profiling)"]
         A["후보 분자 입력 (120종 프리커서 / 18종 억제제 / AI 역설계 분자)"] --> B["RDKit 2D 정규화 및 원자가 검증"]
         B --> C{"분자 도메인 분류"}
-        C -->|"전이금속 착물"| C1["Precursor 파이프라인 분기"]
+        C -->|"전이금속 Precursor"| C1["Precursor 파이프라인 분기"]
         C -->|"유전체/금속 차단제"| C2["Inhibitor 파이프라인 분기"]
     end
 
@@ -1956,7 +1956,7 @@ flowchart TD
             <span class="badge badge-1g" style="font-size:0.82rem;">Hybrid SA Architecture</span>
           </div>
           <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.65; margin-bottom:14px;">
-            의약화학 위주의 기존 SA 모델이 지닌 False Negative(TSA, DMAH 기각)와 False Positive(금속 착물 과대 통과)를 완화하기 위해, 프리커서와 인히비터의 화학적 특성에 맞춘 <strong>이원화(2-Track) 정량 평가 수식</strong>을 정의합니다:
+            의약화학 위주의 기존 SA 모델이 지닌 False Negative(TSA, DMAH 기각)와 False Positive(금속 Precursor 과대 통과)를 완화하기 위해, 프리커서와 인히비터의 화학적 특성에 맞춘 <strong>이원화(2-Track) 정량 평가 수식</strong>을 정의합니다:
           </p>
 
           <div class="versus-grid">
@@ -2291,7 +2291,7 @@ flowchart TD
             <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:8px; padding:12px 14px;">
               <div style="font-size:0.84rem; font-weight:800; color:#0369a1; margin-bottom:6px;">Phase 3 &ndash; 4: 자유에너지 보정, 앙상블 교차검증 및 SAPIENS 통합</div>
               <ul style="margin:0; padding-left:18px; font-size:0.83rem; color:#334155; line-height:1.62;">
-                <li><strong>Phase 3 (공정 온도 $\Delta G_{2\to 4}$ 및 4-uMLIP 교차검증):</strong> 증착 온도($T_{\text{proc}}=373\text{–}473\text{ K}$)의 병진·회전 엔트로피 보정($\Delta G_{2\to 4}=\Delta E_{2\to 4}-T_{\text{proc}}\Delta S_{2\to 4}$)과 <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>ORB-v3</code> 앙상블 중앙값을 적용해 단일 포텐셜 편차를 차단합니다.</li>
+                <li><strong>Phase 3 (공정 온도 $\Delta G_{2\to 4}$ 및 uMLIP 교차검증):</strong> 증착 온도($T_{\text{proc}}=373\text{–}473\text{ K}$)의 병진·회전 엔트로피 보정($\Delta G_{2\to 4}=\Delta E_{2\to 4}-T_{\text{proc}}\Delta S_{2\to 4}$)과 <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>ORB-v3</code> 앙상블 중앙값을 적용해 단일 포텐셜 편차를 차단합니다.</li>
                 <li><strong>Phase 4 (SAPIENS Track 2 통합 및 회귀 테스트):</strong> <code>tmc_sa_scorer.py</code>에 <code>halide_polymeric_bridging</code> 게이트를 통합하고, 양성 휘발성 할라이드(<code>TiCl4</code>, <code>GaCl3</code>, <code>MoO2Cl2</code>, <code>[IrCl(PF3)2]2</code>, <code>[RhCl(PF3)2]2</code>) 통과 및 비휘발성 고분자(<code>RuCl3</code>, <code>RhCl3</code>, <code>IrCl3</code>) 100% 차단을 <code>pytest</code>로 상시 검증합니다.</li>
               </ul>
             </div>
@@ -2339,7 +2339,7 @@ flowchart TD
             (2) 매칭 29종에서 $\text{BDE}_{\min}$과 $T_{\text{decomp}}$의 상관이 완만한 이유($r=0.308$)는 동족계열 <code>TDMAT(140&deg;C) &lt; TDMAZ(250&deg;C) &lt; TDMAH(275&deg;C)</code>처럼 $\text{BDE}_{\min}$이 유사(<code>66~72 kcal/mol</code>)하더라도 중심 금속별 &beta;-수소 제거 동역학 장벽($E_a$)이 분해 온도를 지배하기 때문이며, 이는 NEB $E_a$ 확장 방향을 정량적으로 뒷받침합니다.
           </div>
 
-          <!-- 12 Curated Flagship Non-Si Precursors SevenNet-0 3D + 4-uMLIP Ensemble Expansion Table -->
+          <!-- 12 Curated Flagship Non-Si Precursors SevenNet-0 3D + uMLIP Ensemble Expansion Table -->
           <div class="table-responsive">
             <table style="font-size:0.81rem;">
               <thead>
@@ -2348,7 +2348,7 @@ flowchart TD
                   <th style="text-align:center;">원소</th>
                   <th style="text-align:center;">BR &rarr; T1</th>
                   <th style="text-align:center;">7net $\text{BDE}_{\min}$</th>
-                  <th style="text-align:center;">4-uMLIP 중앙값 / UQ</th>
+                  <th style="text-align:center;">uMLIP 중앙값 / UQ</th>
                   <th style="text-align:center;">$\%V_{\text{bur}}^{\text{D2}}$</th>
                   <th style="text-align:center;">$\Delta E_{\text{dim}}$ (Tier)</th>
                   <th style="text-align:center;">$T_{\text{dec}}$ (&deg;C)</th>
@@ -2388,7 +2388,7 @@ flowchart TD
               <div style="font-weight:800; color:#991b1b; margin-bottom:5px;">$E_{\text{coh}}$가 ALD 프리커서에서 실패하는 2가지 물리적 원인</div>
               <ol style="margin:0; padding-left:18px;">
                 <li><strong>유기 C&ndash;C/C&ndash;H 결합 희석 및 무탄소 할라이드 역차별:</strong> $$E_{\text{coh}} = \frac{1}{N_{\text{tot}}}\!\left(\sum_{\text{organic}} D_{\text{C-C, C-H}} + \sum_{\text{M-L}} D_{\text{M-L}}\right)$$ 강한 <code>C=C</code>/<code>C-H</code> 결합이 많은 비휘발 다중아릴 대조군(<code>WPh5</code>: <strong>5.024 eV/atom</strong>)과 부식성 카복실산(<strong>4.377</strong>)이 가장 높게 평가되는 반면, 탄소가 0개인 상용 무탄소 프리커서(<code>IrF6</code>, <code>TiCl4</code>, <code>Pt(PF3)4</code>: <strong>2.962 eV/atom</strong>)가 최저점으로 부당 페널티를 받습니다.</li>
-                <li><strong>부적절한 기상 고립원자 기준상태:</strong> 프리커서 열분해는 고립원자 분해가 아닌 가장 약한 <code>M-L</code> 결합 절단($\text{BDE}_{\min}$) 또는 &beta;-수소 제거($E_a$)로 진행됩니다. <code>TiEt4</code> 같은 열불안정 알킬도 24개의 강한 <code>C-H</code> 결합에 희석되어 평균 <strong>3.956 eV/atom</strong>으로 정상 착물(4.054)과 구별되지 않습니다.</li>
+                <li><strong>부적절한 기상 고립원자 기준상태:</strong> 프리커서 열분해는 고립원자 분해가 아닌 가장 약한 <code>M-L</code> 결합 절단($\text{BDE}_{\min}$) 또는 &beta;-수소 제거($E_a$)로 진행됩니다. <code>TiEt4</code> 같은 열불안정 알킬도 24개의 강한 <code>C-H</code> 결합에 희석되어 평균 <strong>3.956 eV/atom</strong>으로 정상 Precursor(4.054)과 구별되지 않습니다.</li>
               </ol>
             </div>
 
@@ -2396,7 +2396,7 @@ flowchart TD
               <div style="font-weight:800; color:#0f766e; margin-bottom:5px;">v3 리팩토링: 판정(Pass/Reject) vs. 3D 물리 리스크 플래그 분리</div>
               <ul style="margin:0; padding-left:18px;">
                 <li><strong>1차 합성 적격 판정 (Pass/Reject):</strong> 프로리간드 <code>Track 1 (SA &le; 4.0)</code> + 화학·배위 게이트(<code>Zn/Cd</code> $d^{10}$ 폐각·<code>Cp</code>·<code>Si2H6</code> 오탐 수정)로 일괄 판정 &rarr; <strong>160종 프리커서 97/102 (95.1%) &middot; 인히비터 13/18 (72.2%) &middot; 대조군 40/40 (100.0%)</strong>, <strong>49종 확장셋 프리커서 39/39 (100.0%) &middot; 인히비터 10/10 (100.0%)</strong>.</li>
-                <li><strong>2차 3D 4-uMLIP 리스크 플래그 (Soft Flag):</strong> <code>e_coh</code> 제외 + <code>MACE-MP-0</code> 발산 필터(<code>|BDE| &le; 300</code>, <code>|&Delta;E| &le; 250</code>, 이상치 2건 차단) 후 <strong>4종 중 3종 이상 합의</strong> 시 경고 부여(<code>BDE &lt; 25 kcal/mol</code>: 17종, <code>&Delta;E<sub>dim</sub> &lt; -25 kcal/mol</code> [$\Delta G_{373\text{K}}&lt;0$]).</li>
+                <li><strong>2차 3D uMLIP 리스크 플래그 (Soft Flag):</strong> <code>e_coh</code> 제외 + <code>MACE-MP-0</code> 발산 필터(<code>|BDE| &le; 300</code>, <code>|&Delta;E| &le; 250</code>, 이상치 2건 차단) 후 <strong>4종 중 3종 이상 합의</strong> 시 경고 부여(<code>BDE &lt; 25 kcal/mol</code>: 17종, <code>&Delta;E<sub>dim</sub> &lt; -25 kcal/mol</code> [$\Delta G_{373\text{K}}&lt;0$]).</li>
               </ul>
             </div>
           </div>

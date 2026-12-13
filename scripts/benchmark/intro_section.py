@@ -3,7 +3,7 @@
 Generates the standalone HTML content for the model introduction tab
 (``#tab-content-intro``, button label ``소개``), documenting the official
 model name ``SAPIENS``, its full name, Latin etymology, and v3 decoupled
-2-Track scoring & 4-uMLIP risk-flag architecture.
+2-Track scoring & uMLIP risk-flag architecture.
 """
 
 from __future__ import annotations
@@ -106,11 +106,11 @@ def build_intro_html() -> str:
             <div style="font-size:0.78rem; font-weight:700; color:#0f766e; margin-bottom:6px;">설계 일관성 (v3 판정·플래그 분리)</div>
             <p style="margin:0 0 8px 0; font-size:0.9rem; color:#0f172a; line-height:1.7;">
               기존 2D 유기 SA 모델들은 <code>TiEt4</code>나 <code>ZrMe4</code>처럼 열역학적으로 불안정한
-              금속 알킬 착체도 조각 빈도만 보고 합성 가능(Pass)으로 오탐하는 한계가 있었습니다.
+              금속 알킬 Precursor도 조각 빈도만 보고 합성 가능(Pass)으로 오탐하는 한계가 있었습니다.
             </p>
             <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.65;">
               <strong>SAPIENS</strong>는 Track 1의 프로리간드 합성성(<code>ligand_sa &le; 4.0</code>) 및 화학·배위 게이트로 합성 가능성을 판정하고,
-              4-uMLIP 기반 3D 물리 지표($\\mathrm{BDE}_{\\min}$, $\\%V_{\\mathrm{bur}}$, $\\Delta E_{\\mathrm{dimer}}$)는 3/4 합의
+              uMLIP 기반 3D 물리 지표($\\mathrm{BDE}_{\\min}$, $\\%V_{\\mathrm{bur}}$, $\\Delta E_{\\mathrm{dimer}}$)는 3/4 합의
               <strong>Soft Risk Flag</strong>로 이원화하여 오차단 없이 공정 리스크를 정밀 진단합니다.
             </p>
           </div>
@@ -135,17 +135,17 @@ def build_intro_html() -> str:
             </p>
           </div>
           <div style="border-left:3px solid #0d9488; padding-left:12px;">
-            <strong style="color:#0f172a;">Track 2 — 4-uMLIP 3D 물리 Soft Risk Flag ($E_{\\mathrm{coh}}$ 제외)</strong>
+            <strong style="color:#0f172a;">Track 2 — uMLIP 3D 물리 Soft Risk Flag ($E_{\\mathrm{coh}}$ 제외)</strong>
             <p style="margin:4px 0 0 0; line-height:1.65;">
               ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백) 및 <code>SevenNet-0</code> LBFGS 이완 구조 위에서
               최소 결합 해리 에너지($\\mathrm{BDE}_{\\min} &lt; 25\\,\\text{kcal/mol}$), 계층적 이합체화 에너지($\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$),
-              입체 과밀($\\%V_{\\mathrm{bur}} &gt; 83.5\\%$)을 평가하되, 4종 uMLIP 중 3종 이상 합의 시 기각 대신 경고 플래그를 부여합니다.
+              입체 과밀($\\%V_{\\mathrm{bur}} &gt; 83.5\\%$)을 평가하되, uMLIP 앙상블 4개 모델 중 3개 이상 합의 시 기각 대신 경고 플래그를 부여합니다.
             </p>
           </div>
         </div>
         <div style="background:linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%); border:1px solid #99f6e4; border-radius:10px; padding:14px 16px;">
           <div style="font-size:0.86rem; font-weight:800; color:#0f766e; margin-bottom:6px;">
-            4종 uMLIP 로버스트 앙상블 및 불확실성 정량화 (UQ 확장)
+            uMLIP 로버스트 앙상블 및 불확실성 정량화 (UQ 확장)
           </div>
           <p style="margin:0 0 8px 0; font-size:0.83rem; color:#1e293b; line-height:1.65;">
             단일 포텐셜의 외삽 편차 및 발산 이상값(<code>|BDE| &gt; 300</code>, <code>|&Delta;E<sub>dimer</sub>| &gt; 250 kcal/mol</code>)을 제어하기 위해,

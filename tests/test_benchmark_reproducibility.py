@@ -973,7 +973,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                 html_txt = fh.read()
             self.assertNotIn('id="analysis-history-roadmap"', html_txt)
             self.assertIn('id="patent-literature-expansion"', html_txt)
-            self.assertIn("6. 5극 특허·문헌 38종 확장 검증", html_txt)
+            self.assertIn("6. 5극 특허·문헌 49종 확장 검증", html_txt)
             self.assertNotIn("<!-- ANALYSIS_HISTORY_TECHNICAL_PLACEHOLDER -->", html_txt)
             self.assertNotIn("<!-- PATENT_EXPANSION_STORYLINE_PLACEHOLDER -->", html_txt)
             self.assertNotIn("<!-- PATENT_EXPANSION_TECHNICAL_PLACEHOLDER -->", html_txt)
@@ -991,7 +991,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(db_meta["n_net_new_patent"], 35)
         self.assertEqual(db_meta["n_merged_dual_role_reagents"], 10)
         self.assertEqual(db_meta["n_merged_notation_aliases"], 2)
-        self.assertEqual(len(db_recs), 304)
+        self.assertEqual(len(db_recs), 334)
 
         # Assert zero canonical SMILES duplicates across all non-reaction molecular DB records
         non_rxn_cs = []
