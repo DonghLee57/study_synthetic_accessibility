@@ -7135,7 +7135,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
 <div class="versus-card" style="border-left:4px solid #e11d48;">
 <div class="versus-header" style="color:#be123c;">근본 한계 및 쌍별 상호작용 &Psi;<sub>LL</sub>&middot;CI-NEB 보완</div>
 <ul style="font-size:0.82rem; color:#334155; line-height:1.6; padding-left:18px; margin:0;">
-<li><strong>전자쌍 특이성 및 협동 분해 한계</strong>: <code>BDE<sub>min</sub></code>은 <code>5-CV</code>(0.528) 대비 <code>LOMO-5</code>(0.252)에서 크게 하락하는데, 이는 <code>CO</code>&middot;<code>Cp</code>의 $\pi$-역결합과 산화환원 재편성이 금속&ndash;리간드 궤도 정합에 민감하기 때문입니다. 특히 Section 17에서 입증한 <code>Cp(NMe2)3Zr</code>의 저에너지 $\beta$-H 이동($E_a=34.67$ vs $\text{BDE}_{\min}=69.96\,\text{kcal/mol}$)은 리간드 간 쌍별 상호작용 $\Psi_{LL}$과 3D <code>SevenNet</code> CI-NEB 계산으로만 포착 가능합니다.</li>
+<li><strong>전자쌍 특이성 및 협동 분해 한계</strong>: <code>BDE<sub>min</sub></code>은 <code>5-CV</code>(0.528) 대비 <code>LOMO-5</code>(0.252)에서 크게 하락하는데, 이는 <code>CO</code>&middot;<code>Cp</code>의 $\pi$-역결합과 산화환원 재편성이 금속&ndash;리간드 궤도 정합에 민감하기 때문입니다. 특히 Section 17에서 입증한 <code>Cp(NMe2)3Zr</code>의 저에너지 $\beta$-H 이동($E_a=38.75$ vs $\text{BDE}_{\min}=80.09\,\text{kcal/mol}$)은 리간드 간 쌍별 상호작용 $\Psi_{LL}$과 3D <code>SevenNet</code> CI-NEB 계산으로만 포착 가능합니다.</li>
 <li><strong>필수 누수 방지 검증 프로토콜</strong>: 조합형 ML 학습 시 무작위 분할이 아닌 <strong>LOMO</strong>(미관측 금속), <strong>LOLO</strong>(미관측 리간드), 및 <strong>Homoleptic &rarr; Heteroleptic 외삽</strong>을 표준 벤치마크로 강제해야 합니다.</li>
 </ul>
 </div>
@@ -7322,13 +7322,13 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
 <td><code style="font-size:0.74rem;">-NMe2 (36), -NEtMe (8), -NHtBu (7), -NEt2 (3)</code></td>
 <td>이종·인접 리간드 간 4원환 양성이동 -&gt; 이민/아민 탈리 (협동 분해)</td>
 <td style="font-family:'JetBrains Mono'; font-size:0.74rem; color:#5b21b6;">Cp(NMe2)3Zr (ZAC): 38.75 (문헌 34.63); +NH3 교환 TDMAT: 12.54 [분리계 13.29] (문헌 7.30)</td>
-<td>정적 BDE(69.96) 대비 장벽이 절반(34.67); 비대칭 아민 도입 시 증기압 개선 대가로 T_decomp 하강 주의</td>
+<td>정적 BDE(80.09) 대비 장벽 38.75(BDE의 48%); 비대칭 아민 도입 시 증기압 개선 대가로 T_decomp 하강 주의</td>
 </tr>
 <tr>
 <td><strong>Spectator π-Ring / Chelate (고리 안정화)</strong><br><span style="font-size:0.72rem; color:#0369a1; font-weight:700;">보유 프리커서: 34 / 102종</span></td>
 <td><code style="font-size:0.74rem;">Cp/MeCp/EtCp (20), acac/thd (21), amd (8), CHD/DMPD</code></td>
 <td>π-역결합 및 킬레이트 입체 차폐 (%Vbur 상승); 직접 해리 &gt;56 kcal/mol</td>
-<td style="font-family:'JetBrains Mono'; font-size:0.74rem; color:#5b21b6;">CpZr 내 Cp 양성자화 ΔE_sep=+56.57 (+21.90 vs β-H 장벽)</td>
+<td style="font-family:'JetBrains Mono'; font-size:0.74rem; color:#5b21b6;">CpZr 내 Cp 양성자화 ΔE_sep=+56.35 (+17.60 vs β-H 경로 Ea)</td>
 <td>표면 노출을 가리고 단량체를 보존(혼합 구경꾼-활성 착물 4종 확인); co-ligand 취약점만 별도 차단 필요</td>
 </tr>
 <tr>
@@ -7336,14 +7336,14 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
 <td><code style="font-size:0.74rem;">-Et (15), -iPr, -tBu, allyl/DMBD</code></td>
 <td>동기 4중심 β-H 제거 -&gt; M-H + 알켄(C₂H₄/C₃H₆) 탈리</td>
 <td style="font-family:'JetBrains Mono'; font-size:0.74rem; color:#5b21b6;">GaEt3: 41.41 (문헌 40.30)</td>
-<td>Ga-C 균일해리(65.0)보다 23.5 kcal/mol 낮은 경로; 250 °C 이상 순수 열 ALD 상한 제약</td>
+<td>Ga-C 균일해리(문헌 상한 65.0)보다 23.6 kcal/mol 낮은 경로; 250 °C 이상 순수 열 ALD 상한 제약</td>
 </tr>
 <tr>
 <td><strong>Alkoxide (경쟁 α-H vs β-H-to-O)</strong><br><span style="font-size:0.72rem; color:#0369a1; font-weight:700;">보유 프리커서: 10 / 102종</span></td>
 <td><code style="font-size:0.74rem;">-OiPr (12), -OEt (4), -OtBu (4), dmamp (5)</code></td>
 <td>주족(TEOS) 4중심 β-H-to-O 알켄 탈리 vs 전이금속(TTIP) α-H-to-M 케톤 탈리</td>
 <td style="font-family:'JetBrains Mono'; font-size:0.74rem; color:#5b21b6;">TEOS: 59.47 (문헌 59.35); TTIP: 46.86 (문헌 49.00)</td>
-<td>TEOS(52.40)는 최고 내열성 보유; Ti 등 전이금속 알콕사이드는 아세톤 α-H 채널 및 -OH 자가촉매 유의</td>
+<td>TEOS(59.47)는 8개 반응 중 최고 내열성 보유; Ti 등 전이금속 알콕사이드는 아세톤 α-H 채널 및 -OH 자가촉매 유의</td>
 </tr>
 <tr>
 <td><strong>Halide / Disilane (1,2-이동)</strong><br><span style="font-size:0.72rem; color:#0369a1; font-weight:700;">보유 프리커서: 11 / 102종</span></td>
@@ -8501,7 +8501,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
 <div style="font-size:0.83rem; color:#334155; line-height:1.6;">
                 $$\text{CpZr(NMe}_2)_3 \longrightarrow \text{Zr(NMe}_2)_2(\eta^2\text{-N(Me)CH}_2) + \text{C}_5\text{H}_6$$
 <ul style="margin:6px 0 0 18px; padding:0;">
-<li><strong>Cp 이탈 열역학 장벽:</strong> 이전 SevenNet-0 계산(현재 모델로는 미재계산)에서 분리 생성물 에너지차 &Delta;E<sub>sep</sub> = <strong>+56.57 kcal/mol</strong>로 Channel A 장벽보다 높아, 초기 열분해에서 Cp 탈리가 억제된다는 문헌 결론과 일치했습니다.</li>
+<li><strong>Cp 이탈 열역학 장벽:</strong> 분리 생성물 에너지차 &Delta;E<sub>sep</sub> = <strong>+56.35 kcal/mol</strong>로 Channel A 경로 E<sub>a</sub>(38.75)보다 +17.60 kcal/mol 높아, 초기 열분해에서 Cp 탈리가 억제된다는 문헌 결론과 일치합니다(열역학 하한이며 Channel B 장벽은 계산하지 않음).</li>
 <li><strong>TDMAZ 대비 ALD 창 확장 원리:</strong> <code>Zr(NMe2)4</code>(TDMAZ)은 &minus;NMe<sub>2</sub> 4개가 순차 탈리되며 반응성 높은 Zr 표면을 노출하는 반면, <code>CpZr(NMe2)3</code>는 처음 2개의 &minus;NMe<sub>2</sub>만 표면 &minus;OH와 저에너지(0.22/0.16 eV) 교환 후 난분해성 <code>O<sub>2</sub>ZrCp(NMe<sub>2</sub>)<sup>*</sup></code> 표면을 유지(Cp 탈리 장벽 1.66&ndash;2.26 eV)하여 305&ndash;350&deg;C 영역까지 자기제한적 성장을 보존합니다.</li>
 </ul>
 </div>
@@ -8722,7 +8722,7 @@ flowchart LR
 <td><strong>Family III<br>다목적 진화&middot;능동학습</strong></td>
 <td><code>NSGA-II</code> + 능동학습 (Duan&ndash;Nandy&ndash;Kulik 2022)<br>이산 $(M, L_1, L_2)$ 염색체 파레토 프론트 탐색</td>
 <td>수백만~수천만 착물 그래프<br>(유전 연산자 기반 조합 변이)</td>
-<td>정적 <code>BDE</code>만으로는 <code>Cp(NMe2)3Zr</code>($E_a=34.67$ vs BDE $69.96$) 같은 협동 $\beta$-H 분해 오판 (Section 17)</td>
+<td>정적 <code>BDE</code>만으로는 <code>Cp(NMe2)3Zr</code>($E_a=38.75$ vs BDE $80.09$) 같은 협동 $\beta$-H 분해 오판 (Section 17)</td>
 <td><code>M &times; L</code> 조합 공간 내 전역 파레토 최적화 엔진으로 흡수</td>
 </tr>
 <tr style="background:#f0fdfa;">

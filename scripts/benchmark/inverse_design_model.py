@@ -34,6 +34,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from element_physics import PAULING_EN
+from neb_html_section import NEB_BENCH_PATH, compute_neb_kinetics_context
 from ligand_coord_html_section import (
     LIGAND_COMMON_LABELS,
     _extract_continuous_ligand_features,
@@ -615,6 +616,7 @@ def build_inverse_design_technical_html(
     cv5 = inv_stats["retro_cv5"]
     lomo = inv_stats["retro_lomo5"]
     recall_svg = _build_retro_recall_svg(cv5, lomo)
+    cpzr = compute_neb_kinetics_context(NEB_BENCH_PATH, unified_json_path)["by_id"]["CpZr_NMe2_betaH_elim"]
 
     novel_rows = []
     for idx, cand in enumerate(inv_stats["novel_top"], start=1):
@@ -673,7 +675,7 @@ def build_inverse_design_technical_html(
                   <td><strong>Family III<br>다목적 진화&middot;능동학습</strong></td>
                   <td><code>NSGA-II</code> + 능동학습 (Duan&ndash;Nandy&ndash;Kulik 2022)<br>이산 $(M, L_1, L_2)$ 염색체 파레토 프론트 탐색</td>
                   <td>수백만~수천만 착물 그래프<br>(유전 연산자 기반 조합 변이)</td>
-                  <td>정적 <code>BDE</code>만으로는 <code>Cp(NMe2)3Zr</code>($E_a=34.67$ vs BDE $69.96$) 같은 협동 $\\beta$-H 분해 오판 (Section 17)</td>
+                  <td>정적 <code>BDE</code>만으로는 <code>Cp(NMe2)3Zr</code>($E_a={cpzr['ea_7n']:.2f}$ vs BDE ${cpzr['bde_min']:.2f}$) 같은 협동 $\\beta$-H 분해 오판 (Section 17)</td>
                   <td><code>M &times; L</code> 조합 공간 내 전역 파레토 최적화 엔진으로 흡수</td>
                 </tr>
                 <tr style="background:#f0fdfa;">

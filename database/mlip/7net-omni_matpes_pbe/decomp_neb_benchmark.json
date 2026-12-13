@@ -19015,7 +19015,8 @@
         ],
         "sevenn_ea_path_kcal_mol": 38.75,
         "signed_error_ea_path_kcal_mol": 4.12,
-        "abs_error_ea_path_kcal_mol": 4.12
+        "abs_error_ea_path_kcal_mol": 4.12,
+        "sevenn_delta_e_sep_channel_b_kcal_mol": 56.35
       },
       "ts_diagnostics": {
         "bond_lengths_A": {

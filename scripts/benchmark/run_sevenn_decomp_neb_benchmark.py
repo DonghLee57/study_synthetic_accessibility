@@ -2144,6 +2144,38 @@ def _summarize_path(results: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def cpzr_channel_b_de_sep(rxn: Dict[str, Any], calc: SevenNetCalculator, steps: int = 800) -> Tuple[float, Atoms]:
+    """CpZr competing channel B: CpZr(NMe2)3 -> Zr(NMe2)2(eta2-N(Me)CH2) + C5H6, separated-product dE (kcal/mol).
+
+    From the stored IS (band image 0): the H that channel A moves to N (bond probe breaking_Ca_H) goes endo onto
+    the Cp carbon nearest C_alpha, C_alpha closes the metallaaziridine (Zr-C 2.22 A), and C5H6 is shifted 15 A
+    away from Zr; the whole system is relaxed as one (as channel A's separated products). Returns (dE, products).
+    """
+    traj = rxn["band_trajectory"]
+    sym = traj["symbols"]
+    pos_is = np.array(traj["images"][0]["positions_A"])
+    _, _, cp_c, _, _, _ = _build_piano_stool_cpzr_coords()
+    probe = {p["label"]: p for p in traj["bond_probe_pairs"]}
+    c_alpha, h_t = probe["breaking_Ca_H"]["i"], probe["breaking_Ca_H"]["j"]
+    cp_h = [i for i, el in enumerate(sym) if el == "H" and min(np.linalg.norm(pos_is[i] - pos_is[c]) for c in cp_c) < 1.2]
+    u = unit_vec(pos_is[cp_c].mean(axis=0) - pos_is[0])
+    c_star = min(cp_c, key=lambda c: float(np.linalg.norm(pos_is[c] - pos_is[c_alpha])))
+    guess = pos_is.copy()
+    guess[h_t] = pos_is[c_star] - 1.10 * u
+    guess[c_alpha] = pos_is[0] + 2.22 * unit_vec(pos_is[c_alpha] - pos_is[0])
+    _displace_fragment(guess, cp_c + cp_h + [h_t], u, shift=15.0)
+    e_is = _sp_eval(Atoms(sym, pos_is), calc).get_potential_energy()
+    e_prod, pos_prod, _, _ = relax_atoms_sevenn(symbols=sym, positions=guess, calc=calc, fmax=0.03, steps=steps)
+    return round((e_prod - e_is) * EV_TO_KCAL_MOL, 2), Atoms(sym, pos_prod)
+
+
+def add_cpzr_channel_b(results: List[Dict[str, Any]], calc: SevenNetCalculator) -> None:
+    """Store channel B dE_sep on the CpZr record (`energies_kcal_mol.sevenn_delta_e_sep_channel_b_kcal_mol`)."""
+    for rxn in results:
+        if rxn["spec"]["reaction_id"] == "CpZr_NMe2_betaH_elim":
+            rxn["energies_kcal_mol"]["sevenn_delta_e_sep_channel_b_kcal_mol"] = cpzr_channel_b_de_sep(rxn, calc)[0]
+
+
 def export_band_trajs(bench_path: str, out_dir: str, calc: SevenNetCalculator) -> Dict[str, float]:
     """Write each reaction's final band to <out_dir>/<reaction_id>.traj (IS ... FS).
 
@@ -2251,6 +2283,11 @@ def main() -> None:
         help="Write the bands stored in --output as ASE .traj files (with MLIP energies/forces) to this directory.",
     )
     parser.add_argument(
+        "--channel-b",
+        action="store_true",
+        help="Compute the CpZr channel B (C5H6 loss) dE_sep on the bands stored in --output and update it.",
+    )
+    parser.add_argument(
         "--resolve-paths",
         action="store_true",
         help="Run only stages 2-3 (path resolution, landscape) on the CI-NEB bands stored in --output and update it.",
@@ -2305,6 +2342,15 @@ def main() -> None:
         for rxn_id, dev in max_dev.items():
             print(f"  {rxn_id}: max |dE_rel| recomputed vs stored = {dev:.3f} kcal/mol")
         print("Wrote", len(max_dev), "trajectories to:", args.export_traj)
+        return
+
+    if args.channel_b:
+        with open(args.output, "r", encoding="utf-8") as fh:
+            saved = json.load(fh)
+        add_cpzr_channel_b(saved["reactions"], calc)
+        with open(args.output, "w", encoding="utf-8") as fh:
+            json.dump(saved, fh, indent=2)
+        print("CpZr channel B dE_sep:", [r["energies_kcal_mol"].get("sevenn_delta_e_sep_channel_b_kcal_mol") for r in saved["reactions"]])
         return
 
     if args.resolve_paths:
@@ -2373,6 +2419,7 @@ def main() -> None:
 
     run_path_resolution(results, calc, args.traj_dir, args.images, args.k_spring, args.k_spring_max, args.maxstep)
     plot_path_landscapes(results, os.path.join(args.traj_dir, "landscape.png"))
+    add_cpzr_channel_b(results, calc)
 
     payload = {
         "model": f"{mlip.label()} ({mlip.ACTIVE})",

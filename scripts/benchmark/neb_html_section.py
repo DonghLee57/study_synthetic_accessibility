@@ -233,6 +233,7 @@ def compute_neb_kinetics_context(
                 "path_wall_time_s": float(path["wall_time_s"]),
                 "de_adduct": float(en["sevenn_delta_e_adduct_kcal_mol"]),
                 "de_sep": float(en["sevenn_delta_e_sep_kcal_mol"]),
+                "de_sep_channel_b": en.get("sevenn_delta_e_sep_channel_b_kcal_mol"),  # CpZr only
                 "fmax": float(st["final_neb_fmax_ev_A"]),
                 "converged": bool(st["converged_cineb"]),
                 "ts_image_index": int(st["ts_image_index"]),
@@ -984,7 +985,7 @@ def build_neb_technical_html(
               <div style="font-size:0.83rem; color:#334155; line-height:1.6;">
                 $$\text{{CpZr(NMe}}_2)_3 \longrightarrow \text{{Zr(NMe}}_2)_2(\eta^2\text{{-N(Me)CH}}_2) + \text{{C}}_5\text{{H}}_6$$
                 <ul style="margin:6px 0 0 18px; padding:0;">
-                  <li><strong>Cp 이탈 열역학 장벽:</strong> 이전 SevenNet-0 계산(현재 모델로는 미재계산)에서 분리 생성물 에너지차 &Delta;E<sub>sep</sub> = <strong>+56.57 kcal/mol</strong>로 Channel A 장벽보다 높아, 초기 열분해에서 Cp 탈리가 억제된다는 문헌 결론과 일치했습니다.</li>
+                  <li><strong>Cp 이탈 열역학 장벽:</strong> 분리 생성물 에너지차 &Delta;E<sub>sep</sub> = <strong>+{cpzr['de_sep_channel_b']:.2f} kcal/mol</strong>로 Channel A 경로 E<sub>a</sub>({cpzr['ea_7n']:.2f})보다 {cpzr['de_sep_channel_b'] - cpzr['ea_7n']:+.2f} kcal/mol {'높아, 초기 열분해에서 Cp 탈리가 억제된다는 문헌 결론과 일치합니다' if cpzr['de_sep_channel_b'] > cpzr['ea_7n'] else '낮아, Cp 탈리가 억제된다는 문헌 결론과 어긋납니다'}(열역학 하한이며 Channel B 장벽은 계산하지 않음).</li>
                   <li><strong>TDMAZ 대비 ALD 창 확장 원리:</strong> <code>Zr(NMe2)4</code>(TDMAZ)은 &minus;NMe<sub>2</sub> 4개가 순차 탈리되며 반응성 높은 Zr 표면을 노출하는 반면, <code>CpZr(NMe2)3</code>는 처음 2개의 &minus;NMe<sub>2</sub>만 표면 &minus;OH와 저에너지(0.22/0.16 eV) 교환 후 난분해성 <code>O<sub>2</sub>ZrCp(NMe<sub>2</sub>)<sup>*</sup></code> 표면을 유지(Cp 탈리 장벽 1.66&ndash;2.26 eV)하여 305&ndash;350&deg;C 영역까지 자기제한적 성장을 보존합니다.</li>
                 </ul>
               </div>
