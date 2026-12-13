@@ -1074,6 +1074,120 @@ def energy_weighted_springs(energies: np.ndarray, k_min: float, k_max: float) ->
     return [float(k) for k in k_min + (k_max - k_min) * w]
 
 
+def initial_band(
+    atoms_is: Atoms,
+    atoms_fs: Atoms,
+    n_intermediate: int,
+    calc: Any,
+    k_spring: float,
+    atoms_seed: Optional[Atoms] = None,
+) -> List[Atoms]:
+    """Stage-1 start band IS, n_intermediate images, FS: linear interpolation, then IDPP.
+
+    With a TS seed the band is built in two halves, IS -> seed and seed -> FS, and the seed sits at the
+    middle image. ASE's idpp_interpolate optimizes from the current positions, so the images are first
+    interpolated linearly (starting all of them on IS gives uneven, non-monotonic bands).
+    """
+    images: List[Atoms] = [atoms_is]
+    for _ in range(n_intermediate):
+        im = atoms_is.copy()
+        im.calc = calc
+        images.append(im)
+    images.append(atoms_fs)
+
+    if atoms_seed is not None:
+        mid_idx = n_intermediate // 2 + 1
+        left_band = [atoms_is.copy() for _ in range(mid_idx)] + [atoms_seed.copy()]
+        right_band = [atoms_seed.copy()] + [
+            atoms_seed.copy() for _ in range(n_intermediate - mid_idx)
+        ] + [atoms_fs.copy()]
+        for part in (left_band, right_band):
+            part_neb = NEB(part, method="improvedtangent")
+            part_neb.interpolate()
+            idpp_interpolate(part_neb, traj=None, log=None, fmax=0.10, steps=120)
+        for idx in range(1, mid_idx):
+            images[idx].set_positions(left_band[idx].get_positions())
+        images[mid_idx].set_positions(atoms_seed.get_positions())
+        for offset in range(1, n_intermediate - mid_idx + 1):
+            images[mid_idx + offset].set_positions(
+                right_band[offset].get_positions()
+            )
+    else:
+        start = NEB(images, k=k_spring, method="improvedtangent", allow_shared_calculator=True)
+        start.interpolate()
+        idpp_interpolate(start, traj=None, log=None, fmax=0.10, steps=150)
+    return images
+
+
+SEED_BREAK_SCALE: float = 1.3  # is_anchored seed: donor-X = 1.3 x its IS length
+SEED_FORM_SCALE: float = 1.07  # is_anchored seed: acceptor-X = 1.07 x its FS length
+SEED_RESTRAINT_K: float = 20.0  # units: eV/A^2
+
+
+class BondRestraint:
+    """Two-sided harmonic restraint 0.5 k (d - d0)^2 on atom pairs, as an ASE constraint (relaxations only)."""
+
+    def __init__(self, pairs: List[Tuple[int, int, float]], k: float = SEED_RESTRAINT_K) -> None:
+        self.pairs, self.k = pairs, k
+
+    def adjust_positions(self, atoms: Atoms, new: np.ndarray) -> None:
+        pass
+
+    def get_removed_dof(self, atoms: Atoms) -> int:
+        return 0
+
+    def adjust_potential_energy(self, atoms: Atoms) -> float:
+        p = atoms.positions
+        return float(sum(0.5 * self.k * (np.linalg.norm(p[j] - p[i]) - d0) ** 2 for i, j, d0 in self.pairs))
+
+    def adjust_forces(self, atoms: Atoms, forces: np.ndarray) -> None:
+        p = atoms.positions
+        for i, j, d0 in self.pairs:
+            v = p[j] - p[i]
+            d = np.linalg.norm(v)
+            f = -self.k * (d - d0) * v / d
+            forces[j] += f
+            forces[i] -= f
+
+
+def choose_ts_seed(pair: Dict[str, Any], calc: Any, n_intermediate: int,
+                   k_spring: float) -> Tuple[Atoms, Dict[str, Any]]:
+    """Stage-1 TS seed. bond_probe[0] / [1] are (donor, X) / (acceptor, X) of the transferring atom X.
+
+    Candidates, each relaxed with the donor-X and acceptor-X distances restrained, everything else free:
+      builder_relaxed: the builder's seed (keeps its fragment motion toward the FS), distances as in that seed;
+      is_anchored: the IS with X moved to SEED_BREAK_SCALE x d_IS(donor-X), SEED_FORM_SCALE x d_FS(acceptor-X).
+    The builder seeds alone sit 90-265 kcal/mol above the IS (omni). The candidate whose start band
+    (initial_band) has the lower top is kept: neither wins for every reaction.
+    """
+    sym = pair["symbols"]
+    (_, dn, x), (_, ac, _) = pair["bond_probe"][:2]
+    d = lambda p, i, j: float(np.linalg.norm(p[i] - p[j]))  # noqa: E731
+    sd, pis, pfs = pair["pos_ts_seed"], pair["pos_is"], pair["pos_fs"]
+    starts = {
+        "builder_relaxed": (sd, d(sd, dn, x), d(sd, ac, x)),
+        "is_anchored": (pis, SEED_BREAK_SCALE * d(pis, dn, x), SEED_FORM_SCALE * d(pfs, ac, x)),
+    }
+    seeds: Dict[str, Atoms] = {}
+    band_max: Dict[str, float] = {}
+    for name, (p0, d_b, d_f) in starts.items():
+        p = p0.copy()
+        for _ in range(200):  # put X on the target distances before relaxing
+            p[x] += 0.5 * ((d_b - d(p, x, dn)) * unit_vec(p[x] - p[dn]) + (d_f - d(p, x, ac)) * unit_vec(p[x] - p[ac]))
+        at = Atoms(sym, positions=p, cell=[50.0, 50.0, 50.0], pbc=False)
+        at.set_constraint(BondRestraint([(dn, x, d_b), (ac, x, d_f)]))
+        at.calc = calc
+        FIRE(at, maxstep=0.1, logfile=None).run(fmax=0.05, steps=800)
+        at.set_constraint()
+        seeds[name] = Atoms(sym, positions=at.get_positions(), cell=[50.0, 50.0, 50.0], pbc=False)
+        band = initial_band(Atoms(sym, positions=pis), Atoms(sym, positions=pfs), n_intermediate, calc, k_spring,
+                            seeds[name])
+        e, _ = batch_eval(calc, sym, [im.get_positions() for im in band])
+        band_max[name] = round((max(e) - pair["e_is_ev"]) * EV_TO_KCAL_MOL, 2)
+    chosen = min(band_max, key=band_max.get)
+    return seeds[chosen], {"chosen": chosen, "band_max_kcal_mol": band_max}
+
+
 def run_single_ci_neb(
     spec: ReactionBenchmarkSpec,
     calc: SevenNetCalculator,
@@ -1130,45 +1244,19 @@ def run_single_ci_neb(
     atoms_is = _make_atoms(pair["pos_is"], pair["e_is_ev"])
     atoms_fs = _make_atoms(pair["pos_fs"], pair["e_fs_ev"])
 
-    images: List[Atoms] = [atoms_is]
-    for _ in range(n_intermediate):
-        im = atoms_is.copy()
-        im.calc = calc
-        images.append(im)
-    images.append(atoms_fs)
-
-    if "pos_ts_seed" in pair and n_intermediate >= 3:
-        mid_idx = n_intermediate // 2 + 1
-        atoms_seed = _make_atoms(pair["pos_ts_seed"], pair["e_is_ev"])
-        left_band = [atoms_is.copy() for _ in range(mid_idx)] + [atoms_seed.copy()]
-        right_band = [atoms_seed.copy()] + [
-            atoms_seed.copy() for _ in range(n_intermediate - mid_idx)
-        ] + [atoms_fs.copy()]
-        idpp_interpolate(NEB(left_band), traj=None, log=None, fmax=0.10, steps=120)
-        idpp_interpolate(NEB(right_band), traj=None, log=None, fmax=0.10, steps=120)
-        for idx in range(1, mid_idx):
-            images[idx].set_positions(left_band[idx].get_positions())
-        images[mid_idx].set_positions(atoms_seed.get_positions())
-        for offset in range(1, n_intermediate - mid_idx + 1):
-            images[mid_idx + offset].set_positions(
-                right_band[offset].get_positions()
-            )
-        neb = NEB(
-            images,
-            k=k_spring,
-            climb=False,
-            method="improvedtangent",
-            allow_shared_calculator=True,
-        )
-    else:
-        neb = NEB(
-            images,
-            k=k_spring,
-            climb=False,
-            method="improvedtangent",
-            allow_shared_calculator=True,
-        )
-        idpp_interpolate(neb, traj=None, log=None, fmax=0.10, steps=150)
+    atoms_seed, seed_info = (
+        choose_ts_seed(pair, calc, n_intermediate, k_spring)
+        if "pos_ts_seed" in pair and n_intermediate >= 3
+        else (None, None)
+    )
+    images = initial_band(atoms_is, atoms_fs, n_intermediate, calc, k_spring, atoms_seed)
+    neb = NEB(
+        images,
+        k=k_spring,
+        climb=False,
+        method="improvedtangent",
+        allow_shared_calculator=True,
+    )
 
     # The images share one calculator, so re-reading forces/energies would recompute every image:
     # keep the band forces of the optimizer's own call (NEB stores the image energies itself).
@@ -1293,6 +1381,7 @@ def run_single_ci_neb(
             "stop_neb": stop_neb,
             "stop_cineb": stop_ci,
             "ea_plain_neb_kcal_mol": round(ea_plain_kcal, 2),
+            "ts_seed": seed_info,
             "ts_image_index": ts_idx,
             "n_images_total": len(images),
             "wall_time_s": elapsed_s,
@@ -2085,7 +2174,7 @@ def export_band_trajs(bench_path: str, out_dir: str, calc: SevenNetCalculator) -
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Run SevenNet-0 CI-NEB decomposition benchmark on DB precursors."
+        description="Run the SevenNet CI-NEB decomposition benchmark (stage 1) and path resolution (stages 2-3) on DB precursors."
     )
     parser.add_argument(
         "--reactions",
@@ -2176,16 +2265,18 @@ def main() -> None:
     if args.merge_parts:
         by_id: Dict[str, Any] = {}
         settings: Optional[Dict[str, Any]] = None
+        method = NEB_METHOD
         for part_path in args.merge_parts:
             with open(part_path, "r", encoding="utf-8") as fh:
                 part_data = json.load(fh)
             for rxn in part_data.get("reactions", []):
                 by_id[rxn["spec"]["reaction_id"]] = rxn
             settings = part_data.get("settings", settings)
+            method = part_data.get("method", method)
         ordered = [by_id[s.reaction_id] for s in BENCHMARK_SPECS if s.reaction_id in by_id]
         merged_payload = {
             "model": f"{mlip.label()} ({mlip.ACTIVE})",
-            "method": NEB_METHOD,
+            "method": method,
             "settings": settings,
             "summary": summarize_results(ordered),
             "reactions": ordered,

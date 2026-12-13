@@ -500,9 +500,11 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                 exp_sevenn = json.load(f)
             feats = exp_sevenn["features"]
             self.assertEqual(len(feats), 75)
-            self.assertEqual(exp_sevenn["metadata"].get("fallback_count", -1), 0)
+            # Known BDE fallbacks per MLIP (LOG 2026-12-12: omni finds no BDE for AsH3, default 60 kcal/mol).
+            known_fallbacks = {"7net-0": set(), "7net-omni_matpes_pbe": {"EXT-ALD-040"}}[mlip.ACTIVE]
+            self.assertEqual(exp_sevenn["metadata"].get("fallback_count", -1), len(known_fallbacks))
             for feat in feats:
-                self.assertFalse(feat.get("is_fallback", True), f"Fallback triggered for {feat['id']}")
+                self.assertEqual(feat.get("is_fallback", True), feat["id"] in known_fallbacks, f"Fallback state for {feat['id']}")
                 self.assertGreaterEqual(feat.get("dimer_init_gap_ang", 0.0), 2.3)
                 self.assertGreater(feat["e_coh_ev_per_atom"], 0.0)
                 for key in ("e_pot_ev", "e_coh_ev_per_atom", "bde_min_kcal_mol", "vbur_percent", "delta_e_dimer_kcal_mol"):
@@ -553,10 +555,15 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
         self.assertIn("is_homoleptic_tm_sp3", data["new_descriptors_added"])
         gate = data["physics_coord_gate_eval"]
-        self.assertEqual(gate["cohort_55"]["precursor_27"]["with_coord_gate_pass"], 22)
+        # Per-MLIP reference (README 4.1 MLIP switch): omni lets 2/10 negatives through the gate.
+        ref = {
+            "7net-0": {"prec": 22, "neg": 0, "tnr": 1.0},
+            "7net-omni_matpes_pbe": {"prec": 23, "neg": 2, "tnr": 0.8},
+        }[mlip.ACTIVE]
+        self.assertEqual(gate["cohort_55"]["precursor_27"]["with_coord_gate_pass"], ref["prec"])
         self.assertEqual(gate["cohort_55"]["inhibitor_18"]["with_coord_gate_pass"], 16)
-        self.assertEqual(gate["cohort_55"]["negative_control_10"]["with_coord_gate_pass"], 0)
-        self.assertEqual(gate["negative_control_tnr_specificity"], 1.0)
+        self.assertEqual(gate["cohort_55"]["negative_control_10"]["with_coord_gate_pass"], ref["neg"])
+        self.assertEqual(gate["negative_control_tnr_specificity"], ref["tnr"])
         self.assertEqual(data["cohort_130_chem_coord"]["best_model_by_cv5_bal_acc"], "OneClassSVM_RBF")
 
     def test_16_refinement_and_rxn_check(self):
@@ -567,9 +574,14 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             data = json.load(f)
 
         v2 = data["items_1_and_4"]["cohort_55_v2"]
-        self.assertEqual(v2["precursor_pass"], "25/27")
-        self.assertEqual(v2["neg_control_pass"], "0/10")
-        self.assertEqual(v2["neg_control_tnr_pct"], 100.0)
+        # Per-MLIP reference (README 4.1 MLIP switch, LOG 2026-12-12).
+        ref = {
+            "7net-0": ("25/27", "0/10", 100.0),
+            "7net-omni_matpes_pbe": ("24/27", "2/10", 80.0),
+        }[mlip.ACTIVE]
+        self.assertEqual(v2["precursor_pass"], ref[0])
+        self.assertEqual(v2["neg_control_pass"], ref[1])
+        self.assertEqual(v2["neg_control_tnr_pct"], ref[2])
 
         exp75 = data["items_1_and_4"]["expanded_75_topology"]
         self.assertEqual(exp75["total"], 75)
@@ -930,7 +942,9 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         with open(exp_7n_path, "r", encoding="utf-8") as fh:
             exp_7n_data = json.load(fh)
         self.assertEqual(exp_7n_data["metadata"]["total_molecules_computed"], 49)
-        self.assertEqual(exp_7n_data["metadata"]["fallback_count"], 0)
+        # Known BDE fallbacks per MLIP (LOG 2026-12-12: omni finds no BDE for Co(tBu2DAD)2, default 60 kcal/mol).
+        known_fallbacks = {"7net-0": set(), "7net-omni_matpes_pbe": {"EXP_17"}}[mlip.ACTIVE]
+        self.assertEqual(exp_7n_data["metadata"]["fallback_count"], len(known_fallbacks))
         self.assertEqual(len(exp_7n_data["features"]), 49)
 
         with open(exp_path, "r", encoding="utf-8") as fh:
@@ -944,7 +958,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(s["n_inhibitors_pass"], 10)
         self.assertEqual(s["n_precursors_pass"], 39)
         self.assertEqual(s["n_sevenn_computed"], 49)
-        self.assertEqual(s["n_sevenn_fallback"], 0)
+        self.assertEqual(s["n_sevenn_fallback"], len(known_fallbacks))
         self.assertEqual(s["n_precursors_pass_7net"], 39)
         self.assertEqual(s["n_inhibitors_pass_7net"], 10)
 
@@ -963,7 +977,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             self.assertIsNotNone(rec.get("tmc_sa_7net"))
             self.assertIsNotNone(rec.get("bde_min_kcal_mol"))
             self.assertIsNotNone(rec.get("delta_e_form_per_bond_kcal_mol"))
-            self.assertFalse(rec.get("sevenn_is_fallback"))
+            self.assertEqual(bool(rec.get("sevenn_is_fallback")), rec["id"] in known_fallbacks, f"Fallback state for {rec['id']}")
         self.assertTrue(rec_by_name["PDMAT"]["pass_7net"])
         self.assertTrue(rec_by_name["Ge(NMe2)4"]["pass_7net"])
 

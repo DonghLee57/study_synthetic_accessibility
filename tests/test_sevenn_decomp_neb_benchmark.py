@@ -105,11 +105,15 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertEqual(summary["n_valid_fs_topology"], 8)
         self.assertGreaterEqual(summary["n_converged_cineb"], 5)
         self.assertGreaterEqual(summary["n_exact_1_imag_core_ts"], 4)
-        self.assertLess(summary["mae_ea_kcal_mol"], 7.0)
+        # Ea = highest point of the resolved path, not the CI-NEB top image (README decision 2026-12-13).
+        self.assertLess(summary["mae_ea_path_kcal_mol"], 7.0)
         by_id = {r["spec"]["reaction_id"]: r for r in data["reactions"]}
         cpzr = by_id["CpZr_NMe2_betaH_elim"]
-        self.assertLess(cpzr["energies_kcal_mol"]["abs_error_ea_kcal_mol"], 0.5)
-        self.assertEqual(cpzr["ts_diagnostics"]["core_vibrations"]["n_imag_modes_gt20cm1"], 1)
+        # CpZr: IRC-checked inner TS (H transfer), barrierless HNMe2 loss, so the path max is the endothermic FS.
+        cpzr_path = cpzr["path_resolution"]
+        self.assertTrue(cpzr_path["ea_is_fs"])
+        self.assertTrue(any(p["type"] == "ts" and p["imag_cm1"] < -80.0 for p in cpzr_path["points"]))
+        self.assertLess(cpzr["energies_kcal_mol"]["abs_error_ea_path_kcal_mol"], 5.0)
         for rxn in data["reactions"]:
             self.assertTrue(rxn["status"]["valid_fs_topology"])
             n_images = rxn["status"]["n_images_total"]
@@ -125,6 +129,30 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
             for idx, im in enumerate(traj["images"]):
                 self.assertEqual(im["index"], idx)
                 self.assertEqual(len(im["positions_A"]), n_atoms)
+
+    def test_merge_parts_keeps_method_and_settings(self) -> None:
+        import tempfile
+        from unittest import mock
+
+        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        with tempfile.TemporaryDirectory() as tmp:
+            parts = []
+            for name, rxns in (("a", data["reactions"][:4]), ("b", data["reactions"][4:])):
+                parts.append(os.path.join(tmp, f"part_{name}.json"))
+                with open(parts[-1], "w", encoding="utf-8") as fh:
+                    json.dump({**data, "reactions": rxns}, fh)
+            out = os.path.join(tmp, "merged.json")
+            with mock.patch.object(sys, "argv", ["nb", "--merge-parts", *parts, "--output", out]), \
+                    mock.patch("builtins.print"):
+                nb.main()
+            with open(out, "r", encoding="utf-8") as fh:
+                merged = json.load(fh)
+        self.assertEqual(merged["method"], data["method"])
+        self.assertEqual(merged["settings"], data["settings"])
+        self.assertEqual(merged["summary"], data["summary"])
+        self.assertEqual([r["spec"]["reaction_id"] for r in merged["reactions"]],
+                         [r["spec"]["reaction_id"] for r in data["reactions"]])
 
     def test_neb_html_section_kinetics_and_render(self) -> None:
         neb_path = mlip.data_path("decomp_neb_benchmark.json")
@@ -153,21 +181,48 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertIn('G{"자동 품질 판정 기준', tech_html)
         self.assertIn('id="neb-explorer-storyline"', story_html)
         self.assertIn('id="neb-explorer-technical"', tech_html)
-        self.assertIn("All-8 CI-NEB Minimum Energy Paths", tech_html)
+        self.assertIn("All-8 Resolved-Path Energy Landscapes", tech_html)
+        cpzr = ctx["by_id"]["CpZr_NMe2_betaH_elim"]
+        self.assertEqual(cpzr["ea_7n"], max(p["rel"] for p in cpzr["path_points"]))
+        self.assertIn("TS 33.7", story_html)  # resolved-path text, not a hard-coded TS frequency
 
         payload_raw = build_neb_trajectory_payload_json(neb_path, unified_path)
         payload = json.loads(payload_raw.replace("<\\/", "</"))
         self.assertEqual(len(payload["reactions"]), 8)
         with open(neb_path, "r", encoding="utf-8") as fh:
-            n_images = json.load(fh)["settings"]["n_intermediate_images"] + 2
+            raw_by_id = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}
         for item in payload["reactions"]:
-            self.assertEqual(len(item["images"]), n_images)
+            # The explorer steps through the stage-3 landscape (whole resolved path), not the stage-1 band.
+            raw = raw_by_id[item["reaction_id"]]
+            land = raw["path_resolution"]["landscape"]
+            self.assertEqual(len(item["images"]), sum(s["n_images"] for s in land) - (len(land) - 1))
+            self.assertEqual(item["images"][0]["energy_rel_kcal_mol"], 0.0)
+            # Minima are the segment joints (exact); a TS frame is the coarse stage-3 band top, <= 3 kcal/mol low.
+            for pf in item["point_frames"]:
+                e_frame = item["images"][pf["frame"]]["energy_rel_kcal_mol"]
+                if pf["label"] in ("IS", "Int", "FS"):
+                    self.assertAlmostEqual(e_frame, pf["rel"], delta=0.05)
+                else:
+                    self.assertTrue(pf["rel"] - 3.0 <= e_frame <= pf["rel"] + 0.05, (item["reaction_id"], pf, e_frame))
+            self.assertIn(item["ts_image_index"], [pf["frame"] for pf in item["point_frames"]])
+            labels = [p["label"] for p in item["point_frames"]]
+            self.assertEqual(len(labels), len(raw["path_resolution"]["points"]))
+            self.assertEqual((labels[0], labels[-1]), ("IS", "FS"))
+            # Frames are renumbered onto the stationary FS, so the bond probes read the IS and FS lengths
+            # (positions kept to 0.01 A).
+            bl = raw["ts_diagnostics"]["bond_lengths_A"]
+            for frame, key in ((0, "IS_A"), (-1, "FS_A")):
+                pos = np.array(item["images"][frame]["positions_A"])
+                for pr in item["bond_probe_pairs"]:
+                    d = float(np.linalg.norm(pos[pr["i"]] - pos[pr["j"]]))
+                    self.assertAlmostEqual(d, bl[pr["label"]][key], delta=0.02)
             self.assertEqual(item["images"][0]["reaction_coord_norm"], 0.0)
             self.assertEqual(item["images"][-1]["reaction_coord_norm"], 1.0)
             self.assertEqual(len(item["best_basis"]), 3)
             n_sym = len(item["symbols"])
             self.assertGreaterEqual(n_sym, 8)
             self.assertEqual(len(item["images"][0]["positions_A"]), n_sym)
+            self.assertEqual(item["ea_path"], ctx["by_id"][item["reaction_id"]]["ea_7n"])
 
 
 def _with_energy(at: Atoms, e: float = 0.0) -> Atoms:
@@ -244,6 +299,53 @@ class TestPathResolutionHelpers(unittest.TestCase):
         self.assertEqual(out.get_potential_energy(), -1.0)
         same, perm_id = match_atoms(_with_energy(ref), ref)
         self.assertTrue(np.array_equal(perm_id, np.arange(len(ref))))
+
+    def test_initial_band_is_evenly_spaced(self) -> None:
+        # Stage-1 start band from the stored DCDS endpoints: IDPP must start from a linear interpolation.
+        # Started with every image on IS, the band came out uneven (max/mean step 4.8) and non-monotonic.
+        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+            rxn = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}["DCDS_SiHCl_elim"]
+        traj = rxn["band_trajectory"]
+        a = Atoms(traj["symbols"], positions=traj["images"][0]["positions_A"])
+        b = Atoms(traj["symbols"], positions=traj["images"][-1]["positions_A"])
+        seed = Atoms(traj["symbols"], positions=traj["images"][5]["positions_A"])
+        for atoms_seed in (None, seed):
+            images = nb.initial_band(a.copy(), b.copy(), 9, None, 0.1, atoms_seed)
+            pos = np.array([im.get_positions() for im in images])
+            step = np.linalg.norm(np.diff(pos, axis=0).reshape(len(images) - 1, -1), axis=1)
+            if atoms_seed is None:
+                dist = np.linalg.norm((pos - pos[0]).reshape(len(images), -1), axis=1)
+                self.assertTrue(np.all(np.diff(dist) > 0.0), np.round(dist, 2))
+                halves = [step]
+            else:  # seed at the middle image; each half IS -> seed, seed -> FS evenly spaced
+                np.testing.assert_allclose(pos[5], seed.get_positions())
+                halves = [step[:5], step[5:]]
+            for h in halves:
+                self.assertLess(h.max() / h.mean(), 1.5, np.round(step, 2))
+
+    def test_choose_ts_seed_restrains_transfer_and_keeps_lowest_band(self) -> None:
+        # Stage-1 TS seed: two restrained relaxations (the builder seed; the IS with the transferring atom moved
+        # to stretched / near-bonded distances), the one whose start band has the lower top is kept.
+        if self.calc is None:
+            self.skipTest("SevenNet nano model unavailable")
+        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+            rxn = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}["DCDS_SiHCl_elim"]
+        traj = rxn["band_trajectory"]
+        sym = traj["symbols"]
+        pos = [np.array(im["positions_A"]) for im in traj["images"]]
+        e_is = nb.batch_eval(self.calc, sym, [pos[0]])[0][0]
+        pair = {"symbols": sym, "pos_is": pos[0], "pos_fs": pos[-1], "pos_ts_seed": pos[5], "e_is_ev": e_is,
+                "bond_probe": [(p["label"], p["i"], p["j"]) for p in traj["bond_probe_pairs"]]}
+        seed, info = nb.choose_ts_seed(pair, self.calc, 9, 0.1)
+        self.assertEqual(set(info["band_max_kcal_mol"]), {"builder_relaxed", "is_anchored"})
+        self.assertEqual(info["chosen"], min(info["band_max_kcal_mol"], key=info["band_max_kcal_mol"].get))
+        (_, dn, x), (_, ac, _) = pair["bond_probe"][:2]
+        d = lambda p, i, j: float(np.linalg.norm(p[i] - p[j]))  # noqa: E731
+        targets = {"builder_relaxed": (d(pos[5], dn, x), d(pos[5], ac, x)),
+                   "is_anchored": (nb.SEED_BREAK_SCALE * d(pos[0], dn, x), nb.SEED_FORM_SCALE * d(pos[-1], ac, x))}
+        got = seed.get_positions()
+        for want, have in zip(targets[info["chosen"]], (d(got, dn, x), d(got, ac, x))):
+            self.assertAlmostEqual(have, want, delta=0.1)
 
     def test_summarize_path_statistics(self) -> None:
         def rxn(rid: str, ea_path: float, lit: float, pts: list) -> dict:

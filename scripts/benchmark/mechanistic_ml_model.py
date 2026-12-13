@@ -324,9 +324,11 @@ def evaluate_mechanistic_ml_models(
             return "-"
         sp = item["spec"]
         en = item["energies_kcal_mol"]
-        ea_7n = en["sevenn_ea_cineb_kcal_mol"]
+        ea_7n = en["sevenn_ea_path_kcal_mol"]  # resolved-path Ea (README decision 2026-12-13)
         ea_lit = sp["lit_ea_kcal_mol"]
         ea_sep = en.get("sevenn_ea_vs_sep_react_kcal_mol")
+        if ea_sep is not None:  # stored vs the CI-NEB top image: shift to the path Ea
+            ea_sep = float(ea_sep) - float(en["sevenn_ea_cineb_kcal_mol"]) + float(ea_7n)
         if ea_sep is not None and abs(float(ea_sep) - float(ea_7n)) > 0.1:
             return f"{sp['precursor_name']}: {ea_7n:.2f} [분리계 {ea_sep:.2f}] (문헌 {ea_lit:.2f})"
         return f"{sp['precursor_name']}: {ea_7n:.2f} (문헌 {ea_lit:.2f})"
