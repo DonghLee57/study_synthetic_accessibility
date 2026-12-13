@@ -14,7 +14,7 @@ Cohorts:
      using 11 Base SA + SevenNet-0 3D Physical descriptors.
 
 Outputs:
-  - database/benchmark_latent_space_projections.json
+  - database/mlip/<tag>/derived/benchmark_latent_space_projections.json
 """
 
 from __future__ import annotations
@@ -112,7 +112,7 @@ def _evaluate_separability(
 
 def run_projections() -> None:
     p1_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase1_baseline.json")
-    p2_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+    p2_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
     exp_db_path = os.path.join(PROJECT_ROOT, "database", "benchmark_expanded_models_db.json")
     exp_7n_path = mlip.data_path("features_expanded_elements_75.json")
 
@@ -324,7 +324,8 @@ def run_projections() -> None:
         },
     }
 
-    out_path = os.path.join(PROJECT_ROOT, "database", "benchmark_latent_space_projections.json")
+    out_path = mlip.derived_path("benchmark_latent_space_projections.json")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 

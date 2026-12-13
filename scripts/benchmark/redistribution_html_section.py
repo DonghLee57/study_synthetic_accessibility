@@ -1,6 +1,6 @@
 """Technical-tab card for the ligand-redistribution indicator (dE_redist).
 
-Reads ``database/external/ligand_redistribution.json`` (written by
+Reads ``database/mlip/<tag>/derived/ligand_redistribution.json`` (written by
 ``run_ligand_redistribution.py --mode aggregate``) and renders Module 9 of the
 technical tab. The card is data-driven: every number shown comes from that file.
 """
@@ -140,7 +140,7 @@ def build_redistribution_technical_html(result_path: str) -> str:
                            for k, v in reasons.most_common())
 
     return f"""
-        <!-- Module 9: Ligand redistribution energy dE_redist (data: database/external/ligand_redistribution.json) -->
+        <!-- Module 9: Ligand redistribution energy dE_redist (data: database/mlip/<tag>/derived/ligand_redistribution.json) -->
         <div class="card" style="margin-top:24px; border-top:3px solid #2563eb;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h3 class="card-title" style="margin-bottom:0; font-size:1.05rem;">Module 9. 리간드 재분배(scrambling) 에너지 $\\Delta E_{{\\text{{redist}}}}$: 4-uMLIP 실측 및 π 착물 모델별 최적화</h3>

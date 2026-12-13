@@ -9,6 +9,8 @@ HTML report) uses ``DEFAULT``.
     database/mlip/<tag>/element_refs.json            isolated-atom and standard-state energies (eV/atom)
     database/mlip/<tag>/features_phase2_55.json      per-molecule physics features (one file per molecule set)
     ...
+    database/mlip/<tag>/derived/                     analyses built from these results (unified DB, model search,
+                                                     uMLIP ensemble, ligand redistribution, ...); see derived_path
 
 Usage:
     python scripts/benchmark/mlip.py refs --mlip 7net-omni_matpes_pbe     # compute element_refs.json
@@ -53,6 +55,11 @@ def data_dir(tag: Optional[str] = None) -> str:
 def data_path(name: str, tag: Optional[str] = None) -> str:
     """Path of result file ``name`` for ``tag`` (default: ACTIVE)."""
     return os.path.join(data_dir(tag), name)
+
+
+def derived_path(name: str, tag: Optional[str] = None) -> str:
+    """Path of analysis output ``name`` built from ``tag``'s results (default: ACTIVE)."""
+    return os.path.join(data_dir(tag), "derived", name)
 
 
 def make_calculator(tag: Optional[str] = None, device: Optional[str] = None):

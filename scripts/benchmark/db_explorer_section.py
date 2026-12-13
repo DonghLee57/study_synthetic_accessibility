@@ -67,7 +67,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         return smi in svg_dict
 
 
-    expansion_cand_path = os.path.join("database", "external", "patent_lit_expansion_candidates.json")
+    expansion_cand_path = mlip.derived_path("patent_lit_expansion_candidates.json")
     with open(expansion_cand_path, "r", encoding="utf-8") as f:
         patent_exp_payload = json.load(f)
     patent_exp_records = patent_exp_payload.get("records", [])
@@ -766,7 +766,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     }
 
     ens_by_id: Dict[str, Dict[str, Any]] = {}
-    ens_path = os.path.join("database", "external", "umlip_ensemble_198.json")
+    ens_path = mlip.derived_path("umlip_ensemble_198.json")
     if os.path.exists(ens_path):
         with open(ens_path, "r", encoding="utf-8") as fh:
             ens_by_id = json.load(fh).get("records", {})
@@ -1113,7 +1113,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
 
     def _build_umlip_ensemble_sankey_svg() -> str:
         """Build 3-column proportional Sankey SVG + per-class summary table for 4-uMLIP ensemble (198)."""
-        ens_path = os.path.join("database", "external", "umlip_ensemble_198.json")
+        ens_path = mlip.derived_path("umlip_ensemble_198.json")
         if not os.path.exists(ens_path):
             return ""
         with open(ens_path, "r", encoding="utf-8") as fh:

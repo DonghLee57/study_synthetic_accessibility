@@ -305,6 +305,10 @@ def _displace_fragment(
     pos[frag_indices] = pos[frag_indices] + shift * u
 
 
+SEED_SISI_SCALE: float = 1.10  # disilane 1,2-shift seed: Si-Si = 1.10 x its IS length
+SEED_BRIDGE_SCALE: float = 1.15  # ... X bridging both Si at 1.15 x its IS Si-X length
+
+
 def _build_disilane_shift_pair(
     smiles: str,
     calc: SevenNetCalculator,
@@ -359,12 +363,17 @@ def _build_disilane_shift_pair(
     ]
     pos_fs = kabsch_align(pos_fs_raw, pos_is, anchor_indices=anchor_indices)
 
-    pos_ts_seed = 0.5 * (pos_is + pos_fs)
-    bridge_perp = unit_vec(pos_is[shift_idx] - pos_is[si1])
-    bridge_dist = 1.65 if shift_element == "Cl" else 1.15  # units: A
-    pos_ts_seed[shift_idx] = (
-        0.5 * (pos_ts_seed[si0] + pos_ts_seed[si1]) + bridge_dist * bridge_perp
-    )
+    # TS seed from the IS: a 1,2-shift TS sits near the IS (omni: Si-Si 2.54 A with Cl bridging, 2.67 A with H),
+    # not at the IS/FS midpoint (Si-Si 4.6 A, where the start band breaks Si-Si first)
+    d_sisi = float(np.linalg.norm(pos_is[si1] - pos_is[si0]))
+    pos_ts_seed = pos_is.copy()
+    _displace_fragment(pos_ts_seed, leaving_idx, axis, shift=(SEED_SISI_SCALE - 1.0) * d_sisi)
+    mid = 0.5 * (pos_ts_seed[si0] + pos_ts_seed[si1])
+    rel = pos_is[shift_idx] - mid
+    perp = unit_vec(rel - np.dot(rel, axis) * axis)
+    d_bridge = SEED_BRIDGE_SCALE * float(np.linalg.norm(pos_is[shift_idx] - pos_is[si1]))
+    half = 0.5 * SEED_SISI_SCALE * d_sisi
+    pos_ts_seed[shift_idx] = mid + np.sqrt(d_bridge ** 2 - half ** 2) * perp
 
     e_p1, _, _, _ = relax_mol_smiles(p1_smiles, calc=calc)
     e_p2, _, _, _ = relax_mol_smiles(p2_smiles, calc=calc)
@@ -1259,17 +1268,17 @@ def run_single_ci_neb(
     )
 
     # The images share one calculator, so re-reading forces/energies would recompute every image:
-    # keep the band forces of the optimizer's own call (NEB stores the image energies itself).
-    band_forces: Dict[str, np.ndarray] = {}
-    _neb_get_forces = neb.get_forces
+    # evaluate each band geometry once (the images then keep single points).
+    def _single_points(pos_list: List[np.ndarray]) -> Tuple[List[float], List[np.ndarray]]:
+        e_list, f_list = [], []
+        for pos in pos_list:
+            at = _make_atoms(pos, 0.0)
+            at.calc = calc
+            e_list.append(float(at.get_potential_energy()))
+            f_list.append(at.get_forces().copy())
+        return e_list, f_list
 
-    def _get_forces_cached(*args, **kwargs):
-        band_forces["f"] = _neb_get_forces(*args, **kwargs)
-        if k_spring_max is not None:  # springs for the next step follow the current energies
-            neb.k = energy_weighted_springs(neb.energies, k_spring, k_spring_max)
-        return band_forces["f"]
-
-    neb.get_forces = _get_forces_cached
+    cache_band_forces(neb, _single_points, k_spring, k_spring_max)
 
     def _optimize_band(fmax: float, steps: int, use_plateau: bool) -> Tuple[int, str, float]:
         """FIRE on the band. Stops at fmax, or (plateau) when the barrier has moved by at most
@@ -1278,7 +1287,7 @@ def run_single_ci_neb(
         barrier_hist: List[float] = []
         reason = "max_steps"
         for _ in opt.irun(fmax=fmax, steps=steps):
-            f_band = float(np.max(np.linalg.norm(band_forces["f"], axis=1)))
+            f_band = float(np.max(np.linalg.norm(neb.band_forces, axis=1)))
             e_img = neb.energies
             barrier_hist.append(float(max(e_img[1:-1]) - e_img[0]) * EV_TO_KCAL_MOL)  # units: kcal/mol
             if f_band <= fmax:
@@ -1565,23 +1574,44 @@ def _arc_length(images: List[Atoms]) -> np.ndarray:
     return np.concatenate([[0.0], np.cumsum(np.linalg.norm((p[1:] - p[:-1]).reshape(len(p) - 1, -1), axis=1))])
 
 
-def make_batched_neb(images: List[Atoms], calc: SevenNetCalculator, k_min: float, k_max: float) -> NEB:
-    """improvedtangent NEB (end images need energies) whose moving images are evaluated in one batched call
-    per force call; energy-weighted springs follow the current energies. The last band force array is
-    kept in ``neb.band_forces``."""
-    sym = images[0].get_chemical_symbols()
-    neb = NEB(images, k=k_min, climb=False, method="improvedtangent", allow_shared_calculator=True)
+def cache_band_forces(neb: NEB, evaluate: Callable[[List[np.ndarray]], Tuple[List[float], List[np.ndarray]]],
+                      k_min: float, k_max: Optional[float]) -> None:
+    """Make ``neb.get_forces`` evaluate the moving images once per band geometry.
+
+    ASE optimizers ask for the gradient three times per step (step, log, convergence), twice at unchanged
+    positions. ``evaluate(positions)`` returns the energies (eV) and forces of the moving images; the images
+    keep them as single points. With ``k_max``, energy-weighted springs are set from the current energies
+    before the NEB forces. The last band force array is kept in ``neb.band_forces``.
+    """
+    images = neb.images
     plain_get_forces = neb.get_forces
+    done: Dict[str, Any] = {}
 
     def get_forces(*args, **kwargs):
-        e_list, f_list = batch_eval(calc, sym, [im.get_positions() for im in images[1:-1]])
-        for im, e, f in zip(images[1:-1], e_list, f_list):
-            im.calc = SinglePointCalculator(im, energy=e, forces=f)
-        neb.band_forces = plain_get_forces(*args, **kwargs)
-        neb.k = energy_weighted_springs(neb.energies, k_min, k_max)
+        geom = np.concatenate([im.get_positions() for im in images]).tobytes()
+        if done.get("geom") != geom:
+            e_list, f_list = evaluate([im.get_positions() for im in images[1:-1]])
+            for im, e, f in zip(images[1:-1], e_list, f_list):
+                im.calc = SinglePointCalculator(im, energy=e, forces=f)
+            if k_max is not None:
+                e_all = [images[0].get_potential_energy(), *e_list, images[-1].get_potential_energy()]
+                neb.k = energy_weighted_springs(e_all, k_min, k_max)
+            done["geom"], done["climb"] = geom, None
+        if done["climb"] != neb.climb:  # the climbing image changes the forces at unchanged positions
+            neb.band_forces = plain_get_forces(*args, **kwargs)
+            done["climb"] = neb.climb
         return neb.band_forces
 
     neb.get_forces = get_forces
+
+
+def make_batched_neb(images: List[Atoms], calc: SevenNetCalculator, k_min: float, k_max: float) -> NEB:
+    """improvedtangent NEB (end images need energies) whose moving images are evaluated in one batched call
+    per band geometry; energy-weighted springs follow the current energies. The last band force array is
+    kept in ``neb.band_forces``."""
+    sym = images[0].get_chemical_symbols()
+    neb = NEB(images, k=k_min, climb=False, method="improvedtangent", allow_shared_calculator=True)
+    cache_band_forces(neb, lambda pos_list: batch_eval(calc, sym, pos_list), k_min, k_max)
     return neb
 
 
@@ -1654,7 +1684,7 @@ class PathResolver:
        the pieces of the parent band, or IDPP.
     2. band top <= PATH_FLAT_KCAL above the higher end and no atom jump > PATH_MAX_JUMP_A: barrierless.
        A deep interior band minimum is relaxed and becomes a split point (or, if it is A or B again, the
-       band's detour is cut off).
+       band's detour is cut off and the kept part restarts from IDPP).
     3. Sella saddle search (band top and its midpoints, then the segments with the largest atom jumps);
        candidates need exactly one imaginary mode > PATH_IMAG_MIN_CM1.
     4. Sella IRC both ways, ends relaxed. The first candidate whose IRC converges, whose ends relax and that
@@ -1803,12 +1833,14 @@ class PathResolver:
                 m = _relax(band[i], self.calc)
                 left = [im.get_positions() for im in band[:i + 1]]
                 right = [im.get_positions() for im in band[i:]]
+                # a copy of A or B (equivalent atoms may be swapped): the kept part restarts from IDPP, since
+                # the cut band can carry the swap (HCDS: Cl exchange over 52 kcal/mol to reach B's labels)
                 if same_state(m, a):
                     seg["kind"] = f"band returns to A at image {i}: restart from there"
-                    return self.resolve(m, b, depth + 1, tag=tag + "r", init=right)
+                    return self.resolve(m, b, depth + 1, tag=tag + "r")
                 if same_state(m, b):
                     seg["kind"] = f"band reaches B at image {i}"
-                    return self.resolve(a, m, depth + 1, tag=tag + "r", init=left)[:-1] + end_b
+                    return self.resolve(a, m, depth + 1, tag=tag + "r")[:-1] + end_b
                 seg["kind"] = f"split at band minimum {i}"
                 return (self.resolve(a, m, depth + 1, tag=tag + "a", init=left)
                         + self.resolve(m, b, depth + 1, tag=tag + "b", init=right))

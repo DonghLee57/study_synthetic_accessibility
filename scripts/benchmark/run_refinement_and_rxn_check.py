@@ -260,7 +260,7 @@ def check_item2_reaction_energies() -> Dict[str, Any]:
 
 
 def main() -> None:
-    p2_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+    p2_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
     exp_db_path = os.path.join(PROJECT_ROOT, "database", "benchmark_expanded_models_db.json")
     with open(p2_path, "r", encoding="utf-8") as f:
         p2_rows = json.load(f)["molecules_evaluated"]

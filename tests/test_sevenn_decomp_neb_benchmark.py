@@ -164,7 +164,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         from mechanistic_ml_model import build_mechanistic_technical_html
 
         neb_path = mlip.data_path("decomp_neb_benchmark.json")
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         with open(neb_path, "r", encoding="utf-8") as fh:
             by_id = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}
         cpzr = by_id["CpZr_NMe2_betaH_elim"]["energies_kcal_mol"]
@@ -179,7 +179,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
             "inverse": build_inverse_design_technical_html(unified_path, inv_stats=compute_inverse_design_analysis(unified_path)),
             "ligand": build_ligand_coord_technical_html(unified_path),
             "history": build_analysis_history_technical_html(
-                unified_path, neb_path, os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json")),
+                unified_path, neb_path, mlip.derived_path("patent_lit_expansion_candidates.json")),
         }
         for name, page in pages.items():
             for old in ("56.57", "34.67", "69.96", "21.90", "52.40"):  # whole numbers, not SVG coordinates like 134.67
@@ -192,9 +192,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
 
     def test_neb_html_section_kinetics_and_render(self) -> None:
         neb_path = mlip.data_path("decomp_neb_benchmark.json")
-        unified_path = os.path.join(
-            PROJECT_ROOT, "database", "benchmark_unified_latest_160.json"
-        )
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         ctx = compute_neb_kinetics_context(neb_path, unified_path)
         self.assertEqual(ctx["corr_gas"]["n"], 5)
         self.assertGreater(ctx["corr_gas"]["r_lit"], 0.95)
@@ -234,10 +232,14 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
             self.assertEqual(len(item["images"]), sum(s["n_images"] for s in land) - (len(land) - 1))
             self.assertEqual(item["images"][0]["energy_rel_kcal_mol"], 0.0)
             # Minima are the segment joints (exact); a TS frame is the coarse stage-3 band top, <= 3 kcal/mol low.
+            # A band top without a saddle ("top") is itself a stage-2 band estimate, so the stage-3 band may pass
+            # above it (DCDS flat top 41.25, stage-3 frame 41.42): within the 1 kcal/mol barrierless threshold.
             for pf in item["point_frames"]:
                 e_frame = item["images"][pf["frame"]]["energy_rel_kcal_mol"]
                 if pf["label"] in ("IS", "Int", "FS"):
                     self.assertAlmostEqual(e_frame, pf["rel"], delta=0.05)
+                elif pf["label"] == "top":
+                    self.assertAlmostEqual(e_frame, pf["rel"], delta=1.0, msg=(item["reaction_id"], pf))
                 else:
                     self.assertTrue(pf["rel"] - 3.0 <= e_frame <= pf["rel"] + 0.05, (item["reaction_id"], pf, e_frame))
             self.assertIn(item["ts_image_index"], [pf["frame"] for pf in item["point_frames"]])
@@ -336,6 +338,36 @@ class TestPathResolutionHelpers(unittest.TestCase):
         same, perm_id = match_atoms(_with_energy(ref), ref)
         self.assertTrue(np.array_equal(perm_id, np.arange(len(ref))))
 
+    def test_band_detour_to_an_end_copy_restarts_with_idpp(self) -> None:
+        # HCDS (omni): the stage-1 band reached a copy of FS (equivalent Cl swapped) at image 2 and then ran a
+        # Cl exchange over 52 kcal/mol to reach the stored FS labels. The kept part (A -> copy, or copy -> B)
+        # must start from a fresh IDPP band: resampled from the cut band it inherits the swap (0r: a
+        # 227 kcal/mol image, CI not converged) and the detour comes back.
+        from unittest import mock
+
+        ref = molecule("C2H6")
+        swapped = ref[[0, 1, 3, 2, 4, 6, 5, 7]]
+        kcal = 1.0 / nb.EV_TO_KCAL_MOL
+        a, b = _with_energy(ref, 0.0), _with_energy(swapped, 28.5 * kcal)
+        cases = {"band reaches B": _with_energy(ref, 28.8 * kcal),  # copy of B, not B's labels
+                 "band returns to A": _with_energy(swapped, 0.2 * kcal)}  # copy of A
+        for kind, copy in cases.items():
+            calls = []
+
+            def fake_band(x, y, init):
+                calls.append(init)
+                e_mid = 0.5 * (x.get_potential_energy() + y.get_potential_energy())
+                return [x, _with_energy(x, e_mid), y], {}
+
+            band = [a, _with_energy(ref, 34.0 * kcal), copy, _with_energy(ref, 52.0 * kcal), b]
+            resolver = nb.PathResolver(None)
+            resolver.band = fake_band
+            with mock.patch.object(nb, "_relax", lambda at, calc, **kw: at):
+                points = resolver.resolve(a, b, 0, band=band)
+            self.assertTrue(resolver.segments[0]["kind"].startswith(kind), resolver.segments[0]["kind"])
+            self.assertEqual(calls, [None], kind)
+            self.assertIs(points[-1]["atoms"], b)
+
     def test_initial_band_is_evenly_spaced(self) -> None:
         # Stage-1 start band from the stored DCDS endpoints: IDPP must start from a linear interpolation.
         # Started with every image on IS, the band came out uneven (max/mean step 4.8) and non-monotonic.
@@ -382,6 +414,20 @@ class TestPathResolutionHelpers(unittest.TestCase):
         got = seed.get_positions()
         for want, have in zip(targets[info["chosen"]], (d(got, dn, x), d(got, ac, x))):
             self.assertAlmostEqual(have, want, delta=0.1)
+
+    def test_disilane_shift_seed_bridges_near_the_is(self) -> None:
+        # 1,2-shift TS seed: Si-Si stretched 10 % from the IS, X bridging both Si at 1.15 x its IS Si-X length
+        # (the IS/FS midpoint put Si-Si at 4.6 A, so the start band broke Si-Si before X moved).
+        self._need_calc()
+        d = lambda p, i, j: float(np.linalg.norm(p[i] - p[j]))  # noqa: E731
+        for rid in ("HCDS_SiCl2_elim", "DCDS_SiHCl_elim"):
+            with self.subTest(rid):
+                pair = REACTION_BUILDERS[rid](self.calc)
+                (_, si1, x), _, (_, si0, _) = pair["bond_probe"]
+                pis, seed = pair["pos_is"], pair["pos_ts_seed"]
+                self.assertAlmostEqual(d(seed, si0, si1), 1.10 * d(pis, si0, si1), delta=1e-6)
+                self.assertAlmostEqual(d(seed, si0, x), 1.15 * d(pis, si1, x), delta=1e-6)
+                self.assertAlmostEqual(d(seed, si1, x), 1.15 * d(pis, si1, x), delta=1e-6)
 
     def test_cpzr_channel_b_separates_cyclopentadiene(self) -> None:
         # Channel B: the transferred H goes to a Cp carbon and C5H6 leaves; relaxed as one system, 15 A apart.
@@ -452,6 +498,68 @@ class TestPathResolutionHelpers(unittest.TestCase):
             for at, r in zip(stat, rel):
                 self.assertAlmostEqual((at.get_potential_energy() - e_is) * nb.EV_TO_KCAL_MOL, r, delta=0.01)
                 self.assertEqual(at.get_forces().shape, (len(at), 3))
+
+
+class TestBandForceCache(unittest.TestCase):
+    """ASE optimizers ask for the NEB forces three times per step (step, log, convergence), twice at unchanged
+    positions: the moving images must be evaluated once per band geometry, with unchanged results."""
+
+    @staticmethod
+    def _emt(pos_list):
+        from ase.calculators.emt import EMT
+
+        out_e, out_f = [], []
+        for p in pos_list:
+            at = Atoms("Cu3", positions=p)
+            at.calc = EMT()
+            out_e.append(float(at.get_potential_energy()))
+            out_f.append(at.get_forces().copy())
+        return out_e, out_f
+
+    def _band(self):
+        """Cu3 triangle flipped through the linear geometry (one barrier); ends carry their EMT energies."""
+        a = np.array([[0.0, 0.0, 0.0], [2.5, 0.0, 0.0], [1.25, 2.1, 0.0]])
+        b = a * np.array([1.0, -1.0, 1.0])
+        images = []
+        for t in np.linspace(0.0, 1.0, 7):
+            images.append(Atoms("Cu3", positions=(1.0 - t) * a + t * b))
+        for im in (images[0], images[-1]):
+            (e,), (f,) = self._emt([im.get_positions()])
+            im.calc = SinglePointCalculator(im, energy=e, forces=f)
+        return images
+
+    def _reference_forces(self, images, climb):
+        """Plain ASE NEB forces of the same band, springs from the current energies (no wrapper)."""
+        from ase.mep import NEB
+
+        ref = [im.copy() for im in images]
+        e_list, f_list = self._emt([im.get_positions() for im in ref])
+        for im, e, f in zip(ref, e_list, f_list):
+            im.calc = SinglePointCalculator(im, energy=e, forces=f)
+        neb = NEB(ref, k=nb.energy_weighted_springs(e_list, 0.1, 1.0), climb=climb, method="improvedtangent")
+        return neb.get_forces()
+
+    def test_batched_neb_evaluates_each_band_geometry_once(self) -> None:
+        calls = []
+
+        def fake_batch_eval(calc, symbols, pos_list):
+            calls.append(len(pos_list))
+            return self._emt(pos_list)
+
+        old = nb.batch_eval
+        nb.batch_eval = fake_batch_eval
+        try:
+            images = self._band()
+            neb = nb.make_batched_neb(images, None, 0.1, 1.0)
+            res = nb.optimize_batched_neb(neb, fmax=0.01, steps=15)
+            n_plain = len(calls)
+            np.testing.assert_allclose(neb.get_forces(), self._reference_forces(images, climb=False), atol=1e-10)
+            neb.climb = True  # same positions, other forces: must not come from the cache
+            np.testing.assert_allclose(neb.get_forces(), self._reference_forces(images, climb=True), atol=1e-10)
+        finally:
+            nb.batch_eval = old
+        self.assertEqual(n_plain, res["steps"])  # one evaluation per yielded band geometry
+        self.assertEqual(len(calls), n_plain)  # final reads and the climb toggle reuse the image results
 
 
 if __name__ == "__main__":

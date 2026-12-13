@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SevenNet-0 Physical Descriptor Enrichment for Patent & Literature Expansion DB.
 
-Reads ``database/external/patent_lit_expansion_candidates.json`` (38 curated
+Reads ``database/mlip/<tag>/derived/patent_lit_expansion_candidates.json`` (38 curated
 KR/JP/CN/US/TW patent and metal-centered literature candidates), executes
 ``SevenNet-0`` LBFGS monomer relaxation, non-overlapping dimerization, fragment/stretch
 BDE evaluation, Design 2 ``%V_bur^D2`` & open attack void cone on relaxed coordinates,
@@ -41,7 +41,7 @@ from element_physics import (  # noqa: E402
 )
 from run_phase2_sevenn_features import compute_precursor_physical_features  # noqa: E402
 
-IN_PATH = os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json")
+IN_PATH = mlip.derived_path("patent_lit_expansion_candidates.json")
 OUT_PATH = mlip.data_path("features_patent_expansion_49.json")
 
 
@@ -55,7 +55,7 @@ def _write_payload(results: List[Dict[str, Any]], elapsed_s: float) -> None:
         "metadata": {
             "framework": f"{mlip.label()} LBFGS Relaxed + Design 1-2 State-Adapted Sphere",
             "mlip": mlip.ACTIVE,
-            "source_database": "database/external/patent_lit_expansion_candidates.json",
+            "source_database": "database/mlip/<tag>/derived/patent_lit_expansion_candidates.json",
             "total_molecules_computed": len(results),
             "n_precursors": sum(1 for r in results if r.get("target_type") == "precursor"),
             "n_inhibitors": sum(1 for r in results if r.get("target_type") == "inhibitor"),

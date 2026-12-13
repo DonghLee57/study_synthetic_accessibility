@@ -17,6 +17,8 @@ import re
 import urllib.parse
 from typing import Any, Dict, List
 
+import mlip
+
 
 def _load_json(rel_path: str) -> Any:
     with open(rel_path, "r", encoding="utf-8") as fh:
@@ -83,7 +85,7 @@ def build_verification_html() -> str:
             al_by_name[str(alias).strip().lower()] = rec
 
     pat_list = _extract_list(
-        _load_json(os.path.join("database", "external", "patent_lit_expansion_candidates.json")),
+        _load_json(mlip.derived_path("patent_lit_expansion_candidates.json")),
         "records",
         "candidates",
     )

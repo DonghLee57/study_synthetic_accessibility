@@ -36,13 +36,13 @@ if SCRIPT_DIR not in sys.path:
 import mlip  # noqa: E402
 
 EXT = os.path.join(ROOT, "database", "external")
-GEOMS_IN = os.path.join(EXT, "ensemble_geoms_198.json")
+GEOMS_IN = mlip.derived_path("ensemble_geoms_198.json")
 # SevenNet species geometries/energies of the active MLIP; MACE/ORB single points were taken on the
 # 7net-0 species geometries (database/mlip/7net-0) and are reused as they are.
 SPECIES_OUT = mlip.data_path("ligand_redistribution_species.json")
 MACE_OUT = mlip.data_path("ligand_redistribution_sp.json", "mace")
 ORB_OUT = mlip.data_path("ligand_redistribution_sp.json", "orb-v3-omol")
-RESULT_OUT = os.path.join(EXT, "ligand_redistribution.json")
+RESULT_OUT = mlip.derived_path("ligand_redistribution.json")
 PERMODEL_STARTS = os.path.join(EXT, "ligand_redistribution_permodel_starts.json")
 SEVENN_MODEL = mlip.label()  # display name of the active SevenNet model in per-model results
 PERMODEL_OUT = {
@@ -565,6 +565,7 @@ def run_aggregate() -> None:
             "sign_consensus": len(vals) == len(models) and n_neg in (0, len(vals)),
         })
     _apply_permodel(out, models)
+    os.makedirs(os.path.dirname(RESULT_OUT), exist_ok=True)
     with open(RESULT_OUT, "w", encoding="utf-8") as fh:
         json.dump({"protocol": __doc__.split("Modes")[0].strip(), "records": out}, fh, ensure_ascii=False, indent=1)
     print(f"wrote {RESULT_OUT}: {sum(1 for o in out if o['applicable'])} reactions")

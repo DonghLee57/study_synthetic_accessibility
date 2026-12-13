@@ -766,8 +766,8 @@ def build_expansion_dataset(
 
 
 if __name__ == "__main__":
-    u_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-    o_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json")
+    u_path = mlip.derived_path("benchmark_unified_latest_160.json")
+    o_path = mlip.derived_path("patent_lit_expansion_candidates.json")
     res = build_expansion_dataset(u_path, o_path)
     print("SUMMARY:", json.dumps(res["summary"], ensure_ascii=False))
     for r in res["records"]:

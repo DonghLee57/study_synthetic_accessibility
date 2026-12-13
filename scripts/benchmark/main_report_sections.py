@@ -731,7 +731,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     # -----------------------------------------------------------------------------
     # Section 15: Phase 1 & Phase 2 Empirical Benchmark and SevenNet Audit Generator
     # -----------------------------------------------------------------------------
-    with open("database/benchmark_phase2_tuned_comparison.json", "r", encoding="utf-8") as f:
+    with open(mlip.derived_path("benchmark_phase2_tuned_comparison.json"), "r", encoding="utf-8") as f:
         bench_p2 = json.load(f)
 
     p2_meta = bench_p2["phase2_metadata"]
@@ -832,7 +832,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     imp_bars_joined = "\n".join(imp_bars_html)
 
     # Load unified latest 160-molecule analysis early so 55-set table can also show Design 1 & Descriptor 4 metrics
-    unified_path = os.path.join("database", "benchmark_unified_latest_160.json")
+    unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
     with open(unified_path, "r", encoding="utf-8") as f:
         unified_160 = json.load(f)
 

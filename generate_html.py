@@ -42,6 +42,7 @@ from ligand_coord_html_section import (
     build_ligand_coord_technical_html,
 )
 from main_report_sections import build_main_report_sections
+import mlip
 from mechanistic_ml_model import (
     build_mechanistic_technical_html,
     evaluate_mechanistic_ml_models,
@@ -89,8 +90,8 @@ def build_full_report_html() -> str:
     main_placeholders, shared_ctx = build_main_report_sections()
     db_placeholders = build_db_explorer_and_sankey(shared_ctx)
 
-    unified_bench_path = os.path.join("database", "benchmark_unified_latest_160.json")
-    expansion_cand_path = os.path.join("database", "external", "patent_lit_expansion_candidates.json")
+    unified_bench_path = mlip.derived_path("benchmark_unified_latest_160.json")
+    expansion_cand_path = mlip.derived_path("patent_lit_expansion_candidates.json")
 
     neb_decomp_storyline_html = build_neb_storyline_html(neb_bench_path, unified_bench_path)
     neb_decomp_technical_html = build_neb_technical_html(neb_bench_path, unified_bench_path)
@@ -114,9 +115,7 @@ def build_full_report_html() -> str:
     patent_expansion_technical_html = build_patent_expansion_technical_html(
         expansion_cand_path, unified_bench_path
     )
-    redistribution_technical_html = build_redistribution_technical_html(
-        os.path.join("database", "external", "ligand_redistribution.json")
-    )
+    redistribution_technical_html = build_redistribution_technical_html(mlip.derived_path("ligand_redistribution.json"))
     br_sascore_theory_html = build_br_sascore_theory_html()
     glossary_html = build_glossary_html()
     intro_html = build_intro_html()

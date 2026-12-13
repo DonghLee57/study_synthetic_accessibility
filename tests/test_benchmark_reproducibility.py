@@ -440,7 +440,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         evaluate_unbiased_analytical_models = tuning_mod.evaluate_unbiased_analytical_models
         load_merged_data = tuning_mod.load_merged_data
 
-        tuned_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+        tuned_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
         with open(tuned_path, "r", encoding="utf-8") as f:
             stored = json.load(f)
 
@@ -548,8 +548,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
     def test_15_neg_control_descriptor_and_model_search(self):
         """Verify expanded descriptors, OneClassSVM_RBF, and physics coordination gate results."""
-        path = os.path.join(PROJECT_ROOT, "database", "benchmark_neg_control_model_search.json")
-        self.assertTrue(os.path.exists(path), "Missing database/benchmark_neg_control_model_search.json")
+        path = mlip.derived_path("benchmark_neg_control_model_search.json")
+        self.assertTrue(os.path.exists(path), "Missing database/mlip/<tag>/derived/benchmark_neg_control_model_search.json")
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
@@ -626,8 +626,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
     def test_18_unified_latest_160_analysis(self):
         """Verify unified latest 160-molecule evaluation JSON and clean HTML terminology/plots."""
-        res_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-        self.assertTrue(os.path.exists(res_path), "Missing database/benchmark_unified_latest_160.json")
+        res_path = mlip.derived_path("benchmark_unified_latest_160.json")
+        self.assertTrue(os.path.exists(res_path), "Missing database/mlip/<tag>/derived/benchmark_unified_latest_160.json")
         with open(res_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
@@ -739,7 +739,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertAlmostEqual(DELTA_R_SHELL_ANG, 1.85, places=2)
 
         # Verify Design 1+2 specs & Descriptor 4 replacement in unified 160 JSON
-        res_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        res_path = mlip.derived_path("benchmark_unified_latest_160.json")
         with open(res_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
@@ -785,7 +785,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             build_ligand_coord_technical_html,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         stats = analyze_precursor_coordination_and_ligands(unified_path)
         self.assertEqual(stats["n_precursors"], 102)
         self.assertEqual(stats["n_unique_metals"], 16)
@@ -827,7 +827,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             compute_inverse_design_analysis,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         inv = compute_inverse_design_analysis(unified_path)
         self.assertEqual(inv["n_metals"], 16)
         self.assertGreater(inv["n_candidates"], 30000)
@@ -868,7 +868,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             evaluate_mechanistic_ml_models,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         neb_path = mlip.data_path("decomp_neb_benchmark.json")
         stats = evaluate_mechanistic_ml_models(unified_path, neb_path)
 
@@ -934,9 +934,9 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             build_patent_expansion_technical_html,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         neb_path = mlip.data_path("decomp_neb_benchmark.json")
-        exp_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json")
+        exp_path = mlip.derived_path("patent_lit_expansion_candidates.json")
 
         exp_7n_path = mlip.data_path("features_patent_expansion_49.json")
         with open(exp_7n_path, "r", encoding="utf-8") as fh:
@@ -1350,7 +1350,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         recs = data.get("records", {})
         self.assertGreaterEqual(len(recs), 30)
 
-        ens_path = os.path.join(PROJECT_ROOT, "database", "external", "umlip_ensemble_198.json")
+        ens_path = mlip.derived_path("umlip_ensemble_198.json")
         with open(ens_path, "r", encoding="utf-8") as fh:
             valid_ids = set(json.load(fh).get("records", {}).keys())
 

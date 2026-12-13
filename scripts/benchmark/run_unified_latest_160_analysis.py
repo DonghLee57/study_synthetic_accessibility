@@ -10,7 +10,7 @@ Orchestrates the end-to-end 160-molecule evaluation (27 Audited Precursors +
   - ``ml_evaluation``: Stratified CV-5, LOFMO extrapolation, Descriptor 4 audit, PCA/t-SNE
 
 Outputs:
-  - database/benchmark_unified_latest_160.json
+  - database/mlip/<tag>/derived/benchmark_unified_latest_160.json
 """
 
 from __future__ import annotations
@@ -143,7 +143,7 @@ def _build_unified_entries(
 
 
 def main() -> None:
-    p2_rows = load_json(os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json"))["molecules_evaluated"]
+    p2_rows = load_json(mlip.derived_path("benchmark_phase2_tuned_comparison.json"))["molecules_evaluated"]
     exp_db = load_json(os.path.join(PROJECT_ROOT, "database", "benchmark_expanded_models_db.json"))
     neg_db = load_json(os.path.join(PROJECT_ROOT, "database", "expanded_negative_controls.json"))
     exp_7n = load_json(mlip.data_path("features_expanded_elements_75.json"))["features"]
@@ -419,7 +419,7 @@ def main() -> None:
         "records": records,
     }
 
-    out_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+    out_path = mlip.derived_path("benchmark_unified_latest_160.json")
     save_json(out_path, out)
     print(f"Saved unified 160-molecule analysis -> {out_path}")
     print(json.dumps({k: v for k, v in out.items() if k not in ("records", "item2_reaction_energy_summary")}, indent=2, ensure_ascii=False))

@@ -17,7 +17,7 @@ Provides:
        - Precursor-Domain Subset (N=35: 27 Precursors vs 8 Organometallic/Silane Negatives)
        - Feature sets: Chemoinformatics Baseline vs 7net Physical Only vs Combined.
 
-Outputs complete audited results to database/benchmark_phase2_tuned_comparison.json.
+Outputs complete audited results to database/mlip/<tag>/derived/benchmark_phase2_tuned_comparison.json.
 """
 
 import json
@@ -368,7 +368,8 @@ def run_tuning():
         "molecules_evaluated": merged,
     }
 
-    out_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+    out_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out_payload, f, indent=2, ensure_ascii=False)
     print(f"\nSaved audited comparison results to: {out_path}")

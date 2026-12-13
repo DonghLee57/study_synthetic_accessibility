@@ -11,7 +11,7 @@ Evaluates the 198 benchmark & patent-expansion molecules (160 unified benchmark 
 
 Aggregates per-model ``BDE_min`` (# units: kcal/mol), ``E_coh`` (# units: eV/atom),
 and ``Delta E_dimer`` (# units: kcal/mol) via :func:`compute_ensemble_sapis_metrics`
-into ``database/external/umlip_ensemble_198.json``.
+into ``database/mlip/<tag>/derived/umlip_ensemble_198.json``.
 """
 
 from __future__ import annotations
@@ -33,10 +33,10 @@ import mlip  # noqa: E402
 
 EV_TO_KCAL: float = 23.060548  # units: (kcal/mol) / eV
 
-GEOMS_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_geoms_198.json")
+GEOMS_PATH = mlip.derived_path("ensemble_geoms_198.json")
 MACE_OUT_PATH = mlip.data_path("ensemble_sp_198.json", "mace")
 ORB_OUT_PATH = mlip.data_path("ensemble_sp_198.json", "orb-v3-omol")
-FINAL_OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "umlip_ensemble_198.json")
+FINAL_OUT_PATH = mlip.derived_path("umlip_ensemble_198.json")
 
 
 def _build_dimer_positions(pos: np.ndarray, gap_ang: float = 3.2) -> np.ndarray:
@@ -87,10 +87,10 @@ def export_shared_geometries() -> None:
     from element_physics import embed_etkdg_3d, find_central_atom_intrinsic, get_element_properties
     from tmc_sa_scorer import build_coordination_template_3d
 
-    with open(os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json"), "r", encoding="utf-8") as fh:
+    with open(mlip.derived_path("benchmark_unified_latest_160.json"), "r", encoding="utf-8") as fh:
         u160 = json.load(fh)["records"]
 
-    with open(os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json"), "r", encoding="utf-8") as fh:
+    with open(mlip.derived_path("patent_lit_expansion_candidates.json"), "r", encoding="utf-8") as fh:
         pat_raw = json.load(fh)
     pat38 = pat_raw.get("records", pat_raw.get("candidates", pat_raw))
 
@@ -245,6 +245,7 @@ def export_shared_geometries() -> None:
             "rem_idxs": split[1] if split else [],
         })
 
+    os.makedirs(os.path.dirname(GEOMS_PATH), exist_ok=True)
     with open(GEOMS_PATH, "w", encoding="utf-8") as fh:
         json.dump({"count": len(geoms), "records": geoms}, fh, ensure_ascii=False)
     print(f"Exported {len(geoms)} shared 3D geometries to {GEOMS_PATH}")
@@ -396,7 +397,7 @@ def run_eval_orb() -> None:
 
 
 def run_aggregate() -> None:
-    """Aggregate the active SevenNet model + MACE-OMol + MACE-MP-0 + ORB-v3 into database/external/umlip_ensemble_198.json."""
+    """Aggregate the active SevenNet model + MACE-OMol + MACE-MP-0 + ORB-v3 into database/mlip/<tag>/derived/umlip_ensemble_198.json."""
     from tmc_sa_scorer import compute_ensemble_sapis_metrics
 
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
@@ -451,6 +452,7 @@ def run_aggregate() -> None:
         },
         "records": out_records,
     }
+    os.makedirs(os.path.dirname(FINAL_OUT_PATH), exist_ok=True)
     with open(FINAL_OUT_PATH, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=2, ensure_ascii=False)
     print(f"Saved 4-uMLIP ensemble results ({len(out_records)} molecules) to {FINAL_OUT_PATH}")

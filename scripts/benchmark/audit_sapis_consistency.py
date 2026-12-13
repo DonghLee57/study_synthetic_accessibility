@@ -1,6 +1,6 @@
 """Audit whether every DB record's SAPIS score and verdict come from one logic.
 
-Read-only. Compares, for every 4-uMLIP ensemble record (database/external/umlip_ensemble_198.json):
+Read-only. Compares, for every 4-uMLIP ensemble record (database/mlip/<tag>/derived/umlip_ensemble_198.json):
   * the verdict shown in the built DB Explorer (index.html payload, ``sapis_pass``),
   * the verdict implied by the ensemble median (``sapis_median <= 4.0`` plus coordination gate),
   * the scoring branch used for the 160-molecule benchmark (full SevenNet physics vs. none),
@@ -25,6 +25,7 @@ sys.path.insert(0, BENCH_DIR)
 from rdkit import RDLogger  # noqa: E402
 
 RDLogger.DisableLog("rdApp.*")
+import mlip  # noqa: E402
 from element_physics import compute_intrinsic_topology, universal_vbur_lower_bound  # noqa: E402
 from tmc_sa_scorer import (  # noqa: E402
     compute_chemical_coord_descriptors,
@@ -55,9 +56,9 @@ def _gate_ok(reasons: List[str]) -> bool:
 
 
 def main() -> None:
-    ens = _load("database/external/umlip_ensemble_198.json")["records"]
-    geo = {g["id"]: g for g in _load("database/external/ensemble_geoms_198.json")["records"]}
-    uni = _load("database/benchmark_unified_latest_160.json")["records"]
+    ens = _load(mlip.derived_path("umlip_ensemble_198.json"))["records"]
+    geo = {g["id"]: g for g in _load(mlip.derived_path("ensemble_geoms_198.json"))["records"]}
+    uni = _load(mlip.derived_path("benchmark_unified_latest_160.json"))["records"]
     exp = _explorer_records()
     exp_by_any: Dict[str, Dict[str, Any]] = {}
     for r in exp:

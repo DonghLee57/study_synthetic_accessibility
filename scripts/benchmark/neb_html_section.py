@@ -2,7 +2,7 @@
 """HTML and SVG section builders for Section 17 / Storyline Step 5 (NEB Kinetics).
 
 Consumes `database/mlip/<tag>/decomp_neb_benchmark.json` (NEB_BENCH_PATH) and
-`database/benchmark_unified_latest_160.json` to compute Arrhenius 1% decomposition
+`database/mlip/<tag>/derived/benchmark_unified_latest_160.json` to compute Arrhenius 1% decomposition
 temperatures, barrier-to-temperature uncertainty propagation, and Pearson
 correlations against experimental ALD/CVD T_decomp ranges without hardcoded drift.
 The SevenNet Ea is the highest point of the resolved IS -> FS path (`path_resolution`,
@@ -645,17 +645,20 @@ def _landscape_explorer_images(
     """Explorer frames of the stage-3 landscape: (images, point_frames, frame of the path Ea point).
 
     `<rxn>_landscape.traj` can number equivalent atoms differently from the stage-1 band (segments are
-    matched end to end, HCDS swaps its Cl/Si atoms), so every frame is renumbered onto the stationary FS
-    and the band's bond-probe indices then read the right atoms. Positions are kept to 0.01 A and the
-    explorer computes the bond-probe lengths from them (keeps the report under its 4 MB budget).
+    matched end to end, HCDS swaps its Cl/Si atoms), so every frame is renumbered onto the stage-1 FS and
+    the band's bond-probe indices then read the right atoms. The stationary FS is not used: it is renumbered
+    onto the path's TS, which can move a different equivalent atom (HCDS: Cl7 instead of the band's Cl5).
+    Positions are kept to 0.01 A and the explorer computes the bond-probe lengths from them (keeps the
+    report under its 4 MB budget).
     """
+    from ase import Atoms
     from ase.io import read
     from run_sevenn_decomp_neb_benchmark import match_atoms
 
     rid = r["reaction_id"]
     frames = read(os.path.join(traj_dir, f"{rid}_landscape.traj"), ":")
-    stationary = read(os.path.join(traj_dir, f"{rid}_stationary.traj"), ":")
-    _, perm = match_atoms(frames[-1], stationary[-1])
+    fs = Atoms(frames[-1].get_chemical_symbols(), positions=r["band_trajectory"]["images"][-1]["positions_A"])
+    _, perm = match_atoms(frames[-1], fs)
     land = r["landscape"]
     arc, rel = land["arc_A"], land["rel_kcal_mol"]
     images: List[Dict[str, Any]] = []
@@ -910,7 +913,7 @@ def build_neb_technical_html(
             <span class="badge badge-2g">경로 E<sub>a</sub> MAE {s['mae_ea_path_kcal_mol']:.2f} &middot; RMSE {s['rmse_ea_path_kcal_mol']:.2f} kcal/mol &bull; FS {s['n_valid_fs_topology']}/{s['n_reactions']} &bull; IRC-checked saddles {s['n_path_saddles_irc_checked']}</span>
           </div>
           <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.65; margin-bottom:14px;">
-            <code>database/benchmark_unified_latest_160.json</code> 내 실존 반도체 프리커서 및 대조군 7종(총 8개 반응 채널)을 3단계로 계산했습니다. (1) ASE <code>improvedtangent</code> NEB + CI-NEB: 총 {st1['n_intermediate_images'] + 2}개 이미지, 에너지 가중 스프링 <code>k={st1['k_spring']:.2f}&ndash;{st1['k_spring_max']:.2f} eV/&Aring;&sup2;</code>, <code>FIRE maxstep={st1['maxstep_A']} &Aring;</code>, NEB f<sub>max</sub> {st1['neb_fmax_ev_A']} &rarr; CI f<sub>max</sub> {st1['cineb_fmax_ev_A']} eV/&Aring;. (2) 경로 분할: 밴드를 중간체에서 나누고 구간마다 Sella saddle 탐색, 허수 진동수 1개(&gt; {psett['imag_min_cm1']:.0f} cm<sup>-1</sup>) 확인, Sella IRC로 양 끝을 연결합니다. (3) 이웃한 극소점 사이를 성긴 EW-CI-NEB({psett['landscape_spacing_A']} &Aring; 간격, f<sub>max</sub> {psett['landscape_fmax_ev_A']})로 이어 전체 landscape를 얻습니다. SevenNet E<sub>a</sub>는 해결된 IS &rarr; FS 경로의 최고점이며(흡열 FS 포함), 1차 saddle 하나는 자신과 IRC 양 끝만 보증하므로 CI-NEB 최고 이미지 대신 이 값을 씁니다. FS 위상 검증 <strong>{s['n_valid_fs_topology']}/{s['n_reactions']}</strong>, 경로 E<sub>a</sub> 오차 <strong>MAE {s['mae_ea_path_kcal_mol']:.2f} kcal/mol</strong>(<code>TTIP propene</code> 제외 7종 참고값 {sum(abs(r['signed_err']) for r in ctx['rows'] if r['reaction_id'] != 'TTIP_propene_elim') / 7.0:.2f}), 평균 부호 편향 <strong>{s['bias_ea_path_kcal_mol']:+.2f} kcal/mol</strong>입니다(CI-NEB 최고 이미지 기준 MAE {s['mae_ea_kcal_mol']:.2f}, CI-NEB 수렴 {s['n_converged_cineb']}/{s['n_reactions']}). IRC로 확인한 saddle은 {s['n_path_saddles_irc_checked']}개이고, 쓸 수 있는 saddle이 없어 band 최고점을 쓴 구간이 {s['n_path_band_tops_without_saddle']}개입니다. 판정 기준값({psett['same_state_kcal_mol']} kcal/mol, {psett['imag_min_cm1']:.0f} cm<sup>-1</sup>, {psett['flat_kcal_mol']} kcal/mol, {psett['max_atom_jump_A']} &Aring;)은 이 8개 반응에서 정했고, 표본 8개로 산출한 MAE는 통계적 정밀도가 낮습니다.
+            <code>database/mlip/{mlip.ACTIVE}/derived/benchmark_unified_latest_160.json</code> 내 실존 반도체 프리커서 및 대조군 7종(총 8개 반응 채널)을 3단계로 계산했습니다. (1) ASE <code>improvedtangent</code> NEB + CI-NEB: 총 {st1['n_intermediate_images'] + 2}개 이미지, 에너지 가중 스프링 <code>k={st1['k_spring']:.2f}&ndash;{st1['k_spring_max']:.2f} eV/&Aring;&sup2;</code>, <code>FIRE maxstep={st1['maxstep_A']} &Aring;</code>, NEB f<sub>max</sub> {st1['neb_fmax_ev_A']} &rarr; CI f<sub>max</sub> {st1['cineb_fmax_ev_A']} eV/&Aring;. (2) 경로 분할: 밴드를 중간체에서 나누고 구간마다 Sella saddle 탐색, 허수 진동수 1개(&gt; {psett['imag_min_cm1']:.0f} cm<sup>-1</sup>) 확인, Sella IRC로 양 끝을 연결합니다. (3) 이웃한 극소점 사이를 성긴 EW-CI-NEB({psett['landscape_spacing_A']} &Aring; 간격, f<sub>max</sub> {psett['landscape_fmax_ev_A']})로 이어 전체 landscape를 얻습니다. SevenNet E<sub>a</sub>는 해결된 IS &rarr; FS 경로의 최고점이며(흡열 FS 포함), 1차 saddle 하나는 자신과 IRC 양 끝만 보증하므로 CI-NEB 최고 이미지 대신 이 값을 씁니다. FS 위상 검증 <strong>{s['n_valid_fs_topology']}/{s['n_reactions']}</strong>, 경로 E<sub>a</sub> 오차 <strong>MAE {s['mae_ea_path_kcal_mol']:.2f} kcal/mol</strong>(<code>TTIP propene</code> 제외 7종 참고값 {sum(abs(r['signed_err']) for r in ctx['rows'] if r['reaction_id'] != 'TTIP_propene_elim') / 7.0:.2f}), 평균 부호 편향 <strong>{s['bias_ea_path_kcal_mol']:+.2f} kcal/mol</strong>입니다(CI-NEB 최고 이미지 기준 MAE {s['mae_ea_kcal_mol']:.2f}, CI-NEB 수렴 {s['n_converged_cineb']}/{s['n_reactions']}). IRC로 확인한 saddle은 {s['n_path_saddles_irc_checked']}개이고, 쓸 수 있는 saddle이 없어 band 최고점을 쓴 구간이 {s['n_path_band_tops_without_saddle']}개입니다. 판정 기준값({psett['same_state_kcal_mol']} kcal/mol, {psett['imag_min_cm1']:.0f} cm<sup>-1</sup>, {psett['flat_kcal_mol']} kcal/mol, {psett['max_atom_jump_A']} &Aring;)은 이 8개 반응에서 정했고, 표본 8개로 산출한 MAE는 통계적 정밀도가 낮습니다.
           </p>
 
           <div style="margin-bottom:16px;">
