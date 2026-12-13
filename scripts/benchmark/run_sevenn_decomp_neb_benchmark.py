@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""SevenNet-0 NEB / CI-NEB Benchmark for Semiconductor Precursor Decomposition.
+"""SevenNet NEB / CI-NEB Benchmark for Semiconductor Precursor Decomposition.
 
 Evaluates the accuracy, saddle-point fidelity, and kinetic selectivity of the
-SevenNet-0 universal MLIAP against published peer-reviewed DFT and ab initio
+active SevenNet model (mlip.ACTIVE) against published peer-reviewed DFT and ab initio
 benchmark pathways for volatile semiconductor precursors already present in
 the project database (`benchmark_unified_latest_160.json`).
 
+Stage 1: 11-image EW-CI-NEB IS -> FS (run_single_ci_neb).
+Stage 2: the band is split at intermediates until each segment is one elementary step (PathResolver:
+         Sella saddle, batched Hessian, Sella IRC). Ea = highest point of the resolved path.
+Stage 3: coarse EW-CI-NEB between consecutive minima for the whole-path landscape (landscape_neb).
+`--resolve-paths` runs stages 2-3 on the bands already stored in the output JSON.
+
 Outputs:
   - database/mlip/<tag>/decomp_neb_benchmark.json (tag = mlip.ACTIVE)
+  - database/mlip/<tag>/neb_traj/<rxn>_stationary.traj, <rxn>_landscape.traj, landscape.png
 """
 
 from __future__ import annotations
@@ -1318,6 +1325,659 @@ def run_single_ci_neb(
     }
 
 
+# ---------------------------------------------------------------------------------------------
+# Stage 2: path resolution (split the CI-NEB band at intermediates; Sella saddle + IRC per step)
+# Stage 3: whole-path landscape (coarse EW-CI-NEB between consecutive minima of the resolved path)
+# Ea of the reaction = highest point of the resolved path (an endothermic FS counts).
+# ---------------------------------------------------------------------------------------------
+GPU_MEM_FRACTION: float = 0.6  # cap the caching allocator; a full GPU spills to host memory on Windows
+BATCH_MAX_ATOMS: int = 900  # atoms per batched model call
+PATH_SAME_E_KCAL: float = 3.0  # units: kcal/mol; isomorphic minima closer than this are the same state
+PATH_IMAG_MIN_CM1: float = 80.0  # units: cm^-1; chemical steps >= 100i, fragment rotations 50-75i
+PATH_FLAT_KCAL: float = 1.0  # units: kcal/mol; band top at most this above its higher end = no barrier
+PATH_MAX_JUMP_A: float = 1.0  # units: A; ... unless an atom moves more than this between two images
+PATH_MAX_DEPTH: int = 4
+LANDSCAPE_SPACING_A: float = 0.5  # units: A of 3N-vector arc length per image
+LANDSCAPE_FMAX: float = 0.1  # units: eV/A; 0.3 is already met by the IDPP start band
+PATH_METHOD = ("stage 2: segments split at intermediates (deep band minima, IRC ends that are new minima); per "
+               "segment Sella saddle (Cartesian, band tangent) + batched FD Hessian (1 imaginary mode > 80 cm-1) + "
+               "Sella IRC; stage 3: coarse EW-CI-NEB between consecutive minima (0.5 A spacing, fmax 0.1)")
+
+
+def batch_eval(calc: SevenNetCalculator, symbols: List[str],
+               pos_list: List[np.ndarray]) -> Tuple[List[float], List[np.ndarray]]:
+    """Energies (eV) and forces (eV/A) of several geometries of one molecule in as few model calls as possible.
+
+    The geometries sit on a compact 3D grid in a periodic box, further apart than the cutoff (per-geometry
+    energy = sum of its atomic energies). sevenn's non-periodic graph builder would make the cell
+    max|pos| * 5 * cutoff wide, which makes the neighbour list very slow for spread-out images.
+    """
+    nat = len(symbols)
+    n_chunks = -(-len(pos_list) * nat // BATCH_MAX_ATOMS)
+    per = -(-len(pos_list) // n_chunks)  # equal chunks: the same tensor shapes every step
+    energies: List[float] = []
+    forces: List[np.ndarray] = []
+    for c0 in range(0, len(pos_list), per):
+        chunk = pos_list[c0:c0 + per]
+        side = int(np.ceil(len(chunk) ** (1.0 / 3.0)))
+        ext = max(float(np.ptp(p, axis=0).max()) for p in chunk)
+        step = ext + 2.0 * calc.cutoff + 2.0  # units: A; gap between periodic neighbours > cutoff
+        pos = np.concatenate([p - p.min(axis=0) + 1.0 + step * np.array([k % side, (k // side) % side, k // side ** 2])
+                              for k, p in enumerate(chunk)])
+        at = Atoms(symbols=list(symbols) * len(chunk), positions=pos, cell=[step * side] * 3, pbc=True)
+        at.calc = calc
+        f_all = at.get_forces()
+        e_atoms = calc.results["energies"]
+        for k in range(len(chunk)):
+            energies.append(float(np.sum(e_atoms[k * nat:(k + 1) * nat])))
+            forces.append(f_all[k * nat:(k + 1) * nat].copy())
+    return energies, forces
+
+
+def _with_sp(atoms: Atoms, energy: float, forces: np.ndarray) -> Atoms:
+    x = atoms.copy()
+    x.calc = SinglePointCalculator(x, energy=energy, forces=forces)
+    return x
+
+
+def _sp_eval(atoms: Atoms, calc: SevenNetCalculator) -> Atoms:
+    e, f = batch_eval(calc, atoms.get_chemical_symbols(), [atoms.get_positions()])
+    return _with_sp(atoms, e[0], f[0])
+
+
+def _relax(atoms: Atoms, calc: SevenNetCalculator, fmax: float = 0.05, steps: int = 2000) -> Atoms:
+    x = atoms.copy()
+    x.calc = calc
+    FIRE(x, maxstep=0.1, logfile=None).run(fmax=fmax, steps=steps)
+    return _with_sp(x, x.get_potential_energy(), x.get_forces())
+
+
+def covalent_graph(atoms: Atoms):
+    """Element-labelled bond graph (ASE natural cutoffs, mult 1.0)."""
+    import networkx as nx
+    from ase.neighborlist import NeighborList, natural_cutoffs
+
+    nl = NeighborList(natural_cutoffs(atoms, mult=1.0), self_interaction=False, bothways=True)
+    nl.update(atoms)
+    g = nx.from_numpy_array(nl.get_connectivity_matrix().toarray())
+    nx.set_node_attributes(g, dict(enumerate(atoms.get_chemical_symbols())), "el")
+    return g
+
+
+def same_state(a: Atoms, b: Atoms) -> bool:
+    """Same chemical state: |dE| < PATH_SAME_E_KCAL and isomorphic covalent graphs (equivalent atoms may swap)."""
+    import networkx as nx
+
+    if abs(a.get_potential_energy() - b.get_potential_energy()) * EV_TO_KCAL_MOL >= PATH_SAME_E_KCAL:
+        return False
+    return nx.is_isomorphic(covalent_graph(a), covalent_graph(b), node_match=lambda u, v: u["el"] == v["el"])
+
+
+def _kabsch_rotation(p: np.ndarray, q: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Rotation R and centroids with (p - pc) @ R + qc ~ q (all atoms)."""
+    pc, qc = p.mean(axis=0), q.mean(axis=0)
+    u, _, vt = np.linalg.svd((p - pc).T @ (q - qc))
+    d = np.sign(np.linalg.det(u @ vt))
+    return u @ np.diag([1.0, 1.0, d]) @ vt, pc, qc
+
+
+def _fit_positions(mobile: Atoms, ref: Atoms) -> np.ndarray:
+    rot, pc, qc = _kabsch_rotation(mobile.get_positions(), ref.get_positions())
+    return (mobile.get_positions() - pc) @ rot + qc
+
+
+def _rmsd(a: Atoms, b: Atoms) -> float:
+    return float(np.sqrt(np.mean(np.sum((_fit_positions(a, b) - b.get_positions()) ** 2, axis=1))))
+
+
+def hessian_modes(atoms: Atoms, calc: SevenNetCalculator,
+                  delta: float = 0.01) -> Tuple[np.ndarray, np.ndarray]:
+    """Frequencies (cm^-1, imaginary negative) and Cartesian modes from a batched central-difference Hessian
+    over all atoms (same result as ase.vibrations.Vibrations, one batched evaluation)."""
+    from ase.units import _amu, _e
+
+    sym = atoms.get_chemical_symbols()
+    p0 = atoms.get_positions()
+    n = len(atoms)
+    geoms = []
+    for i in range(n):
+        for c in range(3):
+            for s in (1.0, -1.0):
+                p = p0.copy()
+                p[i, c] += s * delta
+                geoms.append(p)
+    _, forces = batch_eval(calc, sym, geoms)
+    hess = np.zeros((3 * n, 3 * n))
+    for k in range(3 * n):
+        hess[k] = -(forces[2 * k] - forces[2 * k + 1]).ravel() / (2.0 * delta)
+    hess = 0.5 * (hess + hess.T)
+    m = np.repeat(atoms.get_masses(), 3)
+    w2, v = np.linalg.eigh(hess / np.sqrt(np.outer(m, m)))
+    conv = 1e10 * np.sqrt(_e / _amu) / (2.0 * np.pi * 2.99792458e10)  # sqrt(eV/A^2/amu) -> cm^-1
+    freqs = np.sign(w2) * np.sqrt(np.abs(w2)) * conv
+    modes = (v / np.sqrt(m)[:, None]).T.reshape(-1, n, 3)
+    return freqs, modes
+
+
+def _resample(pos_list: List[np.ndarray], n_int: int) -> List[np.ndarray]:
+    """n_int positions evenly spaced (3N-vector arc length) along the piecewise-linear path pos_list."""
+    p = np.array(pos_list)
+    seg = np.linalg.norm((p[1:] - p[:-1]).reshape(len(p) - 1, -1), axis=1)
+    s = np.concatenate([[0.0], np.cumsum(seg)])
+    out = []
+    for t in np.linspace(0.0, s[-1], n_int + 2)[1:-1]:
+        k = min(int(np.searchsorted(s, t, side="right")) - 1, len(p) - 2)
+        out.append(p[k] + (t - s[k]) / seg[k] * (p[k + 1] - p[k]))
+    return out
+
+
+def _arc_length(images: List[Atoms]) -> np.ndarray:
+    p = np.array([im.get_positions() for im in images])
+    return np.concatenate([[0.0], np.cumsum(np.linalg.norm((p[1:] - p[:-1]).reshape(len(p) - 1, -1), axis=1))])
+
+
+def make_batched_neb(images: List[Atoms], calc: SevenNetCalculator, k_min: float, k_max: float) -> NEB:
+    """improvedtangent NEB (end images need energies) whose moving images are evaluated in one batched call
+    per force call; energy-weighted springs follow the current energies. The last band force array is
+    kept in ``neb.band_forces``."""
+    sym = images[0].get_chemical_symbols()
+    neb = NEB(images, k=k_min, climb=False, method="improvedtangent", allow_shared_calculator=True)
+    plain_get_forces = neb.get_forces
+
+    def get_forces(*args, **kwargs):
+        e_list, f_list = batch_eval(calc, sym, [im.get_positions() for im in images[1:-1]])
+        for im, e, f in zip(images[1:-1], e_list, f_list):
+            im.calc = SinglePointCalculator(im, energy=e, forces=f)
+        neb.band_forces = plain_get_forces(*args, **kwargs)
+        neb.k = energy_weighted_springs(neb.energies, k_min, k_max)
+        return neb.band_forces
+
+    neb.get_forces = get_forces
+    return neb
+
+
+def optimize_batched_neb(neb: NEB, fmax: float, steps: int, maxstep: float = 0.05,
+                         plateau: Optional[Tuple[int, float, float]] = None) -> Dict[str, Any]:
+    """FIRE on a make_batched_neb band. Stops at fmax, or (plateau = (window, tol_kcal, plateau_fmax)) when the
+    barrier moved by at most tol_kcal over the last window steps while the band fmax <= plateau_fmax."""
+    hist: List[float] = []
+    reason, f_band = "max_steps", float("nan")
+    for _ in FIRE(neb, maxstep=maxstep, logfile=None).irun(fmax=fmax, steps=steps):
+        f_band = float(np.max(np.linalg.norm(neb.band_forces, axis=1)))
+        e = neb.energies
+        hist.append(float(max(e[1:-1]) - e[0]) * EV_TO_KCAL_MOL)
+        if f_band <= fmax:
+            reason = "fmax"
+            break
+        if plateau is not None:
+            window, tol, p_fmax = plateau
+            recent = hist[-window:]
+            if neb.climb and len(hist) > window and f_band <= p_fmax and max(recent) - min(recent) <= tol:
+                reason = "barrier_plateau"
+                break
+    return {"steps": len(hist), "stop": reason, "fmax": round(f_band, 3)}
+
+
+def match_atoms(mobile: Atoms, ref: Atoms, rounds: int = 3) -> Tuple[Atoms, np.ndarray]:
+    """Copy of `mobile` with equal-element atoms renumbered (Hungarian assignment after Kabsch fit) to sit
+    closest to `ref`, rejected if more covalent bonds then differ from `ref`. Returns (atoms, perm).
+
+    A path minimum can be the IRC end of a saddle with equivalent atoms swapped (same_state allows it);
+    interpolating to the unswapped copy drags atoms across the molecule. Nearest-atom matching alone
+    scrambles H atoms between carbons when the structures differ by large rotations.
+    """
+    from scipy.optimize import linear_sum_assignment
+
+    sym = np.array(mobile.get_chemical_symbols())
+    perm = np.arange(len(mobile))
+    q = ref.get_positions()
+    for _ in range(rounds):
+        x = mobile[perm]
+        rot, pc, qc = _kabsch_rotation(x.get_positions(), q)
+        p = (x.get_positions() - pc) @ rot + qc
+        new = perm.copy()
+        for el in set(sym):
+            idx = np.where(sym == el)[0]
+            cost = np.linalg.norm(p[idx][:, None, :] - q[idx][None, :, :], axis=2) ** 2
+            r, c = linear_sum_assignment(cost)
+            new[idx[c]] = perm[idx[r]]
+        if np.array_equal(new, perm):
+            break
+        perm = new
+
+    def n_changes(at: Atoms) -> int:
+        edges = lambda g: {frozenset(e) for e in g.edges()}
+        return len(edges(covalent_graph(at)) ^ edges(covalent_graph(ref)))
+
+    out = mobile[perm]
+    if n_changes(out) > n_changes(mobile):
+        out, perm = mobile.copy(), np.arange(len(mobile))
+    if mobile.calc is not None:
+        out.calc = SinglePointCalculator(out, energy=mobile.get_potential_energy(), forces=mobile.get_forces()[perm])
+    return out, perm
+
+
+class PathResolver:
+    """Stage 2 for one reaction: resolve(A, B) splits the path between minima A and B until every segment is
+    one elementary step.
+
+    1. band A -> B: the stage-1 CI-NEB band for IS -> FS, otherwise a new EW-CI-NEB (stage-1 settings) from
+       the pieces of the parent band, or IDPP.
+    2. band top <= PATH_FLAT_KCAL above the higher end and no atom jump > PATH_MAX_JUMP_A: barrierless.
+       A deep interior band minimum is relaxed and becomes a split point (or, if it is A or B again, the
+       band's detour is cut off).
+    3. Sella saddle search (band top and its midpoints, then the segments with the largest atom jumps);
+       candidates need exactly one imaginary mode > PATH_IMAG_MIN_CM1.
+    4. Sella IRC both ways, ends relaxed. The first candidate whose IRC converges, whose ends relax and that
+       can be placed is used: an end that is not A or B is a new intermediate (recursion); a saddle between
+       two copies of A (or of B) with equivalent atoms swapped is dropped and its far end resolved.
+    No usable saddle: the band top stays as the barrier estimate ("band_max").
+    """
+
+    def __init__(self, calc: SevenNetCalculator, n_intermediate: int = 9, k_spring: float = 0.10,
+                 k_spring_max: float = 1.0, maxstep: float = 0.05) -> None:
+        self.calc = calc
+        self.n_int = n_intermediate
+        self.k_min, self.k_max, self.maxstep = k_spring, k_spring_max, maxstep
+        self.segments: List[Dict[str, Any]] = []
+        self.e_is = 0.0
+
+    def rel(self, atoms: Atoms) -> float:
+        return round((atoms.get_potential_energy() - self.e_is) * EV_TO_KCAL_MOL, 2)
+
+    def band(self, a: Atoms, b: Atoms, init: Optional[List[np.ndarray]]) -> Tuple[List[Atoms], Dict[str, Any]]:
+        if init is None:
+            b_fit = b.copy()
+            b_fit.set_positions(_fit_positions(b, a))
+            b_end = _sp_eval(b_fit, self.calc)  # forces in the rotated frame
+        else:
+            b_end = b.copy()
+            b_end.calc = SinglePointCalculator(b_end, energy=b.get_potential_energy(), forces=b.get_forces())
+        a_end = a.copy()
+        a_end.calc = SinglePointCalculator(a_end, energy=a.get_potential_energy(), forces=a.get_forces())
+        images = [a_end] + [a.copy() for _ in range(self.n_int)] + [b_end]
+        if init is None:  # linear start first: IDPP from images that all sit on A can wander off
+            start = NEB(images, method="improvedtangent")
+            start.interpolate()
+            idpp_interpolate(start, traj=None, log=None, fmax=0.10, steps=150)
+        else:
+            path = [a.get_positions()] + list(init[1:-1]) + [b.get_positions()]
+            for im, q in zip(images[1:-1], _resample(path, self.n_int)):
+                im.set_positions(q)
+        neb = make_batched_neb(images, self.calc, self.k_min, self.k_max)
+        info = {"neb": optimize_batched_neb(neb, 0.15, 300, self.maxstep)}
+        neb.climb = True
+        info["ci"] = optimize_batched_neb(neb, 0.07, 400, self.maxstep, plateau=(50, 0.1, 0.10))
+        neb.get_forces()  # image energies/forces of the final positions
+        return images, info
+
+    def saddles(self, band: List[Atoms], a: Atoms, tries: List[Dict[str, Any]]):
+        """Yield (saddle, freqs) from Sella runs started at the band top and its midpoints, then inside the
+        segments with the largest atom jumps: converged, exactly one imaginary mode > PATH_IMAG_MIN_CM1, and not
+        a repeat of an earlier one. Every run is logged in `tries`."""
+        from sella import Sella
+
+        e = np.array([im.get_potential_energy() for im in band])
+        p = [im.get_positions() for im in band]
+        interior_max = [i for i in range(1, len(e) - 1) if e[i] > e[i - 1] and e[i] > e[i + 1]]
+        starts = []
+        if interior_max:
+            i = max(interior_max, key=lambda j: e[j])
+            tan = (p[i + 1] - p[i - 1]).ravel()
+            starts += [("top", p[i], tan), ("mid_left", 0.5 * (p[i - 1] + p[i]), tan),
+                       ("mid_right", 0.5 * (p[i] + p[i + 1]), tan)]
+        jumps = [float(np.max(np.linalg.norm(p[k + 1] - p[k], axis=1))) for k in range(len(p) - 1)]
+        for r, k in enumerate(sorted(range(len(jumps)), key=lambda j: -jumps[j])[:3]):
+            tan = (p[k + 1] - p[k]).ravel()
+            for frac in ((0.5, 0.33, 0.67) if r == 0 else (0.5,)):
+                starts.append((f"seg{k}_{frac}", (1 - frac) * p[k] + frac * p[k + 1], tan))
+        found: List[Atoms] = []
+        for label, pos, tan in starts:
+            ts = band[0].copy()
+            ts.set_positions(pos)
+            ts.calc = self.calc
+            opt = Sella(ts, order=1, internal=False, logfile=None)
+            opt.pes.v0 = tan @ opt.pes.get_Ufree()
+            conv = bool(opt.run(fmax=0.03, steps=500))
+            freqs, modes = hessian_modes(ts, self.calc)
+            n_imag = int(np.sum(freqs < -PATH_IMAG_MIN_CM1))
+            tries.append({"start": label, "converged": conv, "steps": int(opt.nsteps),
+                          "dE_from_A_kcal_mol": round((ts.get_potential_energy() - a.get_potential_energy()) * EV_TO_KCAL_MOL, 2),
+                          "imag_cm1": [round(float(f), 1) for f in freqs[freqs < -PATH_IMAG_MIN_CM1]]})
+            if not (conv and n_imag == 1):
+                continue
+            ts = _with_sp(ts, ts.get_potential_energy(), ts.get_forces())
+            if any(abs(ts.get_potential_energy() - x.get_potential_energy()) * EV_TO_KCAL_MOL < 0.05
+                   and _rmsd(ts, x) < 0.1 for x in found):
+                tries[-1]["repeat"] = True
+                continue
+            found.append(ts)
+            yield ts, freqs
+
+    def irc_ends(self, ts: Atoms) -> Tuple[List[Atoms], List[str]]:
+        """Relaxed ends of a Sella IRC in both directions, and how each IRC ran: "dx0.1", "dx0.05" (after an
+        inner-loop convergence failure), or "dx0.05_keep_going" (failed again; not a trustworthy IRC)."""
+        import warnings
+
+        from sella import IRC
+        from sella.optimize.irc import IRCInnerLoopConvergenceFailure
+
+        ends, how = [], []
+        for direction in ("forward", "reverse"):
+            for dx, keep_going in ((0.1, False), (0.05, False), (0.05, True)):
+                x = ts.copy()
+                x.calc = self.calc
+                try:
+                    with warnings.catch_warnings():
+                        warnings.simplefilter("ignore")
+                        IRC(x, logfile=None, dx=dx, eta=1e-4, gamma=0.1, keep_going=keep_going).run(
+                            fmax=0.05, steps=600, direction=direction)
+                except IRCInnerLoopConvergenceFailure:
+                    continue
+                how.append(f"dx{dx}" + ("_keep_going" if keep_going else ""))
+                break
+            ends.append(_relax(x, self.calc))
+        return ends, how
+
+    def _pt(self, kind: str, atoms: Atoms, tag: str, **extra: Any) -> Dict[str, Any]:
+        return {"type": kind, "atoms": atoms, "segment": tag, **extra}
+
+    def resolve(self, a: Atoms, b: Atoms, depth: int, band: Optional[List[Atoms]] = None, tag: str = "0",
+                init: Optional[List[np.ndarray]] = None) -> List[Dict[str, Any]]:
+        """Ordered path points after A (saddles / band tops and minima), ending with B."""
+        seg: Dict[str, Any] = {"tag": tag}
+        if band is None:
+            band, seg["neb"] = self.band(a, b, init)
+        e_band = [self.rel(im) for im in band]
+        seg["band_rel_kcal_mol"] = e_band
+        self.segments.append(seg)
+        top = int(np.argmax(e_band[1:-1])) + 1
+        flat = e_band[top] <= max(e_band[0], e_band[-1]) + PATH_FLAT_KCAL
+        jump = max(float(np.max(np.linalg.norm(band[k + 1].get_positions() - band[k].get_positions(), axis=1)))
+                   for k in range(len(band) - 1))
+        seg["max_atom_jump_A"] = round(jump, 2)
+        end_b = [self._pt("min", b, tag)]
+
+        def barrierless() -> List[Dict[str, Any]]:
+            seg["kind"] = "barrierless"
+            over = [self._pt("band_max_flat", band[top], tag)] if e_band[top] > max(e_band[0], e_band[-1]) else []
+            return over + end_b
+
+        if flat and jump <= PATH_MAX_JUMP_A:
+            return barrierless()
+        if depth < PATH_MAX_DEPTH:
+            for i in range(1, len(e_band) - 1):
+                if not (e_band[i] < e_band[i - 1] and e_band[i] < e_band[i + 1]):
+                    continue
+                if min(max(e_band[:i]), max(e_band[i + 1:])) - e_band[i] < PATH_SAME_E_KCAL:
+                    continue
+                m = _relax(band[i], self.calc)
+                left = [im.get_positions() for im in band[:i + 1]]
+                right = [im.get_positions() for im in band[i:]]
+                if same_state(m, a):
+                    seg["kind"] = f"band returns to A at image {i}: restart from there"
+                    return self.resolve(m, b, depth + 1, tag=tag + "r", init=right)
+                if same_state(m, b):
+                    seg["kind"] = f"band reaches B at image {i}"
+                    return self.resolve(a, m, depth + 1, tag=tag + "r", init=left)[:-1] + end_b
+                seg["kind"] = f"split at band minimum {i}"
+                return (self.resolve(a, m, depth + 1, tag=tag + "a", init=left)
+                        + self.resolve(m, b, depth + 1, tag=tag + "b", init=right))
+        seg["sella"], seg["rejected_saddles"] = [], []
+        for ts, freqs in self.saddles(band, a, seg["sella"]):
+            # a saddle is used only if its IRC is trustworthy, both ends relax, and it can be placed on A -> B
+            imag = round(float(np.min(freqs)), 1)
+            (e1, e2), runs = self.irc_ends(ts)
+            f_end = max(float(np.max(np.linalg.norm(x.get_forces(), axis=1))) for x in (e1, e2))
+            why = ("IRC inner loop did not converge" if any(r.endswith("keep_going") for r in runs) else
+                   f"IRC end not relaxed (fmax {f_end:.2f})" if f_end > 0.1 else None)
+            if why is None:
+                if same_state(e1, a) or same_state(e2, b) or (
+                        not same_state(e2, a) and _rmsd(e1, a) + _rmsd(e2, b) <= _rmsd(e2, a) + _rmsd(e1, b)):
+                    ea_end, eb_end = e1, e2
+                else:
+                    ea_end, eb_end = e2, e1
+                a_ok, b_ok = same_state(ea_end, a), same_state(eb_end, b)
+                degenerate = not (a_ok and b_ok) and same_state(ea_end, eb_end)
+                if degenerate and not ((a_ok or b_ok) and depth < PATH_MAX_DEPTH):
+                    why = "IRC ends are the same state, neither A nor B"
+            if why is not None:
+                seg["rejected_saddles"].append({"rel_kcal_mol": self.rel(ts), "imag_cm1": imag, "irc_runs": runs,
+                                                "reason": why})
+                continue
+            seg.update({"ts_rel_kcal_mol": self.rel(ts), "imag_cm1": imag, "irc_runs": runs,
+                        "irc_a_side_rel_kcal_mol": self.rel(ea_end), "irc_b_side_rel_kcal_mol": self.rel(eb_end),
+                        "irc_a_is_A": a_ok, "irc_b_is_B": b_ok})
+            if degenerate and b_ok:
+                seg["kind"] = "degenerate saddle between two copies of B: resolve A -> its A-side end"
+                return self.resolve(a, ea_end, depth + 1, tag=tag + "a")[:-1] + end_b
+            if degenerate:
+                seg["kind"] = "degenerate saddle between two copies of A: resolve its far end -> B"
+                return self.resolve(eb_end, b, depth + 1, tag=tag + "b")
+            break
+        else:  # no usable saddle
+            if flat:
+                return barrierless()
+            seg["kind"] = "unresolved (band top, no usable saddle)"
+            return [self._pt("band_max", band[top], tag)] + end_b
+        seg["kind"] = "elementary" if (a_ok and b_ok) else "split"
+        out: List[Dict[str, Any]] = []
+        if not a_ok:
+            out += (self.resolve(a, ea_end, depth + 1, tag=tag + "a") if depth < PATH_MAX_DEPTH
+                    else [self._pt("min_unresolved_gap_before", ea_end, tag)])
+        out.append(self._pt("ts", ts, tag, imag_cm1=imag))
+        if b_ok:
+            return out + end_b
+        out.append(self._pt("min", eb_end, tag))
+        return out + (self.resolve(eb_end, b, depth + 1, tag=tag + "b") if depth < PATH_MAX_DEPTH
+                      else [self._pt("min_unresolved_gap_after", b, tag)])
+
+
+def _start_band(points: List[Atoms], spacing: float) -> Tuple[List[Atoms], int]:
+    """Images A -> X... -> B through the given points, IDPP per leg, ~one image per `spacing` A. The end minima
+    are renumbered onto their neighbouring point (match_atoms). Returns (images, number of renumbered atoms)."""
+    pts = list(points)
+    moved = 0
+    if len(pts) > 2:
+        pts[0], perm = match_atoms(pts[0], pts[1])
+        moved += int(np.sum(perm != np.arange(len(perm))))
+    pts[-1], perm = match_atoms(pts[-1], pts[-2])
+    moved += int(np.sum(perm != np.arange(len(perm))))
+    legs = [pts[0].copy()]
+    for q in pts[1:]:
+        q = q.copy()
+        q.set_positions(_fit_positions(q, legs[-1]))
+        legs.append(q)
+    images = [legs[0]]
+    for a, b in zip(legs[:-1], legs[1:]):
+        n_seg = max(int(np.ceil(float(np.linalg.norm(b.get_positions() - a.get_positions())) / spacing)), 2)
+        sub = [a.copy() for _ in range(n_seg)] + [b.copy()]
+        neb = NEB(sub, method="improvedtangent")
+        neb.interpolate()
+        idpp_interpolate(neb, traj=None, log=None, fmax=0.10, steps=150)
+        images += sub[1:]
+    return images, moved
+
+
+def landscape_neb(points: List[Atoms], calc: SevenNetCalculator, spacing: float = LANDSCAPE_SPACING_A,
+                  fmax: float = LANDSCAPE_FMAX, k_spring: float = 0.10, k_spring_max: float = 1.0,
+                  steps: int = 400) -> Tuple[List[Atoms], Dict[str, Any]]:
+    """Stage 3 for one pair of consecutive minima: coarse EW-CI-NEB through the point(s) found between them."""
+    images, moved = _start_band(points, spacing)
+    sym = images[0].get_chemical_symbols()
+    e_list, f_list = batch_eval(calc, sym, [images[0].get_positions(), images[-1].get_positions()])
+    for im, e, f in zip((images[0], images[-1]), e_list, f_list):
+        im.calc = SinglePointCalculator(im, energy=e, forces=f)
+    neb = make_batched_neb(images, calc, k_spring, k_spring_max)
+    info: Dict[str, Any] = {"renumbered_atoms": moved, "n_images": len(images),
+                            "neb": optimize_batched_neb(neb, fmax, steps)}
+    neb.climb = True
+    info["ci"] = optimize_batched_neb(neb, fmax, steps)
+    neb.get_forces()  # image energies/forces of the final positions
+    return [_with_sp(im, im.get_potential_energy(), im.get_forces()) for im in images], info
+
+
+def resolve_reaction_path(result: Dict[str, Any], calc: SevenNetCalculator, n_intermediate: int = 9,
+                          k_spring: float = 0.10, k_spring_max: float = 1.0,
+                          maxstep: float = 0.05) -> Tuple[Dict[str, Any], List[Atoms], List[Atoms]]:
+    """Stages 2 and 3 for one stage-1 result (its stored CI-NEB band).
+
+    Returns (path_resolution record, stationary-point frames, landscape band frames); the frames carry
+    energies and forces and are renumbered and rotated onto their predecessor (for ase gui).
+    """
+    t0 = time.perf_counter()
+    traj = result["band_trajectory"]
+    sym = traj["symbols"]
+    pos = [np.array(im["positions_A"]) for im in traj["images"]]
+    e_list, f_list = batch_eval(calc, sym, pos)
+    band = [_with_sp(Atoms(symbols=sym, positions=p), e, f) for p, e, f in zip(pos, e_list, f_list)]
+    resolver = PathResolver(calc, n_intermediate, k_spring, k_spring_max, maxstep)
+    resolver.e_is = band[0].get_potential_energy()
+    points = [resolver._pt("min", band[0], "-")] + resolver.resolve(band[0], band[-1], 0, band=band)
+    rel = [resolver.rel(pt["atoms"]) for pt in points]
+    i_max = int(np.argmax(rel))
+
+    landscape, land_frames = [], []
+    mins = [i for i, pt in enumerate(points) if pt["type"].startswith("min")]
+    for i, j in zip(mins[:-1], mins[1:]):
+        frames, info = landscape_neb([pt["atoms"] for pt in points[i:j + 1]], calc, k_spring=k_spring,
+                                     k_spring_max=k_spring_max)
+        e_rel = [resolver.rel(im) for im in frames]
+        landscape.append({"from_point": i, "to_point": j, **info,
+                          "arc_A": [round(float(x), 3) for x in _arc_length(frames)], "rel_kcal_mol": e_rel})
+        if land_frames:  # rotate the segment onto the previous one; the shared minimum is already there
+            rot, pc, qc = _kabsch_rotation(frames[0].get_positions(), land_frames[-1].get_positions())
+            frames = [_with_sp(_moved(im, rot, pc, qc), im.get_potential_energy(), im.get_forces() @ rot)
+                      for im in frames][1:]
+        land_frames += frames
+
+    stat_frames = [points[0]["atoms"]]
+    for pt in points[1:]:
+        x, _ = match_atoms(pt["atoms"], stat_frames[-1])
+        rot, pc, qc = _kabsch_rotation(x.get_positions(), stat_frames[-1].get_positions())
+        stat_frames.append(_with_sp(_moved(x, rot, pc, qc), x.get_potential_energy(), x.get_forces() @ rot))
+
+    record = {
+        "ea_path_kcal_mol": rel[i_max],
+        "ea_point_type": points[i_max]["type"],
+        "ea_is_fs": i_max == len(points) - 1,
+        "de_rxn_kcal_mol": rel[-1],
+        "points": [{"type": pt["type"], "rel_kcal_mol": r, "segment": pt["segment"],
+                    **({"imag_cm1": pt["imag_cm1"]} if "imag_cm1" in pt else {}),
+                    "positions_A": np.round(pt["atoms"].get_positions(), 4).tolist()}
+                   for pt, r in zip(points, rel)],
+        "segments": resolver.segments,
+        "landscape": landscape,
+        "wall_time_s": round(time.perf_counter() - t0, 1),
+    }
+    return record, stat_frames, land_frames
+
+
+def _moved(atoms: Atoms, rot: np.ndarray, pc: np.ndarray, qc: np.ndarray) -> Atoms:
+    x = atoms.copy()
+    x.set_positions((atoms.get_positions() - pc) @ rot + qc)
+    return x
+
+
+def attach_path_resolution(result: Dict[str, Any], record: Dict[str, Any]) -> None:
+    """Store a stage-2/3 record in a stage-1 result and add the path-Ea error fields."""
+    result["path_resolution"] = record
+    en = result["energies_kcal_mol"]
+    err = round(record["ea_path_kcal_mol"] - en["lit_ea_kcal_mol"], 2)
+    en["sevenn_ea_path_kcal_mol"] = record["ea_path_kcal_mol"]
+    en["signed_error_ea_path_kcal_mol"] = err
+    en["abs_error_ea_path_kcal_mol"] = round(abs(err), 2)
+
+
+def write_path_trajs(out_dir: str, reaction_id: str, stat_frames: List[Atoms], land_frames: List[Atoms]) -> None:
+    """<reaction_id>_stationary.traj (resolved path points) and <reaction_id>_landscape.traj (stage-3 bands)."""
+    os.makedirs(out_dir, exist_ok=True)
+    for name, frames in (("stationary", stat_frames), ("landscape", land_frames)):
+        with Trajectory(os.path.join(out_dir, f"{reaction_id}_{name}.traj"), "w") as tr:
+            for at in frames:
+                tr.write(at)
+
+
+def plot_path_landscapes(results: List[Dict[str, Any]], out_png: str) -> None:
+    """One panel per reaction: stage-3 bands on a joined arc-length axis; minima as black squares (IS / Int / FS)
+    with a vertical line and a level tick, segment tops above both ends as red diamonds."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    rows = [r for r in results if "path_resolution" in r]
+    ncol = 4
+    nrow = -(-len(rows) // ncol)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(18, 4.2 * nrow + 0.4), squeeze=False)
+    for ax in axes.ravel()[len(rows):]:
+        ax.axis("off")
+    for ax, r in zip(axes.ravel(), rows):
+        pr = r["path_resolution"]
+        ax.set_title(r["spec"]["reaction_id"], fontsize=10)
+        off, minima, tops, ys = 0.0, [], [], []
+        for k, seg in enumerate(pr["landscape"]):
+            s = [off + x for x in seg["arc_A"]]
+            e = seg["rel_kcal_mol"]
+            ax.plot(s, e, "-", color="#1a73e8", lw=1.6, marker="o", ms=3, zorder=3,
+                    label=f"band (fmax {LANDSCAPE_FMAX})" if k == 0 else None)
+            ys += e
+            if k == 0:
+                minima.append((s[0], e[0]))
+            minima.append((s[-1], e[-1]))
+            i = max(range(1, len(e) - 1), key=lambda j: e[j])
+            if e[i] > max(e[0], e[-1]) + 0.5:
+                via = [p for p in pr["points"][seg["from_point"] + 1:seg["to_point"]]]
+                tops.append((s[i], e[i], via))
+            off = s[-1]
+        span = max(off, 1e-6)
+        for n, (x, y) in enumerate(minima):
+            name = "IS" if n == 0 else "FS" if n == len(minima) - 1 else f"Int{n}"
+            ax.axvline(x, color="#9aa0a6", ls=":", lw=1.0, zorder=1)
+            ax.hlines(y, x - 0.04 * span, x + 0.04 * span, color="#202124", lw=2.2, zorder=4)
+            ax.plot([x], [y], "s", color="#202124", ms=7, zorder=5, label="minimum (IS / Int / FS)" if n == 0 else None)
+            ax.annotate(f"{name}\n{y:.1f}", (x, y), textcoords="offset points", xytext=(0, -22), ha="center",
+                        fontsize=7.5, fontweight="bold" if name.startswith("Int") else "normal")
+        for m, (x, y, via) in enumerate(tops):
+            txt = ", ".join(f"{'TS' if p['type'] == 'ts' else p['type']} {p['rel_kcal_mol']:.1f}" for p in via)
+            ax.plot([x], [y], "D", color="#d93025", ms=7, zorder=5, label="band top (CI image)" if m == 0 else None)
+            ha = "right" if (m == 0 and len(tops) > 1) else "left" if m > 0 else "center"
+            ax.annotate(f"{y:.1f}\n({txt or 'no saddle search'})", (x, y), textcoords="offset points",
+                        xytext=(0, 6), ha=ha, fontsize=7, color="#d93025")
+        ax.set_xlabel("Cartesian arc length (A)", fontsize=8)
+        ax.set_ylabel("E - E_IS (kcal/mol)", fontsize=8)
+        ax.set_ylim(min(ys) - 9, max(ys) * 1.18 + 5)
+        ax.grid(alpha=0.2)
+    handles, labels = axes.ravel()[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=9, frameon=False)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    os.makedirs(os.path.dirname(out_png), exist_ok=True)
+    fig.savefig(out_png, dpi=110)
+    plt.close(fig)
+
+
+def run_path_resolution(results: List[Dict[str, Any]], calc: SevenNetCalculator, traj_dir: str,
+                        n_intermediate: int = 9, k_spring: float = 0.10, k_spring_max: float = 1.0,
+                        maxstep: float = 0.05) -> None:
+    """Stages 2-3 for every result: attach the records and write the trajectories."""
+    for res in results:
+        rid = res["spec"]["reaction_id"]
+        print(f"Resolving path of {rid} ...")
+        record, stat_frames, land_frames = resolve_reaction_path(res, calc, n_intermediate, k_spring,
+                                                                 k_spring_max, maxstep)
+        attach_path_resolution(res, record)
+        write_path_trajs(traj_dir, rid, stat_frames, land_frames)
+        pts = ", ".join(f"{p['type']} {p['rel_kcal_mol']}" for p in record["points"])
+        print(f"  Ea(path)={record['ea_path_kcal_mol']} ({record['ea_point_type']}) vs lit "
+              f"{res['spec']['lit_ea_kcal_mol']}; {pts}; t={record['wall_time_s']}s")
+
+
+def path_settings() -> Dict[str, Any]:
+    return {"method": PATH_METHOD, "same_state_kcal_mol": PATH_SAME_E_KCAL, "imag_min_cm1": PATH_IMAG_MIN_CM1,
+            "flat_kcal_mol": PATH_FLAT_KCAL, "max_atom_jump_A": PATH_MAX_JUMP_A, "max_depth": PATH_MAX_DEPTH,
+            "sella_fmax_ev_A": 0.03, "irc": "sella.IRC dx 0.1, fmax 0.05, ends relaxed (FIRE fmax 0.05)",
+            "landscape_spacing_A": LANDSCAPE_SPACING_A, "landscape_fmax_ev_A": LANDSCAPE_FMAX}
+
+
 def summarize_results(results: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Compute aggregate benchmark error statistics and selectivity metrics."""
     abs_errs = [r["energies_kcal_mol"]["abs_error_ea_kcal_mol"] for r in results]
@@ -1366,6 +2026,32 @@ def summarize_results(results: List[Dict[str, Any]]) -> Dict[str, Any]:
             round(float(np.mean(signed_errs)), 2) if signed_errs else None
         ),
         "ttip_selectivity": ttip_sel,
+        **_summarize_path(results),
+    }
+
+
+def _summarize_path(results: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Error statistics of the stage-2 path Ea (only when every result has a path_resolution record)."""
+    if not results or not all("path_resolution" in r for r in results):
+        return {}
+    errs = [r["energies_kcal_mol"]["signed_error_ea_path_kcal_mol"] for r in results]
+    by_id = {r["spec"]["reaction_id"]: r for r in results}
+    sel = None
+    if "TTIP_acetone_elim" in by_id and "TTIP_propene_elim" in by_id:
+        diff = round(by_id["TTIP_propene_elim"]["energies_kcal_mol"]["sevenn_ea_path_kcal_mol"]
+                     - by_id["TTIP_acetone_elim"]["energies_kcal_mol"]["sevenn_ea_path_kcal_mol"], 2)
+        sel = {"sevenn_delta_ea_path_propene_minus_acetone_kcal_mol": diff, "correct_channel_order": bool(diff > 0.0)}
+    points = [p for r in results for p in r["path_resolution"]["points"]]
+    return {
+        "mae_ea_path_kcal_mol": round(float(np.mean(np.abs(errs))), 2),
+        "rmse_ea_path_kcal_mol": round(float(np.sqrt(np.mean(np.square(errs)))), 2),
+        "bias_ea_path_kcal_mol": round(float(np.mean(errs)), 2),
+        "n_path_saddles_irc_checked": sum(1 for p in points if p["type"] == "ts"),
+        "n_path_band_tops_without_saddle": sum(1 for p in points if p["type"] == "band_max"),
+        "n_ea_path_at_fs": sum(1 for r in results if r["path_resolution"]["ea_is_fs"]),
+        "n_irc_keep_going": sum(1 for r in results for sg in r["path_resolution"].get("segments", [])
+                                for how in sg.get("irc_runs", []) if how.endswith("keep_going")),
+        "ttip_selectivity_path": sel,
     }
 
 
@@ -1475,6 +2161,16 @@ def main() -> None:
         default=None,
         help="Write the bands stored in --output as ASE .traj files (with MLIP energies/forces) to this directory.",
     )
+    parser.add_argument(
+        "--resolve-paths",
+        action="store_true",
+        help="Run only stages 2-3 (path resolution, landscape) on the CI-NEB bands stored in --output and update it.",
+    )
+    parser.add_argument(
+        "--traj-dir",
+        default=mlip.data_path("neb_traj"),
+        help="Directory for the stage 2-3 trajectories and landscape.png (default: <mlip data>/neb_traj).",
+    )
     args = parser.parse_args()
 
     if args.merge_parts:
@@ -1509,6 +2205,8 @@ def main() -> None:
         return
 
     torch.set_num_threads(args.threads)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(GPU_MEM_FRACTION)
     calc = mlip.make_calculator()
 
     if args.export_traj:
@@ -1516,6 +2214,24 @@ def main() -> None:
         for rxn_id, dev in max_dev.items():
             print(f"  {rxn_id}: max |dE_rel| recomputed vs stored = {dev:.3f} kcal/mol")
         print("Wrote", len(max_dev), "trajectories to:", args.export_traj)
+        return
+
+    if args.resolve_paths:
+        with open(args.output, "r", encoding="utf-8") as fh:
+            saved = json.load(fh)
+        todo = [r for r in saved["reactions"]
+                if not args.reactions or r["spec"]["reaction_id"] in set(args.reactions)]
+        st = saved["settings"]
+        run_path_resolution(todo, calc, args.traj_dir, st["n_intermediate_images"], st["k_spring"],
+                            st["k_spring_max"], st["maxstep_A"])
+        plot_path_landscapes(saved["reactions"], os.path.join(args.traj_dir, "landscape.png"))
+        saved["method"] = NEB_METHOD + "; " + PATH_METHOD
+        saved["settings"]["path_resolution"] = path_settings()
+        saved["summary"] = summarize_results(saved["reactions"])
+        with open(args.output, "w", encoding="utf-8") as fh:
+            json.dump(saved, fh, indent=2)
+        print("Updated", args.output)
+        print(json.dumps(saved["summary"], indent=2))
         return
 
     specs = BENCHMARK_SPECS
@@ -1564,15 +2280,19 @@ def main() -> None:
             f"t={st['wall_time_s']}s"
         )
 
+    run_path_resolution(results, calc, args.traj_dir, args.images, args.k_spring, args.k_spring_max, args.maxstep)
+    plot_path_landscapes(results, os.path.join(args.traj_dir, "landscape.png"))
+
     payload = {
         "model": f"{mlip.label()} ({mlip.ACTIVE})",
-        "method": NEB_METHOD,
+        "method": NEB_METHOD + "; " + PATH_METHOD,
         "settings": {
             "n_intermediate_images": args.images, "k_spring": args.k_spring, "k_spring_max": args.k_spring_max, "maxstep_A": args.maxstep,
             "neb_steps": args.neb_steps, "neb_fmax_ev_A": 0.15,
             "cineb_steps": args.cineb_steps, "cineb_fmax_ev_A": 0.07,
             "plateau_rule": "CI-NEB also counts as converged when the barrier moves <= 0.1 kcal/mol "
                             "over 50 steps while band fmax <= 0.10 eV/A",
+            "path_resolution": path_settings(),
         },
         "summary": summarize_results(results),
         "reactions": results,
