@@ -552,8 +552,9 @@ def compute_ensemble_sapis_metrics(
         2. Excludes ``e_coh`` from scoring and flagging (kept only as archived median).
         3. Consensus physical risk flags (requiring >= 3/4 valid models, or majority if < 4):
              - ``low_bde_thermal_risk``: BDE_min < 25.0 kcal/mol
-             - ``strong_dimer_nonvolatile_risk``: Delta E_dimer < -25.0 kcal/mol
-               (thermodynamic inversion of -T*DeltaS_trans+rot ~ +25-28 kcal/mol at 373 K)
+             - ``dimer_association_risk``: Delta E_dimer < -25.0 kcal/mol, a gas-phase association
+               tendency, not a nonvolatility verdict: volatile Al2Cl6 / DMAH / LiN(SiMe3)2 also cross it
+               (renamed from ``strong_dimer_nonvolatile_risk``; thermodynamic inversion of -T*DeltaS_trans+rot ~ +25-28 kcal/mol at 373 K)
              - ``steric_overcrowded_risk``: %V_bur > 83.5%
         4. Epistemic uncertainty grading from filtered ``sigma_bde`` (# units: kcal/mol):
              - ``High`` (<= 5.0), ``Medium`` (5.0-15.0), ``Low (DFT Flag)`` (> 15.0).
@@ -626,7 +627,7 @@ def compute_ensemble_sapis_metrics(
     if len(bdes) >= 2 and n_low_bde >= req_bde:
         phys_risk_flags.append("low_bde_thermal_risk")
     if len(ddims) >= 2 and n_strong_dim >= req_dim:
-        phys_risk_flags.append("strong_dimer_nonvolatile_risk")
+        phys_risk_flags.append("dimer_association_risk")
     if is_coord_center and vbur_val > 83.5:
         phys_risk_flags.append("steric_overcrowded_risk")
 

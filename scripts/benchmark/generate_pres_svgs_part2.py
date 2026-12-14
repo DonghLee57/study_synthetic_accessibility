@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 from generate_pres_svgs import FONT_SANS, OUT_DIR, _rdkit_mol_svg_inner
 
@@ -488,6 +488,16 @@ def build_sec04_fig02_svg() -> str:
 """
 
 
+def _flag_breakdown(recs: List[dict]) -> str:
+    """Short label of consensus flag counts, e.g. 'low_bde 17 &#183; dimer 21' (# a record can carry both)."""
+    names = {"low_bde_thermal_risk": "low_bde", "dimer_association_risk": "dimer", "steric_overcrowded_risk": "steric"}
+    counts: Dict[str, int] = {}
+    for r in recs:
+        for f in r.get("phys_risk_flags") or []:
+            counts[names.get(f, f)] = counts.get(names.get(f, f), 0) + 1
+    return " &#183; ".join(f"{k} {v}" for k, v in counts.items()) or "0"
+
+
 def build_sec04_fig03_svg() -> str:
     """Section 4 Fig 3 (Option A): 1st Synthetic Filter (Score) vs 2nd Physical Filter (Risk Flag Grouping)."""
     import json
@@ -545,7 +555,7 @@ def build_sec04_fig03_svg() -> str:
   <rect x="{gx0}" y="{y_top}" width="{gx1 - gx0}" height="{y_bot - y_top}" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
   {pts_no_flag}{pts_flagged}{pts_neg}
   <text x="{(x0 + x_gate)/2:.1f}" y="110" font-size="15.5" font-weight="800" fill="#065f46" text-anchor="middle">최종 통과 &#183; 리스크 없음 ({n_le4_no}건)</text>
-  <text x="{(x0 + x_gate)/2:.1f}" y="{y_mid + 26:.1f}" font-size="14.5" font-weight="800" fill="#92400e" text-anchor="middle">2차 물리 경고 플래그 ({n_le4_fl}건: low_bde_thermal_risk)</text>
+  <text x="{(x0 + x_gate)/2:.1f}" y="{y_mid + 26:.1f}" font-size="14.5" font-weight="800" fill="#92400e" text-anchor="middle">2차 물리 경고 플래그 ({n_le4_fl}건: {_flag_breakdown([r for r in pos_flagged if float(r.get("sapis_median") or 0.0) <= 4.0])})</text>
   <text x="{(x_gate + x1)/2:.1f}" y="110" font-size="15" font-weight="800" fill="#991b1b" text-anchor="middle">1차 합성 필터 기각 (Score &gt; 4.0, {n_gt4}건)</text>
   <text x="{(gx0 + gx1)/2:.1f}" y="110" font-size="15" font-weight="800" fill="#991b1b" text-anchor="middle">1차 합성 필터</text>
   <text x="{(gx0 + gx1)/2:.1f}" y="132" font-size="14.5" font-weight="800" fill="#991b1b" text-anchor="middle">화학&#183;배위 규칙 차단 (40/40)</text>
@@ -558,7 +568,7 @@ def build_sec04_fig03_svg() -> str:
   <text x="30" y="{(y_top + y_bot)/2:.1f}" font-size="16" font-weight="700" fill="#0f172a" transform="rotate(-90 30 {(y_top + y_bot)/2:.1f})" text-anchor="middle">2차 물리 필터 (리스크 플래그 판정)</text>
   <rect x="756" y="138" width="404" height="92" rx="10" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1.5"/>
   <circle cx="780" cy="160" r="5.5" fill="#0284c7"/><text x="796" y="166" font-size="14" font-weight="700" fill="#0f172a">물리 리스크 없음 ({len(pos_no_flag)}건: BDE&#183;&#916;E&#183;%Vbur 정상)</text>
-  <path d="M780,180.5 l5.5,11 l-11,0 Z" fill="#d97706" stroke="#92400e" stroke-width="1"/><text x="796" y="192" font-size="14" font-weight="700" fill="#92400e">열분해 리스크 경고 ({len(pos_flagged)}건: low_bde_thermal_risk)</text>
+  <path d="M780,180.5 l5.5,11 l-11,0 Z" fill="#d97706" stroke="#92400e" stroke-width="1"/><text x="796" y="192" font-size="14" font-weight="700" fill="#92400e">물리 리스크 경고 ({len(pos_flagged)}건: {_flag_breakdown(pos_flagged)})</text>
   <path d="M775.5,210.5 l9,9 m0,-9 l-9,9" stroke="#dc2626" stroke-width="2.4"/><text x="796" y="218" font-size="14" font-weight="700" fill="#991b1b">합성 불가 대조군 ({len(neg)}건, 1차 규칙 100% 차단)</text>
 </svg>
 """
@@ -602,6 +612,7 @@ def _sec04_fig04_cohort() -> List[dict]:
         cohort.append({
             "id": key,
             "kind": "neg" if is_neg else ("flag" if rec.get("phys_risk_flags") else "ok"),
+            "phys_risk_flags": list(rec.get("phys_risk_flags") or []),
             "score": float(rec.get("sapis_median") or 1.0),
             "bde": float(rec["bde_min_median_kcal_mol"]),
             "dim": None if rec.get("de_dimer_median_kcal_mol") is None else float(rec["de_dimer_median_kcal_mol"]),
@@ -712,6 +723,7 @@ def build_sec04_fig04_svg() -> str:
         pts_tl.append(marker(r["kind"], sx(ox, r["score"]), cy))
     n_ok = sum(1 for r in pos if r["kind"] == "ok")
     n_fl = sum(1 for r in pos if r["kind"] == "flag")
+    flag_label = _flag_breakdown([r for r in pos if r["kind"] == "flag"])
     gate = sx(ox, 4.0)
     panel_tl = (
         frame(ox, oy, "① 1차 합성 필터 vs. 2차 물리 필터 판정", "2차 물리 필터 (3/4 합의 플래그)")
@@ -722,7 +734,7 @@ def build_sec04_fig04_svg() -> str:
         + f'<text x="{ox - 8}" y="{(y_mid + oy + ph) / 2:.1f}" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="end">경고</text>'
         + f'<text x="{ox - 8}" y="{(y_mid + oy + ph) / 2 + 15:.1f}" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="end">플래그</text>'
         + "".join(pts_tl)
-        + f'<text x="{ox + pw}" y="{oy + ph + 62}" font-size="11.5" fill="#64748b" text-anchor="end">밴드 내 세로 위치는 겹침 방지용 배치 (값 아님) &#183; 리스크 없음 프리커서 {n_ok} &#183; 경고 {n_fl} (low_bde_thermal_risk)</text>'
+        + f'<text x="{ox + pw}" y="{oy + ph + 62}" font-size="11.5" fill="#64748b" text-anchor="end">밴드 내 세로 위치는 겹침 방지용 배치 (값 아님) &#183; 리스크 없음 프리커서 {n_ok} &#183; 경고 {n_fl} ({flag_label})</text>'
         + border(ox, oy)
     )
 
@@ -732,13 +744,13 @@ def build_sec04_fig04_svg() -> str:
                           0.0, 100.0, (0, 20, 40, 60, 80, 100), 83.5, False, "입체 과밀 %V_bur &gt; 83.5",
                           source="단일 기하 값(SevenNet-0 이완 또는 ETKDG) &#183; 앙상블 %V_bur 플래그 0건")
     panel_br = continuous("br", "dim", "④ &#916;E_dimer (이합체화 에너지)", "&#916;E_dimer (kcal/mol)",
-                          -35.0, 25.0, (-30, -20, -10, 0, 10, 20), -25.0, True, "비휘발성 경고 &#916;E &lt; -25")
+                          -75.0, 25.0, (-75, -50, -25, 0, 25), -25.0, True, "이합체 경고 &#916;E &lt; -25")
 
     ly = 1046.0
     legend = (
         f'<rect x="220" y="{ly - 24}" width="1080" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>'
         f'{marker("ok", 250, ly - 4)}<text x="264" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#0f172a">프리커서 · 물리 리스크 없음 ({n_ok})</text>'
-        f'{marker("flag", 520, ly - 3)}<text x="534" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#92400e">프리커서 · 열분해 경고 플래그 ({n_fl})</text>'
+        f'{marker("flag", 520, ly - 3)}<text x="534" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#92400e">프리커서 · 물리 경고 플래그 ({n_fl})</text>'
         f'{marker("neg", 800, ly - 4)}<text x="814" y="{ly + 1}" font-size="13.5" font-weight="700" fill="#991b1b">합성 불가 대조군 ({len(neg)}, 화학·배위 규칙으로 전수 차단)</text>'
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1080" width="1520" height="1080" style="font-family:{FONT_SANS};">

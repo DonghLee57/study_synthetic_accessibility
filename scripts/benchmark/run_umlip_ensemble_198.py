@@ -441,6 +441,11 @@ def run_aggregate() -> None:
     orb_model_name = orb_raw.get("model_name", "ORB-v3-omol")
     orb_res = orb_raw.get("records", {})
 
+    # Delta E_dimer v2 (bridge-aware SevenNet-0 dimer + single points of the other models on it) replaces
+    # the v1 non-interacting dimer for every model when available (run_dimer_ensemble_v2.py).
+    dimer_v2_path = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_dimer_v2.json")
+    dimer_v2 = json.load(open(dimer_v2_path, "r", encoding="utf-8"))["records"] if os.path.exists(dimer_v2_path) else None
+
     out_records: Dict[str, Dict[str, Any]] = {}
     grade_counts: Dict[str, int] = {"High": 0, "Medium": 0, "Low (DFT Flag)": 0}
 
@@ -458,6 +463,12 @@ def run_aggregate() -> None:
         o_entry = orb_res.get(rid, {})
         if orb_model_name in o_entry:
             model_metrics[orb_model_name] = o_entry[orb_model_name]
+
+        if dimer_v2 is not None:
+            v2 = dimer_v2.get(rid, {})
+            for m_name in list(model_metrics):
+                m_v2 = v2.get(m_name) or {}
+                model_metrics[m_name] = {**model_metrics[m_name], "de_dimer": m_v2.get("de_dimer")}
 
         ens = compute_ensemble_sapis_metrics(
             base_sa=float(rec["base_sa"]),
