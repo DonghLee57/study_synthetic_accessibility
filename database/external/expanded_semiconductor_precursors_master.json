@@ -8454,5 +8454,308 @@
     "sample_dois": [
       "10.1149/1.3251285"
     ]
+  },
+  {
+    "id": "EXT-ALD-206",
+    "name": "Rh2(PF3)8",
+    "chemical_name": "Octakis(trifluorophosphine)dirhodium(0)",
+    "formula": "F24P8Rh2",
+    "center_element": "Rh",
+    "category": "Fluorophosphine Dimer (Carbon-Free)",
+    "smiles": "F[P](F)(F)->[Rh](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)[Rh](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+    "cas_number": null,
+    "molecular_weight": 909.56,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": "170",
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Kruck Angew. Chem. Int. Ed. 1967 (mp ~93 C, decomp ~170 C); CA2411796C",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Rh"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1002/anie.196700531"
+    ]
+  },
+  {
+    "id": "EXT-ALD-207",
+    "name": "Ir2(PF3)8",
+    "chemical_name": "Octakis(trifluorophosphine)diiridium(0)",
+    "formula": "F24Ir2P8",
+    "center_element": "Ir",
+    "category": "Fluorophosphine Dimer (Carbon-Free)",
+    "smiles": "F[P](F)(F)->[Ir](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)[Ir](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+    "cas_number": null,
+    "molecular_weight": 1088.18,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Kruck Angew. Chem. Int. Ed. 1967 (mp 113-116 C); CA2411796C",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1002/anie.196700531"
+    ]
+  },
+  {
+    "id": "EXT-ALD-208",
+    "name": "Rh(NO)(PF3)3",
+    "chemical_name": "Nitrosyltris(trifluorophosphine)rhodium(0)",
+    "formula": "F9NOP3Rh",
+    "center_element": "Rh",
+    "category": "Nitrosyl Fluorophosphine (Carbon-Free)",
+    "smiles": "O=[N]->[Rh](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+    "cas_number": null,
+    "molecular_weight": 396.82,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Nixon & Swain Dalton Trans. 1972; Nixon Adv. Inorg. Chem. 1985",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Rh"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 2,
+    "sample_dois": [
+      "10.1039/DT9720001044",
+      "10.1016/S0065-2792(08)60256-X"
+    ]
+  },
+  {
+    "id": "EXT-ALD-209",
+    "name": "Ir(NO)(PF3)3",
+    "chemical_name": "Nitrosyltris(trifluorophosphine)iridium(0)",
+    "formula": "F9IrNOP3",
+    "center_element": "Ir",
+    "category": "Nitrosyl Fluorophosphine (Carbon-Free)",
+    "smiles": "O=[N]->[Ir](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+    "cas_number": null,
+    "molecular_weight": 486.13,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Kruck Angew. Chem. Int. Ed. 1967; Nixon Adv. Inorg. Chem. 1985",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 2,
+    "sample_dois": [
+      "10.1002/anie.196700531",
+      "10.1016/S0065-2792(08)60256-X"
+    ]
+  },
+  {
+    "id": "EXT-ALD-210",
+    "name": "[RhBr(PF3)2]2",
+    "chemical_name": "Di-mu-bromo-tetrakis(trifluorophosphine)dirhodium(I)",
+    "formula": "Br2F12P4Rh2",
+    "center_element": "Rh",
+    "category": "Fluorophosphine Halide (Carbon-Free)",
+    "smiles": "F[P](F)(F)->[Rh]1(<-P(F)(F)F)Br[Rh](<-P(F)(F)F)(<-P(F)(F)F)Br1",
+    "cas_number": null,
+    "molecular_weight": 717.49,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Nixon & Swain Dalton Trans. 1972; Nixon, Poland & Wilkins J. Organomet. Chem. 1975",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Rh"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1039/DT9720001044"
+    ]
+  },
+  {
+    "id": "EXT-ALD-211",
+    "name": "[IrBr(PF3)2]2",
+    "chemical_name": "Di-mu-bromo-tetrakis(trifluorophosphine)diiridium(I)",
+    "formula": "Br2F12Ir2P4",
+    "center_element": "Ir",
+    "category": "Fluorophosphine Halide (Carbon-Free)",
+    "smiles": "F[P](F)(F)->[Ir]1(<-P(F)(F)F)Br[Ir](<-P(F)(F)F)(<-P(F)(F)F)Br1",
+    "cas_number": null,
+    "molecular_weight": 896.11,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Kruck Angew. Chem. Int. Ed. 1967; Nixon Adv. Inorg. Chem. 1985",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 2,
+    "sample_dois": [
+      "10.1002/anie.196700531",
+      "10.1016/S0065-2792(08)60256-X"
+    ]
+  },
+  {
+    "id": "EXT-ALD-212",
+    "name": "Ir(PF3)4I",
+    "chemical_name": "Iodotetrakis(trifluorophosphine)iridium(I)",
+    "formula": "F12IIrP4",
+    "center_element": "Ir",
+    "category": "Fluorophosphine Halide (Carbon-Free)",
+    "smiles": "I[Ir](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+    "cas_number": null,
+    "molecular_weight": 670.99,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Kruck Angew. Chem. Int. Ed. 1967",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1002/anie.196700531"
+    ]
+  },
+  {
+    "id": "EXT-ALD-213",
+    "name": "RhF6",
+    "chemical_name": "Rhodium(VI) hexafluoride",
+    "formula": "F6Rh",
+    "center_element": "Rh",
+    "category": "Hexafluoride (Carbon-Free)",
+    "smiles": "F[Rh](F)(F)(F)(F)F",
+    "cas_number": null,
+    "molecular_weight": 216.89,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Chernick, Claassen & Weinstock J. Am. Chem. Soc. 1961",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Rh"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1021/ja01475a046"
+    ]
+  },
+  {
+    "id": "EXT-ALD-214",
+    "name": "Rh(S2PF2)3",
+    "chemical_name": "Tris(difluorodithiophosphato)rhodium(III)",
+    "formula": "F6P3RhS6",
+    "center_element": "Rh",
+    "category": "Inorganic Dithiophosphate Chelate (Carbon-Free)",
+    "smiles": "FP1(F)=S->[Rh]23(S1)(<-S=P(F)(F)S2)<-S=P(F)(F)S3",
+    "cas_number": null,
+    "molecular_weight": 502.22,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Tebbe & Muetterties Inorg. Chem. 1970",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Rh"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1021/ic50085a040"
+    ]
+  },
+  {
+    "id": "EXT-ALD-215",
+    "name": "Ir(S2PF2)3",
+    "chemical_name": "Tris(difluorodithiophosphato)iridium(III)",
+    "formula": "F6IrP3S6",
+    "center_element": "Ir",
+    "category": "Inorganic Dithiophosphate Chelate (Carbon-Free)",
+    "smiles": "FP1(F)=S->[Ir]23(S1)(<-S=P(F)(F)S2)<-S=P(F)(F)S3",
+    "cas_number": null,
+    "molecular_weight": 591.53,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
+    "property_source": "Tebbe & Muetterties Inorg. Chem. 1970",
+    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1021/ic50085a040"
+    ]
   }
 ]

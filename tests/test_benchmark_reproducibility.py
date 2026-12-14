@@ -991,7 +991,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(db_meta["n_net_new_patent"], 35)
         self.assertEqual(db_meta["n_merged_dual_role_reagents"], 10)
         self.assertEqual(db_meta["n_merged_notation_aliases"], 2)
-        self.assertEqual(len(db_recs), 334)
+        self.assertEqual(len(db_recs), 344)
 
         # Assert zero canonical SMILES duplicates across all non-reaction molecular DB records
         non_rxn_cs = []
@@ -1198,7 +1198,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             fpath = os.path.join(PROJECT_ROOT, fname)
             with open(fpath, "r", encoding="utf-8") as fh:
                 html_txt = fh.read()
-            self.assertLess(len(html_txt.encode("utf-8")), 4000000)  # 4 MB budget; raised from 3.8 MB when Module 9 (ligand redistribution) was added
+            self.assertLess(len(html_txt.encode("utf-8")), 4200000)  # 4.2 MB budget; raised from 4.0 MB after adding 10 carbon-free Ir/Rh precursors (344 DB records)
             self.assertIn("svg.rdk path:not([fill])", html_txt)
             self.assertIn(".u01{", html_txt)
             for placeholder in (
