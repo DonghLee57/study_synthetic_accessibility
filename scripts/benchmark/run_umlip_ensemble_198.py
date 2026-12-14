@@ -81,6 +81,16 @@ def _extract_ligand_split(mol_h: Any, c_idx: int) -> Optional[Tuple[List[int], L
     return best_lig, rem
 
 
+def _hapto_dative_by_id() -> Dict[str, Dict[str, Any]]:
+    """Successful records of ``hapto_dative_sevenn.json`` keyed by id and every secondary id."""
+    path = os.path.join(PROJECT_ROOT, "database", "external", "hapto_dative_sevenn.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, "r", encoding="utf-8") as fh:
+        recs = [r for r in json.load(fh).get("records", []) if r.get("ok")]
+    return {key: r for r in recs for key in [r["id"]] + list(r.get("secondary_ids") or [])}
+
+
 def export_shared_geometries() -> None:
     """Export shared 3D monomer, fragment, and dimer geometries for all 198 molecules."""
     from rdkit import Chem
@@ -205,6 +215,20 @@ def export_shared_geometries() -> None:
                 "gate_reasons": [],
             })
 
+    # Dative (eta3-eta6) pi-ligand SMILES and their SevenNet-0 re-evaluation (run_hapto_dative_sevenn.py)
+    hd_by_id = _hapto_dative_by_id()
+    for item in combined:
+        hd = hd_by_id.get(item["id"])
+        if hd is None:
+            continue
+        item.update({
+            "smiles": hd["smiles"],
+            "base_sa": float(hd["track1_ligand_sa"]),
+            "vbur_val": float(hd["vbur_d2_percent"]),
+            "sevenn_0": {"bde_min": hd["bde_min_kcal_mol"], "e_coh": hd["e_coh_ev_per_atom"], "de_dimer": hd["delta_e_dimer_kcal_mol"]},
+            "hapto_dative": True,
+        })
+
     geoms: List[Dict[str, Any]] = []
     for item in combined:
         smi = item["smiles"]
@@ -313,7 +337,7 @@ def _eval_single_point_metrics(
     }
 
 
-def run_eval_mace() -> None:
+def run_eval_mace(only_changed: bool = False) -> None:
     """Evaluate MACE-OMol and MACE-MP-0 on all 198 shared geometries (run inside .venv_mace)."""
     from mace.calculators import mace_mp, mace_omol
 
@@ -335,6 +359,9 @@ def run_eval_mace() -> None:
         except Exception:
             results = {}
 
+    if only_changed:
+        for key in _hapto_dative_by_id():
+            results.pop(key, None)  # recompute only the dative pi-ligand molecules
     for idx, rec in enumerate(geoms, start=1):
         rid = rec["id"]
         entry: Dict[str, Any] = dict(results.get(rid, {}))
@@ -357,7 +384,7 @@ def run_eval_mace() -> None:
             print(f"[MACE] {idx}/{len(geoms)} done ({time.time() - t0:.1f}s)")
 
 
-def run_eval_orb() -> None:
+def run_eval_orb(only_changed: bool = False) -> None:
     """Evaluate ORB-v3 on all 198 shared geometries (run inside .venv_orb)."""
     from orb_models.forcefield import pretrained
     from orb_models.forcefield.calculator import ORBCalculator
@@ -383,17 +410,26 @@ def run_eval_orb() -> None:
     cache_orb: Dict[str, float] = {}
     results: Dict[str, Dict[str, Any]] = {}
     is_omol = "omol" in orb_name.lower()
+    changed = set(_hapto_dative_by_id()) if only_changed else set()
+    if only_changed and os.path.exists(ORB_OUT_PATH):
+        with open(ORB_OUT_PATH, "r", encoding="utf-8") as fh:
+            results = json.load(fh).get("records", {})
 
     for idx, rec in enumerate(geoms, start=1):
         rid = rec["id"]
+        if only_changed and rid not in changed and rid in results:
+            continue
         try:
             results[rid] = {orb_name: _eval_single_point_metrics(rec, calc_orb, cache_orb, set_spin_charge=is_omol)}
         except Exception as exc:
             results[rid] = {f"{orb_name}_err": str(exc)}
-        if idx % 20 == 0 or idx == len(geoms):
+        if idx % 20 == 0:
             with open(ORB_OUT_PATH, "w", encoding="utf-8") as fh:
                 json.dump({"model_name": orb_name, "records": results}, fh, indent=2, ensure_ascii=False)
             print(f"[{orb_name}] {idx}/{len(geoms)} done ({time.time() - t0:.1f}s)")
+    with open(ORB_OUT_PATH, "w", encoding="utf-8") as fh:
+        json.dump({"model_name": orb_name, "records": results}, fh, indent=2, ensure_ascii=False)
+    print(f"[{orb_name}] {len(geoms)}/{len(geoms)} done ({time.time() - t0:.1f}s)")
 
 
 def run_aggregate() -> None:
@@ -406,6 +442,11 @@ def run_aggregate() -> None:
     orb_raw = json.load(open(ORB_OUT_PATH, "r", encoding="utf-8")) if os.path.exists(ORB_OUT_PATH) else {}
     orb_model_name = orb_raw.get("model_name", "ORB-v3-omol")
     orb_res = orb_raw.get("records", {})
+
+    # Delta E_dimer v2 (bridge-aware SevenNet-0 dimer + single points of the other models on it) replaces
+    # the v1 non-interacting dimer for every model when available (run_dimer_ensemble_v2.py).
+    dimer_v2_path = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_dimer_v2.json")
+    dimer_v2 = json.load(open(dimer_v2_path, "r", encoding="utf-8"))["records"] if os.path.exists(dimer_v2_path) else None
 
     out_records: Dict[str, Dict[str, Any]] = {}
     grade_counts: Dict[str, int] = {"High": 0, "Medium": 0, "Low (DFT Flag)": 0}
@@ -424,6 +465,12 @@ def run_aggregate() -> None:
         o_entry = orb_res.get(rid, {})
         if orb_model_name in o_entry:
             model_metrics[orb_model_name] = o_entry[orb_model_name]
+
+        if dimer_v2 is not None:
+            v2 = dimer_v2.get(rid, {})
+            for m_name in list(model_metrics):
+                m_v2 = v2.get(m_name) or {}
+                model_metrics[m_name] = {**model_metrics[m_name], "de_dimer": m_v2.get("de_dimer")}
 
         ens = compute_ensemble_sapis_metrics(
             base_sa=float(rec["base_sa"]),
@@ -462,13 +509,15 @@ def run_aggregate() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="4-uMLIP Ensemble Runner for 198 Semiconductor Molecules")
     parser.add_argument("--mode", choices=["export-geoms", "eval-mace", "eval-orb", "aggregate"], required=True)
+    parser.add_argument("--only-changed", action="store_true",
+                        help="eval-mace/eval-orb: recompute only the dative pi-ligand molecules (hapto_dative_sevenn.json)")
     args = parser.parse_args()
     if args.mode == "export-geoms":
         export_shared_geometries()
     elif args.mode == "eval-mace":
-        run_eval_mace()
+        run_eval_mace(args.only_changed)
     elif args.mode == "eval-orb":
-        run_eval_orb()
+        run_eval_orb(args.only_changed)
     elif args.mode == "aggregate":
         run_aggregate()
 

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 580" width="1560" height="580" style="font-family:'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif;">
+  <defs>
+    <clipPath id="s42c1"><rect x="14" y="14" width="496" height="552" rx="14"/></clipPath>
+    <clipPath id="s42c2"><rect x="532" y="14" width="496" height="552" rx="14"/></clipPath>
+    <clipPath id="s42c3"><rect x="1050" y="14" width="496" height="552" rx="14"/></clipPath>
+  </defs>
+  <rect width="1560" height="580" fill="#ffffff"/>
+
+  <!-- Card 1: BDE_min -->
+  <rect x="14" y="14" width="496" height="552" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+  <g clip-path="url(#s42c1)"><rect x="14" y="14" width="496" height="64" fill="#0f766e"/></g>
+  <text x="262" y="54" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">1. BDE<tspan dy="4" font-size="15">min</tspan><tspan dy="-4"> (열안정성)</tspan></text>
+  <rect x="34" y="96" width="456" height="350" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+  <line x1="88" y1="406" x2="454" y2="406" stroke="#334155" stroke-width="2.4"/>
+  <line x1="88" y1="406" x2="88" y2="124" stroke="#334155" stroke-width="2.4"/>
+  <line x1="88" y1="184" x2="444" y2="184" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <path d="M134.6,202.2 L140.4,267.0 L146.1,311.0 L151.8,339.5 L157.6,356.2 L163.3,364.2 L169.0,365.9 L174.7,363.1 L180.5,357.1 L186.2,349.1 L191.9,339.7 L197.7,329.6 L203.4,319.2 L209.1,308.8 L214.8,298.7 L220.6,289.0 L226.3,279.7 L232.0,271.1 L237.8,263.0 L243.5,255.5 L249.2,248.7 L254.9,242.3 L260.7,236.6 L266.4,231.3 L272.1,226.5 L277.9,222.2 L283.6,218.3 L289.3,214.7 L295.1,211.5 L300.8,208.7 L306.5,206.1 L312.2,203.8 L318.0,201.7 L323.7,199.8 L329.4,198.1 L335.2,196.6 L340.9,195.3 L346.6,194.1 L352.3,193.0 L358.1,192.0 L363.8,191.2 L369.5,190.4 L375.3,189.7 L381.0,189.1 L386.7,188.6 L392.4,188.1 L398.2,187.6 L403.9,187.2 L409.6,186.9 L415.4,186.6 L421.1,186.3 L426.8,186.1 L432.5,185.8 L438.3,185.6 L444.0,185.5" fill="none" stroke="#15803d" stroke-width="3.6"/>
+  <path d="M160.0,151.3 L165.8,186.9 L171.6,213.3 L177.4,232.5 L183.2,246.0 L188.9,255.0 L194.7,260.4 L200.5,263.2 L206.3,264.0 L212.1,263.2 L217.9,261.3 L223.7,258.6 L229.5,255.3 L235.3,251.7 L241.1,247.8 L246.9,243.9 L252.7,240.0 L258.5,236.1 L264.3,232.4 L270.1,228.8 L275.9,225.3 L281.7,222.1 L287.5,219.0 L293.3,216.2 L299.1,213.5 L304.9,211.0 L310.7,208.7 L316.5,206.6 L322.3,204.6 L328.1,202.8 L333.9,201.2 L339.7,199.6 L345.5,198.2 L351.3,197.0 L357.1,195.8 L362.8,194.7 L368.6,193.8 L374.4,192.9 L380.2,192.1 L386.0,191.3 L391.8,190.6 L397.6,190.0 L403.4,189.5 L409.2,189.0 L415.0,188.5 L420.8,188.1 L426.6,187.7 L432.4,187.4 L438.2,187.1 L444.0,186.8" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="9,5"/>
+  <line x1="168" y1="184" x2="168" y2="366" stroke="#15803d" stroke-width="2.4"/>
+  <circle cx="168" cy="366" r="4" fill="#15803d"/>
+  <line x1="206" y1="184" x2="206" y2="264" stroke="#dc2626" stroke-width="2.4"/>
+  <circle cx="206" cy="264" r="4" fill="#dc2626"/>
+  <text x="380" y="156" font-size="17" font-weight="700" fill="#475569">결합 해리</text>
+  <rect x="272" y="218" width="128" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="336" y="242" font-size="15.5" font-weight="700" fill="#b91c1c" text-anchor="middle">분해 (&lt; 35)</text>
+  <text x="336" y="264" font-size="15" font-weight="700" fill="#b91c1c" text-anchor="middle">TiEt<tspan dy="2" font-size="11">4</tspan><tspan dy="-2"> &#183; ZrMe</tspan><tspan dy="2" font-size="11">4</tspan></text>
+  <rect x="276" y="324" width="122" height="56" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="337" y="348" font-size="15.5" font-weight="700" fill="#15803d" text-anchor="middle">안정 (&gt; 55)</text>
+  <text x="337" y="370" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">TDMAH</text>
+  <text x="271" y="434" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">M&#8211;L 결합 거리</text>
+  <text x="68" y="266" font-size="17" font-weight="700" fill="#0f172a" transform="rotate(-90 68 266)" text-anchor="middle">E(r)</text>
+  <rect x="34" y="464" width="456" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="262" y="498" font-size="17" font-weight="700" fill="#0f766e" text-anchor="middle">최소 M&#8211;L 결합 절단 에너지</text>
+  <text x="262" y="528" font-size="17" font-weight="700" fill="#0f766e" text-anchor="middle">조기 열분해 차단 (kcal/mol)</text>
+
+  <!-- Card 2: %V_bur -->
+  <rect x="532" y="14" width="496" height="552" rx="14" fill="#f0f9ff" stroke="#0369a1" stroke-width="2.2"/>
+  <g clip-path="url(#s42c2)"><rect x="532" y="14" width="496" height="64" fill="#0369a1"/></g>
+  <text x="780" y="54" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">2. %V<tspan dy="4" font-size="15">bur</tspan><tspan dy="-4"> (입체 차폐)</tspan></text>
+  <rect x="552" y="96" width="456" height="350" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4"/>
+  <line x1="780" y1="118" x2="780" y2="424" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="664" y="142" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">저차폐 (&lt; 45%)</text>
+  <circle cx="664" cy="264" r="94" fill="#fee2e2" fill-opacity="0.4" stroke="#f87171" stroke-width="2" stroke-dasharray="6,4"/>
+  <path d="M664,264 L744,218 A94,94 0 0,1 744,310 Z" fill="#fca5a5" fill-opacity="0.65"/>
+  <line x1="664" y1="264" x2="614" y2="204" stroke="#475569" stroke-width="3.2"/>
+  <line x1="664" y1="264" x2="614" y2="324" stroke="#475569" stroke-width="3.2"/>
+  <circle cx="664" cy="264" r="24" fill="#b91c1c"/><text x="664" y="271" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">M</text>
+  <circle cx="614" cy="204" r="20" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/><text x="614" y="210" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">L</text>
+  <circle cx="614" cy="324" r="20" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/><text x="614" y="330" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">L</text>
+  <text x="664" y="408" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">노출 &#8594; 회합</text>
+
+  <text x="896" y="142" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">적정 (55~80%)</text>
+  <circle cx="896" cy="264" r="94" fill="#dcfce7" fill-opacity="0.45" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="896" y1="264" x2="848" y2="214" stroke="#0369a1" stroke-width="3.2"/>
+  <line x1="896" y1="264" x2="944" y2="214" stroke="#0369a1" stroke-width="3.2"/>
+  <line x1="896" y1="264" x2="848" y2="314" stroke="#0369a1" stroke-width="3.2"/>
+  <line x1="896" y1="264" x2="944" y2="314" stroke="#0369a1" stroke-width="3.2"/>
+  <circle cx="896" cy="264" r="24" fill="#0369a1"/><text x="896" y="271" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">M</text>
+  <g fill="#7dd3fc" stroke="#0369a1" stroke-width="1.8">
+    <circle cx="848" cy="214" r="22"/><circle cx="944" cy="214" r="22"/>
+    <circle cx="848" cy="314" r="22"/><circle cx="944" cy="314" r="22"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#0c4a6e" text-anchor="middle">
+    <text x="848" y="220">L</text><text x="944" y="220">L</text>
+    <text x="848" y="320">L</text><text x="944" y="320">L</text>
+  </g>
+  <text x="896" y="408" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">보호 &#8594; 단량체</text>
+  <rect x="552" y="464" width="456" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="780" y="498" font-size="17" font-weight="700" fill="#0369a1" text-anchor="middle">금속 주변 구형 리간드 점유율</text>
+  <text x="780" y="528" font-size="17" font-weight="700" fill="#0369a1" text-anchor="middle">배위 불포화 &#183; 고분자화 방지</text>
+
+  <!-- Card 3: Delta E_dim -->
+  <rect x="1050" y="14" width="496" height="552" rx="14" fill="#faf5ff" stroke="#6d28d9" stroke-width="2.2"/>
+  <g clip-path="url(#s42c3)"><rect x="1050" y="14" width="496" height="64" fill="#6d28d9"/></g>
+  <text x="1298" y="54" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">3. &#916;E<tspan dy="4" font-size="15">dim</tspan><tspan dy="-4"> &#183; </tspan>&#916;G<tspan dy="4" font-size="15">dim</tspan><tspan dy="-4"> (휘발성)</tspan></text>
+  <rect x="1070" y="96" width="456" height="350" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <line x1="1096" y1="262" x2="1220" y2="262" stroke="#1e293b" stroke-width="3.6"/>
+  <text x="1158" y="242" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">2 &#215; 단량체</text>
+  <text x="1158" y="294" font-size="16" fill="#475569" text-anchor="middle">(기준 = 0)</text>
+  <line x1="1220" y1="262" x2="1320" y2="176" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <line x1="1220" y1="262" x2="1320" y2="294" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <line x1="1220" y1="262" x2="1320" y2="404" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <line x1="1320" y1="176" x2="1508" y2="176" stroke="#16a34a" stroke-width="3.6"/>
+  <text x="1414" y="158" font-size="17" font-weight="700" fill="#15803d" text-anchor="middle">단량체 기화 (TiCl<tspan dy="2" font-size="11">4</tspan><tspan dy="-2">, IrF</tspan><tspan dy="2" font-size="11">6</tspan><tspan dy="-2">)</tspan></text>
+  <text x="1414" y="206" font-size="15.5" font-weight="700" fill="#15803d" text-anchor="middle">&#916;E<tspan dy="2" font-size="11">dim</tspan><tspan dy="-2"> ~ 0 &#8594; 통과</tspan></text>
+  <line x1="1320" y1="294" x2="1508" y2="294" stroke="#d97706" stroke-width="3.6"/>
+  <text x="1414" y="276" font-size="17" font-weight="700" fill="#b45309" text-anchor="middle">이합체 종결 (GaCl<tspan dy="2" font-size="11">3</tspan><tspan dy="-2">)</tspan></text>
+  <text x="1414" y="324" font-size="15.5" font-weight="700" fill="#b45309" text-anchor="middle">&#916;E(2&#8594;4) ~ 0 &#8594; 통과</text>
+  <line x1="1320" y1="404" x2="1508" y2="404" stroke="#dc2626" stroke-width="3.6"/>
+  <text x="1414" y="386" font-size="17" font-weight="700" fill="#b91c1c" text-anchor="middle">가교 고분자 (RuCl<tspan dy="2" font-size="11">3</tspan><tspan dy="-2">, IrCl</tspan><tspan dy="2" font-size="11">3</tspan><tspan dy="-2">)</tspan></text>
+  <text x="1414" y="432" font-size="15.5" font-weight="700" fill="#b91c1c" text-anchor="middle">&#916;E &#8810; -25 &#8594; Flag</text>
+  <rect x="1070" y="464" width="456" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="1298" y="498" font-size="17" font-weight="700" fill="#5b21b6" text-anchor="middle">분자 간 회합 &#183; 가교 결합 세기</text>
+  <text x="1298" y="528" font-size="17" font-weight="700" fill="#5b21b6" text-anchor="middle">기상 단량체 &#183; 이합체 기화 판별</text>
+</svg>

@@ -997,7 +997,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                 html_txt = fh.read()
             self.assertNotIn('id="analysis-history-roadmap"', html_txt)
             self.assertIn('id="patent-literature-expansion"', html_txt)
-            self.assertIn("6. 5극 특허·문헌 38종 확장 검증", html_txt)
+            self.assertIn("6. 5극 특허·문헌 49종 확장 검증", html_txt)
             self.assertNotIn("<!-- ANALYSIS_HISTORY_TECHNICAL_PLACEHOLDER -->", html_txt)
             self.assertNotIn("<!-- PATENT_EXPANSION_STORYLINE_PLACEHOLDER -->", html_txt)
             self.assertNotIn("<!-- PATENT_EXPANSION_TECHNICAL_PLACEHOLDER -->", html_txt)
@@ -1015,7 +1015,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(db_meta["n_net_new_patent"], 35)
         self.assertEqual(db_meta["n_merged_dual_role_reagents"], 10)
         self.assertEqual(db_meta["n_merged_notation_aliases"], 2)
-        self.assertEqual(len(db_recs), 304)
+        self.assertEqual(len(db_recs), 334)
 
         # Assert zero canonical SMILES duplicates across all non-reaction molecular DB records
         non_rxn_cs = []
@@ -1368,6 +1368,49 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             self.assertGreaterEqual(len(refs), 1, f"{rid} missing literature reference")
             self.assertTrue(any("10." in str(rf.get("doi", "")) for rf in refs), f"{rid} missing DOI")
 
+
+    def test_29_hapticity_metadata_coverage(self):
+        """Every SMILES record with a metal bonded to an unsaturated ring/chain carries a curated hapticity."""
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from db_explorer_section import build_db_explorer_and_sankey
+        from hapticity_meta import find_pi_ligand_candidates, format_hapticity, load_hapticity_annotations
+        from main_report_sections import build_main_report_sections
+
+        _, ctx = build_main_report_sections()
+        build_db_explorer_and_sankey(ctx)
+        recs = ctx["db_explorer_records"]
+        ann = load_hapticity_annotations()
+        ids = {r["id"] for r in recs}
+        self.assertFalse(set(ann) - ids, "hapticity annotation for unknown DB id")
+        missing = sorted(set(find_pi_ligand_candidates(recs)) - set(ann))
+        self.assertEqual(missing, [], f"pi-ligand records without hapticity annotation: {missing}")
+        for rid, entry in ann.items():
+            self.assertTrue(entry.get("ligands"), rid)
+            for lig in entry["ligands"]:
+                self.assertIn(int(lig["eta"]), range(1, 9), rid)
+                self.assertGreaterEqual(int(lig.get("count", 1)), 1, rid)
+        by_id = {r["id"]: r for r in recs}
+        self.assertEqual(by_id["EXT-ALD-112"]["hapticity"], format_hapticity(ann["EXT-ALD-112"]))
+
+        # Dative-bond SMILES: computed eta must match the curated reference for every annotated record
+        from element_physics import compute_intrinsic_topology
+        from hapticity_meta import check_hapticity_reference, computed_hapticity
+        import tmc_sa_scorer as T
+        self.assertEqual(check_hapticity_reference(recs, ann), {})
+        mn = by_id["EXT-ALD-112"]["smiles"]
+        self.assertIn("->", mn)
+        self.assertEqual(computed_hapticity(mn), [5, 5])
+        self.assertEqual(T.detach_pro_ligands(mn), ["CCC1=CCC=C1", "CCC1=CCC=C1"])  # EtCp^- -> EtCpH (same isomer as eta1)
+        self.assertLessEqual(T.compute_ligand_sa(mn, 9.9, 9.9), 4.0)
+        # pi-ligands counted per dative group: DMPD/TMM/COD found, M-N-M rings and sigma-Cp hydrides not
+        pi = lambda rid: compute_intrinsic_topology(by_id[rid]["smiles"])["pi_hapticity_index"]
+        for rid, n_pi in (("EXT-ALD-159", 2), ("EXT-ALD-146", 1), ("EXT-ALD-201", 1), ("EXT-ALD-121", 0), ("EXT-ALD-166", 0)):
+            self.assertEqual(pi(rid), n_pi, rid)
+        cp2alh = "C1=CC=CC1[AlH]C1C=CC=C1"
+        self.assertEqual(compute_intrinsic_topology(cp2alh)["pi_hapticity_index"], 0)
+        self.assertTrue(compute_intrinsic_topology(cp2alh)["pi_conjugated_main_group_hydride"])
 
 if __name__ == "__main__":
     unittest.main()

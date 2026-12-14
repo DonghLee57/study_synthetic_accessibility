@@ -296,7 +296,8 @@ python scripts/benchmark/run_ligand_redistribution.py --mode aggregate
 3. **판정 로직 단일화:** 점수와 판정을 바꿀 때는 모든 출처(160종, 특허 49종, Zenodo 12종, 역충전 74종)에 같은 함수 경로를 적용하세요. 바꾼 뒤에는 `audit_sapis_consistency.py`로 다시 검증하세요.
 4. **과장 금지:** in-sample 게이트의 TNR을 외삽 성능처럼 쓰지 마세요. 양성만 있는 데이터의 통과율을 판별력처럼 쓰지 마세요.
 5. **새 지표는 플래그부터:** 실측 데이터와의 상관이나 AUROC, 그리고 모델 합의를 확인하기 전에는 기각 사유로 쓰지 마세요.
-6. **미해결 항목**
+6. **데이터셋 규모는 계층 코드로 씁니다 (2026-12-10).** R 원본 365 · C 정준 304 · S SMILES 253 · U 3D 앙상블 295 · E 분류 평가 160 · P 특허·문헌 49 · Z Zenodo 254. 정의와 집계는 `scripts/benchmark/dataset_tiers.py` 한 곳에 있고, 요약 탭 표가 여기서 생성됩니다. 리포트를 다시 만든 뒤 `python scripts/benchmark/dataset_tiers.py`로 예전 값(특허 38/28종, 221, 286)이 남았는지 검사하세요.
+7. **미해결 항목**
    - 평가셋에서 Ga 중복 2건 제거와 160종 파이프라인 재실행
    - 이합체 이상값 처리, −TΔS 보정
    - master DB의 SMILES null 103건

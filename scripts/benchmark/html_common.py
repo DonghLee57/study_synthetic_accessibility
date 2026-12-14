@@ -50,6 +50,11 @@ COMPACT_REPORT_CSS: str = (
     "\n/* --- Compact RDKit 2D SVG & Table Utility Rules (html_common.py) --- */\n"
     "svg.rdk path:not([fill]){fill:none;fill-rule:evenodd;stroke:#000;stroke-width:1.6px;"
     "stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1}\n"
+    # bond-end polylines (.q) and dative arrowheads (.a): RDKit's inline styles hoisted, same declarations
+    "svg.rdk path.q{fill:none;stroke:#000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;"
+    "stroke-miterlimit:10;stroke-opacity:1}\n"
+    "svg.rdk path.a{fill:#000;fill-rule:evenodd;fill-opacity:1;stroke:#000;stroke-width:1.6px;"
+    "stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1}\n"
     + "\n".join(f".{cls}{{{css}}}" for css, cls in _HIGH_FREQ_STYLES)
     + "\n"
 )
@@ -127,6 +132,18 @@ def minify_rdkit_svg(svg: str) -> str:
         r"stroke-width:1\.6px;stroke-linecap:butt;stroke-linejoin:miter;"
         r"stroke-opacity:1['\"]",
         r" stroke='\1'",
+        s,
+    )
+    s = re.sub(
+        r"\s+style=['\"]fill:none;stroke:#000000;stroke-width:1\.6px;stroke-linecap:butt;"
+        r"stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;?['\"]",
+        " class='q'",
+        s,
+    )
+    s = re.sub(
+        r"\s+style=['\"]fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:1\.6px;"
+        r"stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;?['\"]",
+        " class='a'",
         s,
     )
     # Compact SVG path d='...' command spacing

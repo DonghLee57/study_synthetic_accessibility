@@ -103,7 +103,7 @@ def test_ensemble_three_models_majority_flags():
         },
     )
     assert "low_bde_thermal_risk" in res["phys_risk_flags"]
-    assert "strong_dimer_nonvolatile_risk" in res["phys_risk_flags"]
+    assert "dimer_association_risk" in res["phys_risk_flags"]  # renamed upstream (13ea081)
 
 
 def test_ensemble_two_models_still_require_both():

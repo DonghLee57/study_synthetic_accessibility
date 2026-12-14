@@ -35,6 +35,8 @@ from element_physics import (
     embed_etkdg_3d,
     find_central_atom_intrinsic,
     get_element_properties,
+    hapto_groups,
+    ligand_attachment_atoms,
     is_coordination_center_atom,
     is_d_block_atomic_num,
 )
@@ -84,7 +86,7 @@ def compute_chemical_coord_descriptors(smiles: str) -> Dict[str, float]:
     metal_hetero_bonds = 0
     total_center_bonds = 0
     for ca in center_atoms:
-        for nb in ca.GetNeighbors():
+        for nb in ligand_attachment_atoms(mol, ca.GetIdx()):  # one attachment per pi-ligand
             total_center_bonds += 1
             z = nb.GetAtomicNum()
             if z == 6:
@@ -178,7 +180,8 @@ def evaluate_coord_chem_gate(
         reasons.append("homoleptic_tm_sp3")
     if desc["metal_oh_count"] >= 2:
         reasons.append("poly_hydroxide")
-    if has_tm and desc["aromatic_rings"] >= 3 and desc["metal_c_sigma_frac"] >= 0.9:
+    sigma_aryl_rings = desc["aromatic_rings"] - topo.get("pi_bound_aromatic_rings", 0)  # eta5-Cp^-/eta6-arene excluded
+    if has_tm and sigma_aryl_rings >= 3 and desc["metal_c_sigma_frac"] >= 0.9:
         reasons.append("overcrowded_poly_aryl_tm")
     if desc["strained_si_ring"] > 0:
         reasons.append("strained_si_ring")
@@ -198,7 +201,8 @@ def compute_coord_risk_count(desc: Dict[str, float], topo: Dict[str, Any], is_co
         + int(desc["is_inert_alkane"] > 0)
         + int(topo["is_homoleptic_tm_sp3_refined"] or (desc["is_homoleptic_tm_sp3"] > 0 and topo["pi_hapticity_index"] == 0))
         + int(desc["metal_oh_count"] >= 2)
-        + int(desc["aromatic_rings"] >= 3 and desc["metal_c_sigma_frac"] >= 0.9 and is_coord_center)
+        + int(desc["aromatic_rings"] - topo.get("pi_bound_aromatic_rings", 0) >= 3
+              and desc["metal_c_sigma_frac"] >= 0.9 and is_coord_center)
         + int(desc["strained_si_ring"] > 0)
         + int(bool(topo.get("catenated_main_group_hydride")))
         + int(bool(topo.get("pi_conjugated_main_group_hydride")))
@@ -416,6 +420,59 @@ def relax_3d_structure_with_sevenn(
     return mol_h, relaxed_pos, meta
 
 
+def detach_pro_ligands(smi: str) -> Optional[List[str]]:
+    """
+    Cut every coordination center out of ``smi`` and return the neutral pro-ligand SMILES.
+
+    Physics/Algorithm:
+        Each fragment left after deleting the centers is one ligand: a pi-ligand bound through
+        several dative bonds (eta^5-Cp, eta^4-diene, eta^6-arene) stays one fragment. Charges on
+        pi-ligand donor atoms (Cp^-, pyrrolyl^-, pentadienyl^-, TMM^2-, C3R3^+) are removed and
+        implicit H refilled, so the pro-ligand is the neutral protonated form (Cp^- -> CpH,
+        pyrrolyl^- -> pyrrole), the same molecule the eta^1 sigma notation yields. Simple
+        inorganic ligands (H, halide, CO, O, S) are dropped. Returns ``None`` when ``smi`` has no
+        coordination center (or does not parse).
+    """
+    detached = _detach_pro_ligands_counted(smi)
+    return None if detached is None else detached[0]
+
+
+def _detach_pro_ligands_counted(smi: str) -> Optional[Tuple[List[str], int]]:
+    """:func:`detach_pro_ligands` plus the number of fragments dropped because sanitization failed."""
+    mol = Chem.MolFromSmiles(smi)
+    if mol is None:
+        return None
+    idxs = sorted(
+        [a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())],
+        reverse=True,
+    )
+    if not idxs:
+        return None
+    pi_atoms = {i for c_idx in idxs for grp in hapto_groups(mol, c_idx) for i in grp}
+    rw = Chem.RWMol(mol)
+    if pi_atoms:
+        Chem.Kekulize(rw, clearAromaticFlags=True)
+        for i in pi_atoms:
+            rw.GetAtomWithIdx(i).SetFormalCharge(0)
+    for c_idx in idxs:
+        rw.RemoveAtom(c_idx)
+    out: List[str] = []
+    n_failed = 0
+    for frag in Chem.GetMolFrags(rw.GetMol(), asMols=True, sanitizeFrags=False):
+        try:
+            for a in frag.GetAtoms():
+                a.SetNumRadicalElectrons(0)
+                a.SetNoImplicit(False)
+                a.SetNumExplicitHs(0)
+            Chem.SanitizeMol(frag)
+            l_smi = Chem.MolToSmiles(frag)
+            if l_smi and l_smi not in _SIMPLE_INORGANIC_LIGANDS:
+                out.append(l_smi)
+        except Exception:
+            n_failed += 1
+    return out, n_failed
+
+
 def compute_ligand_sa(
     smi: str,
     sa_val: float,
@@ -423,56 +480,38 @@ def compute_ligand_sa(
     br_scorer: Any = None,
 ) -> float:
     """
-    Decompose coordination complex into detached organic pro-ligands and score the
-    rate-limiting ligand fragment with ``min(BR-SAScore, SAScore)``.
+    Decompose coordination complex into detached organic pro-ligands (:func:`detach_pro_ligands`)
+    and score the rate-limiting ligand fragment with ``min(BR-SAScore, SAScore)``.
     """
-    mol = Chem.MolFromSmiles(smi)
-    if mol is None:
-        return sa_val
-    idxs = sorted(
-        [a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())],
-        reverse=True,
-    )
-    if idxs:
-        rw = Chem.RWMol(mol)
-        for c_idx in idxs:
-            rw.RemoveAtom(c_idx)
-        frags = Chem.GetMolFrags(rw.GetMol(), asMols=True, sanitizeFrags=False)
-        lig_scores: List[float] = []
-        n_unscored = 0  # organic fragments whose sanitization or scoring failed
-        for frag in frags:
+    detached = _detach_pro_ligands_counted(smi)
+    if detached is None:
+        if Chem.MolFromSmiles(smi) is None:
+            return sa_val
+        return round(min(sa_val, br_val) if br_val < 9.9 else sa_val, 3)
+    ligands, n_unscored = detached  # n_unscored: organic fragments whose sanitization failed
+    lig_scores: List[float] = []
+    for l_smi in ligands:
+        cand: List[float] = []
+        if br_scorer is not None:
             try:
-                for a in frag.GetAtoms():
-                    a.SetNumRadicalElectrons(0)
-                    a.SetNoImplicit(False)
-                    a.SetNumExplicitHs(0)
-                Chem.SanitizeMol(frag)
-                l_smi = Chem.MolToSmiles(frag)
-                if l_smi and l_smi not in _SIMPLE_INORGANIC_LIGANDS:
-                    cand: List[float] = []
-                    if br_scorer is not None:
-                        try:
-                            bs, _ = br_scorer.calculateScore(l_smi)
-                            cand.append(float(bs))
-                        except Exception:
-                            pass
-                    l_mol = Chem.MolFromSmiles(l_smi)
-                    if l_mol is not None:
-                        try:
-                            cand.append(float(sascorer.calculateScore(l_mol)))
-                        except Exception:
-                            pass
-                    if cand:
-                        lig_scores.append(min(cand))
-                    else:
-                        n_unscored += 1
+                bs, _ = br_scorer.calculateScore(l_smi)
+                cand.append(float(bs))
             except Exception:
-                n_unscored += 1
-        if lig_scores:
-            return round(max(lig_scores), 3)
-        # 1.00 only when every ligand is a simple inorganic one; failed scoring falls back to sa_val
-        return 1.00 if n_unscored == 0 else round(sa_val, 3)
-    return round(min(sa_val, br_val) if br_val < 9.9 else sa_val, 3)
+                pass
+        l_mol = Chem.MolFromSmiles(l_smi)
+        if l_mol is not None:
+            try:
+                cand.append(float(sascorer.calculateScore(l_mol)))
+            except Exception:
+                pass
+        if cand:
+            lig_scores.append(min(cand))
+        else:
+            n_unscored += 1
+    if lig_scores:
+        return round(max(lig_scores), 3)
+    # 1.00 only when every ligand is a simple inorganic one; failed scoring falls back to sa_val
+    return 1.00 if n_unscored == 0 else round(sa_val, 3)
 
 
 def compute_tmc_sa_score(
@@ -529,8 +568,9 @@ def compute_ensemble_sapis_metrics(
         2. Excludes ``e_coh`` from scoring and flagging (kept only as archived median).
         3. Consensus physical risk flags (requiring >= 3/4 valid models, or majority if < 4):
              - ``low_bde_thermal_risk``: BDE_min < 25.0 kcal/mol
-             - ``strong_dimer_nonvolatile_risk``: Delta E_dimer < -25.0 kcal/mol
-               (thermodynamic inversion of -T*DeltaS_trans+rot ~ +25-28 kcal/mol at 373 K)
+             - ``dimer_association_risk``: Delta E_dimer < -25.0 kcal/mol, a gas-phase association
+               tendency, not a nonvolatility verdict: volatile Al2Cl6 / DMAH / LiN(SiMe3)2 also cross it
+               (renamed from ``strong_dimer_nonvolatile_risk``; thermodynamic inversion of -T*DeltaS_trans+rot ~ +25-28 kcal/mol at 373 K)
              - ``steric_overcrowded_risk``: %V_bur > 83.5%
         4. Epistemic uncertainty grading from filtered ``sigma_bde`` (# units: kcal/mol):
              - ``High`` (<= 5.0), ``Medium`` (5.0-15.0), ``Low (DFT Flag)`` (> 15.0).
@@ -603,7 +643,7 @@ def compute_ensemble_sapis_metrics(
     if len(bdes) >= 2 and n_low_bde >= req_bde:
         phys_risk_flags.append("low_bde_thermal_risk")
     if len(ddims) >= 2 and n_strong_dim >= req_dim:
-        phys_risk_flags.append("strong_dimer_nonvolatile_risk")
+        phys_risk_flags.append("dimer_association_risk")
     if is_coord_center and vbur_val > 83.5:
         phys_risk_flags.append("steric_overcrowded_risk")
 

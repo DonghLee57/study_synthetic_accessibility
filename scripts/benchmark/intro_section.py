@@ -3,7 +3,8 @@
 Generates the standalone HTML content for the model introduction tab
 (``#tab-content-intro``, button label ``소개``), documenting the official
 model name ``SAPIENS``, its full name, Latin etymology, and v3 decoupled
-2-Track scoring & 4-uMLIP risk-flag architecture.
+3-axis architecture (synthesizability filter, chemistry/coordination rule
+gate, uMLIP physical risk flags).
 """
 
 from __future__ import annotations
@@ -33,7 +34,8 @@ def build_intro_html() -> str:
               <li><strong>공식 명칭:</strong> SAPIENS</li>
               <li><strong>평가 대상:</strong> 프리커서 · 인히비터 · 신규 화학종</li>
               <li><strong>점수 범위:</strong> 1.0 (용이) ~ 10.0 (난해)</li>
-              <li><strong>합성 판정:</strong> Track 1 $\\le 4.0$ &amp; 화학·배위 게이트</li>
+              <li><strong>합성 판정:</strong> 합성성 필터 $\\le 4.0$ &amp; 화학·배위 규칙 게이트</li>
+              <li><strong>물리 진단:</strong> uMLIP 리스크 플래그 (판정 불변)</li>
             </ul>
           </div>
         </div>
@@ -106,12 +108,13 @@ def build_intro_html() -> str:
             <div style="font-size:0.78rem; font-weight:700; color:#0f766e; margin-bottom:6px;">설계 일관성 (v3 판정·플래그 분리)</div>
             <p style="margin:0 0 8px 0; font-size:0.9rem; color:#0f172a; line-height:1.7;">
               기존 2D 유기 SA 모델들은 <code>TiEt4</code>나 <code>ZrMe4</code>처럼 열역학적으로 불안정한
-              금속 알킬 착체도 조각 빈도만 보고 합성 가능(Pass)으로 오탐하는 한계가 있었습니다.
+              금속 알킬 Precursor도 조각 빈도만 보고 합성 가능(Pass)으로 오탐하는 한계가 있었습니다.
             </p>
             <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.65;">
-              <strong>SAPIENS</strong>는 Track 1의 프로리간드 합성성(<code>ligand_sa &le; 4.0</code>) 및 화학·배위 게이트로 합성 가능성을 판정하고,
-              4-uMLIP 기반 3D 물리 지표($\\mathrm{BDE}_{\\min}$, $\\%V_{\\mathrm{bur}}$, $\\Delta E_{\\mathrm{dimer}}$)는 3/4 합의
-              <strong>Soft Risk Flag</strong>로 이원화하여 오차단 없이 공정 리스크를 정밀 진단합니다.
+              <strong>SAPIENS</strong>는 이 문제를 서로 독립적인 세 축으로 나눠 다룹니다. 프로리간드 합성성 필터(<code>ligand_sa &le; 4.0</code>)는
+              실재 프리커서를 불가로 잘못 판정하는 오류를, 화학·배위 규칙 게이트는 불안정 화합물을 가능으로 잘못 판정하는 오류를 맡고,
+              uMLIP 3D 물리 지표($\\mathrm{BDE}_{\\min}$, $\\%V_{\\mathrm{bur}}$, $\\Delta E_{\\mathrm{dimer}}$)는 판정을 바꾸지 않는 3/4 합의
+              <strong>Soft Risk Flag</strong>로 공정 리스크만 표시합니다.
             </p>
           </div>
         </div>
@@ -119,33 +122,68 @@ def build_intro_html() -> str:
 
       <section class="card">
         <h3 style="margin:0 0 10px 0; font-size:1.12rem; font-weight:800; color:#0f172a;">
-          3. SAPIENS v3 판정·플래그 분리 아키텍처
+          3. SAPIENS v3 3축 필터 아키텍처
         </h3>
+        <p style="margin:0 0 10px 0; font-size:0.86rem; color:#475569; line-height:1.65;">
+          합성 가능/불가 이진 판정은 서로 독립적으로 계산되는 <strong>필터 ①</strong>과 <strong>필터 ②</strong>의 AND로 정해지고,
+          <strong>필터 ③</strong>은 판정을 바꾸지 않는 물리 리스크 진단입니다. 세 축은 맡는 오류 유형이 다르므로 기여도 따로 측정합니다
+          (검증 집합: 프리커서 227건 + 합성 불가 대조군 40건).
+        </p>
         <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px 16px; margin-bottom:12px; font-size:0.9rem; overflow-x:auto;">
-          $$\\mathrm{Pass}_{\\mathrm{SAPIENS}} = \\big(\\texttt{ligand\\_sa} \\le 4.0\\big) \\;\\wedge\\; \\big(\\mathrm{Gate}_{\\mathrm{chem/coord}} = \\mathrm{Pass}\\big), \\qquad \\mathrm{RiskFlags}_{\\mathrm{phys}} = \\mathbb{I}\\!\\big(N_{\\mathrm{agree}}^{\\mathrm{uMLIP}} \\ge 3/4\\big)$$
+          $$\\mathrm{Pass}_{\\mathrm{SAPIENS}} = \\underbrace{\\big(\\texttt{ligand\\_sa} \\le 4.0\\big)}_{\\text{필터 ①}} \\;\\wedge\\; \\underbrace{\\big(\\mathrm{Gate}_{\\mathrm{chem/coord}} = \\mathrm{Pass}\\big)}_{\\text{필터 ②}}, \\qquad \\underbrace{\\mathrm{RiskFlags}_{\\mathrm{phys}} = \\mathbb{I}\\!\\big(N_{\\mathrm{agree}}^{\\mathrm{uMLIP}} \\ge 3/4\\big)}_{\\text{필터 ③ (판정 불변)}}$$
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; font-size:0.84rem; color:#334155; margin-bottom:14px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; font-size:0.84rem; color:#334155; margin-bottom:12px;">
           <div style="border-left:3px solid #2563eb; padding-left:12px;">
-            <strong style="color:#0f172a;">Track 1 — 프로리간드 합성성 및 화학·배위 게이트</strong>
+            <strong style="color:#0f172a;">필터 ① 프로리간드 합성성 — 참 판정 강화</strong>
             <p style="margin:4px 0 0 0; line-height:1.65;">
-              프리커서는 금속/준금속 중심과 프로리간드($\\mathrm{HL}_i$)를 분리한 뒤 각 리간드의
-              $\\min(\\text{BR-SAScore},\\, \\text{SAScore})$ 최댓값으로 평가하고, 단순 무기 리간드(<code>H, F, Cl, Br, I, O, S, CO</code>)를
-              정규화합니다. <code>d10</code>(Zn/Cd/Hg)·<code>Cp</code>·상용 <code>Si2H6</code> 오탐을 교정한 화학·배위 게이트와 결합하여
-              합성 불가 대조군 40/40을 100% 차단합니다.
+              금속/준금속 중심과 프로리간드($\\mathrm{HL}_i$)를 분리한 뒤 리간드별 $\\min(\\text{BR-SAScore},\\, \\text{SAScore})$의 최댓값으로 점수화하고,
+              단순 무기 리간드(<code>H, F, Cl, Br, I, O, S, CO</code>)는 정규화합니다. 분자 전체를 유기 SA 모델에 넣으면 프리커서 45/227만 통과하지만,
+              금속 분리 후 219/227이 통과합니다. 이 필터 단독으로는 대조군을 한 건도 막지 못합니다(0/40, 대조군 점수 1.0~3.3).
+            </p>
+          </div>
+          <div style="border-left:3px solid #dc2626; padding-left:12px;">
+            <strong style="color:#0f172a;">필터 ② 화학·배위 규칙 게이트 — 거짓 판정 억제</strong>
+            <p style="margin:4px 0 0 0; line-height:1.65;">
+              점수와 무관하게 SMARTS·토폴로지 규칙(카복실산, 비활성 알케인, 동종 전이금속 $sp^3$ 알킬, 다중 수산화물, 과밀 폴리아릴,
+              변형 Si 고리, 사슬형·π-공액 주족 수소화물)으로 불안정·비현실 구조를 차단합니다. 단독으로 대조군 40/40을 차단하고 프리커서 오차단은 없습니다(0/227).
             </p>
           </div>
           <div style="border-left:3px solid #0d9488; padding-left:12px;">
-            <strong style="color:#0f172a;">Track 2 — 4-uMLIP 3D 물리 Soft Risk Flag ($E_{\\mathrm{coh}}$ 제외)</strong>
+            <strong style="color:#0f172a;">필터 ③ uMLIP 물리 리스크 플래그 — 판정 불변 진단</strong>
             <p style="margin:4px 0 0 0; line-height:1.65;">
-              ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백) 및 <code>SevenNet-0</code> LBFGS 이완 구조 위에서
-              최소 결합 해리 에너지($\\mathrm{BDE}_{\\min} &lt; 25\\,\\text{kcal/mol}$), 계층적 이합체화 에너지($\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$),
-              입체 과밀($\\%V_{\\mathrm{bur}} &gt; 83.5\\%$)을 평가하되, 4종 uMLIP 중 3종 이상 합의 시 기각 대신 경고 플래그를 부여합니다.
+              ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백)·<code>SevenNet-0</code> 이완 구조 위에서 $\\mathrm{BDE}_{\\min} &lt; 25$, $\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$,
+              $\\%V_{\\mathrm{bur}} &gt; 83.5\\%$를 uMLIP 앙상블 4개 모델 중 3개 이상 합의 시 경고로 표시합니다($E_{\\mathrm{coh}}$ 제외).
+              프리커서 33/227, 대조군 5/40에 걸립니다. 저 BDE 16건 중 15건은 카보닐·PF<sub>3</sub> 착물처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ru(DMPD)<sub>2</sub> 1건은 SevenNet-0의 고리 미끄러짐이 의심되는 DFT 확인 대상입니다. 이합체 17건은 AlCl<sub>3</sub>·DMAH·LiN(SiMe<sub>3</sub>)<sub>2</sub>처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻합니다. 대조군 5건은 모두 수산화물입니다.
+              따라서 판별기가 아니라 열 예산·공정 창을 점검할 대상을 표시하는 장치입니다.
             </p>
           </div>
         </div>
+        <div style="overflow-x:auto; margin-bottom:8px;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.82rem; color:#1e293b;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="text-align:left; padding:6px 8px; border-bottom:1px solid #cbd5e1;">축</th>
+                <th style="text-align:left; padding:6px 8px; border-bottom:1px solid #cbd5e1;">맡는 오류</th>
+                <th style="text-align:right; padding:6px 8px; border-bottom:1px solid #cbd5e1;">프리커서 통과 (/227)</th>
+                <th style="text-align:right; padding:6px 8px; border-bottom:1px solid #cbd5e1;">대조군 차단 (/40)</th>
+                <th style="text-align:left; padding:6px 8px; border-bottom:1px solid #cbd5e1;">판정 영향</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:5px 8px;">필터 ① 단독</td><td style="padding:5px 8px;">위음성(실재 물질 기각)</td><td style="padding:5px 8px; text-align:right;">219</td><td style="padding:5px 8px; text-align:right;">0</td><td style="padding:5px 8px;">결정</td></tr>
+              <tr style="background:#f8fafc;"><td style="padding:5px 8px;">필터 ② 단독</td><td style="padding:5px 8px;">위양성(불안정 물질 통과)</td><td style="padding:5px 8px; text-align:right;">227</td><td style="padding:5px 8px; text-align:right;">40</td><td style="padding:5px 8px;">결정</td></tr>
+              <tr><td style="padding:5px 8px;"><strong>① ∧ ②</strong></td><td style="padding:5px 8px;">이진 판정</td><td style="padding:5px 8px; text-align:right;"><strong>219</strong></td><td style="padding:5px 8px; text-align:right;"><strong>40</strong></td><td style="padding:5px 8px;">최종 Pass/Fail</td></tr>
+              <tr style="background:#f8fafc;"><td style="padding:5px 8px;">필터 ③</td><td style="padding:5px 8px;">공정 리스크 누락</td><td style="padding:5px 8px; text-align:right;">플래그 33</td><td style="padding:5px 8px; text-align:right;">플래그 5</td><td style="padding:5px 8px;">없음 (경고만)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0 0 14px 0; font-size:0.78rem; color:#64748b; line-height:1.6;">
+          ※ 필터 ②의 40/40은 규칙을 이 대조군을 보며 설계한 표본 내 결과이므로 일반화 성능의 근거로 쓰기 어렵습니다.
+          또한 동종 $sp^3$ 알킬 규칙은 d-블록에만 적용되고 β-H를 보지 않아, <code>Ti(CH2tBu)4</code> 같은 β-H 부재 알킬은 차단되고 주족 알킬(<code>TMIn</code>, <code>TMA</code>)은 평가 대상에서 빠집니다.
+        </p>
         <div style="background:linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%); border:1px solid #99f6e4; border-radius:10px; padding:14px 16px;">
           <div style="font-size:0.86rem; font-weight:800; color:#0f766e; margin-bottom:6px;">
-            4종 uMLIP 로버스트 앙상블 및 불확실성 정량화 (UQ 확장)
+            uMLIP 로버스트 앙상블 및 불확실성 정량화 (UQ 확장)
           </div>
           <p style="margin:0 0 8px 0; font-size:0.83rem; color:#1e293b; line-height:1.65;">
             단일 포텐셜의 외삽 편차 및 발산 이상값(<code>|BDE| &gt; 300</code>, <code>|&Delta;E<sub>dimer</sub>| &gt; 250 kcal/mol</code>)을 제어하기 위해,

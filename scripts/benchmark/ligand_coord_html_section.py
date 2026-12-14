@@ -76,8 +76,8 @@ COORD_CASE_SPECS: List[Tuple[str, str, str]] = [
     ("PREC_MET_03", "Ru(II) 18전자 메탈로센", "Cp 2개 (pi=2 -> 2+2*2=6, r_eff 1.46->1.502 A 팽창)"),
     ("PREC_HK_07", "Zr(IV) 피아노스툴 하프샌드위치", "Cp 1개 + NMe2 3개 (pi=1 -> 4+2*1=6, 12e-)"),
     ("EXT-ALD-146", "Ru(0) TMM 트라이카보닐", "exo-디엔형 고리 + 3 CO (pi=1 -> 5+2*1=7)"),
-    ("PREC_HK_06", "Zr(IV) 비스(메틸Cp) 착물", "MeCp 2개 + OMe + Me (pi=2 -> 4+2*2=8)"),
-    ("PREC_MET_05", "Co2(CO)6 알카인 가교 착물", "다중심 3원 고리 중복 계수 경계 (pi=4, clip(1.22 r_cov))"),
+    ("PREC_HK_06", "Zr(IV) 비스(메틸Cp) Precursor", "MeCp 2개 + OMe + Me (pi=2 -> 4+2*2=8)"),
+    ("PREC_MET_05", "Co2(CO)6 알카인 가교 Precursor", "다중심 3원 고리 중복 계수 경계 (pi=4, clip(1.22 r_cov))"),
 ]
 
 
@@ -543,7 +543,7 @@ def build_ligand_coord_storyline_html(
               <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-left:4px solid #7c3aed; border-radius:6px; padding:12px 14px;">
                 <div style="font-size:0.76rem; font-weight:700; color:#5b21b6;">다중 유효 배위수 범위</div>
                 <div style="font-size:1.35rem; font-weight:800; color:#4c1d95; margin:3px 0;">CN<sub>eff</sub> = 1 ~ 8 (14)</div>
-                <div style="font-size:0.76rem; color:#475569;">3배위(__CN3__종) &middot; 4배위(__CN4__종) &middot; $\pi$-6배위+(__CN6P__종) &middot; 다핵 착물 __MULTI_C__종</div>
+                <div style="font-size:0.76rem; color:#475569;">3배위(__CN3__종) &middot; 4배위(__CN4__종) &middot; $\pi$-6배위+(__CN6P__종) &middot; 다핵 Precursor __MULTI_C__종</div>
               </div>
               <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:6px; padding:12px 14px;">
                 <div style="font-size:0.76rem; font-weight:700; color:#0369a1;">리간드 조합 공간 압축</div>
@@ -763,7 +763,7 @@ def build_ligand_coord_technical_html(
             <span class="badge badge-prec" style="font-size:0.78rem;">__N_METALS__ Metals &bull; __N_LIG__ Unique Ligand Fragments</span>
           </div>
           <p style="font-size:0.88rem; color:#334155; line-height:1.65; margin-bottom:12px;">
-            <code>Audited Precursor (27)</code>와 <code>Expanded Precursor (75)</code>를 합산한 총 <strong><code>__N_PREC__</code>종 반도체 프리커서</strong>에서 중심 원자를 제거하여 리간드 절편을 추출한 결과(<code>__N_PREC__/__N_PREC__</code> 파싱 성공, 다핵 착물 <code>__MULTI_C__</code>종), <strong>동종 리간드 착물(homoleptic) <code>__HOMO__</code>종</strong>과 <strong>이종 리간드 착물(heteroleptic) <code>__HETERO__</code>종</strong>이 균형을 이루고 있었습니다.
+            <code>Audited Precursor (27)</code>와 <code>Expanded Precursor (75)</code>를 합산한 총 <strong><code>__N_PREC__</code>종 반도체 프리커서</strong>에서 중심 원자를 제거하여 리간드 절편을 추출한 결과(<code>__N_PREC__/__N_PREC__</code> 파싱 성공, 다핵 Precursor <code>__MULTI_C__</code>종), <strong>동종 리간드 Precursor(homoleptic) <code>__HOMO__</code>종</strong>과 <strong>이종 리간드 Precursor(heteroleptic) <code>__HETERO__</code>종</strong>이 균형을 이루고 있었습니다.
             총 <code>__TOT_INST__</code>개의 리간드 결합 인스턴스는 단 <strong><code>__N_LIG__</code>종의 고유 절편</strong>으로 압축되나, <code>__N_SHARED__</code>종(<code>__SHARED_PCT__%</code>)만이 2개 이상의 금속에서 재사용되고 나머지 <strong><code>__N_SINGLETON__</code>종(<code>__SINGLETON_PCT__%</code>)은 단일 금속에서만 등장하는 롱테일(long-tail) 분포</strong>를 보입니다.
           </p>
 

@@ -21,6 +21,7 @@
       renderKatexInContainer('header', document.querySelector('header'));
       renderKatexInContainer('intro', document.getElementById('tab-content-intro'));
       initScrollSpy();
+      initPresentationImageInteractions();
 
       // Check URL hash on direct link entry
       if (window.location.hash) {
@@ -1047,10 +1048,10 @@
               const agTxt = r.ens_agree ? `판정 합의 ${r.ens_agree}, ` : '';
               const spTxt = (r.ens_spread != null) ? `ΔSAPIENS = ${Number(r.ens_spread).toFixed(2)}, ` : '';
               const gTip = r.ens_grade === 'High'
-                ? `4-uMLIP 앙상블 신뢰도 높음 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
+                ? `uMLIP 앙상블 신뢰도 높음 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
                 : (r.ens_grade === 'Medium'
-                  ? `4-uMLIP 앙상블 신뢰도 보통 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
-                  : `4-uMLIP 앙상블 판정 분열 — 정밀 DFT 검증 권장 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`);
+                  ? `uMLIP 앙상블 신뢰도 보통 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`
+                  : `uMLIP 앙상블 판정 분열 — 정밀 DFT 검증 권장 (${agTxt}${spTxt}σ_BDE = ${r.ens_sigma_bde} kcal/mol)`);
               confBadge = `<span class="db-mini-pill" style="${gStyle}" title="${gTip}">${gShort}</span>`;
             }
             let verdictBadge = '<span class="db-mini-pill" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1;">참고 DB</span>';
@@ -1232,6 +1233,7 @@
       if (r.secondary_ids && r.secondary_ids.length) addRow('Unified Cross-DB IDs', `<code>${escapeHtmlStr(r.id)}</code> &larr; Merged: <code>${escapeHtmlStr(r.secondary_ids.join(', '))}</code>${r.aliases && r.aliases.length ? ' | Aliases: ' + escapeHtmlStr(r.aliases.join(', ')) : ''}`);
       if (r.mw != null) addRow('Molecular Weight', `${r.mw} g/mol`);
       if (r.coord_number != null) addRow('Coordination / Valence e-', `CN<sub>eff</sub> = ${r.coord_number} &bull; N<sub>ve</sub> = ${r.valence_electrons}`);
+      if (r.hapticity) addRow('Hapticity (π-결합 방식)', `<strong>${escapeHtmlStr(r.hapticity)}</strong>${r.hapticity_note ? ' <span style="font-size:0.76rem;color:#475569;">(' + escapeHtmlStr(r.hapticity_note) + ')</span>' : ''}<br><span style="font-size:0.74rem;color:#64748b;">SMILES의 배위결합(→) 수에서 계산한 η · 큐레이션 기준값과 일치</span>`);
       if (r.target_films) addRow('Target Films / Process', `${escapeHtmlStr(r.target_films)} (${escapeHtmlStr(r.process_type || '-')})`);
       if (r.jurisdictions || r.patent_references) addRow('Patent / Literature Expansion', `${r.jurisdictions ? '<strong>[' + escapeHtmlStr(r.jurisdictions) + ']</strong> ' : ''}${escapeHtmlStr(r.patent_references || '')}`);
       if (r.mechanism_note) addRow('Deposition / Chemical Note', escapeHtmlStr(r.mechanism_note));
@@ -1253,7 +1255,7 @@
         const pmStr = Object.entries(r.ens_per_model || {}).map(([k, v]) => `${escapeHtmlStr(k)}: <strong>${Number(v).toFixed(2)}</strong>`).join(' | ');
         const gLabel = r.ens_grade === 'High' ? 'High' : (r.ens_grade === 'Medium' ? 'Med' : 'Low (DFT 검증 권장)');
         const agBadge = r.ens_agree ? ` | 합의: <strong>${escapeHtmlStr(r.ens_agree)}</strong>` : '';
-        addRow('4-uMLIP Ensemble (UQ)', `Median SAPIENS: <strong>${Number(r.ens_sapis).toFixed(2)}</strong> [${Number(r.ens_min).toFixed(2)} ~ ${Number(r.ens_max).toFixed(2)}]${agBadge} | Confidence: <strong>${gLabel}</strong> (&sigma;<sub>BDE</sub> = ${r.ens_sigma_bde} kcal/mol, IQR = ${r.ens_iqr_bde} kcal/mol)<br><span style="font-size:0.76rem;color:#475569;">${pmStr}</span>`);
+        addRow('uMLIP Ensemble (UQ)', `Median SAPIENS: <strong>${Number(r.ens_sapis).toFixed(2)}</strong> [${Number(r.ens_min).toFixed(2)} ~ ${Number(r.ens_max).toFixed(2)}]${agBadge} | Confidence: <strong>${gLabel}</strong> (&sigma;<sub>BDE</sub> = ${r.ens_sigma_bde} kcal/mol, IQR = ${r.ens_iqr_bde} kcal/mol)<br><span style="font-size:0.76rem;color:#475569;">${pmStr}</span>`);
       }
       if (r.t_dec) {
         const td = r.t_dec;
@@ -1748,4 +1750,182 @@
       persistVerifyState();
       verifyTabInitialized = false;
       initVerifyTab();
+    }
+
+    function initPresentationImageInteractions() {
+      const presRoot = document.getElementById('tab-content-presentation');
+      if (!presRoot) return;
+
+      const imgs = presRoot.querySelectorAll('img');
+      imgs.forEach((img, idx) => {
+        img.style.cursor = 'zoom-in';
+        if (!img.title) {
+          img.title = '좌클릭: 확대 보기 | 우클릭: 이미지 다운로드';
+        }
+        img.dataset.presIdx = String(idx + 1);
+      });
+
+      function buildSafeFilename(img, ext) {
+        const raw = (img.alt || `presentation_figure_${img.dataset.presIdx || '1'}`).trim();
+        const slug = raw
+          .replace(/[^a-zA-Z0-9가-힣_-]+/g, '_')
+          .replace(/^_+|_+$/g, '')
+          .slice(0, 64) || `figure_${img.dataset.presIdx || '1'}`;
+        return `${slug}.${ext}`;
+      }
+
+      function triggerDownloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadPresImage(img, format) {
+        const src = img.src || '';
+        if (!src) return;
+        if (format === 'svg' && src.startsWith('data:image/svg+xml')) {
+          const commaIdx = src.indexOf(',');
+          const header = src.slice(0, commaIdx);
+          const payload = src.slice(commaIdx + 1);
+          const svgText = header.includes(';base64')
+            ? decodeURIComponent(escape(atob(payload)))
+            : decodeURIComponent(payload);
+          triggerDownloadBlob(new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }), buildSafeFilename(img, 'svg'));
+          return;
+        }
+        if (format === 'png') {
+          const natW = img.naturalWidth || 1520;
+          const natH = img.naturalHeight || 560;
+          const scale = 2;
+          const canvas = document.createElement('canvas');
+          canvas.width = natW * scale;
+          canvas.height = natH * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            if (blob) triggerDownloadBlob(blob, buildSafeFilename(img, 'png'));
+          }, 'image/png');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = src;
+        a.download = buildSafeFilename(img, format);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      // Lightbox modal element (created once)
+      const lightbox = document.createElement('div');
+      lightbox.id = 'pres-img-lightbox';
+      lightbox.style.cssText = 'display:none; position:fixed; inset:0; z-index:10050; background:rgba(15,23,42,0.84); backdrop-filter:blur(2px); align-items:center; justify-content:center; padding:24px;';
+      lightbox.innerHTML = `
+        <div style="position:relative; max-width:95vw; max-height:92vh; background:#ffffff; border-radius:12px; padding:14px 16px 16px; box-shadow:0 24px 60px rgba(0,0,0,0.45); display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
+            <span id="pres-lightbox-caption" style="font-size:0.86rem; font-weight:700; color:#0f172a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:70vw;"></span>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              <button type="button" id="pres-lightbox-dl-svg" style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:6px; padding:4px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">SVG 다운로드</button>
+              <button type="button" id="pres-lightbox-dl-png" style="border:1px solid #0284c7; background:#0284c7; color:#ffffff; border-radius:6px; padding:4px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">PNG 다운로드</button>
+              <button type="button" id="pres-lightbox-close" style="border:none; background:#e2e8f0; color:#0f172a; border-radius:6px; width:28px; height:28px; font-size:1rem; font-weight:800; cursor:pointer; line-height:1;">&times;</button>
+            </div>
+          </div>
+          <div style="overflow:auto; display:flex; align-items:center; justify-content:center;">
+            <img id="pres-lightbox-img" src="" alt="" style="max-width:92vw; max-height:80vh; width:auto; height:auto; display:block; border-radius:6px; cursor:zoom-out;">
+          </div>
+        </div>`;
+      document.body.appendChild(lightbox);
+
+      const lbImg = document.getElementById('pres-lightbox-img');
+      const lbCap = document.getElementById('pres-lightbox-caption');
+      let activeLightboxSourceImg = null;
+
+      function openLightbox(img) {
+        activeLightboxSourceImg = img;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || `Figure ${img.dataset.presIdx || ''}`;
+        lightbox.style.display = 'flex';
+      }
+
+      function closeLightbox() {
+        lightbox.style.display = 'none';
+        activeLightboxSourceImg = null;
+      }
+
+      document.getElementById('pres-lightbox-close').addEventListener('click', closeLightbox);
+      lbImg.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.getElementById('pres-lightbox-dl-svg').addEventListener('click', () => {
+        if (activeLightboxSourceImg) downloadPresImage(activeLightboxSourceImg, 'svg');
+      });
+      document.getElementById('pres-lightbox-dl-png').addEventListener('click', () => {
+        if (activeLightboxSourceImg) downloadPresImage(activeLightboxSourceImg, 'png');
+      });
+
+      // Custom right-click download menu
+      const ctxMenu = document.createElement('div');
+      ctxMenu.id = 'pres-img-context-menu';
+      ctxMenu.style.cssText = 'display:none; position:fixed; z-index:10060; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 10px 28px rgba(15,23,42,0.18); padding:6px; min-width:170px;';
+      ctxMenu.innerHTML = `
+        <button type="button" data-fmt="svg" style="display:block; width:100%; text-align:left; border:none; background:transparent; padding:7px 10px; font-size:0.8rem; font-weight:600; color:#0f172a; border-radius:5px; cursor:pointer;">SVG 원본 다운로드 (.svg)</button>
+        <button type="button" data-fmt="png" style="display:block; width:100%; text-align:left; border:none; background:transparent; padding:7px 10px; font-size:0.8rem; font-weight:600; color:#0284c7; border-radius:5px; cursor:pointer;">PNG 고해상도 다운로드 (.png)</button>`;
+      document.body.appendChild(ctxMenu);
+
+      let activeCtxImg = null;
+      function closeCtxMenu() {
+        ctxMenu.style.display = 'none';
+        activeCtxImg = null;
+      }
+
+      ctxMenu.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => { btn.style.background = '#f1f5f9'; });
+        btn.addEventListener('mouseleave', () => { btn.style.background = 'transparent'; });
+        btn.addEventListener('click', () => {
+          if (activeCtxImg) downloadPresImage(activeCtxImg, btn.dataset.fmt);
+          closeCtxMenu();
+        });
+      });
+
+      presRoot.addEventListener('click', (e) => {
+        const img = e.target && e.target.closest ? e.target.closest('img') : null;
+        if (!img || !presRoot.contains(img)) return;
+        closeCtxMenu();
+        openLightbox(img);
+      });
+
+      function handleContextMenu(e) {
+        const targetImg = e.target && e.target.closest ? e.target.closest('img') : null;
+        if (!targetImg) return;
+        if (!presRoot.contains(targetImg) && targetImg !== lbImg) return;
+        e.preventDefault();
+        activeCtxImg = (targetImg === lbImg && activeLightboxSourceImg) ? activeLightboxSourceImg : targetImg;
+        const menuW = 190;
+        const menuH = 80;
+        const left = Math.min(e.clientX, window.innerWidth - menuW - 8);
+        const top = Math.min(e.clientY, window.innerHeight - menuH - 8);
+        ctxMenu.style.left = `${Math.max(8, left)}px`;
+        ctxMenu.style.top = `${Math.max(8, top)}px`;
+        ctxMenu.style.display = 'block';
+      }
+
+      presRoot.addEventListener('contextmenu', handleContextMenu);
+      lbImg.addEventListener('contextmenu', handleContextMenu);
+      document.addEventListener('click', (e) => {
+        if (ctxMenu.style.display === 'block' && !ctxMenu.contains(e.target)) closeCtxMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCtxMenu();
+          closeLightbox();
+        }
+      });
     }

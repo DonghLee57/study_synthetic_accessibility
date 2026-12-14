@@ -41,7 +41,7 @@ def _build_history_timeline_svg() -> str:
         ("S7", "CoOrd-Inv 역설계", "35,661 후보 OOF 4.28%", "#4f46e5"),
         ("S8", "M+L 물리·일반화", "Pauling-HSAB·포화 %Vbur", "#7c3aed"),
         ("S9", "분석 이력 체계화", "Git·테스트 28종 계보화", "#0f766e"),
-        ("S10", "5극 특허·문헌 확장", "+28 프리커서·+10 인히비터", "#be123c"),
+        ("S10", "5극 특허·문헌 확장", "+39 프리커서·+10 인히비터", "#be123c"),
     ]
     w, h = 900, 178
     nodes = []
@@ -161,10 +161,10 @@ def build_analysis_history_technical_html(
         ),
         (
             "Stage 8",
-            "특허·문헌 DB 확장 + 38종 SevenNet-0 전수 계산",
-            "+28 신규 프리커서 (8 신규 원소) + 10 인히비터",
+            "특허·문헌 DB 확장 P + 49종 SevenNet-0 전수 계산",
+            "+39 신규 프리커서 (10 신규 원소) + 10 인히비터",
             "run_patent_lit_expansion.py / run_patent_expansion_sevenn.py",
-            "Mo/W/Nb/Ni/Cu/La/Y/Ge/Sn/Pt 공백 해소 및 38종 전수 7net-0 LBFGS 완료 (0 Fallback); PDMAT(93.5%->79.2%)·Ge(NMe2)4(90.5%->77.0%) 이완 구제 및 286 정준 DB 통합.",
+            "Mo/W/Nb/Ni/Cu/La/Y/Ge/Sn/Pt 공백 해소 및 49종 전수 7net-0 LBFGS 완료 (0 Fallback); PDMAT(93.5%->79.2%)·Ge(NMe2)4(90.5%->77.0%) 이완 구제 및 정준 DB(C 334종) 통합.",
             "Sec 21~22 / Step 4-5",
         ),
     ]
@@ -226,9 +226,13 @@ def build_analysis_history_technical_html(
 
 
 def _build_element_coverage_svg(cov_table: List[Dict[str, Any]]) -> str:
-    """Build grouped horizontal/vertical SVG showing current 102 vs +28 expanded metal coverage."""
-    # Show top 18 elements covering all newly added elements and industrial metals
-    top_rows = cov_table[:24]
+    """Build grouped SVG of per-element precursor counts: evaluation set E vs patent/literature additions P."""
+    top_rows = cov_table
+    n_cur = sum(r["current_102"] for r in cov_table)
+    n_add = sum(r["added_28"] for r in cov_table)
+    n_el_cur = sum(1 for r in cov_table if r["current_102"] > 0)
+    n_el_all = sum(1 for r in cov_table if r["merged_130"] > 0)
+    n_el_new = n_el_all - n_el_cur
     w, h = 620, 235
     x0, y_bot, plot_w, plot_h = 42, 198, 560, 152
     max_val = max(r["merged_130"] for r in top_rows) or 25
@@ -269,9 +273,9 @@ def _build_element_coverage_svg(cov_table: List[Dict[str, Any]]) -> str:
 
     return (
         f'<svg viewBox="0 0 {w} {h}" style="width:100%; height:auto; display:block; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;">'
-        '<text x="310" y="18" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">중심원소별 프리커서 분포: 현행 DB (102종) vs 특허·문헌 확장 (+28종, 붉은색 표기=신규 8원소)</text>'
-        '<rect x="345" y="27" width="10" height="10" fill="#94a3b8"/><text x="359" y="35" font-size="8.8" fill="#334155">현행 102종 (16원소)</text>'
-        '<rect x="468" y="27" width="10" height="10" fill="#e11d48"/><text x="482" y="35" font-size="8.8" fill="#be123c">특허·문헌 신규 +28종 (총 24원소)</text>'
+        f'<text x="310" y="18" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">중심원소별 프리커서 분포: 평가셋 E ({n_cur}종) vs 특허·문헌 확장 P (+{n_add}종, 붉은색 표기=신규 {n_el_new}원소)</text>'
+        f'<rect x="345" y="27" width="10" height="10" fill="#94a3b8"/><text x="359" y="35" font-size="8.8" fill="#334155">E 프리커서 {n_cur}종 ({n_el_cur}원소)</text>'
+        f'<rect x="468" y="27" width="10" height="10" fill="#e11d48"/><text x="482" y="35" font-size="8.8" fill="#be123c">P 프리커서 +{n_add}종 (총 {n_el_all}원소)</text>'
         + "".join(grid)
         + "".join(bars)
         + f'<line x1="{x0}" y1="{y_bot}" x2="{x0 + plot_w}" y2="{y_bot}" stroke="#475569" stroke-width="1.3"/>'
@@ -315,7 +319,7 @@ def build_patent_expansion_storyline_html(
               </div>
             </div>
             <div style="font-size:0.83rem; color:#475569; line-height:1.55;">
-              * <strong>자세한 5개국 특허 목록, 원소별 문헌 DOI, 전체 38종 SevenNet-0 실측 디스크립터 및 교차 DB 중복 제거 내역</strong>은 리포트 탭 <strong>Section 21~22</strong>와 DB 탐색 탭에서 확인할 수 있습니다.
+              * <strong>자세한 5개국 특허 목록, 원소별 문헌 DOI, 전체 __N_TOT__종 SevenNet-0 실측 디스크립터 및 교차 DB 중복 제거 내역</strong>은 반도체 확장 리포트 탭 <strong>Section 06</strong>과 DB 탐색 탭에서 확인할 수 있습니다.
             </div>
           </div>"""
 
@@ -340,7 +344,7 @@ def build_patent_expansion_technical_html(
     expansion_json_path: str,
     unified_json_path: str,
 ) -> str:
-    """Build Section 22 cards analyzing 5-jurisdiction patents, metal-centered literature, and 38 screened candidates."""
+    """Build Section 22 cards analyzing 5-jurisdiction patents, metal-centered literature, and the patent/literature expansion set P."""
     exp_data = _load_expansion_payload(expansion_json_path)
     s = exp_data["summary"]
     recs = exp_data["records"]
@@ -493,17 +497,17 @@ def build_patent_expansion_technical_html(
           </div>
         </div>
 
-        <!-- Card 22.3: Screened 38 Non-Overlapping Expansion Candidates -->
+        <!-- Card 22.3: Screened Non-Overlapping Expansion Candidates (tier P) -->
         <div class="card" style="border-top:4px solid #059669;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h3 class="card-title" style="margin-bottom:0;">3. 특허&middot;문헌 확장 후보 __N_TOT__종 전수 <code>SevenNet-0</code> 물리 디스크립터 보강 및 <code>SAPIENS</code> 검증</h3>
             <span class="badge badge-pass" style="font-size:0.78rem;">7net __N_SEVENN__/__N_TOT__ (0 FB) &bull; Strict Prec __N_PREC_PASS_7N__/__N_PREC__ &bull; Inh __N_INH_PASS_7N__/__N_INH__</span>
           </div>
           <p style="font-size:0.87rem; color:#334155; line-height:1.65; margin-bottom:10px;">
-            신규 확장 후보 <strong>__N_TOT__종</strong>(프리커서 __N_PREC__ + 인히비터 __N_INH__) 전수에 대해 신규 7개 원소(<code>Nb, Ni, Pt, La, Y, Zn, Ge</code>)의 <code>SevenNet-0</code> 고립원자&middot;표준결정 화학퍼텐셜($\mu_Z^{\text{std}}$)을 산출한 뒤 <strong>LBFGS 단량체 이완&middot;이합체 회합(&Delta;E<sub>dimer</sub>)&middot;단편 BDE<sub>min</sub>&middot;응집에너지(E<sub>coh</sub>)&middot;표준 생성에너지(&Delta;E<sub>f</sub><sup>std</sup>/v<sub>M</sub>)를 전수 계산 완료(Fallback <code>0</code>건)</strong>했습니다. 그 결과 (1) 초기 ETKDGv3에서 입체과밀로 오기각되던 <strong><code>PDMAT</code>(<code>93.5% &rarr; 79.2%</code>, <code>TMC 4.52 &rarr; 1.24</code>)과 <code>Ge(NMe2)4</code>(<code>90.5% &rarr; 77.0%</code>, <code>TMC 4.52 &rarr; 1.79</code>)가 <code>SevenNet-0</code> 3D 이완으로 정확히 구제</strong>되었으며, (2) <code>Mo(CO)6/W(CO)6/Cu(hfac)(vtms)</code> 중성 CO&middot;올레핀 해리 과소결합 편차, <code>MoCl5</code> 고체 이합체 격자응집($E_{\text{coh}}=2.625$), <code>La(iPrAMD)3/Sn(NMe2)4/MeCpHf(NMe2)3</code> 저온 ALD 고반응성 창($\text{BDE}=29\text{--}40\text{ kcal/mol}$)까지 정량적으로 분해되었습니다.
+            신규 확장 후보 <strong>__N_TOT__종</strong>(프리커서 __N_PREC__ + 인히비터 __N_INH__) 전수에 대해 신규 7개 원소(<code>Nb, Ni, Pt, La, Y, Zn, Ge</code>)의 <code>SevenNet-0</code> 고립원자&middot;표준결정 화학퍼텐셜($\mu_Z^{\text{std}}$)을 산출한 뒤 <strong>LBFGS 단량체 이완&middot;이합체 회합(&Delta;E<sub>dimer</sub>)&middot;단편 BDE<sub>min</sub>&middot;응집에너지(E<sub>coh</sub>, v3 판정·플래그 미사용 보관값)&middot;표준 생성에너지(&Delta;E<sub>f</sub><sup>std</sup>/v<sub>M</sub>)를 전수 계산 완료(Fallback <code>0</code>건)</strong>했습니다. 그 결과 (1) 초기 ETKDGv3에서 입체과밀로 오기각되던 <strong><code>PDMAT</code>(<code>93.5% &rarr; 79.2%</code>, <code>TMC 4.52 &rarr; 1.24</code>)과 <code>Ge(NMe2)4</code>(<code>90.5% &rarr; 77.0%</code>, <code>TMC 4.52 &rarr; 1.79</code>)가 <code>SevenNet-0</code> 3D 이완으로 정확히 구제</strong>되었으며, (2) <code>Mo(CO)6/W(CO)6/Cu(hfac)(vtms)</code> 중성 CO&middot;올레핀 해리 과소결합 편차, <code>MoCl5</code> 고체 이합체 격자응집($E_{\text{coh}}=2.625$), <code>La(iPrAMD)3/Sn(NMe2)4/MeCpHf(NMe2)3</code> 저온 ALD 고반응성 창($\text{BDE}=29\text{--}40\text{ kcal/mol}$)까지 정량적으로 분해되었습니다.
           </p>
           <div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0284c7; border-radius:6px; padding:11px 13px; margin-bottom:12px; font-size:0.81rem; color:#334155; line-height:1.6;">
-            <strong style="color:#0f172a;">교차 DB 정준 중복 제거 및 엔티티 병합 감사 (Canonical Entity Resolution):</strong> 전체 <code>205</code>종 마스터&middot;<code>29</code>종 시약 사전과의 교차 감사 결과, (1) <code>MoCl5</code>&middot;<code>TaCl5</code>&middot;<code>HfCl4</code>&middot;<code>TiCl4</code>&middot;<code>HCDS</code>&middot;<code>TMA</code>&middot;<code>SiCl4</code>&middot;<code>SiH2Cl2</code>&middot;<code>ZrCl4</code>&middot;<code>AlCl3</code> 등 <strong>프리커서&ndash;출발시약 겸용 이중역할 <code>10</code>종</strong>, (2) <code>Ga2(NMe2)6 / [Ga(NMe2)3]2</code> 및 <code>GaMe3</code> 착물 표기 이형 <strong><code>2</code>쌍</strong>, (3) <code>AtomicLimits</code> 무-SMILES 문헌 엔트리와 일치하는 특허 확장 <strong><code>14</code>종</strong>(<code>MoCl5</code>, <code>Mo(CO)6</code>, <code>Nb(OEt)5</code>, <code>TBTDEN</code>, <code>PDMAT</code>, <code>TaCl5</code>, <code>HfCl4</code>, <code>TiCl4</code>, <code>Cu(dmap)2</code>, <code>MeCpPtMe3</code>, <code>Y(MeCp)3</code>, <code>ZnEt2</code>, <code>Ge(NMe2)4</code>, <code>Sn(NMe2)4</code>)이 식별되었습니다. 통합 DB 탐색기에서는 <strong>정준 엔티티로 병합&middot;SMILES 및 <code>SevenNet-0</code> 디스크립터 역충전(Backfill)하고 순신규 <code>35</code>종만 신규 추가</strong>하여, 총 <strong><code>304</code>개 유일 정준 엔티티(Zenodo 순신규 7종 포함, 검색 중복 <code>0</code>건)</strong> 및 <strong>Sankey <code>353</code>건 통합 흐름도</strong>를 구축했습니다. 단, 160종 분류 평가셋 자체에는 <code>Ga</code> 표기 이형 2쌍(<code>EXT-ALD-121/133</code>, <code>EXT-ALD-178/179</code>)이 별도 ID로 남아 있어 중복 집계됩니다.
+            <strong style="color:#0f172a;">교차 DB 정준 중복 제거 및 엔티티 병합 감사 (Canonical Entity Resolution):</strong> 전체 <code>205</code>종 마스터&middot;<code>29</code>종 시약 사전과의 교차 감사 결과, (1) <code>MoCl5</code>&middot;<code>TaCl5</code>&middot;<code>HfCl4</code>&middot;<code>TiCl4</code>&middot;<code>HCDS</code>&middot;<code>TMA</code>&middot;<code>SiCl4</code>&middot;<code>SiH2Cl2</code>&middot;<code>ZrCl4</code>&middot;<code>AlCl3</code> 등 <strong>프리커서&ndash;출발시약 겸용 이중역할 <code>10</code>종</strong>, (2) <code>Ga2(NMe2)6 / [Ga(NMe2)3]2</code> 및 <code>GaMe3</code> Precursor 표기 이형 <strong><code>2</code>쌍</strong>, (3) <code>AtomicLimits</code> 무-SMILES 문헌 엔트리와 일치하는 특허 확장 <strong><code>14</code>종</strong>(<code>MoCl5</code>, <code>Mo(CO)6</code>, <code>Nb(OEt)5</code>, <code>TBTDEN</code>, <code>PDMAT</code>, <code>TaCl5</code>, <code>HfCl4</code>, <code>TiCl4</code>, <code>Cu(dmap)2</code>, <code>MeCpPtMe3</code>, <code>Y(MeCp)3</code>, <code>ZnEt2</code>, <code>Ge(NMe2)4</code>, <code>Sn(NMe2)4</code>)이 식별되었습니다. 통합 DB 탐색기에서는 <strong>정준 엔티티로 병합&middot;SMILES 및 <code>SevenNet-0</code> 디스크립터 역충전(Backfill)하고 순신규 <code>35</code>종만 신규 추가</strong>하여, 총 <strong><code>304</code>개 유일 정준 엔티티(Zenodo 순신규 7종 포함, 검색 중복 <code>0</code>건)</strong> 및 <strong>Sankey <code>353</code>건 통합 흐름도</strong>를 구축했습니다. 단, 160종 분류 평가셋 자체에는 <code>Ga</code> 표기 이형 2쌍(<code>EXT-ALD-121/133</code>, <code>EXT-ALD-178/179</code>)이 별도 ID로 남아 있어 중복 집계됩니다.
           </div>
           <div class="table-responsive">
             <table class="data-table" style="font-size:0.75rem;">

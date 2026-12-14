@@ -357,7 +357,7 @@ def evaluate_mechanistic_ml_models(
             "examples": "Cp/MeCp/EtCp (20), acac/thd (21), amd (8), CHD/DMPD",
             "mechanism": "π-역결합 및 킬레이트 입체 차폐 (%Vbur 상승); 직접 해리 >56 kcal/mol",
             "neb_anchor": f"CpZr 내 Cp 양성자화 ΔE_sep=+{de_b_cpzr:.2f} ({de_b_cpzr - ea_cpzr:+.2f} vs β-H 경로 Ea)",
-            "design_rule": "표면 노출을 가리고 단량체를 보존(혼합 구경꾼-활성 착물 4종 확인); co-ligand 취약점만 별도 차단 필요",
+            "design_rule": "표면 노출을 가리고 단량체를 보존(혼합 구경꾼-활성 Precursor 4종 확인); co-ligand 취약점만 별도 차단 필요",
         },
         {
             "motif": "Alkyl β-H 보유기 (C₂+ 알킬)",
@@ -472,7 +472,7 @@ def _build_generalization_regime_svg(reg_rows: List[Dict[str, Any]]) -> str:
         f'<svg viewBox="0 0 {w} {h}" style="width:100%; height:auto; display:block; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;">'
         f'<text x="14" y="12" font-size="10.8" font-weight="800" fill="#0f172a">해석 가능 M&ndash;L 물리 법칙 vs 블랙박스 RF 외삽 성능 (4대 분할 R&sup2;, n=102)</text>'
         f'{legend_svg}{"".join(grid_svg)}{"".join(bars_svg)}'
-        f'<text x="{w - 12}" y="{h - 6}" text-anchor="end" font-size="8.2" fill="#64748b">* Homo-&gt;Hetero: 단일 리간드 착물(54종)만으로 이종 리간드 착물(48종) 예측</text>'
+        f'<text x="{w - 12}" y="{h - 6}" text-anchor="end" font-size="8.2" fill="#64748b">* Homo-&gt;Hetero: 단일 리간드 Precursor(54종)만으로 이종 리간드 Precursor(48종) 예측</text>'
         f'</svg>'
     )
 

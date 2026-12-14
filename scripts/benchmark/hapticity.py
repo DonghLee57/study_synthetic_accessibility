@@ -171,3 +171,189 @@ def measure_hapticity(syms: List[str], pos: np.ndarray, center: int, rings: List
             np.linalg.norm(pos[i] - pos[center]) <= rm + float(covalent_radii[atomic_numbers[syms[i]]]) + 0.35
             for i in ring)))
     return out
+
+
+def _pi_fragments(mol_h: Chem.Mol, center: int, groups: List[List[int]]) -> List[List[int]]:
+    """All atoms (H included) of each pi-ligand: reachable from its donors without crossing the center."""
+    out = []
+    for grp in groups:
+        comp, stack = set(grp), list(grp)
+        while stack:
+            for nb in mol_h.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                j = nb.GetIdx()
+                if j != center and j not in comp:
+                    comp.add(j)
+                    stack.append(j)
+        out.append(sorted(comp))
+    return out
+
+
+def _submol(mol_h: Chem.Mol, idx: List[int], keep_charge: bool = True) -> Chem.Mol:
+    """Induced subgraph of ``idx`` (atom order kept) as a sanitized Mol."""
+    imap = {old: new for new, old in enumerate(idx)}
+    rw = Chem.RWMol()
+    for old in idx:
+        src = mol_h.GetAtomWithIdx(old)
+        a = Chem.Atom(src.GetAtomicNum())
+        a.SetFormalCharge(src.GetFormalCharge() if keep_charge else 0)
+        a.SetNoImplicit(True)
+        a.SetIsAromatic(src.GetIsAromatic())
+        rw.AddAtom(a)
+    for b in mol_h.GetBonds():
+        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+        if i in imap and j in imap:
+            rw.AddBond(imap[i], imap[j], b.GetBondType())
+            rw.GetBondWithIdx(rw.GetNumBonds() - 1).SetIsAromatic(b.GetIsAromatic())
+    m = rw.GetMol()
+    Chem.SanitizeMol(m, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES)
+    return m
+
+
+def _core_directions(mol_h: Chem.Mol, center: int, frags: List[List[int]], seed: int) -> Optional[Tuple[np.ndarray, List[np.ndarray]]]:
+    """Embed the metal core with one bulky placeholder (I) per pi-ligand; return core coords and ligand directions."""
+    lig_atoms = {i for f in frags for i in f}
+    core = [i for i in range(mol_h.GetNumAtoms()) if i not in lig_atoms]
+    m = Chem.RWMol(_submol(mol_h, core))
+    c_new = core.index(center)
+    m.GetAtomWithIdx(c_new).SetFormalCharge(0)
+    ph = []
+    for _ in frags:
+        k = m.AddAtom(Chem.Atom(53))
+        m.AddBond(c_new, k, Chem.BondType.SINGLE)
+        ph.append(k)
+    m = m.GetMol()
+    m.UpdatePropertyCache(strict=False)
+    Chem.SanitizeMol(m, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES)
+    params = AllChem.ETKDGv3()
+    params.randomSeed = seed
+    params.useRandomCoords = True
+    if AllChem.EmbedMolecule(m, params) < 0:
+        # metal carbonyl cores (Co(CO)2 + placeholder) can fail bounds smoothing with dative C->M
+        m = Chem.RWMol(m)
+        for b in m.GetBonds():
+            if b.GetBondType() == Chem.BondType.DATIVE:
+                b.SetBondType(Chem.BondType.SINGLE)
+        m = m.GetMol()
+        m.UpdatePropertyCache(strict=False)
+        params.ignoreSmoothingFailures = True
+        if AllChem.EmbedMolecule(m, params) < 0:
+            from tmc_sa_scorer import build_coordination_template_3d  # ideal polyhedron + BFS fallback
+
+            tpl = build_coordination_template_3d(m, c_new)
+            if tpl is None:
+                return None
+            m = tpl[0]
+    if AllChem.UFFHasAllMoleculeParams(m):
+        try:
+            AllChem.UFFOptimizeMolecule(m, maxIters=200)
+        except Exception:
+            pass
+    P = m.GetConformer().GetPositions()
+    P = P - P[c_new]
+    dirs = [P[k] / max(1e-6, float(np.linalg.norm(P[k]))) for k in ph]
+    donors = [P[nb.GetIdx()] for nb in m.GetAtomWithIdx(c_new).GetNeighbors() if nb.GetIdx() < len(core)]
+    sig = [v / max(1e-6, float(np.linalg.norm(v))) for v in donors]
+    return P[: len(core)], _spread_pi_directions(dirs, sig)
+
+
+def _spread_pi_directions(dirs: List[np.ndarray], sig: List[np.ndarray], w_pi: float = 4.0, steps: int = 300) -> List[np.ndarray]:
+    """Relax pi-ligand directions on the unit sphere against each other and the fixed sigma donors.
+
+    UFF metal types fix the placeholder angles to the parent polyhedron (octahedral Ru gives a
+    90 deg bent "sandwich" with ring H...H at 1.3-1.7 A); a Thomson-type repulsion with the
+    bulkier pi-ligands weighted ``w_pi`` restores trans sandwiches and opens piano stools.
+    """
+    U = [np.asarray(u, dtype=float) for u in dirs]
+    if len(U) + len(sig) < 2:
+        return U
+    for _ in range(steps):
+        new = []
+        for i, u in enumerate(U):
+            f = np.zeros(3)
+            for j, v in enumerate(U):
+                if j != i:
+                    dv = u - v
+                    f += w_pi * dv / max(1e-3, float(np.linalg.norm(dv))) ** 3
+            for v in sig:
+                dv = u - v
+                f += dv / max(1e-3, float(np.linalg.norm(dv))) ** 3
+            f -= np.dot(f, u) * u  # tangential component only
+            step = 0.02 * f / max(1.0, float(np.linalg.norm(f)))
+            w = u + step
+            new.append(w / float(np.linalg.norm(w)))
+        U = new
+    return U
+
+
+def _best_ligand_conformer(lig: Chem.Mol, donors: List[int], seed: int) -> np.ndarray:
+    """Free-ligand conformer whose donor atoms are most planar and compact (s-cis diene, tub COD)."""
+    params = AllChem.ETKDGv3()
+    params.randomSeed = seed
+    cids = list(AllChem.EmbedMultipleConfs(lig, numConfs=12, params=params))
+    if not cids:
+        params.useRandomCoords = True
+        cids = list(AllChem.EmbedMultipleConfs(lig, numConfs=12, params=params))
+    if not cids:
+        raise RuntimeError("pi-ligand embedding failed")
+    best, best_score = None, 1e9
+    for cid in cids:
+        X = lig.GetConformer(cid).GetPositions()
+        D = X[donors] - X[donors].mean(axis=0)
+        score = float(np.linalg.svd(D)[1][-1]) + float(np.max(np.linalg.norm(D, axis=1)))
+        if score < best_score:
+            best, best_score = X, score
+    return best
+
+
+def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.ndarray]:
+    """3D coordinates for a complex whose pi-ligands are written with dative bonds (``->``).
+
+    Plain ETKDG treats every dative bond as a 2-center bond, so eta5 rings come out tilted with
+    M-C spread over 1.2-2.9 A. Here the metal core (sigma ligands + single-atom donors) is
+    embedded with one placeholder atom per pi-ligand to fix the ligand directions; each
+    pi-ligand is embedded alone (most planar/compact donor set over 12 conformers) and placed
+    face-on: donor centroid on the direction at ``d = sqrt(r^2 - rho^2)`` from the metal, where
+    ``r = R_cov(M) + R_cov(C)`` and ``rho`` is the mean donor-centroid radius, ring normal along
+    the direction (bulk away from the metal), rotated about it to maximize the closest contact.
+    Returns positions in ``mol_h`` atom order (A), or ``None`` if the complex has no pi-ligand.
+    """
+    from element_physics import hapto_groups  # local import: element_physics imports this module lazily
+
+    groups = hapto_groups(mol_h, center)
+    if not groups:
+        return None
+    frags = _pi_fragments(mol_h, center, groups)
+    lig_atoms = {i for f in frags for i in f}
+    core = [i for i in range(mol_h.GetNumAtoms()) if i not in lig_atoms]
+    got = _core_directions(mol_h, center, frags, seed)
+    if got is None:
+        return None
+    core_pos, dirs = got
+    pos = np.zeros((mol_h.GetNumAtoms(), 3))
+    pos[core] = core_pos
+    placed = list(core)
+    rm = float(covalent_radii[mol_h.GetAtomWithIdx(center).GetAtomicNum()])
+    for grp, frag, u in zip(groups, frags, dirs):
+        lig = _submol(mol_h, frag)
+        donors = [frag.index(i) for i in grp]
+        X = _best_ligand_conformer(lig, donors, seed)
+        cen = X[donors].mean(axis=0)
+        X = X - cen
+        normal = np.linalg.svd(X[donors])[2][2]
+        if float(np.dot(X.mean(axis=0), normal)) > 0:
+            normal = -normal  # bulk on the far side once normal is aligned toward the metal (-u)
+        rho = float(np.mean(np.linalg.norm(X[donors], axis=1)))
+        r = rm + float(covalent_radii[6])
+        d = float(np.sqrt(max(r * r - rho * rho, 1.2 * 1.2)))
+        R0 = _rotation(normal, -u)
+        others = pos[placed]
+        best, best_score = None, -1.0
+        for th in np.linspace(0, 2 * np.pi, 36, endpoint=False):
+            Y = (X @ R0.T) @ _axis_rot(u, th).T + d * u
+            far = [k for k in range(len(placed)) if placed[k] != center]
+            score = float(np.min(np.linalg.norm(Y[:, None, :] - others[far][None, :, :], axis=2))) if far else 9.9
+            if score > best_score:
+                best, best_score = Y, score
+        pos[frag] = best
+        placed += frag
+    return pos

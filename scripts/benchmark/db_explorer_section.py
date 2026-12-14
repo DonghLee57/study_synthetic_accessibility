@@ -16,6 +16,9 @@ from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 
 import mlip
+from dataset_tiers import build_dataset_tiers_html, compute_dataset_tiers
+from track1_ablation_section import build_track1_ablation_html
+from hapticity_meta import attach_hapticity
 from html_common import (
     canon_smi as _canon_smi,
     norm_chem_key as _norm_chem_key,
@@ -100,9 +103,11 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     # 1. Baseline 27 Precursors (enriched with AtomicLimits, SA, and SevenNet-0 physics)
     for p in prec_db:
         pid = p["id"]
-        smi = p.get("smiles") or ""
-        _ensure_svg(smi)
         exp = expanded_by_id.get(pid, {})
+        # SAPIENS SMILES come from the expanded master (dative pi-ligands); precursors.json keeps the
+        # eta1 strings the Phase-1 prior-art baselines (SAScore/SCScore/SYBA/RAscore) were scored on
+        smi = exp.get("smiles") or p.get("smiles") or ""
+        _ensure_svg(smi)
         ev = mol_by_id.get(pid, {})
         bm = bench_by_id.get(pid, {})
         props = p.get("physical_properties", {})
@@ -370,7 +375,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             "has_2d": any(s in svg_dict for s in reactants + products),
         })
 
-    # 6. Negative Controls (10 entries)
+    # 6. Negative Controls (40 entries: 10 audited baseline + 30 failure-mechanism-stratified expanded)
     for ev in molecules_eval:
         if not ev["id"].startswith("NEG-"):
             continue
@@ -404,6 +409,60 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             "phase2_pass": ev.get("tuned_with_chem_pass"),
             "domain_flag": ev.get("chemical_domain_flag", "-"),
             "phys_penalty_detail": ev.get("phys_penalty_detail", ""),
+        })
+
+    neg_exp_path = os.path.join("database", "expanded_negative_controls.json")
+    neg_val_path = os.path.join("database", "benchmark_expanded_neg_control_validation.json")
+    with open(neg_exp_path, "r", encoding="utf-8") as f_ne:
+        neg_exp_recs = json.load(f_ne).get("records", [])
+    with open(neg_val_path, "r", encoding="utf-8") as f_nv:
+        neg_val_by_id = {r["id"]: r for r in json.load(f_nv).get("records", []) if r.get("id")}
+
+    for nr in neg_exp_recs:
+        nid = nr.get("id", "")
+        if not nid or nid in rec_by_id:
+            continue
+        smi = nr.get("smiles") or ""
+        cs = _canon_smi(smi)
+        if cs and cs in rec_by_csmi:
+            continue
+        _ensure_svg(smi)
+        vr = neg_val_by_id.get(nid, {})
+        ur = _u_by_id.get(nid, {})
+        mol_n = Chem.MolFromSmiles(smi) if smi else None
+        elem_n = "-"
+        if mol_n is not None:
+            metals = [a.GetSymbol() for a in mol_n.GetAtoms() if a.GetSymbol() not in {"C", "H", "N", "O", "F", "Cl", "Br", "I", "S", "P"}]
+            elem_n = _norm_elem(metals[0] if metals else "Organic")
+        mech = nr.get("failure_mechanism", "Negative Control")
+        _register_db_rec({
+            "id": nid,
+            "db_type": "negative",
+            "db_label": "Negative Control",
+            "is_expanded_master": False,
+            "name": nr.get("name", nid),
+            "chemical_name": mech,
+            "formula": vr.get("formula") or (rdMolDescriptors.CalcMolFormula(mol_n) if mol_n is not None else "-"),
+            "mw": round(vr.get("descriptors", {}).get("mw") or (Descriptors.MolWt(mol_n) if mol_n is not None else 0.0), 2),
+            "cas": "-",
+            "element": elem_n,
+            "category": mech,
+            "smiles": smi,
+            "has_2d": bool(smi and smi in svg_dict),
+            "sascore": vr.get("sascore"),
+            "scscore": ur.get("scscore"),
+            "syba": vr.get("syba"),
+            "rascore": ur.get("rascore"),
+            "br_sascore": ur.get("br_sascore"),
+            "ligand_sa": ur.get("ligand_sa"),
+            "bde_min": ur.get("bde_min_kcal_mol"),
+            "vbur": ur.get("vbur_percent"),
+            "de_dimer": ur.get("delta_e_dimer_kcal_mol"),
+            "e_coh": None,
+            "tmc_sa_phys": ur.get("tmc_sa_phys"),
+            "phase2_pass": False,
+            "domain_flag": ", ".join(vr.get("gate_reasons", [])) or mech,
+            "phys_penalty_detail": nr.get("rationale", ""),
         })
 
     # 7. KR/JP/CN/US/TW Patent & Metal-Centered Literature Expansion (38 entries: backfill 14 AtomicLimits stubs + add 24 net-new)
@@ -580,7 +639,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                         break
             if existing_target is not None:
                 zen_id_alias[str(existing_target["id"])] = zid
-                for b in ("Zenodo 2026 Thermal", "SevenNet-0 3D", "4-uMLIP Ensemble"):
+                for b in ("Zenodo 2026 Thermal", "SevenNet-0 3D", "uMLIP Ensemble"):
                     if b not in existing_target.setdefault("role_badges", []):
                         existing_target["role_badges"].append(b)
                 if not existing_target.get("smiles") and smi:
@@ -607,7 +666,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                 "db_label": "Zenodo 2026 Precursor",
                 "is_expanded_master": False,
                 "alt_db_types": [],
-                "role_badges": ["Zenodo 2026 Thermal", "SevenNet-0 3D", "4-uMLIP Ensemble"],
+                "role_badges": ["Zenodo 2026 Thermal", "SevenNet-0 3D", "uMLIP Ensemble"],
                 "name": zrec["name"],
                 "chemical_name": zrec.get("role", "ALD Precursor (Zenodo 2026)"),
                 "formula": zrec.get("formula", "-"),
@@ -644,11 +703,16 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         with open(bf74_path, "r", encoding="utf-8") as fh:
             bf74_recs = json.load(fh).get("records", [])
         bf74_by_id = {str(x["id"]): x for x in bf74_recs}
+        # dative pi-ligand SMILES re-evaluated by run_hapto_dative_sevenn.py supersede eta1-era SevenNet-0 values
+        hd_path = os.path.join("database", "external", "hapto_dative_sevenn.json")
+        if os.path.exists(hd_path):
+            with open(hd_path, "r", encoding="utf-8") as fh:
+                bf74_by_id.update({str(x["id"]): x for x in json.load(fh).get("records", []) if x.get("ok")})
         for rec in db_records:
             b7 = bf74_by_id.get(str(rec["id"]))
             if b7 is None:
                 continue
-            for badge in ("SevenNet-0 3D", "4-uMLIP Ensemble"):
+            for badge in ("SevenNet-0 3D", "uMLIP Ensemble"):
                 if badge not in rec.setdefault("role_badges", []):
                     rec["role_badges"].append(badge)
             rec["br_sascore"] = b7.get("br_sascore") if rec.get("br_sascore") is None else rec["br_sascore"]
@@ -662,7 +726,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             rec["tmc_sa_phys"] = b7.get("track1_ligand_sa") if rec.get("tmc_sa_phys") is None else rec["tmc_sa_phys"]
             rec["phase2_pass"] = bool(b7.get("track1_ligand_sa", 10.0) <= 4.0)
             if not rec.get("diag_note"):
-                rec["diag_note"] = f"SevenNet-0 3D + 4-uMLIP Backfill | {b7.get('dimer_tier', '')} ({b7.get('dimer_best_pose', '')})"
+                rec["diag_note"] = f"SevenNet-0 3D + uMLIP Backfill | {b7.get('dimer_tier', '')} ({b7.get('dimer_best_pose', '')})"
 
     _THD = "O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
     _ACAC = "O/C(C)=C\\C(C)=O"
@@ -671,10 +735,8 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     _OD = "O/C(CC)=C\\C(=O)CC"
     _DMAMP = "OC(C)(C)CN(C)C"
     _DMAMB = "OC(C)(CC)CN(C)C"
-    _CP = "C1C=CC=C1"
-    _ETCP = "CCC1=CC=CC1"
-    _IPRCP = "CC(C)C1=CC=CC1"
-    _CP_IPR3 = "CC(C)C1=C(C(C)C)C=C(C(C)C)C1"
+    # pi-ligand complexes use RDKit dative bonds from every coordinated atom (eta5-Cp^- / pyrrolyl^-,
+    # eta4-COD): see docs/HAPTICITY_MIGRATION.md and database/external/hapticity_annotations.json
     _CURATED_DISPLAY_2D_SMILES: Dict[str, str] = {
         "LiOtBu": "[Li]OC(C)(C)C",
         "La(thd)3": f"[La]({_THD})({_THD}){_THD}",
@@ -683,7 +745,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Mn(thd)3": f"[Mn]({_THD})({_THD}){_THD}",
         "Hf(NEt2)4": "CCN(CC)[Hf](N(CC)CC)(N(CC)CC)N(CC)CC",
         "LiN(SiMe3)2": "[Li]N([Si](C)(C)C)[Si](C)(C)C",
-        "FeCp2": f"[Fe]({_CP}){_CP}",
+        "FeCp2": "[cH]12->[Fe+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
         "Sn(dmamp)2": f"[Sn]({_DMAMP}){_DMAMP}",
         "Ca(thd)2": f"[Ca]({_THD}){_THD}",
         "Sr(thd)2": f"[Sr]({_THD}){_THD}",
@@ -692,9 +754,9 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Ag(fod)(PEt3)": f"CCP(CC)CC->[Ag]{_FOD}",
         "Si2H6": "[SiH3][SiH3]",
         "Te(OEt)4": "CCO[Te](OCC)(OCC)OCC",
-        "CoCp2": f"[Co]({_CP}){_CP}",
+        "CoCp2": "[cH]12->[Co+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
         "Ni(acac)2": f"[Ni]({_ACAC}){_ACAC}",
-        "NiCp2": f"[Ni]({_CP}){_CP}",
+        "NiCp2": "[cH]12->[Ni+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
         "Yb(thd)3": f"[Yb]({_THD})({_THD}){_THD}",
         "Cu(acac)2": f"[Cu]({_ACAC}){_ACAC}",
         "NaOtBu": "[Na]OC(C)(C)C",
@@ -702,7 +764,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Er(thd)3": f"[Er]({_THD})({_THD}){_THD}",
         "Se(SiMe3)2": "C[Si](C)(C)[Se][Si](C)(C)C",
         "SnCl4": "Cl[Sn](Cl)(Cl)Cl",
-        "Sr(CpiPr3)2": f"[Sr]({_CP_IPR3}){_CP_IPR3}",
+        "Sr(CpiPr3)2": "CC(C)[c]12->[Sr+2]3456789(<-[cH]1[c]->3(C(C)C)[c]->4(C(C)C)[cH-]->52)<-[cH]1[c]->6(C(C)C)[cH-]->7[c]->8(C(C)C)[c]->91C(C)C",
         "TiF4": "F[Ti](F)(F)F",
         "Fe(thd)3": f"[Fe]({_THD})({_THD}){_THD}",
         "Pb(N(SiMe3)2)2": "C[Si](C)(C)N([Si](C)(C)C)[Pb]N([Si](C)(C)C)[Si](C)(C)C",
@@ -735,9 +797,9 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Cu(thd)2": f"[Cu]({_THD}){_THD}",
         "Gd(thd)3": f"[Gd]({_THD})({_THD}){_THD}",
         "Ge(OEt)4": "CCO[Ge](OCC)(OCC)OCC",
-        "La(CpiPr)3": f"[La]({_IPRCP})({_IPRCP}){_IPRCP}",
-        "Mg(EtCp)2": f"[Mg]({_ETCP}){_ETCP}",
-        "Mn(EtCp)2": f"[Mn]({_ETCP}){_ETCP}",
+        "La(CpiPr)3": "CC(C)[c]12->[La+3]3456789%10%11%12%13(<-[cH]([cH]->31)[cH-]->4[cH]->52)(<-[cH]1[cH]->6[c]->7(C(C)C)[cH]->8[cH-]->91)<-[cH]1[cH]->%10[c]->%11(C(C)C)[cH]->%12[cH-]->%131",
+        "Mg(EtCp)2": "CC[c]12->[Mg+2]3456789(<-[cH]([cH]->31)[cH-]->4[cH]->52)<-[cH]1[cH]->6[c]->7(CC)[cH]->8[cH-]->91",
+        "Mn(EtCp)2": "CC[c]12->[Mn+2]3456789(<-[cH]([cH]->31)[cH-]->4[cH]->52)<-[cH]1[cH]->6[c]->7(CC)[cH]->8[cH-]->91",
         "SbCl3": "Cl[Sb](Cl)Cl",
         "SnEt4": "CC[Sn](CC)(CC)CC",
         "GaNp3": "CC(C)(C)C[Ga](CC(C)(C)C)CC(C)(C)C",
@@ -745,12 +807,12 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Ga(triaz)3": "CN=NN(C)[Ga](N(C)N=NC)N(C)N=NC",
         "In(dpguan)3": "CN(C)C(=NC(C)C)N(C(C)C)[In](N(C(C)C)C(=NC(C)C)N(C)C)N(C(C)C)C(=NC(C)C)N(C)C",
         "InMe2(NtBu(CH2)2(CH3)2OMe)": "C[In](C)N(C(C)(C)C)CC(C)(C)OC",
-        "Ru(CpEtMe)2": "CCC1=C(C)C=CC1[Ru]C1C=CC(C)=C1CC",
-        "Ru(Me2pyr)2": "CC1=CC(C)=C([Ru]C2=C(C)C=C(C)N2)N1",
+        "Ru(CpEtMe)2": "CC[c]12->[Ru+2]3456789(<-[cH]([cH]->3[c]->41C)[cH-]->52)<-[cH]1[cH]->6[c]->7(C)[c]->8(CC)[cH-]->91",
+        "Ru(Me2pyr)2": "C[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[c]->4(C)[n-]->52)<-[cH]1[cH]->6[c]->7(C)[n-]->8[c]->91C",
         "Ru(od)3": f"[Ru]({_OD})({_OD}){_OD}",
-        "Ru(thd)2(cod)": f"[Ru]({_THD})({_THD})C1=CCCC=CCC1",
-        "RuCp(CO)2((CH2)3N(CH3)2)": f"CN(C)CCC[Ru]({_CP})(<-[C-]#[O+])<-[C-]#[O+]",
-        "RuCp(CpCH(Me)(NMe2))": f"CC(N(C)C)C1=CC=CC1[Ru]{_CP}",
+        "Ru(thd)2(cod)": "CC(C)(C)C(=O)/C=C(/[O][Ru]123([O]/C(=C/C(=O)C(C)(C)C)C(C)(C)C)<-[CH]4=[CH]->1CC[CH]->2=[CH]->3CC4)C(C)(C)C",
+        "RuCp(CO)2((CH2)3N(CH3)2)": "CN(C)CC[CH2][Ru+]1234(<-[C-]#[O+])(<-[C-]#[O+])<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45",
+        "RuCp(CpCH(Me)(NMe2))": "CC(N(C)C)[c]12->[Ru+2]3456789(<-[cH]%10[cH]->3[cH]->4[cH-]->5[cH]->6%10)<-[cH]([cH]->7[cH-]->81)[cH]->92",
     }
 
     gate_reason_labels: Dict[str, str] = {
@@ -808,7 +870,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         rec["sapis_score"] = round(float(sapis_val), 2) if sapis_val is not None else None
         rec["sapis_pass"] = rec.get("phase2_pass")
 
-        # Attach 4-uMLIP robust ensemble results when available
+        # Attach uMLIP robust ensemble results when available
         ens_rec = ens_by_id.get(rec.get("id"))
         if ens_rec is None:
             for sid in rec.get("secondary_ids") or []:
@@ -828,7 +890,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             rec["ens_per_model"] = ens_rec.get("per_model_sapis") or {}
             rec["ens_bde_med"] = ens_rec.get("bde_min_median_kcal_mol")
             rec["ens_n_models"] = int(ens_rec["n_models"])
-            # Use robust 4-uMLIP median as the primary displayed SAPIENS score
+            # Use robust uMLIP median as the primary displayed SAPIENS score
             rec["sapis_score"] = rec["ens_sapis"]
 
         # Attach experimental thermal decomposition temperature (T_dec) & molecular mechanism when available
@@ -922,6 +984,16 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "n_net_new_patent": n_net_new_patent,
         "n_patent_total": len(patent_exp_records),
     }
+    # Pi-ligand hapticity label from the curated reference (eta is also computed from the dative SMILES; test_29).
+    attach_hapticity(db_records)
+    # Exposed for figure builders that need the merged per-entity values (e.g. %V_bur in Sec 4 Fig 4).
+    shared_ctx["db_explorer_records"] = db_records
+    # Exposed for dataset_tiers.py (single source of truth for dataset sizes in the report).
+    shared_ctx["db_explorer_meta"] = dict(
+        db_meta_summary,
+        by_type={t: sum(1 for r in db_records if r.get("db_type") == t) for t in sorted({r.get("db_type") for r in db_records})},
+        smiles_prec_inhib=sum(1 for r in db_records if r.get("smiles") and r.get("db_type") in ("precursor", "expanded", "patent_expansion", "inhibitor")),
+    )
 
     db_explorer_payload_json = json.dumps(
         {"svgs": svg_dict, "records": db_records, "meta": db_meta_summary},
@@ -931,99 +1003,103 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
 
 
     def _build_dataset_sankey_svg() -> str:
-        """Build a proportional-width SVG Sankey diagram integrating 304 Baseline + 49 Patent/Lit Expansion = 353 Curated."""
+        """Build a proportional-width SVG Sankey diagram integrating 365 raw -> 295 3D ensemble (267 precursor eval + 28 inhibitor DB)."""
         n_prec_cat = len(expanded_prec_db)
-        n_prec_eval = int(_u_ds["precursors_total"])
-        n_prec_ref = n_prec_cat - n_prec_eval
         n_inhib = int(_u_ds["inhibitors_total"])
         n_neg = int(_u_ds["negative_controls_total"])
         n_reag_rxn = len(bb_db) + len(rxn_db)
-        n_eval = int(_u_ds["total_molecules"])
-        n_excl = n_prec_ref + n_reag_rxn
-        n_svn = int(_u_ds["sevenn_relaxed_count"])
-        n_etk_base = int(_u_ds["etkdg_3d_count"])
-        n_pos = int(_u_ds["positive_total"])
 
         pat_s = patent_exp_payload.get("summary", {})
         n_pat_tot = int(pat_s.get("n_total", len(patent_exp_records)))
         n_pat_prec = int(pat_s.get("n_precursors", 0))
         n_pat_inh = int(pat_s.get("n_inhibitors", 0))
-        n_pat_7n = int(pat_s.get("n_sevenn_computed", 0))
-        n_pat_7n_pass = int(pat_s.get("n_precursors_pass_7net", 0)) + int(pat_s.get("n_inhibitors_pass_7net", 0))
-        n_pat_no3d_pass = int(pat_s.get("n_precursors_pass", 0)) + int(pat_s.get("n_inhibitors_pass", 0))
-        n_pat_pass = n_pat_7n_pass if n_pat_7n == n_pat_tot and n_pat_tot > 0 else n_pat_no3d_pass
-        n_pat_bnd = n_pat_tot - n_pat_pass
-        n_total_curated = n_prec_cat + n_inhib + n_neg + n_reag_rxn + n_pat_tot
 
-        n_svn_pos = sum(1 for r in _u_by_id.values() if r["label"] == 1 and "SevenNet" in str(r.get("vbur_source", "")))
-        n_svn_neg = sum(1 for r in _u_by_id.values() if r["label"] == 0 and "SevenNet" in str(r.get("vbur_source", "")))
-        n_etk_pos = n_pos - n_svn_pos
-        n_etk_neg = n_neg - n_svn_neg
+        ens_path = mlip.derived_path("umlip_ensemble_198.json")
+        with open(ens_path, "r", encoding="utf-8") as f_ens:
+            ens_records = json.load(f_ens).get("records", {})
+        n_zen_tot = sum(1 for v in ens_records.values() if v.get("source_set") == "zenodo_2026_12")
+        n_ens_total = len(ens_records)
+        n_inh_all = n_inhib + n_pat_inh
+        n_prec_3d = n_ens_total - n_inh_all - n_neg
+        n_prec_cat_3d = n_prec_3d - n_pat_prec - n_zen_tot
+        n_prec_ref = n_prec_cat - n_prec_cat_3d
+        # Split the non-3D catalog stubs: AtomicLimits stubs merged into patent records (computed in 3D there),
+        # SMILES-less Ru metadata, and the remaining catalog-only entries.
+        _non3d = [r for r in expanded_prec_db if r.get("id") not in ens_records]
+        _merged_ids = set(PATENT_BACKFILL_TARGET.values())
+        n_ref_merged = sum(1 for r in _non3d if r.get("id") in _merged_ids)
+        n_ref_ru = sum(1 for r in _non3d if r.get("id") not in _merged_ids and r.get("center_element") == "Ru")
+        n_ref_other = len(_non3d) - n_ref_merged - n_ref_ru
+        n_ref_total = n_prec_ref + n_reag_rxn
+        n_total_curated = n_prec_cat + n_inhib + n_neg + n_reag_rxn + n_pat_tot + n_zen_tot
+        n_prec_eval_all = n_prec_3d + n_neg
 
-        scale = 0.70
+        scale = 0.66
         bar_w = 14.0
-        x0, x1, x2, x3 = 205.0, 415.0, 605.0, 760.0
+        x0, x1, x2, x3 = 195.0, 405.0, 605.0, 775.0
 
-        def _layout(items, y_start=56.0, gap=14.0):
+        def _layout(items, y_start=54.0, gap=12.0):
             pos = {}
             y = y_start
             for key, val, color, title in items:
-                h = max(16.0, val * scale)
+                h = max(14.0, val * scale)
                 pos[key] = {"x": 0.0, "y": y, "h": h, "val": val, "color": color, "title": title, "in_off": y, "out_off": y}
                 y += h + gap
             return pos
 
         c0 = _layout([
             ("cat_prec", n_prec_cat, "#06b6d4", "프리커서 카탈로그"),
-            ("cat_inh", n_inhib, "#0284c7", "선택적 증착 인히비터"),
-            ("cat_pat", n_pat_tot, "#f59e0b", "특허·문헌 확장 후보"),
+            ("cat_pat", n_pat_tot, "#f59e0b", "특허·문헌 확장"),
+            ("cat_zen", n_zen_tot, "#10b981", "Zenodo 2026 확장"),
             ("cat_neg", n_neg, "#ef4444", "합성 불가 대조군"),
-            ("cat_rr", n_reag_rxn, "#64748b", "출발 시약 및 합성 반응"),
-        ], y_start=56.0, gap=12.0)
+            ("cat_rr", n_reag_rxn, "#64748b", "출발 시약·반응 사전"),
+            ("cat_inh", n_inhib, "#0284c7", "AS-ALD 인히비터"),
+        ], y_start=54.0, gap=11.0)
         for d in c0.values():
             d["x"] = x0
 
-        y_eval = 56.0
-        y_pat1 = y_eval + n_eval * scale + 24.0
-        y_ref1 = y_pat1 + n_pat_tot * scale + 28.0
-        c1 = {
-            "eval_160": {"x": x1, "y": y_eval, "h": n_eval * scale, "val": n_eval, "color": "#0f766e", "title": "통합 분류 평가셋", "in_off": y_eval, "out_off": y_eval},
-            "pat_38": {"x": x1, "y": y_pat1, "h": n_pat_tot * scale, "val": n_pat_tot, "color": "#d97706", "title": "특허·문헌 스크리닝셋", "in_off": y_pat1, "out_off": y_pat1},
-            "ref_144": {"x": x1, "y": y_ref1, "h": n_excl * scale, "val": n_excl, "color": "#94a3b8", "title": "참조·사전 전용 데이터", "in_off": y_ref1, "out_off": y_ref1},
-        }
+        c1 = _layout([
+            ("sel_prec", n_prec_3d, "#0f766e", "프리커서 3D 대상"),
+            ("sel_neg", n_neg, "#dc2626", "합성 불가 대조군"),
+            ("sel_ref", n_ref_total, "#94a3b8", "병합·사전·메타 제외"),
+            ("sel_inh", n_inh_all, "#0284c7", "인히비터 별도 DB"),
+        ], y_start=54.0, gap=22.0)
+        for d in c1.values():
+            d["x"] = x1
 
-        c2_items = [("svn", n_svn, "#10b981", "벤치마크 3D 최적화")]
-        if n_etk_base > 0:
-            c2_items.append(("etk_base", n_etk_base, "#8b5cf6", "초기 3D 구조 생성"))
-        c2_items.append(("etk_pat", n_pat_tot, "#059669" if (n_pat_7n == n_pat_tot and n_pat_tot > 0) else "#f59e0b", "확장 후보 3D 최적화"))
-        c2 = _layout(c2_items, y_start=56.0, gap=24.0)
+        c2 = _layout([
+            ("uml_prec", n_prec_3d, "#0d9488", "프리커서 uMLIP"),
+            ("uml_neg", n_neg, "#dc2626", "대조군 uMLIP"),
+            ("uml_inh", n_inh_all, "#0369a1", "인히비터 uMLIP"),
+        ], y_start=54.0, gap=26.0)
         for d in c2.values():
             d["x"] = x2
 
         c3 = _layout([
-            ("pos_all", n_pos + n_pat_tot, "#16a34a", "합성 가능 양성군"),
-            ("neg_40", n_neg, "#dc2626", "합성 불가 대조군"),
-        ], y_start=56.0, gap=28.0)
+            ("fin_prec", n_prec_eval_all, "#16a34a", "프리커서 검증 DB"),
+            ("fin_inh", n_inh_all, "#0284c7", "인히비터 별도 DB"),
+        ], y_start=54.0, gap=36.0)
         for d in c3.values():
             d["x"] = x3
 
         flows = [
-            (c0["cat_prec"], c1["eval_160"], n_prec_eval, "#06b6d4", f"프리커서 카탈로그 → 통합 분류 평가셋: {n_prec_eval}종"),
-            (c0["cat_inh"], c1["eval_160"], n_inhib, "#0284c7", f"선택적 증착 인히비터 → 통합 분류 평가셋: {n_inhib}종"),
-            (c0["cat_neg"], c1["eval_160"], n_neg, "#ef4444", f"합성 불가 대조군 → 통합 분류 평가셋: {n_neg}종"),
-            (c0["cat_pat"], c1["pat_38"], n_pat_tot, "#f59e0b", f"특허·문헌 확장 후보 → 특허·문헌 스크리닝셋: {n_pat_tot}종"),
-            (c0["cat_prec"], c1["ref_144"], n_prec_ref, "#94a3b8", f"프리커서 카탈로그 → 참조·사전 전용 데이터: {n_prec_ref}건"),
-            (c0["cat_rr"], c1["ref_144"], n_reag_rxn, "#64748b", f"출발 시약 및 합성 반응 → 참조·사전 전용 데이터: {n_reag_rxn}건"),
-            (c1["eval_160"], c2["svn"], n_svn, "#10b981", f"통합 분류 평가셋 → 벤치마크 3D 최적화: {n_svn}종"),
+            (c0["cat_prec"], c1["sel_prec"], n_prec_cat_3d, "#06b6d4", f"프리커서 카탈로그 → 프리커서 3D 대상: {n_prec_cat_3d}건"),
+            (c0["cat_pat"], c1["sel_prec"], n_pat_prec, "#f59e0b", f"특허·문헌 확장 → 프리커서 3D 대상: {n_pat_prec}건"),
+            (c0["cat_zen"], c1["sel_prec"], n_zen_tot, "#10b981", f"Zenodo 2026 확장 → 프리커서 3D 대상: {n_zen_tot}건"),
+            (c0["cat_neg"], c1["sel_neg"], n_neg, "#ef4444", f"합성 불가 대조군 → 3D 대상: {n_neg}건"),
+            (c0["cat_inh"], c1["sel_inh"], n_inhib, "#0284c7", f"AS-ALD 인히비터 → 인히비터 별도 DB: {n_inhib}건"),
+            (c0["cat_pat"], c1["sel_inh"], n_pat_inh, "#38bdf8", f"특허 확장 인히비터 → 인히비터 별도 DB: {n_pat_inh}건"),
+            (c0["cat_prec"], c1["sel_ref"], n_ref_merged, "#94a3b8", f"특허 SMILES 병합 스텁(3D는 특허 레코드로 계산) → 병합·사전 제외: {n_ref_merged}건"),
+            (c0["cat_prec"], c1["sel_ref"], n_ref_ru, "#94a3b8", f"SMILES 미보유 Ru 메타 → 병합·사전 제외: {n_ref_ru}건"),
+            (c0["cat_prec"], c1["sel_ref"], n_ref_other, "#94a3b8", f"SMILES 미보유 카탈로그 전용 → 병합·사전 제외: {n_ref_other}건"),
+            (c0["cat_rr"], c1["sel_ref"], n_reag_rxn, "#64748b", f"출발 시약(29)·합성 반응(12) → 사전·메타 제외: {n_reag_rxn}건"),
+            (c1["sel_prec"], c2["uml_prec"], n_prec_3d, "#0d9488", f"프리커서 3D 대상 → uMLIP 3D 물리 앙상블: {n_prec_3d}건"),
+            (c1["sel_neg"], c2["uml_neg"], n_neg, "#dc2626", f"합성 불가 대조군 → uMLIP 3D 물리 앙상블: {n_neg}건"),
+            (c1["sel_inh"], c2["uml_inh"], n_inh_all, "#0369a1", f"인히비터 별도 DB → uMLIP 3D 물리 앙상블: {n_inh_all}건"),
+            (c2["uml_prec"], c3["fin_prec"], n_prec_3d, "#16a34a", f"프리커서 uMLIP → 프리커서 검증 DB: {n_prec_3d}건"),
+            (c2["uml_neg"], c3["fin_prec"], n_neg, "#ef4444", f"대조군 uMLIP → 프리커서 검증 DB: {n_neg}건 (합계 {n_prec_eval_all}건)"),
+            (c2["uml_inh"], c3["fin_inh"], n_inh_all, "#0284c7", f"인히비터 uMLIP → 인히비터 별도 DB: {n_inh_all}건"),
         ]
-        if n_etk_base > 0:
-            flows.append((c1["eval_160"], c2["etk_base"], n_etk_base, "#8b5cf6", f"통합 분류 평가셋 → 초기 3D 구조 생성: {n_etk_base}종"))
-        flows.extend([
-            (c1["pat_38"], c2["etk_pat"], n_pat_tot, "#059669" if n_pat_7n == n_pat_tot else "#f59e0b", f"특허·문헌 스크리닝셋 → 확장 후보 3D 최적화: {n_pat_tot}종"),
-            (c2["svn"], c3["pos_all"], n_svn_pos, "#16a34a", f"벤치마크 3D 최적화 → 합성 가능 양성군: {n_svn_pos}종 (합계 {n_pos + n_pat_tot}종)"),
-            (c2["etk_pat"], c3["pos_all"], n_pat_tot, "#0284c7", f"확장 후보 3D 최적화 → 합성 가능 양성군: +{n_pat_tot}종 (합계 {n_pos + n_pat_tot}종)"),
-            (c2["svn"], c3["neg_40"], n_svn_neg, "#dc2626", f"벤치마크 3D 최적화 → 합성 불가 대조군: {n_svn_neg}종"),
-        ])
 
         ribbon_svg = []
         for src, dst, val, color, tip in flows:
@@ -1052,7 +1128,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             ym = d["y"] + d["h"] * 0.5
             nodes_svg.append(
                 f'<rect x="{d["x"]:.1f}" y="{d["y"]:.1f}" width="{bar_w}" height="{d["h"]:.1f}" rx="2" fill="{d["color"]}"><title>{d["title"]} ({d["val"]}건)</title></rect>'
-                f'<text x="{d["x"] - 10:.1f}" y="{ym + 4:.1f}" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f172a">{d["title"]} ({d["val"]})</text>'
+                f'<text x="{d["x"] - 10:.1f}" y="{ym + 4:.1f}" text-anchor="end" font-size="11.0" font-weight="700" fill="#0f172a">{d["title"]} ({d["val"]})</text>'
             )
 
         for k, d in c1.items():
@@ -1060,27 +1136,22 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             nodes_svg.append(
                 f'<rect x="{d["x"]:.1f}" y="{d["y"]:.1f}" width="{bar_w}" height="{d["h"]:.1f}" rx="2" fill="{d["color"]}"><title>{d["title"]} ({d["val"]}건)</title></rect>'
             )
-            if k in {"eval_160", "pat_38"}:
-                bw = 152 if k == "pat_38" else 136
-                bx = d["x"] + 7 - bw * 0.5
-                tcol = "#92400e" if k == "pat_38" else "#0f766e"
-                nodes_svg.append(
-                    f'<rect x="{bx:.1f}" y="{ym - 12:.1f}" width="{bw}" height="24" rx="5" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="0.9" />'
-                    f'<text x="{d["x"] + 7:.1f}" y="{ym + 4:.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="{tcol}">{d["title"]} ({d["val"]})</text>'
-                )
-            else:
-                nodes_svg.append(
-                    f'<text x="{d["x"] + bar_w + 10:.1f}" y="{ym + 4:.1f}" text-anchor="start" font-size="11.2" font-weight="700" fill="#475569">{d["title"]} ({d["val"]})</text>'
-                )
+            bw = 148
+            bx = d["x"] + 7 - bw * 0.5
+            tcol = "#475569" if k == "sel_ref" else ("#b91c1c" if k == "sel_neg" else ("#0369a1" if k == "sel_inh" else "#0f766e"))
+            nodes_svg.append(
+                f'<rect x="{bx:.1f}" y="{ym - 12:.1f}" width="{bw}" height="24" rx="5" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="0.9" />'
+                f'<text x="{d["x"] + 7:.1f}" y="{ym + 4:.1f}" text-anchor="middle" font-size="10.6" font-weight="700" fill="{tcol}">{d["title"]} ({d["val"]})</text>'
+            )
 
         for d in c2.values():
             ym = d["y"] + d["h"] * 0.5
-            bw = 146
+            bw = 144
             bx = d["x"] + 7 - bw * 0.5
             nodes_svg.append(
                 f'<rect x="{d["x"]:.1f}" y="{d["y"]:.1f}" width="{bar_w}" height="{d["h"]:.1f}" rx="2" fill="{d["color"]}"><title>{d["title"]} ({d["val"]}종)</title></rect>'
                 f'<rect x="{bx:.1f}" y="{ym - 12:.1f}" width="{bw}" height="24" rx="5" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="0.9" />'
-                f'<text x="{d["x"] + 7:.1f}" y="{ym + 4:.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">{d["title"]} ({d["val"]})</text>'
+                f'<text x="{d["x"] + 7:.1f}" y="{ym + 4:.1f}" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0f172a">{d["title"]} ({d["val"]})</text>'
             )
 
         for d in c3.values():
@@ -1092,9 +1163,9 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
 
         headers_svg = (
             f'<text x="{x0 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">1. 원본 데이터 수집 ({n_total_curated})</text>'
-            f'<text x="{x1 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">2. 평가·스크리닝 분할 ({n_total_curated})</text>'
-            f'<text x="{x2 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">3. 3D 물리 구조 최적화 ({n_eval + n_pat_tot})</text>'
-            f'<text x="{x3 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">4. 최종 검증 및 판정 ({n_eval + n_pat_tot})</text>'
+            f'<text x="{x1 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">2. 역할 분리 · 3D 선별 ({n_total_curated})</text>'
+            f'<text x="{x2 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">3. uMLIP 3D 앙상블 ({n_ens_total})</text>'
+            f'<text x="{x3 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">4. 최종 검증 ({n_prec_eval_all} + {n_inh_all})</text>'
             f'<line x1="18" y1="38" x2="942" y2="38" stroke="#e2e8f0" stroke-width="1" />'
         )
 
@@ -1112,7 +1183,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     dataset_sankey_html = _build_dataset_sankey_svg()
 
     def _build_umlip_ensemble_sankey_svg() -> str:
-        """Build 3-column proportional Sankey SVG + per-class summary table for 4-uMLIP ensemble (198)."""
+        """Build 3-column proportional Sankey SVG + per-class summary table for uMLIP ensemble (198)."""
         ens_path = mlip.derived_path("umlip_ensemble_198.json")
         if not os.path.exists(ens_path):
             return ""
@@ -1318,7 +1389,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         headers_svg = (
             f'<text x="{x0 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">1. 사용된 원본 DB ({n_tot}종)</text>'
             f'<text x="{x1 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">2. 최종 DB 클래스 ({n_tot}종)</text>'
-            f'<text x="{x2 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7c3aed">3. 4종 MLIP 앙상블 결과 ({n_tot}종)</text>'
+            f'<text x="{x2 + 7:.1f}" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7c3aed">3. uMLIP 앙상블 결과 ({n_tot}종)</text>'
             f'<line x1="18" y1="38" x2="942" y2="38" stroke="#e2e8f0" stroke-width="1" />'
         )
 
@@ -1379,4 +1450,6 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "<!-- DB_EXPLORER_DATA_PLACEHOLDER -->": db_explorer_payload_json,
         "<!-- DATASET_SANKEY_PLACEHOLDER -->": dataset_sankey_html,
         "<!-- UMLIP_ENSEMBLE_SANKEY_PLACEHOLDER -->": umlip_ensemble_sankey_html,
+        "<!-- DATASET_TIERS_PLACEHOLDER -->": build_dataset_tiers_html(compute_dataset_tiers(shared_ctx)),
+        "<!-- TRACK1_ABLATION_PLACEHOLDER -->": build_track1_ablation_html(),
     }
