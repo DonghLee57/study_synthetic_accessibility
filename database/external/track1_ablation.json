@@ -7,7 +7,7 @@
  },
  "passes": {
   "whole_sa": {
-   "pos": 53,
+   "pos": 51,
    "neg": 22
   },
   "whole_br": {
@@ -19,7 +19,7 @@
    "neg": 35
   },
   "lig_br": {
-   "pos": 142,
+   "pos": 140,
    "neg": 36
   },
   "lig_min": {
@@ -28,7 +28,7 @@
   }
  },
  "rule_gate_only_rejects": {
-  "pos": 1,
+  "pos": 0,
   "neg": 40
  },
  "ensemble_score_gt4": {
