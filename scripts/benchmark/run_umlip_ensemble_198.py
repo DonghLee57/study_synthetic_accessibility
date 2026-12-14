@@ -26,7 +26,6 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import mlip  # noqa: E402
@@ -83,7 +82,7 @@ def _extract_ligand_split(mol_h: Any, c_idx: int) -> Optional[Tuple[List[int], L
 
 def _hapto_dative_by_id() -> Dict[str, Dict[str, Any]]:
     """Successful records of ``hapto_dative_sevenn.json`` keyed by id and every secondary id."""
-    path = os.path.join(PROJECT_ROOT, "database", "external", "hapto_dative_sevenn.json")
+    path = mlip.data_path("hapto_dative_sevenn.json")
     if not os.path.exists(path):
         return {}
     with open(path, "r", encoding="utf-8") as fh:
@@ -445,7 +444,8 @@ def run_aggregate() -> None:
 
     # Delta E_dimer v2 (bridge-aware SevenNet-0 dimer + single points of the other models on it) replaces
     # the v1 non-interacting dimer for every model when available (run_dimer_ensemble_v2.py).
-    dimer_v2_path = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_dimer_v2.json")
+    # Built on SevenNet-0 dimers (run_dimer_ensemble_v2.py), so it exists only under the 7net-0 tag.
+    dimer_v2_path = mlip.derived_path("ensemble_dimer_v2.json")
     dimer_v2 = json.load(open(dimer_v2_path, "r", encoding="utf-8"))["records"] if os.path.exists(dimer_v2_path) else None
 
     out_records: Dict[str, Dict[str, Any]] = {}

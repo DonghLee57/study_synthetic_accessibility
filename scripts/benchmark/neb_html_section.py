@@ -751,8 +751,35 @@ def build_neb_trajectory_payload_json(
                 "images": images_payload,
             }
         )
+    # Frames travel as columns (arc length, energy) and positions as integers in 0.01 A, frame 0 absolute and
+    # later frames as deltas to the previous frame (about 60% smaller than per-frame float objects);
+    # report_neb.js and decode_trajectory_payload rebuild ``images``.
+    for row in rows_out:
+        imgs = row.pop("images")
+        row["frame_arc_A"] = [im["reaction_coord_A"] for im in imgs]
+        row["frame_e_rel"] = [im["energy_rel_kcal_mol"] for im in imgs]
+        q = np.rint(np.array([im["positions_A"] for im in imgs]) * 100.0).astype(int)
+        row["pos_q"] = np.concatenate([q[:1], np.diff(q, axis=0)]).reshape(len(q), -1).tolist()
     raw = json.dumps({"reactions": rows_out}, separators=(",", ":"))
     return raw.replace("</", "<\\/")
+
+
+def decode_trajectory_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Rebuild ``images`` (as ``_landscape_explorer_images`` makes them) in a parsed trajectory payload, in place."""
+    for row in payload["reactions"]:
+        arc, e_rel = row.pop("frame_arc_A"), row.pop("frame_e_rel")
+        q = np.cumsum(np.asarray(row.pop("pos_q"), dtype=int), axis=0)
+        row["images"] = [
+            {
+                "index": k,
+                "reaction_coord_A": arc[k],
+                "reaction_coord_norm": round(arc[k] / arc[-1], 4),
+                "energy_rel_kcal_mol": e_rel[k],
+                "positions_A": (q[k].reshape(-1, 3) / 100.0).tolist(),
+            }
+            for k in range(len(arc))
+        ]
+    return payload
 
 
 def build_neb_storyline_html(

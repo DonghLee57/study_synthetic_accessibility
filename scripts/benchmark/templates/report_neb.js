@@ -566,6 +566,28 @@
         }
         const reactions = payload.reactions || [];
         if (reactions.length === 0) return;
+        // Frames arrive as columns; pos_q holds integer 0.01 A positions, frame 0 absolute, later frames
+        // deltas to the previous frame (neb_html_section.build_neb_trajectory_payload_json).
+        reactions.forEach(rxn => {
+          const arc = rxn.frame_arc_A || [];
+          const eRel = rxn.frame_e_rel || [];
+          const q = rxn.pos_q || [];
+          const arcEnd = arc.length ? arc[arc.length - 1] : 0;
+          let acc = null;
+          rxn.images = arc.map((a, k) => {
+            const d = q[k] || [];
+            acc = acc ? acc.map((v, i) => v + d[i]) : d.slice();
+            const pos = [];
+            for (let i = 0; i + 2 < acc.length; i += 3) pos.push([acc[i] / 100, acc[i + 1] / 100, acc[i + 2] / 100]);
+            return {
+              index: k,
+              reaction_coord_A: a,
+              reaction_coord_norm: arcEnd ? a / arcEnd : 0,
+              energy_rel_kcal_mol: eRel[k],
+              positions_A: pos,
+            };
+          });
+        });
         document.querySelectorAll('.neb-explorer-widget').forEach(el => mountWidget(el, reactions));
       });
     })();

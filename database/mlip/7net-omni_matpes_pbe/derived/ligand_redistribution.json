@@ -2972,7 +2972,7 @@
    "id": "EXT-ALD-070",
    "name": "Sr(CpiPr3)2",
    "source_set": "db_explorer_74",
-   "smiles": "[Sr](CC(C)C1=C(C(C)C)C=C(C(C)C)C1)CC(C)C1=C(C(C)C)C=C(C(C)C)C1",
+   "smiles": "[Sr](C1C(C(C)C)=C(C(C)C)C=C1C(C)C)C1C(C(C)C)=C(C(C)C)C=C1C(C)C",
    "applicable": false,
    "reason": "homoleptic",
    "center": "Sr"
@@ -3251,7 +3251,7 @@
    "id": "EXT-ALD-110",
    "name": "La(CpiPr)3",
    "source_set": "db_explorer_74",
-   "smiles": "[La](CC(C)C1=CC=CC1)(CC(C)C1=CC=CC1)CC(C)C1=CC=CC1",
+   "smiles": "[La](C1C=CC(C(C)C)=C1)(C1C=CC(C(C)C)=C1)C1C=CC(C(C)C)=C1",
    "applicable": false,
    "reason": "homoleptic",
    "center": "La"
@@ -3260,7 +3260,7 @@
    "id": "EXT-ALD-111",
    "name": "Mg(EtCp)2",
    "source_set": "db_explorer_74",
-   "smiles": "[Mg](CCC1=CC=CC1)CCC1=CC=CC1",
+   "smiles": "[Mg](C1C=CC(CC)=C1)C1C=CC(CC)=C1",
    "applicable": false,
    "reason": "homoleptic",
    "center": "Mg"
@@ -3269,7 +3269,7 @@
    "id": "EXT-ALD-112",
    "name": "Mn(EtCp)2",
    "source_set": "db_explorer_74",
-   "smiles": "[Mn](CCC1=CC=CC1)CCC1=CC=CC1",
+   "smiles": "[Mn](C1C=CC(CC)=C1)C1C=CC(CC)=C1",
    "applicable": false,
    "reason": "homoleptic",
    "center": "Mn"

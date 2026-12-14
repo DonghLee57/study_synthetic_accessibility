@@ -25,11 +25,12 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from typing import Any, Dict, List
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-OUT_JSON = os.path.join(ROOT, "database", "external", "hapto_dative_sevenn.json")
+import mlip  # noqa: E402
+
+OUT_JSON = mlip.data_path("hapto_dative_sevenn.json")  # computed with the active MLIP (mlip.make_calculator)
 
 
 def dative_records() -> List[Dict[str, Any]]:

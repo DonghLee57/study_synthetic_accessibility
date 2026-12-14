@@ -703,8 +703,8 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         with open(bf74_path, "r", encoding="utf-8") as fh:
             bf74_recs = json.load(fh).get("records", [])
         bf74_by_id = {str(x["id"]): x for x in bf74_recs}
-        # dative pi-ligand SMILES re-evaluated by run_hapto_dative_sevenn.py supersede eta1-era SevenNet-0 values
-        hd_path = os.path.join("database", "external", "hapto_dative_sevenn.json")
+        # dative pi-ligand SMILES re-evaluated by run_hapto_dative_sevenn.py supersede eta1-era values of the same MLIP
+        hd_path = mlip.data_path("hapto_dative_sevenn.json")
         if os.path.exists(hd_path):
             with open(hd_path, "r", encoding="utf-8") as fh:
                 bf74_by_id.update({str(x["id"]): x for x in json.load(fh).get("records", []) if x.get("ok")})

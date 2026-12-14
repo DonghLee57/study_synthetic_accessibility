@@ -11,7 +11,7 @@ Modes (run from repo root):
   python scripts/benchmark/run_dimer_ensemble_v2.py --mode sevenn-ref                # monomer-reference pass
   .venv_mace/Scripts/python scripts/benchmark/run_dimer_ensemble_v2.py --mode eval-mace
   .venv_orb/Scripts/python  scripts/benchmark/run_dimer_ensemble_v2.py --mode eval-orb
-Output: database/external/ensemble_dimer_v2.json (read by run_umlip_ensemble_198.py --mode aggregate)
+Output: database/mlip/7net-0/derived/ensemble_dimer_v2.json (read by run_umlip_ensemble_198.py --mode aggregate)
 """
 
 from __future__ import annotations
@@ -27,7 +27,6 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
@@ -35,8 +34,8 @@ import mlip  # noqa: E402
 
 # SevenNet-0 dimers on the 7net-0 shared geometries (the calculator below is fixed to 7net-0)
 GEOMS_PATH = mlip.derived_path("ensemble_geoms_198.json", "7net-0")
-OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_dimer_v2.json")
-CKPT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "_dimer_v2_sevenn_ckpt.jsonl")
+OUT_PATH = mlip.derived_path("ensemble_dimer_v2.json", "7net-0")
+CKPT_PATH = mlip.derived_path("_dimer_v2_sevenn_ckpt.jsonl", "7net-0")
 EV_TO_KCAL = 23.060548  # (kcal/mol) / eV
 
 _CALC = None

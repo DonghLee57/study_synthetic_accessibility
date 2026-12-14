@@ -36,6 +36,7 @@ from neb_html_section import (  # noqa: E402
     build_neb_trajectory_payload_json,
     compute_arrhenius_t_threshold_c,
     compute_neb_kinetics_context,
+    decode_trajectory_payload,
 )
 
 
@@ -221,7 +222,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertIn("TS 33.7", story_html)  # resolved-path text, not a hard-coded TS frequency
 
         payload_raw = build_neb_trajectory_payload_json(neb_path, unified_path)
-        payload = json.loads(payload_raw.replace("<\\/", "</"))
+        payload = decode_trajectory_payload(json.loads(payload_raw.replace("<\\/", "</")))
         self.assertEqual(len(payload["reactions"]), 8)
         with open(neb_path, "r", encoding="utf-8") as fh:
             raw_by_id = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}
