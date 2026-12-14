@@ -22,7 +22,7 @@
       "chemical_name": "(Ethylcyclopentadienyl)(1,3-cyclohexadiene)iridium(I)",
       "formula": "C13H17Ir",
       "molecular_weight": 365.5,
-      "smiles": "CCC1=CC=C([Ir]<-C2=CC=CCC2)C1",
+      "smiles": "CC[c]12->[Ir+]345678(<-[CH]9=[CH]->3[CH]->4=[CH]->5CC9)<-[cH]([cH]->6[cH-]->71)[cH]->82",
       "cas_number": "721427-58-3",
       "category": "PGM / Ir Organometallic",
       "identifier_source": "Literature CAS 721427-58-3 + RDKit formula & 3D ETKDGv3"
@@ -42,7 +42,7 @@
       "chemical_name": "Tricarbonyl(1,2,3-tri-tert-butylcyclopropenyl)iridium(I)",
       "formula": "C18H27IrO3",
       "molecular_weight": 483.63,
-      "smiles": "[C-]#[O+]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
+      "smiles": "CC(C)(C)[c]12->[Ir-]3(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[c]1(C(C)(C)C)[c+]->32C(C)(C)C",
       "cas_number": null,
       "category": "PGM / Ir Carbonyl",
       "identifier_source": "DOI 10.1002/smll.202402543 + RDKit formula & 3D ETKDGv3"
@@ -52,7 +52,7 @@
       "chemical_name": "(Ethylcyclopentadienyl)(1,5-cyclooctadiene)iridium(I)",
       "formula": "C15H21Ir",
       "molecular_weight": 393.55,
-      "smiles": "CCC1=CC=C([Ir]<-C2=CCCC=CCC2)C1",
+      "smiles": "CC[c]12->[Ir+]345678(<-[CH]9=[CH]->3CC[CH]->4=[CH]->5CC9)<-[cH]([cH]->6[cH-]->71)[cH]->82",
       "cas_number": null,
       "category": "PGM / Ir Organometallic",
       "identifier_source": "AtomicLimits DOI 10.1016/j.apsusc.2011.06.093 + RDKit formula & 3D ETKDGv3"
@@ -62,7 +62,7 @@
       "chemical_name": "(Methylcyclopentadienyl)(1,3-cyclohexadiene)iridium(I)",
       "formula": "C12H15Ir",
       "molecular_weight": 351.47,
-      "smiles": "CC1=CC=C([Ir]<-C2=CC=CCC2)C1",
+      "smiles": "C[c]12->[Ir+]345678(<-[CH]9=[CH]->3[CH]->4=[CH]->5CC9)<-[cH]([cH]->6[cH-]->71)[cH]->82",
       "cas_number": null,
       "category": "PGM / Ir Organometallic",
       "identifier_source": "AtomicLimits DOI 10.1039/C1JM12245B + RDKit formula & 3D ETKDGv3"
@@ -72,7 +72,7 @@
       "chemical_name": "(Methylcyclopentadienyl)(1,5-cyclooctadiene)iridium(I)",
       "formula": "C14H19Ir",
       "molecular_weight": 379.52,
-      "smiles": "CC1=CC=C([Ir]<-C2=CCCC=CCC2)C1",
+      "smiles": "C[c]12->[Ir+]345678(<-[CH]9=[CH]->3CC[CH]->4=[CH]->5CC9)<-[cH]([cH]->6[cH-]->71)[cH]->82",
       "cas_number": "32948-43-1",
       "category": "PGM / Ir Organometallic",
       "identifier_source": "Literature CAS 32948-43-1 + RDKit formula & 3D ETKDGv3"
@@ -212,7 +212,7 @@
       "chemical_name": "(Pentamethylcyclopentadienyl)gallium(I)",
       "formula": "C10H15Ga",
       "molecular_weight": 204.95,
-      "smiles": "CC1=C(C)C(C)([Ga])C(C)=C1C",
+      "smiles": "C[c]12->[Ga+]345<-[c]1(C)[c]->3(C)[c-]->4(C)[c]->52C",
       "cas_number": null,
       "category": "Group III Cyclopentadienyl",
       "identifier_source": "AtomicLimits DOI 10.1116/1.5134738 + RDKit formula & 3D ETKDGv3"
@@ -432,7 +432,7 @@
       "chemical_name": "Cyclopentadienylindium(I)",
       "formula": "C5H5In",
       "molecular_weight": 179.91,
-      "smiles": "[In]C1C=CC=C1",
+      "smiles": "[cH]12->[In+]345<-[cH]1[cH]->3[cH-]->4[cH]->52",
       "cas_number": "34822-89-4",
       "category": "Group III Cyclopentadienyl",
       "identifier_source": "Literature CAS 34822-89-4 + RDKit formula & 3D ETKDGv3"
@@ -462,7 +462,7 @@
       "chemical_name": "(Ethylcyclopentadienyl)indium(I)",
       "formula": "C7H9In",
       "molecular_weight": 207.97,
-      "smiles": "CCC1=CC=CC1[In]",
+      "smiles": "CC[c]12->[In+]345<-[cH]([cH]->3[cH-]->41)[cH]->52",
       "cas_number": null,
       "category": "Group III Cyclopentadienyl",
       "identifier_source": "AtomicLimits DOI 10.1063/1.5081727 + RDKit formula & 3D ETKDGv3"
@@ -622,7 +622,7 @@
       "chemical_name": "(eta4-2,3-Dimethyl-1,3-butadiene)tricarbonylruthenium(0)",
       "formula": "C9H10O3Ru",
       "molecular_weight": 267.25,
-      "smiles": "C=C(C)C(C)=C->[Ru](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+      "smiles": "C[C]12=[CH2]->[Ru]<-13(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[CH2]=[C]->32C",
       "cas_number": "52649-53-3",
       "category": "Electrode / Barrier Ru Carbonyl",
       "identifier_source": "Literature CAS 52649-53-3 + RDKit formula & 3D ETKDGv3"
@@ -652,7 +652,7 @@
       "chemical_name": "(eta6-p-Cymene)(eta4-1,3-cyclohexadiene)ruthenium(0)",
       "formula": "C16H22Ru",
       "molecular_weight": 315.42,
-      "smiles": "Cc1ccc(C(C)C)cc1->[Ru]<-C1=CC=CCC1",
+      "smiles": "CC(C)[c]12->[Ru]3456789(<-[CH]%10=[CH]->3[CH]->4=[CH]->5CC%10)<-[cH]([cH]->61)[c]->7(C)[cH]->8[cH]->92",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Arene-Diene",
       "identifier_source": "Literature Ru(p-cymene)(CHD) + RDKit formula & 3D ETKDGv3"
@@ -662,7 +662,7 @@
       "chemical_name": "(eta6-Ethylbenzene)(eta4-1-ethyl-1,3-cyclohexadiene)ruthenium(0)",
       "formula": "C16H22Ru",
       "molecular_weight": 315.42,
-      "smiles": "CCc1ccccc1->[Ru]<-C1=C(CC)CCC=C1",
+      "smiles": "CC[C]12->[Ru]3456789(<-[CH](=[CH]->3[CH]->4=1)CC2)<-[cH]1[cH]->5[cH]->6[c]->7(CC)[cH]->8[cH]->91",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Arene-Diene",
       "identifier_source": "AtomicLimits DOI 10.1016/j.jallcom.2014.04.186 + RDKit formula & 3D ETKDGv3"
@@ -672,7 +672,7 @@
       "chemical_name": "Tricarbonyl(trimethylenemethane)ruthenium(0)",
       "formula": "C7H6O3Ru",
       "molecular_weight": 239.19,
-      "smiles": "C=C1C[Ru](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])C1",
+      "smiles": "[O+]#[C-]->[Ru+2]123(<-[C-]#[O+])(<-[C-]#[O+])<-[CH2]=[C]->1([CH2-]->2)[CH2-]->3",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Carbonyl",
       "identifier_source": "AtomicLimits DOI 10.1002/adfm.202206667 + RDKit formula & 3D ETKDGv3"
@@ -682,7 +682,7 @@
       "chemical_name": "(Ethylcyclopentadienyl)(pyrrolyl)ruthenium(II)",
       "formula": "C11H13NRu",
       "molecular_weight": 260.3,
-      "smiles": "CCC1=CC=C([Ru]N2C=CC=C2)C1",
+      "smiles": "CC[c]12->[Ru+2]3456789(<-[cH]%10[cH]->3[cH]->4[n-]->5[cH]->6%10)<-[cH]([cH]->7[cH-]->81)[cH]->92",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Heterocycle",
       "identifier_source": "AtomicLimits DOI 10.1016/j.mee.2012.08.026 + RDKit formula & 3D ETKDGv3"
@@ -692,7 +692,7 @@
       "chemical_name": "(Methylcyclopentadienyl)(pyrrolyl)ruthenium(II)",
       "formula": "C10H11NRu",
       "molecular_weight": 246.28,
-      "smiles": "CC1=CC=C([Ru]N2C=CC=C2)C1",
+      "smiles": "C[c]12->[Ru+2]3456789(<-[cH]%10[cH]->3[cH]->4[n-]->5[cH]->6%10)<-[cH]([cH]->7[cH-]->81)[cH]->92",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Heterocycle",
       "identifier_source": "AtomicLimits DOI 10.1116/1.3625566 + RDKit formula & 3D ETKDGv3"
@@ -702,7 +702,7 @@
       "chemical_name": "Bis(2,4-dimethylpentadienyl)ruthenium(II)",
       "formula": "C14H22Ru",
       "molecular_weight": 291.4,
-      "smiles": "CC(=CC=C(C)C)[Ru]C(C)=CC=C(C)C",
+      "smiles": "C[C]12=[CH2]->[Ru+2]<-1345678(<-[CH2]=[C]->3(C)[CH]->4=[C]->5(C)[CH2-]->6)<-[CH2-][C]->7(C)=[CH]->82",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Open-Metallocene",
       "identifier_source": "AtomicLimits DOI 10.1039/C2JM35332F + RDKit formula & 3D ETKDGv3"
@@ -732,7 +732,7 @@
       "chemical_name": "Cyclopentadienyldicarbonylethylruthenium(II)",
       "formula": "C9H10O2Ru",
       "molecular_weight": 251.25,
-      "smiles": "CC[Ru](<-[C-]#[O+])(<-[C-]#[O+])C1C=CC=C1",
+      "smiles": "C[CH2][Ru+]1234(<-[C-]#[O+])(<-[C-]#[O+])<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Carbonyl",
       "identifier_source": "AtomicLimits DOI 10.1021/cm903793u + RDKit formula & 3D ETKDGv3"
@@ -742,7 +742,7 @@
       "chemical_name": "Bis(cyclopentadienyl)ruthenium(II) (Ruthenocene)",
       "formula": "C10H10Ru",
       "molecular_weight": 231.26,
-      "smiles": "C1=CC=C([Ru]C2=CC=CC2)C1",
+      "smiles": "[cH]12->[Ru+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
       "cas_number": "1287-13-4",
       "category": "Electrode / Barrier Ru Metallocene",
       "identifier_source": "Literature CAS 1287-13-4 + RDKit formula & 3D ETKDGv3"
@@ -752,7 +752,7 @@
       "chemical_name": "1-Ethyl-1'-methylruthenocene",
       "formula": "C13H16Ru",
       "molecular_weight": 273.34,
-      "smiles": "CCC1=CC=C([Ru]C2=CC=C(C)C2)C1",
+      "smiles": "CC[c]12->[Ru+2]3456789(<-[cH]%10[cH]->3[cH-]->4[c]->5(C)[cH]->6%10)<-[cH]([cH]->7[cH-]->81)[cH]->92",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Metallocene",
       "identifier_source": "AtomicLimits DOI 10.1016/j.jcrysgro.2010.03.033 + RDKit formula & 3D ETKDGv3"
@@ -762,7 +762,7 @@
       "chemical_name": "(Ethylcyclopentadienyl)(2,4-dimethylpentadienyl)ruthenium(II)",
       "formula": "C14H20Ru",
       "molecular_weight": 289.38,
-      "smiles": "CCC1=CC=C([Ru]C(C)=CC=C(C)C)C1",
+      "smiles": "CC[c]12->[Ru+2]3456789(<-[CH2]=[C]->3(C)[CH]->4=[C]->5(C)[CH2-]->6)<-[cH]([cH]->7[cH-]->81)[cH]->92",
       "cas_number": null,
       "category": "Electrode / Barrier Ru Half-Open-Metallocene",
       "identifier_source": "AtomicLimits DOI 10.1021/cm100057y + RDKit formula & 3D ETKDGv3"

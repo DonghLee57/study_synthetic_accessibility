@@ -426,9 +426,24 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         return None
     mol = Chem.AddHs(mol)
 
-    params = AllChem.ETKDGv3()
-    params.randomSeed = 42
-    embed_res = AllChem.EmbedMolecule(mol, params)
+    # Dative pi-ligands (eta3-eta6): face-on placement (see hapticity.embed_hapto_3d)
+    from element_physics import find_central_atom_intrinsic as _fca, hapto_groups
+    _c_pi = _fca(mol)[0]
+    pi_groups = hapto_groups(mol, _c_pi)
+    hapto_pos = None
+    if pi_groups:
+        from hapticity import embed_hapto_3d
+        hapto_pos = embed_hapto_3d(mol, _c_pi)
+    if hapto_pos is not None:
+        conf0 = Chem.Conformer(mol.GetNumAtoms())
+        for i, xyz in enumerate(hapto_pos):
+            conf0.SetAtomPosition(i, (float(xyz[0]), float(xyz[1]), float(xyz[2])))
+        mol.AddConformer(conf0, assignId=True)
+        embed_res = 0
+    else:
+        params = AllChem.ETKDGv3()
+        params.randomSeed = 42
+        embed_res = AllChem.EmbedMolecule(mol, params)
     if embed_res < 0:
         embed_res = AllChem.EmbedMolecule(mol, useRandomCoords=True, randomSeed=42)
     if embed_res < 0:
@@ -494,14 +509,48 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
     #    - Cyclic bonds: constrained FixAtoms ring stretch after exocyclic subtree displacement
     bdes = []
     bde_modes = []
+    pi_donors = {i for g in pi_groups for i in g}
     if not np.isnan(e_eq):
         ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=False))
         seen_sigs = set()
+        # pi-ligand (dative group): dissociate the whole ligand, as the eta1 M-C cut did
+        for grp in pi_groups:
+            sig = ("pi", tuple(sorted(ranks[i] for i in grp)))
+            if sig in seen_sigs:
+                continue
+            seen_sigs.add(sig)
+            lig, stack = set(grp), list(grp)
+            while stack:
+                for nb in mol.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                    if nb.GetIdx() != _c_pi and nb.GetIdx() not in lig:
+                        lig.add(nb.GetIdx())
+                        stack.append(nb.GetIdx())
+            f_lig = sorted(lig)
+            f_rest = [i for i in range(mol.GetNumAtoms()) if i not in lig]
+            e_frags = []
+            for f_idx in (f_lig, f_rest):
+                fkey = canonical_fragment_key(mol, f_idx, symbols)
+                if fkey is not None and fkey in frag_cache:
+                    e_frags.append(frag_cache[fkey])
+                    continue
+                try:
+                    ef, _, _, _ = relax_atoms_sevenn(symbols=[symbols[i] for i in f_idx], positions=pos_aligned[f_idx],
+                                                     calc=calc, fmax=0.04, steps=45, cell_len=45.0)
+                except Exception:
+                    break
+                if fkey is not None:
+                    frag_cache[fkey] = ef
+                e_frags.append(ef)
+            if len(e_frags) == 2:
+                bdes.append(float((e_frags[0] + e_frags[1] - e_eq) * 23.0605))  # units: kcal/mol
+                bde_modes.append("fragment_dissociation")
         for b in mol.GetBonds():
             a1, a2 = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
             sym1, sym2 = symbols[a1], symbols[a2]
             if sym1 == 'H' or sym2 == 'H':
                 continue
+            if b.GetBondType() == Chem.BondType.DATIVE and (a1 in pi_donors or a2 in pi_donors):
+                continue  # covered by the whole-ligand cut above
             is_core_bond = (a1 == center_idx or a2 == center_idx or sym1 in METAL_SET or sym2 in METAL_SET)
             if not is_core_bond and not (sym1 in {'N', 'O', 'S', 'Cl'} and sym2 in {'N', 'O', 'S', 'Cl'}):
                 continue

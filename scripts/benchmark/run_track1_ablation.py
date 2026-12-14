@@ -29,7 +29,7 @@ for _p in (HERE, os.path.join(ROOT, "external", "br_sascore")):
 from rdkit import Chem, RDLogger  # noqa: E402
 
 import tmc_sa_scorer as T  # noqa: E402
-from element_physics import compute_intrinsic_topology, is_coordination_center_atom  # noqa: E402
+from element_physics import compute_intrinsic_topology  # noqa: E402
 
 RDLogger.DisableLog("rdApp.*")
 OUT_PATH = os.path.join(ROOT, "database", "external", "track1_ablation.json")
@@ -39,27 +39,7 @@ TINY_HEAVY_ATOMS = 4
 
 def _ligand_fragments(smi: str) -> List[str]:
     """Pro-ligand SMILES left after deleting coordination centres (same cut as ``compute_ligand_sa``)."""
-    mol = Chem.MolFromSmiles(smi)
-    idxs = sorted([a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())], reverse=True)
-    if not idxs:
-        return []
-    rw = Chem.RWMol(mol)
-    for i in idxs:
-        rw.RemoveAtom(i)
-    out = []
-    for frag in Chem.GetMolFrags(rw.GetMol(), asMols=True, sanitizeFrags=False):
-        try:
-            for a in frag.GetAtoms():
-                a.SetNumRadicalElectrons(0)
-                a.SetNoImplicit(False)
-                a.SetNumExplicitHs(0)
-            Chem.SanitizeMol(frag)
-            s = Chem.MolToSmiles(frag)
-            if s and s not in T._SIMPLE_INORGANIC_LIGANDS:
-                out.append(s)
-        except Exception:
-            pass
-    return out
+    return T.detach_pro_ligands(smi) or []
 
 
 def _cohort_smiles() -> Dict[str, Dict[str, Any]]:

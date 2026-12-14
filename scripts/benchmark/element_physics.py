@@ -129,7 +129,10 @@ def compute_coordination_state(
     is_tm = is_d_block_atomic_num(z)
     pi_h = int(compute_refined_pi_hapticity(mol, atom_idx) if pi_hapticity is None else pi_hapticity)
 
-    nbrs = list(atom.GetNeighbors())
+    # Each pi-ligand (dative group) counts as one attachment with a one-electron (covalent) share,
+    # matching the eta^1 sigma bond it replaces; its hapticity enters through ``2 * pi_h`` below.
+    pi_reps = {grp[0] for grp in hapto_groups(mol, atom_idx)}
+    nbrs = ligand_attachment_atoms(mol, atom_idx)
     n_imp_h = int(atom.GetTotalNumHs())
     total_bonds = len(nbrs) + n_imp_h
     if total_bonds == 0:
@@ -153,7 +156,9 @@ def compute_coordination_state(
         dchis.append(dchi)
         ionics.append(1.0 - math.exp(-0.25 * (dchi ** 2)))
         bond = mol.GetBondBetweenAtoms(atom_idx, nb.GetIdx())
-        if bond is not None and bond.GetBondType() == Chem.BondType.DATIVE:
+        if nb.GetIdx() in pi_reps:
+            e_lig += 1.0
+        elif bond is not None and bond.GetBondType() == Chem.BondType.DATIVE:
             e_lig += 2.0
         elif bond is not None:
             e_lig += float(bond.GetBondTypeAsDouble())
@@ -244,39 +249,101 @@ def get_element_properties(sym: str, z: int) -> Dict[str, float]:
     }
 
 
-def compute_refined_pi_hapticity(mol: Chem.Mol, center_idx: int) -> int:
+def hapto_groups(mol: Chem.Mol, center_idx: int) -> List[List[int]]:
     """
-    Count multi-hapto pi-coordinated ligands while rejecting eta^1 sigma-aryl rings.
+    Return the donor-atom sets of the pi-ligands bound to ``center_idx`` (one list per ligand).
 
     Physics/Algorithm:
-        A ring attached to ``center_idx`` contributes to ``pi_hapticity_index`` iff:
-        (a) >= 2 atoms of the same ring directly bond to ``center_idx`` (explicit polyhapto), or
-        (b) it is an unsaturated non-benzene ring (e.g., 5-membered Cp/cyclobutadiene or
-            non-aromatic cyclic diene represented as a single bond in SMILES).
-        Six-membered aromatic phenyl rings attached via 1 ipso carbon (e.g. ``WPh5``,
-        ``CrPh3``) are strictly classified as eta^1 sigma-aryl (not pi-haptic).
+        Pi-ligands are written with RDKit dative bonds from every coordinated ligand atom to the
+        metal (``->``; eta^5-Cp = 5 bonds, eta^4-diene/COD = 4, eta^6-arene = 6, eta^3-C3R3 = 3).
+        Dative donors are grouped by ligand: two donors belong to the same ligand when they are
+        connected without passing through a coordination center. A group with >= 2 carbon donors
+        is a pi-ligand with ``eta = len(group)`` (a ring N of pyrrolyl counts as a donor of its
+        ring). Single-atom donors (CO, amines, phosphines) and sigma (non-dative) bonds are not
+        pi-ligands, so the eta^1 sigma-Cp of main-group hydrides and M-N-M rings such as
+        Ga2(NMe2)6 or (GaMe2NH2)3 give zero.
+    """
+    c_atom = mol.GetAtomWithIdx(center_idx)
+    donors = [
+        b.GetBeginAtomIdx() for b in c_atom.GetBonds()
+        if b.GetBondType() == Chem.BondType.DATIVE and b.GetEndAtomIdx() == center_idx
+    ]
+    if len(donors) < 2:
+        return []
+    blocked = {a.GetIdx() for a in mol.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())}
+    blocked.add(center_idx)
+    donor_set, groups, seen = set(donors), [], set()
+    for d in donors:
+        if d in seen:
+            continue
+        comp, stack = {d}, [d]
+        while stack:
+            for nb in mol.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                j = nb.GetIdx()
+                if j not in comp and j not in blocked:
+                    comp.add(j)
+                    stack.append(j)
+        grp = sorted(comp & donor_set)
+        seen.update(grp)
+        if sum(1 for i in grp if mol.GetAtomWithIdx(i).GetAtomicNum() == 6) >= 2:
+            groups.append(grp)
+    return groups
+
+
+def ligand_attachment_atoms(mol: Chem.Mol, center_idx: int) -> List[Chem.Atom]:
+    """Neighbors of ``center_idx`` with each pi-ligand collapsed to one attachment (its first donor)."""
+    skip = {i for grp in hapto_groups(mol, center_idx) for i in grp[1:]}
+    return [nb for nb in mol.GetAtomWithIdx(center_idx).GetNeighbors() if nb.GetIdx() not in skip]
+
+
+def pi_bound_aromatic_ring_count(mol: Chem.Mol) -> int:
+    """Aromatic rings whose atoms all donate to one metal (eta^5-Cp^-, eta^6-arene): not sigma-aryl."""
+    pi_atoms = set()
+    for a in mol.GetAtoms():
+        if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum()):
+            for grp in hapto_groups(mol, a.GetIdx()):
+                pi_atoms.update(grp)
+    return sum(
+        1 for ring in mol.GetRingInfo().AtomRings()
+        if set(ring) <= pi_atoms and all(mol.GetAtomWithIdx(i).GetIsAromatic() for i in ring)
+    )
+
+
+def has_unsaturated_sigma_ligand(mol: Chem.Mol, center_idx: int) -> bool:
+    """True if ``center_idx`` sigma-bonds a carbon that carries or sits in a ring with C=C/aromatic bonds."""
+    ri = mol.GetRingInfo()
+    c_atom = mol.GetAtomWithIdx(center_idx)
+    for b in c_atom.GetBonds():
+        if b.GetBondType() == Chem.BondType.DATIVE:
+            continue
+        nb = b.GetOtherAtom(c_atom)
+        if nb.GetAtomicNum() != 6:
+            continue
+        if any(x.GetBondType() != Chem.BondType.SINGLE and x.GetOtherAtom(nb).GetAtomicNum() == 6 for x in nb.GetBonds()):
+            return True
+        for ring in ri.AtomRings():
+            if nb.GetIdx() in ring and len(ring) >= 3 and any(
+                mol.GetBondBetweenAtoms(ring[k], ring[(k + 1) % len(ring)]).GetBondType() != Chem.BondType.SINGLE
+                for k in range(len(ring))
+            ):
+                return True
+    return False
+
+
+def compute_refined_pi_hapticity(mol: Chem.Mol, center_idx: int) -> int:
+    """
+    Count pi-coordinated ligands on ``center_idx`` as the number of dative-bond groups.
+
+    Physics/Algorithm:
+        ``pi_hapticity_index = len(hapto_groups(mol, center_idx))``: each ligand whose atoms
+        donate to the metal through >= 2 dative bonds (eta >= 2) counts once, whatever its eta.
+        Sigma-aryl (``WPh5``, ``CrPh3``), sigma-Cp of main-group hydrides and metal-amide rings
+        are not pi-ligands. Eta per ligand is ``len(group)``; see :func:`hapto_groups`.
     """
     c_atom = mol.GetAtomWithIdx(center_idx)
     if not is_coordination_center_atom(c_atom.GetSymbol(), c_atom.GetAtomicNum()):
         return 0
-    nbrs = {nb.GetIdx() for nb in c_atom.GetNeighbors()}
-    ri = mol.GetRingInfo()
-    pi_count = 0
-    for ring in ri.AtomRings():
-        shared = set(ring) & nbrs
-        if not shared:
-            continue
-        if len(shared) >= 2:
-            pi_count += 1
-        else:
-            is_aro_hex = len(ring) == 6 and all(mol.GetAtomWithIdx(i).GetIsAromatic() for i in ring)
-            has_unsat = any(
-                mol.GetBondBetweenAtoms(ring[k], ring[(k + 1) % len(ring)]).GetBondType() != Chem.BondType.SINGLE
-                for k in range(len(ring))
-            )
-            if (not is_aro_hex) and has_unsat and len(ring) >= 5:
-                pi_count += 1
-    return pi_count
+    return len(hapto_groups(mol, center_idx))
 
 
 def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
@@ -301,8 +368,7 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
             if hetero_donors >= 2:
                 chelate_ring_count += 1
 
-    c_atom = mol.GetAtomWithIdx(c_idx)
-    nbrs = list(c_atom.GetNeighbors())
+    nbrs = ligand_attachment_atoms(mol, c_idx)
     # Exclude Group 12 d10 closed-shell centers (Zn=30, Cd=48, Hg=80) which lack empty d-orbitals
     # for beta-hydride elimination, and exclude ring-bound Cp/cyclic ligands.
     is_homoleptic_tm_sp3 = bool(
@@ -327,6 +393,7 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
     is_homoleptic_mc = 1.0 if (is_coord and total_bonds > 0 and metal_c_bonds == total_bonds) else 0.0
 
     aro_rings = rdMolDescriptors.CalcNumAromaticRings(mol)
+    pi_bound_aro = pi_bound_aromatic_ring_count(mol)  # eta5-Cp^- / eta6-arene rings are not sigma-aryl
     # Intrinsic M-OH pattern around any coordination center
     metal_oh_count = sum(
         1
@@ -355,7 +422,7 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
         (not is_d_block_atomic_num(a.GetAtomicNum()))
         and (a.GetSymbol() not in MAIN_NONMETALS)
         and (a.GetTotalNumHs() >= 1)
-        and (compute_refined_pi_hapticity(mol, a.GetIdx()) >= 1)
+        and (compute_refined_pi_hapticity(mol, a.GetIdx()) >= 1 or has_unsaturated_sigma_ligand(mol, a.GetIdx()))
         for a in mol.GetAtoms()
     )
     coord_state = compute_coordination_state(mol, c_idx, pi_hapticity=pi_hapticity)
@@ -363,7 +430,7 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
     coord_flagged = (
         is_homoleptic_tm_sp3
         or (metal_oh_count >= 2)
-        or (is_coord_state and aro_rings >= 3 and metal_c_sigma_frac >= 0.9)
+        or (is_coord_state and aro_rings - pi_bound_aro >= 3 and metal_c_sigma_frac >= 0.9)
         or catenated_mg_hydride
         or pi_conj_mg_hydride
     )
@@ -384,6 +451,7 @@ def compute_intrinsic_topology(smiles: str) -> Dict[str, object]:
         "is_homoleptic_mc": float(is_homoleptic_mc),
         "metal_oh_count": float(metal_oh_count),
         "aromatic_rings": int(aro_rings),
+        "pi_bound_aromatic_rings": int(pi_bound_aro),
         "coord_flagged": bool(coord_flagged),
         **coord_state,
     }
@@ -407,6 +475,18 @@ def embed_etkdg_3d(smiles: str) -> Optional[Tuple[Chem.Mol, np.ndarray, List[str
         return None
     c_idx, c_sym, c_z = find_central_atom_intrinsic(mol)
     mol_h = Chem.AddHs(mol)
+    if hapto_groups(mol_h, c_idx):
+        # dative pi-ligands (eta3-eta6): face-on placement instead of 2-center ETKDG bonds
+        from hapticity import embed_hapto_3d
+
+        hpos = embed_hapto_3d(mol_h, c_idx)
+        if hpos is not None:
+            conf = Chem.Conformer(mol_h.GetNumAtoms())
+            for i, xyz in enumerate(hpos):
+                conf.SetAtomPosition(i, (float(xyz[0]), float(xyz[1]), float(xyz[2])))
+            mol_h.RemoveAllConformers()
+            mol_h.AddConformer(conf, assignId=True)
+            return mol_h, np.asarray(hpos, dtype=float), [a.GetSymbol() for a in mol_h.GetAtoms()], c_idx, c_sym, c_z
     params = AllChem.ETKDGv3()
     params.randomSeed = 42
     params.useRandomCoords = True

@@ -17,6 +17,7 @@ from rdkit.Chem import Descriptors, rdMolDescriptors
 
 from dataset_tiers import build_dataset_tiers_html, compute_dataset_tiers
 from track1_ablation_section import build_track1_ablation_html
+from hapticity_meta import attach_hapticity
 from html_common import (
     canon_smi as _canon_smi,
     norm_chem_key as _norm_chem_key,
@@ -101,9 +102,11 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     # 1. Baseline 27 Precursors (enriched with AtomicLimits, SA, and SevenNet-0 physics)
     for p in prec_db:
         pid = p["id"]
-        smi = p.get("smiles") or ""
-        _ensure_svg(smi)
         exp = expanded_by_id.get(pid, {})
+        # SAPIENS SMILES come from the expanded master (dative pi-ligands); precursors.json keeps the
+        # eta1 strings the Phase-1 prior-art baselines (SAScore/SCScore/SYBA/RAscore) were scored on
+        smi = exp.get("smiles") or p.get("smiles") or ""
+        _ensure_svg(smi)
         ev = mol_by_id.get(pid, {})
         bm = bench_by_id.get(pid, {})
         props = p.get("physical_properties", {})
@@ -699,6 +702,11 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         with open(bf74_path, "r", encoding="utf-8") as fh:
             bf74_recs = json.load(fh).get("records", [])
         bf74_by_id = {str(x["id"]): x for x in bf74_recs}
+        # dative pi-ligand SMILES re-evaluated by run_hapto_dative_sevenn.py supersede eta1-era SevenNet-0 values
+        hd_path = os.path.join("database", "external", "hapto_dative_sevenn.json")
+        if os.path.exists(hd_path):
+            with open(hd_path, "r", encoding="utf-8") as fh:
+                bf74_by_id.update({str(x["id"]): x for x in json.load(fh).get("records", []) if x.get("ok")})
         for rec in db_records:
             b7 = bf74_by_id.get(str(rec["id"]))
             if b7 is None:
@@ -726,10 +734,8 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     _OD = "O/C(CC)=C\\C(=O)CC"
     _DMAMP = "OC(C)(C)CN(C)C"
     _DMAMB = "OC(C)(CC)CN(C)C"
-    _CP = "C1C=CC=C1"
-    _ETCP = "CCC1=CC=CC1"
-    _IPRCP = "CC(C)C1=CC=CC1"
-    _CP_IPR3 = "CC(C)C1=C(C(C)C)C=C(C(C)C)C1"
+    # pi-ligand complexes use RDKit dative bonds from every coordinated atom (eta5-Cp^- / pyrrolyl^-,
+    # eta4-COD): see docs/HAPTICITY_MIGRATION.md and database/external/hapticity_annotations.json
     _CURATED_DISPLAY_2D_SMILES: Dict[str, str] = {
         "LiOtBu": "[Li]OC(C)(C)C",
         "La(thd)3": f"[La]({_THD})({_THD}){_THD}",
@@ -738,7 +744,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Mn(thd)3": f"[Mn]({_THD})({_THD}){_THD}",
         "Hf(NEt2)4": "CCN(CC)[Hf](N(CC)CC)(N(CC)CC)N(CC)CC",
         "LiN(SiMe3)2": "[Li]N([Si](C)(C)C)[Si](C)(C)C",
-        "FeCp2": f"[Fe]({_CP}){_CP}",
+        "FeCp2": "[cH]12->[Fe+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
         "Sn(dmamp)2": f"[Sn]({_DMAMP}){_DMAMP}",
         "Ca(thd)2": f"[Ca]({_THD}){_THD}",
         "Sr(thd)2": f"[Sr]({_THD}){_THD}",
@@ -747,9 +753,9 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Ag(fod)(PEt3)": f"CCP(CC)CC->[Ag]{_FOD}",
         "Si2H6": "[SiH3][SiH3]",
         "Te(OEt)4": "CCO[Te](OCC)(OCC)OCC",
-        "CoCp2": f"[Co]({_CP}){_CP}",
+        "CoCp2": "[cH]12->[Co+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
         "Ni(acac)2": f"[Ni]({_ACAC}){_ACAC}",
-        "NiCp2": f"[Ni]({_CP}){_CP}",
+        "NiCp2": "[cH]12->[Ni+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",
         "Yb(thd)3": f"[Yb]({_THD})({_THD}){_THD}",
         "Cu(acac)2": f"[Cu]({_ACAC}){_ACAC}",
         "NaOtBu": "[Na]OC(C)(C)C",
@@ -757,7 +763,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Er(thd)3": f"[Er]({_THD})({_THD}){_THD}",
         "Se(SiMe3)2": "C[Si](C)(C)[Se][Si](C)(C)C",
         "SnCl4": "Cl[Sn](Cl)(Cl)Cl",
-        "Sr(CpiPr3)2": f"[Sr]({_CP_IPR3}){_CP_IPR3}",
+        "Sr(CpiPr3)2": "CC(C)[c]12->[Sr+2]3456789(<-[cH]1[c]->3(C(C)C)[c]->4(C(C)C)[cH-]->52)<-[cH]1[c]->6(C(C)C)[cH-]->7[c]->8(C(C)C)[c]->91C(C)C",
         "TiF4": "F[Ti](F)(F)F",
         "Fe(thd)3": f"[Fe]({_THD})({_THD}){_THD}",
         "Pb(N(SiMe3)2)2": "C[Si](C)(C)N([Si](C)(C)C)[Pb]N([Si](C)(C)C)[Si](C)(C)C",
@@ -790,9 +796,9 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Cu(thd)2": f"[Cu]({_THD}){_THD}",
         "Gd(thd)3": f"[Gd]({_THD})({_THD}){_THD}",
         "Ge(OEt)4": "CCO[Ge](OCC)(OCC)OCC",
-        "La(CpiPr)3": f"[La]({_IPRCP})({_IPRCP}){_IPRCP}",
-        "Mg(EtCp)2": f"[Mg]({_ETCP}){_ETCP}",
-        "Mn(EtCp)2": f"[Mn]({_ETCP}){_ETCP}",
+        "La(CpiPr)3": "CC(C)[c]12->[La+3]3456789%10%11%12%13(<-[cH]([cH]->31)[cH-]->4[cH]->52)(<-[cH]1[cH]->6[c]->7(C(C)C)[cH]->8[cH-]->91)<-[cH]1[cH]->%10[c]->%11(C(C)C)[cH]->%12[cH-]->%131",
+        "Mg(EtCp)2": "CC[c]12->[Mg+2]3456789(<-[cH]([cH]->31)[cH-]->4[cH]->52)<-[cH]1[cH]->6[c]->7(CC)[cH]->8[cH-]->91",
+        "Mn(EtCp)2": "CC[c]12->[Mn+2]3456789(<-[cH]([cH]->31)[cH-]->4[cH]->52)<-[cH]1[cH]->6[c]->7(CC)[cH]->8[cH-]->91",
         "SbCl3": "Cl[Sb](Cl)Cl",
         "SnEt4": "CC[Sn](CC)(CC)CC",
         "GaNp3": "CC(C)(C)C[Ga](CC(C)(C)C)CC(C)(C)C",
@@ -800,12 +806,12 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Ga(triaz)3": "CN=NN(C)[Ga](N(C)N=NC)N(C)N=NC",
         "In(dpguan)3": "CN(C)C(=NC(C)C)N(C(C)C)[In](N(C(C)C)C(=NC(C)C)N(C)C)N(C(C)C)C(=NC(C)C)N(C)C",
         "InMe2(NtBu(CH2)2(CH3)2OMe)": "C[In](C)N(C(C)(C)C)CC(C)(C)OC",
-        "Ru(CpEtMe)2": "CCC1=C(C)C=CC1[Ru]C1C=CC(C)=C1CC",
-        "Ru(Me2pyr)2": "CC1=CC(C)=C([Ru]C2=C(C)C=C(C)N2)N1",
+        "Ru(CpEtMe)2": "CC[c]12->[Ru+2]3456789(<-[cH]([cH]->3[c]->41C)[cH-]->52)<-[cH]1[cH]->6[c]->7(C)[c]->8(CC)[cH-]->91",
+        "Ru(Me2pyr)2": "C[c]12->[Ru+2]3456789(<-[cH]1[cH]->3[c]->4(C)[n-]->52)<-[cH]1[cH]->6[c]->7(C)[n-]->8[c]->91C",
         "Ru(od)3": f"[Ru]({_OD})({_OD}){_OD}",
-        "Ru(thd)2(cod)": f"[Ru]({_THD})({_THD})C1=CCCC=CCC1",
-        "RuCp(CO)2((CH2)3N(CH3)2)": f"CN(C)CCC[Ru]({_CP})(<-[C-]#[O+])<-[C-]#[O+]",
-        "RuCp(CpCH(Me)(NMe2))": f"CC(N(C)C)C1=CC=CC1[Ru]{_CP}",
+        "Ru(thd)2(cod)": "CC(C)(C)C(=O)/C=C(/[O][Ru]123([O]/C(=C/C(=O)C(C)(C)C)C(C)(C)C)<-[CH]4=[CH]->1CC[CH]->2=[CH]->3CC4)C(C)(C)C",
+        "RuCp(CO)2((CH2)3N(CH3)2)": "CN(C)CC[CH2][Ru+]1234(<-[C-]#[O+])(<-[C-]#[O+])<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45",
+        "RuCp(CpCH(Me)(NMe2))": "CC(N(C)C)[c]12->[Ru+2]3456789(<-[cH]%10[cH]->3[cH]->4[cH-]->5[cH]->6%10)<-[cH]([cH]->7[cH-]->81)[cH]->92",
     }
 
     gate_reason_labels: Dict[str, str] = {
@@ -977,6 +983,8 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "n_net_new_patent": n_net_new_patent,
         "n_patent_total": len(patent_exp_records),
     }
+    # Pi-ligand hapticity label from the curated reference (eta is also computed from the dative SMILES; test_29).
+    attach_hapticity(db_records)
     # Exposed for figure builders that need the merged per-entity values (e.g. %V_bur in Sec 4 Fig 4).
     shared_ctx["db_explorer_records"] = db_records
     # Exposed for dataset_tiers.py (single source of truth for dataset sizes in the report).

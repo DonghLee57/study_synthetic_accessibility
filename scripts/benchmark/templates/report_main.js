@@ -1233,7 +1233,7 @@
       if (r.secondary_ids && r.secondary_ids.length) addRow('Unified Cross-DB IDs', `<code>${escapeHtmlStr(r.id)}</code> &larr; Merged: <code>${escapeHtmlStr(r.secondary_ids.join(', '))}</code>${r.aliases && r.aliases.length ? ' | Aliases: ' + escapeHtmlStr(r.aliases.join(', ')) : ''}`);
       if (r.mw != null) addRow('Molecular Weight', `${r.mw} g/mol`);
       if (r.coord_number != null) addRow('Coordination / Valence e-', `CN<sub>eff</sub> = ${r.coord_number} &bull; N<sub>ve</sub> = ${r.valence_electrons}`);
-      if (r.hapticity) addRow('Hapticity (π-결합 방식)', `<strong>${escapeHtmlStr(r.hapticity)}</strong>${r.hapticity_note ? ' <span style="font-size:0.76rem;color:#475569;">(' + escapeHtmlStr(r.hapticity_note) + ')</span>' : ''}<br><span style="font-size:0.74rem;color:#64748b;">SMILES는 η¹ σ-결합 표기 · 이 값은 판정에 쓰지 않는 메타데이터</span>`);
+      if (r.hapticity) addRow('Hapticity (π-결합 방식)', `<strong>${escapeHtmlStr(r.hapticity)}</strong>${r.hapticity_note ? ' <span style="font-size:0.76rem;color:#475569;">(' + escapeHtmlStr(r.hapticity_note) + ')</span>' : ''}<br><span style="font-size:0.74rem;color:#64748b;">SMILES의 배위결합(→) 수에서 계산한 η · 큐레이션 기준값과 일치</span>`);
       if (r.target_films) addRow('Target Films / Process', `${escapeHtmlStr(r.target_films)} (${escapeHtmlStr(r.process_type || '-')})`);
       if (r.jurisdictions || r.patent_references) addRow('Patent / Literature Expansion', `${r.jurisdictions ? '<strong>[' + escapeHtmlStr(r.jurisdictions) + ']</strong> ' : ''}${escapeHtmlStr(r.patent_references || '')}`);
       if (r.mechanism_note) addRow('Deposition / Chemical Note', escapeHtmlStr(r.mechanism_note));

@@ -158,7 +158,7 @@ EXPANSION_SPECS: List[tuple] = [
     # --- Group 4 (Hf, Ti) ---
     (
         "CpHf(NMe2)3 (HyALD)",
-        "CN(C)[Hf](N(C)C)(N(C)C)C1=CC=CC1",
+        "C[N](C)[Hf+]1234(<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45)([N](C)C)[N](C)C",
         "Group 4 (Hf/Ti)",
         "Cp-Alkylamide Heteroleptic",
         "HZO ferroelectric & DRAM high-k HfO2 ALD",
@@ -168,7 +168,7 @@ EXPANSION_SPECS: List[tuple] = [
     ),
     (
         "MeCpHf(NMe2)3",
-        "CC1=CC=CC1[Hf](N(C)C)(N(C)C)N(C)C",
+        "C[N](C)[Hf+]1234(<-[cH]5[cH]->1[cH-]->2[c]->3(C)[cH]->45)([N](C)C)[N](C)C",
         "Group 4 (Hf/Ti)",
         "Alkyl-Cp Heteroleptic",
         "Low-melting liquid DRAM HfO2 ALD",
@@ -199,7 +199,7 @@ EXPANSION_SPECS: List[tuple] = [
     # --- Interconnect & Noble Metals (Co, Ni, Cu, Pt) ---
     (
         "CpCo(CO)2",
-        "C1=CC=CC1[Co](<-[C-]#[O+])<-[C-]#[O+]",
+        "[O+]#[C-]->[Co+]1234(<-[C-]#[O+])<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45",
         "Interconnect/Noble (Co/Ni/Cu/Pt)",
         "Half-sandwich Carbonyl",
         "Low-T Co cap & CoSi2 contact ALD",
@@ -259,7 +259,7 @@ EXPANSION_SPECS: List[tuple] = [
     ),
     (
         "MeCpPtMe3",
-        "CC1=CC=CC1[Pt](C)(C)C",
+        "C[c]12->[Pt+]345([CH3])([CH3])([CH3])<-[cH]([cH]->3[cH-]->41)[cH]->52",
         "Interconnect/Noble (Co/Ni/Cu/Pt)",
         "Cp-Alkyl Mixed",
         "Pt electrode & selective catalytic seed ALD",
@@ -280,7 +280,7 @@ EXPANSION_SPECS: List[tuple] = [
     ),
     (
         "Y(MeCp)3",
-        "CC1=CC=CC1[Y](C1=CC=CC1C)C1=CC=CC1C",
+        "C[c]12->[Y+3]3456789%10%11%12%13(<-[cH]([cH]->3[cH-]->41)[cH]->52)(<-[cH]1[cH]->6[cH]->7[c-]->8(C)[cH]->91)<-[cH]1[cH]->%10[cH]->%11[c-]->%12(C)[cH]->%131",
         "Rare-Earth / Main-Group",
         "Tris-AlkylCp",
         "Y2O3 / Y-doped HfO2 ferroelectric ALD",
