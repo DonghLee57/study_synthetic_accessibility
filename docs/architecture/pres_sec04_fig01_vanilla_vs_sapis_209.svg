@@ -28,22 +28,27 @@
   <text x="72" y="408" font-size="17" fill="#334155">전체 프리커서 227건 중 19.8%(45/227)만 통과하며,</text>
   <text x="72" y="438" font-size="17" fill="#334155">대조군 40건의 절반(20건)을 합성 가능으로 False Positive.</text>
 
-  <!-- Center Stage 1 + Stage 2 Connector -->
-  <rect x="632" y="72" width="256" height="140" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
-  <text x="760" y="112" font-size="19" font-weight="800" fill="#1d4ed8" text-anchor="middle">1차 합성 필터</text>
-  <text x="760" y="148" font-size="17.5" font-weight="700" fill="#0f172a" text-anchor="middle">리간드 분리 + 화학 규칙</text>
-  <text x="760" y="184" font-size="15.5" fill="#475569" text-anchor="middle">Threshold Score &lt; 4.0</text>
-  <text x="760" y="248" font-size="28" font-weight="800" fill="#0f172a" text-anchor="middle">+</text>
-  <rect x="632" y="268" width="256" height="148" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>
-  <text x="760" y="308" font-size="19" font-weight="800" fill="#0f766e" text-anchor="middle">2차 물리 필터</text>
-  <text x="760" y="344" font-size="17.5" font-weight="700" fill="#0f172a" text-anchor="middle">uMLIP 앙상블 물성 평가</text>
-  <text x="760" y="380" font-size="15.5" fill="#475569" text-anchor="middle">BDE &#183; %V<tspan dy="3" font-size="11">bur</tspan><tspan dy="-3"> &#183; </tspan>&#916;E<tspan dy="3" font-size="11">dimer</tspan></text>
-  <line x1="654" y1="458" x2="860" y2="458" stroke="#0f766e" stroke-width="3.2" marker-end="url(#arrTeal)"/>
+  <!-- Center 3-Axis Connector: 1st Synthetic Filter + Chem/Coord Rules + 2nd Physical Filter -->
+  <rect x="624" y="24" width="272" height="114" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="760" y="57" font-size="18" font-weight="800" fill="#1d4ed8" text-anchor="middle">1차 합성 필터 (SA)</text>
+  <text x="760" y="88" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">금속 분리 + 프로리간드 SA</text>
+  <text x="760" y="118" font-size="14.5" fill="#475569" text-anchor="middle">Threshold Score &lt; 4.0</text>
+  <text x="760" y="162" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">+</text>
+  <rect x="624" y="172" width="272" height="114" rx="13" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2"/>
+  <text x="760" y="205" font-size="18" font-weight="800" fill="#4338ca" text-anchor="middle">화학&#183;배위 규칙 게이트</text>
+  <text x="760" y="236" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">6대 실패 구조 SMARTS 필터</text>
+  <text x="760" y="266" font-size="14" fill="#475569" text-anchor="middle">대조군 40/40 차단 (in-sample)</text>
+  <text x="760" y="310" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">+</text>
+  <rect x="624" y="320" width="272" height="114" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>
+  <text x="760" y="353" font-size="18" font-weight="800" fill="#0f766e" text-anchor="middle">2차 물리 필터 (경고)</text>
+  <text x="760" y="384" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">uMLIP 앙상블 물성 평가</text>
+  <text x="760" y="414" font-size="14.5" fill="#475569" text-anchor="middle">BDE &#183; %V<tspan dy="3" font-size="10.5">bur</tspan><tspan dy="-3"> &#183; </tspan>&#916;E<tspan dy="3" font-size="10.5">dimer</tspan></text>
+  <line x1="654" y1="472" x2="860" y2="472" stroke="#0f766e" stroke-width="3.2" marker-end="url(#arrTeal)"/>
 
   <!-- Right Card: SAPIENS v3 -->
   <rect x="920" y="16" width="584" height="488" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2.4"/>
   <g clip-path="url(#s41R)"><rect x="920" y="16" width="584" height="68" fill="#059669"/></g>
-  <text x="952" y="59" font-size="21" font-weight="700" fill="#ffffff">SAPIENS 판정&#183;경고 분리 (267건)</text>
+  <text x="952" y="59" font-size="21" font-weight="700" fill="#ffffff">SAPIENS 3축 분리 구조 (267건)</text>
 
   <text x="952" y="138" font-size="19.5" font-weight="700" fill="#0f172a">프리커서 227건 통과율</text>
   <text x="1472" y="138" font-size="19.5" font-weight="700" fill="#047857" text-anchor="end">96.5% (219/227)</text>
@@ -57,6 +62,6 @@
 
   <rect x="952" y="328" width="520" height="146" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
   <text x="976" y="368" font-size="18.5" font-weight="800" fill="#047857">개선 효과: 통과율 19.8% &#8594; 96.5% &#183; 차단율 50% &#8594; 100%</text>
-  <text x="976" y="408" font-size="17" fill="#334155">1차 합성 필터(리간드 분리&#183;화학 규칙)로 대조군 100% 차단.</text>
-  <text x="976" y="438" font-size="17" fill="#334155">2차 물리 필터(uMLIP 앙상블)로 열&#183;휘발성 리스크 정밀 경고.</text>
+  <text x="976" y="408" font-size="16.5" fill="#334155">1차 SA 필터(리간드 분리) 통과 + 화학 규칙으로 대조군 차단.</text>
+  <text x="976" y="438" font-size="16.5" fill="#334155">2차 물리 필터(uMLIP 앙상블)는 독립 리스크 경고로 분리.</text>
 </svg>
