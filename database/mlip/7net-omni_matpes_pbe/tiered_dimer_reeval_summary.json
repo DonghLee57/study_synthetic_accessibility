@@ -11,8 +11,8 @@
     "void_az180": 15,
     "mu2_bridge_slip": 30
   },
-  "mean_delta_change_kcal_mol": 0.49,
-  "total_elapsed_s": 222.7,
+  "mean_delta_change_kcal_mol": 0.5,
+  "total_elapsed_s": 45.8,
   "key_examples": [
     {
       "id": "PREC_HK_07",

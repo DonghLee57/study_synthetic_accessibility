@@ -1464,5 +1464,45 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                     self.assertEqual(rec.get("geometry_smiles"), dative[rec["id"]], f"{name} {rec['id']}")
         self.assertEqual(n_hit, 28)
 
+    def test_32_dative_embed_sigma_donors_and_detached_check(self):
+        """Sigma donors of a dative piano stool start bonded and clear of the pi-ligand; a lost ligand is flagged."""
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from ase.data import covalent_radii
+        from rdkit import Chem
+        from element_physics import BONDI_VDW_RADII, find_central_atom_intrinsic
+        from hapticity import embed_hapto_3d
+        from run_phase2_sevenn_features import detached_donors
+
+        # EXT-ALD-141 Ir(CO)3(tBu3C3): the old start had Ir-C(O) 2.5 A and a tBu H 1.69 A from a CO carbon,
+        # so relaxation pushed one CO off (BDE_min 0.6 kcal/mol)
+        smi = "CC(C)(C)[c]12->[Ir-]3(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[c]1(C(C)(C)C)[c+]->32C(C)(C)C"
+        mol = Chem.AddHs(Chem.MolFromSmiles(smi))
+        ir = find_central_atom_intrinsic(mol)[0]
+        pos = embed_hapto_3d(mol, ir)
+        co_c = [a.GetIdx() for a in mol.GetAtomWithIdx(ir).GetNeighbors() if any(n.GetSymbol() == "O" for n in a.GetNeighbors())]
+        self.assertEqual(len(co_c), 3)
+        r_ir_c = float(covalent_radii[77] + covalent_radii[6])  # units: A
+        for c in co_c:
+            self.assertLess(float(np.linalg.norm(pos[c] - pos[ir])), 1.15 * r_ir_c)
+            own = {c} | {n.GetIdx() for n in mol.GetAtomWithIdx(c).GetNeighbors()}
+            for j, a in enumerate(mol.GetAtoms()):
+                if j not in own:
+                    lim = 0.6 * (BONDI_VDW_RADII["C"] + BONDI_VDW_RADII.get(a.GetSymbol(), 2.0))
+                    self.assertGreater(float(np.linalg.norm(pos[j] - pos[c])), lim, f"{a.GetSymbol()}{j} .. C{c}")
+
+        self.assertEqual(detached_donors(mol, pos, ir), [])
+        moved = pos.copy()
+        o = next(n.GetIdx() for n in mol.GetAtomWithIdx(co_c[0]).GetNeighbors() if n.GetSymbol() == "O")
+        u = (pos[co_c[0]] - pos[ir]) / np.linalg.norm(pos[co_c[0]] - pos[ir])
+        moved[[co_c[0], o]] += 2.4 * u  # Ir-C(O) ~4.3 A, as in the stored relaxed structure
+        self.assertEqual(detached_donors(mol, moved, ir), [co_c[0]])
+        # one ring carbon of the pi-ligand off the metal is a slip, not a lost ligand
+        ring = [a.GetIdx() for a in mol.GetAtomWithIdx(ir).GetNeighbors() if a.GetIdx() not in co_c]
+        slipped = pos.copy()
+        slipped[ring[0]] += 1.5 * (pos[ring[0]] - pos[ir]) / np.linalg.norm(pos[ring[0]] - pos[ir])
+        self.assertEqual(detached_donors(mol, slipped, ir), [])
+
 if __name__ == "__main__":
     unittest.main()

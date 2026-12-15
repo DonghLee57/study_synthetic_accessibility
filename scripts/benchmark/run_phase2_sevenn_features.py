@@ -368,6 +368,32 @@ def compute_dimerization_energy(
     return round(best_de, 2), round(best_gap, 3), best_steps
 
 
+DETACHED_DONOR_RATIO = 1.3  # M-donor distance / (R_cov(M) + R_cov(X)) above which the ligand counts as lost
+
+
+def detached_donors(mol: Chem.Mol, pos: np.ndarray, center: int) -> list:
+    """Donor atoms of ligands that left ``center``: every donor of the ligand (one per sigma ligand, the
+    dative group of a pi-ligand) farther than DETACHED_DONOR_RATIO x R_cov sum in ``pos``.
+
+    A ligand that left the metal during relaxation makes BDE (and the dimer, %V_bur) describe a
+    different species, e.g. EXT-ALD-141 Ir(CO)3: one CO at 4.3 A gave BDE_min 0.6 kcal/mol.
+    A pi-ligand with only some donors far (eta4 -> eta2 slip) is still bound and is not reported.
+    """
+    from element_physics import hapto_groups
+
+    r_m = float(covalent_radii[mol.GetAtomWithIdx(center).GetAtomicNum()])
+    groups = [list(g) for g in hapto_groups(mol, center)]
+    in_group = {i for g in groups for i in g}
+    ligands = groups + [[nb.GetIdx()] for nb in mol.GetAtomWithIdx(center).GetNeighbors()
+                        if nb.GetAtomicNum() != 1 and nb.GetIdx() not in in_group]
+
+    def far(i: int) -> bool:
+        r = r_m + float(covalent_radii[mol.GetAtomWithIdx(i).GetAtomicNum()])  # units: A
+        return float(np.linalg.norm(pos[i] - pos[center])) > DETACHED_DONOR_RATIO * r
+
+    return sorted(i for g in ligands if all(far(i) for i in g) for i in g)
+
+
 def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
     """Evaluate SevenNet-0 BFGS/LBFGS relaxed conformer, fragment BDE, %V_bur, and dimer energy."""
     from element_physics import find_central_atom_intrinsic, is_coordination_center_atom
@@ -449,6 +475,9 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         pos_aligned = align_principal_axes(positions)
         mono_steps = 0
         mono_fmax = 999.0
+    mono_detached = [symbols[i] + str(i) for i in detached_donors(mol, pos_aligned, _c_pi)]
+    if mono_detached:
+        print(f"  [warn] ligand donor(s) {mono_detached} left the metal during monomer relaxation: {smi}")
 
     # 2. Cohesion energy per atom (e_coh, eV/atom)
     try:
@@ -655,6 +684,7 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         "fallback_fields": fallback_fields,
         "mono_relax_steps": mono_steps,
         "mono_fmax_ev_ang": mono_fmax,
+        "mono_detached_donors": mono_detached,
         "dimer_init_gap_ang": dimer_init_gap,
         "dimer_relax_steps": dimer_steps,
         "dimer_tier": dimer_meta["dimer_tier"],

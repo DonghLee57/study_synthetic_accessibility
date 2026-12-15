@@ -155,7 +155,7 @@
     "best_model_by_cv5_bal_acc": "LogisticRegression",
     "models": {
       "LogisticRegression": {
-        "cv5_roc_auc": 0.583,
+        "cv5_roc_auc": 0.582,
         "cv5_balanced_acc": 0.688,
         "cv5_tpr_sensitivity": 0.975,
         "cv5_tnr_specificity": 0.4,
@@ -165,57 +165,57 @@
         "loocv_tnr_specificity": 0.4
       },
       "SVC_RBF": {
-        "cv5_roc_auc": 0.67,
+        "cv5_roc_auc": 0.671,
         "cv5_balanced_acc": 0.492,
         "cv5_tpr_sensitivity": 0.983,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.707,
+        "loocv_roc_auc": 0.705,
         "loocv_balanced_acc": 0.6,
         "loocv_tpr_sensitivity": 1.0,
         "loocv_tnr_specificity": 0.2
       },
       "MLP_NeuralNet": {
-        "cv5_roc_auc": 0.63,
+        "cv5_roc_auc": 0.627,
         "cv5_balanced_acc": 0.496,
         "cv5_tpr_sensitivity": 0.992,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.601,
+        "loocv_roc_auc": 0.598,
         "loocv_balanced_acc": 0.596,
         "loocv_tpr_sensitivity": 0.992,
         "loocv_tnr_specificity": 0.2
       },
       "RandomForest": {
-        "cv5_roc_auc": 0.661,
+        "cv5_roc_auc": 0.66,
         "cv5_balanced_acc": 0.5,
         "cv5_tpr_sensitivity": 1.0,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.706,
+        "loocv_roc_auc": 0.7,
         "loocv_balanced_acc": 0.55,
         "loocv_tpr_sensitivity": 1.0,
         "loocv_tnr_specificity": 0.1
       },
       "ExtraTrees": {
-        "cv5_roc_auc": 0.628,
+        "cv5_roc_auc": 0.638,
         "cv5_balanced_acc": 0.592,
         "cv5_tpr_sensitivity": 0.983,
         "cv5_tnr_specificity": 0.2,
-        "loocv_roc_auc": 0.614,
-        "loocv_balanced_acc": 0.646,
-        "loocv_tpr_sensitivity": 0.992,
+        "loocv_roc_auc": 0.619,
+        "loocv_balanced_acc": 0.65,
+        "loocv_tpr_sensitivity": 1.0,
         "loocv_tnr_specificity": 0.3
       },
       "GradientBoosting": {
-        "cv5_roc_auc": 0.546,
-        "cv5_balanced_acc": 0.496,
-        "cv5_tpr_sensitivity": 0.992,
+        "cv5_roc_auc": 0.545,
+        "cv5_balanced_acc": 0.492,
+        "cv5_tpr_sensitivity": 0.983,
         "cv5_tnr_specificity": 0.0,
-        "loocv_roc_auc": 0.688,
-        "loocv_balanced_acc": 0.592,
-        "loocv_tpr_sensitivity": 0.983,
+        "loocv_roc_auc": 0.654,
+        "loocv_balanced_acc": 0.596,
+        "loocv_tpr_sensitivity": 0.992,
         "loocv_tnr_specificity": 0.2
       },
       "XGBoost_Weighted": {
-        "cv5_roc_auc": 0.686,
+        "cv5_roc_auc": 0.689,
         "cv5_balanced_acc": 0.617,
         "cv5_tpr_sensitivity": 0.833,
         "cv5_tnr_specificity": 0.4,
@@ -225,13 +225,13 @@
         "loocv_tnr_specificity": 0.2
       },
       "IsolationForest_OneClass": {
-        "cv5_roc_auc": 0.623,
+        "cv5_roc_auc": 0.621,
         "cv5_balanced_acc": 0.508,
         "cv5_tpr_sensitivity": 0.817,
         "cv5_tnr_specificity": 0.2
       },
       "OneClassSVM_RBF": {
-        "cv5_roc_auc": 0.737,
+        "cv5_roc_auc": 0.739,
         "cv5_balanced_acc": 0.629,
         "cv5_tpr_sensitivity": 0.658,
         "cv5_tnr_specificity": 0.6
@@ -240,19 +240,19 @@
     "rf_top10_features": [
       [
         "mw",
-        0.1236
+        0.1237
       ],
       [
         "heavy_atoms",
-        0.0649
+        0.0655
       ],
       [
         "vbur_x_bde",
-        0.0564
+        0.0571
       ],
       [
         "e_coh_ev_per_atom",
-        0.0523
+        0.0528
       ],
       [
         "tpsa",
@@ -260,23 +260,23 @@
       ],
       [
         "scscore",
-        0.0512
+        0.0507
       ],
       [
         "metal_hetero_frac",
-        0.0491
-      ],
-      [
-        "br_sascore",
-        0.0472
+        0.0483
       ],
       [
         "sascore",
         0.0469
       ],
       [
+        "br_sascore",
+        0.0468
+      ],
+      [
         "vbur_percent",
-        0.0469
+        0.0463
       ]
     ]
   },
