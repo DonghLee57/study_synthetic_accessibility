@@ -98,7 +98,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         self.assertTrue(summary["ttip_selectivity"]["correct_channel_order"])
 
     def test_saved_benchmark_artifact_integrity(self) -> None:
-        bench_path = mlip.data_path("decomp_neb_benchmark.json")
+        bench_path = mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG)
         self.assertTrue(os.path.exists(bench_path), f"Missing {bench_path}")
         with open(bench_path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
@@ -136,7 +136,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         import tempfile
         from unittest import mock
 
-        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+        with open(mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG), "r", encoding="utf-8") as fh:
             data = json.load(fh)
         with tempfile.TemporaryDirectory() as tmp:
             parts = []
@@ -164,7 +164,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
         from ligand_coord_html_section import build_ligand_coord_technical_html
         from mechanistic_ml_model import build_mechanistic_technical_html
 
-        neb_path = mlip.data_path("decomp_neb_benchmark.json")
+        neb_path = mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG)
         unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         with open(neb_path, "r", encoding="utf-8") as fh:
             by_id = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}
@@ -182,8 +182,11 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
             "history": build_analysis_history_technical_html(
                 unified_path, neb_path, mlip.derived_path("patent_lit_expansion_candidates.json")),
         }
+        current = {f"{v:.2f}" for v in (ea, bde, chan_b)}  # with the report on 7net-0, BDE_min 69.96 is current data
         for name, page in pages.items():
             for old in ("56.57", "34.67", "69.96", "21.90", "52.40"):  # whole numbers, not SVG coordinates like 134.67
+                if old in current:
+                    continue
                 self.assertIsNone(re.search(rf"(?<![\d.]){re.escape(old)}(?!\d)", page), (name, old))
         self.assertIn(f"{chan_b:.2f}", pages["neb"])
         self.assertIn(f"{chan_b:.2f}", pages["mechanistic"])
@@ -192,7 +195,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
             self.assertIn(f"{bde:.2f}", pages[name], name)
 
     def test_neb_html_section_kinetics_and_render(self) -> None:
-        neb_path = mlip.data_path("decomp_neb_benchmark.json")
+        neb_path = mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG)
         unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         ctx = compute_neb_kinetics_context(neb_path, unified_path)
         self.assertEqual(ctx["corr_gas"]["n"], 5)
@@ -372,7 +375,7 @@ class TestPathResolutionHelpers(unittest.TestCase):
     def test_initial_band_is_evenly_spaced(self) -> None:
         # Stage-1 start band from the stored DCDS endpoints: IDPP must start from a linear interpolation.
         # Started with every image on IS, the band came out uneven (max/mean step 4.8) and non-monotonic.
-        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+        with open(mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG), "r", encoding="utf-8") as fh:
             rxn = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}["DCDS_SiHCl_elim"]
         traj = rxn["band_trajectory"]
         a = Atoms(traj["symbols"], positions=traj["images"][0]["positions_A"])
@@ -397,7 +400,7 @@ class TestPathResolutionHelpers(unittest.TestCase):
         # to stretched / near-bonded distances), the one whose start band has the lower top is kept.
         if self.calc is None:
             self.skipTest("SevenNet nano model unavailable")
-        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+        with open(mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG), "r", encoding="utf-8") as fh:
             rxn = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}["DCDS_SiHCl_elim"]
         traj = rxn["band_trajectory"]
         sym = traj["symbols"]
@@ -436,7 +439,7 @@ class TestPathResolutionHelpers(unittest.TestCase):
             self.skipTest("SevenNet nano model unavailable")
         import networkx as nx
 
-        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+        with open(mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG), "r", encoding="utf-8") as fh:
             rxn = {r["spec"]["reaction_id"]: r for r in json.load(fh)["reactions"]}["CpZr_NMe2_betaH_elim"]
         de, prod = nb.cpzr_channel_b_de_sep(rxn, self.calc, steps=20)
         self.assertTrue(np.isfinite(de))
@@ -467,11 +470,11 @@ class TestPathResolutionHelpers(unittest.TestCase):
         self.assertNotIn("mae_ea_path_kcal_mol", summarize_results(res))
 
     def test_saved_path_resolution_artifact(self) -> None:
-        with open(mlip.data_path("decomp_neb_benchmark.json"), "r", encoding="utf-8") as fh:
+        with open(mlip.data_path("decomp_neb_benchmark.json", mlip.NEB_TAG), "r", encoding="utf-8") as fh:
             data = json.load(fh)
         self.assertIn("path_resolution", data["settings"])
         self.assertLess(data["summary"]["mae_ea_path_kcal_mol"], 5.0)
-        traj_dir = mlip.data_path("neb_traj")
+        traj_dir = mlip.data_path("neb_traj", mlip.NEB_TAG)
         self.assertTrue(os.path.exists(os.path.join(traj_dir, "landscape.png")))
         for rxn in data["reactions"]:
             rid = rxn["spec"]["reaction_id"]
