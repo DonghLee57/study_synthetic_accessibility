@@ -694,7 +694,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         for idx, toc_step in enumerate((
             "반도체 프리커서 SA 모델 평가 기준 (Confusion Matrix)",
             "4세대 AI Model 체계와 반도체 프리커서 적합성 판정",
-            "기존 모델 오분류 분석 및 SevenNet-0 물리 Descriptor 체계",
+            "기존 모델 오분류 분석 및 SevenNet-Omni 물리 Descriptor 체계",
             "통합 160종 물리-배위 모델(SAPIENS) 평가 결과",
         ), start=1):
             self.assertEqual(html_txt.count(f">{idx}. {toc_step}<"), 1, f"Storyline TOC missing: {toc_step}")
@@ -1410,6 +1410,28 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         cp2alh = "C1=CC=CC1[AlH]C1C=CC=C1"
         self.assertEqual(compute_intrinsic_topology(cp2alh)["pi_hapticity_index"], 0)
         self.assertTrue(compute_intrinsic_topology(cp2alh)["pi_conjugated_main_group_hydride"])
+
+    def test_30_dative_smiles_valence_electron_count(self):
+        """Dative pi-ligand SMILES give the neutral-ligand (Tolman) electron count of the eta^1 form."""
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from rdkit import Chem
+        from element_physics import compute_coordination_state
+
+        def state(smi, metal):
+            mol = Chem.MolFromSmiles(smi)
+            idx = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == metal)
+            return compute_coordination_state(mol, idx)
+
+        # Charge-separated form: the metal's positive formal charge is balanced by the Cp^- ring atoms
+        for smi, metal, n_ve, cn_eff in (
+            ("C[N](C)[Zr+]1234(<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45)([N](C)C)[N](C)C", "Zr", 12.0, 6.0),  # Zr 4 + Cp 5 + 3 NMe2
+            ("CC[c]12->[Ru+2]3456789(<-[cH]([cH]->3[cH-]->41)[cH]->52)<-[cH]1[cH]->6[cH-]->7[c]->8(CC)[cH]->91", "Ru", 18.0, 6.0),
+            ("CN(C)[Zr](N(C)C)(N(C)C)C1=CC=CC1", "Zr", 8.0, 4.0),  # eta^1 sigma-Cp: one 1e bond, no pi-ligand
+        ):
+            st = state(smi, metal)
+            self.assertEqual((st["n_ve"], st["cn_eff"]), (n_ve, cn_eff), smi)
 
 if __name__ == "__main__":
     unittest.main()

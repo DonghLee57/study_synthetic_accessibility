@@ -190,9 +190,9 @@
 
                 <div style="background:#fff; border:1px solid #cbd5e1; border-top:3px solid #7c3aed; border-radius:6px; padding:14px;">
                   <div style="font-size:0.78rem; font-weight:700; color:#7c3aed; margin-bottom:4px; text-transform:uppercase;">Guide 2 &bull; Physics-Based Screening</div>
-                  <strong style="color:#6d28d9; font-size:0.95rem;">분자 기반 물리 계산(SevenNet-0 / DFT) 응용</strong>
+                  <strong style="color:#6d28d9; font-size:0.95rem;">분자 기반 물리 계산(SevenNet-Omni / DFT) 응용</strong>
                   <div style="font-size:0.8rem; color:#334155; margin-top:8px; line-height:1.55;">
-                    &bull; <strong>물리 지표 산출</strong>: <code>SevenNet-0</code> 3D 구조 이완으로 최소 결합 해리 에너지($\text{BDE}_{\min}$), 상태-의존 유효 반지름($R_{\text{eff}}(M\mid\text{env})+1.85\,\text{\AA}$) 및 극성 가중 입체 차폐율($\%V_{\text{bur}}, \%V_{\text{bur}}^{\text{D2}}$)과 개방 원추각($\theta_{\max}^{\text{void}}$), 이합체 회합 자유에너지($\Delta E_{\text{dimer}}, \Delta G_{\text{dimer}}$), 표준 배위결합당 생성에너지($\Delta E_f^{\text{std}}/v_M$)를 고속 계산함.<br>
+                    &bull; <strong>물리 지표 산출</strong>: <code>SevenNet-Omni</code> 3D 구조 이완으로 최소 결합 해리 에너지($\text{BDE}_{\min}$), 상태-의존 유효 반지름($R_{\text{eff}}(M\mid\text{env})+1.85\,\text{\AA}$) 및 극성 가중 입체 차폐율($\%V_{\text{bur}}, \%V_{\text{bur}}^{\text{D2}}$)과 개방 원추각($\theta_{\max}^{\text{void}}$), 이합체 회합 자유에너지($\Delta E_{\text{dimer}}, \Delta G_{\text{dimer}}$), 표준 배위결합당 생성에너지($\Delta E_f^{\text{std}}/v_M$)를 고속 계산함.<br>
                     &bull; <strong>공정 연계 응용</strong>: $\text{BDE}_{\min}$ 및 $\Delta E_f^{\text{std}}/v_M$로 열역학·열분해 취약 대조군을 우선 배제하고, 상태-의존 원소 물성 비례 $\%V_{\text{bur}}^{\text{D2}}$·$\theta_{\max}^{\text{void}}$·$\Delta E_{\text{dimer}}$로 ALD 기화성 및 단량체 유지 여부를 1차 판별한 뒤 상위 후보만 정밀 DFT/TS 계산으로 이관함.
                   </div>
                 </div>
@@ -371,7 +371,7 @@ flowchart TD
             <span class="step-badge">3</span>
             <div>
               <div style="font-size:0.8rem; font-weight:700; color:#0284c7; text-transform:uppercase;">Step 3 &bull; Baseline Errors &amp; Physics Descriptors</div>
-              <h3 class="storyline-step-title">기존 모델 오분류 분석 및 SevenNet-0 물리 Descriptor 체계</h3>
+              <h3 class="storyline-step-title">기존 모델 오분류 분석 및 SevenNet-Omni 물리 Descriptor 체계</h3>
             </div>
           </div>
 
@@ -404,7 +404,7 @@ flowchart TD
             </div>
 
             <div style="font-weight:700; font-size:1.05rem; color:#0f172a; margin:18px 0 10px 0;">
-              2. SevenNet-0 기반 물리 Descriptor 체계 및 판정 지표의 물리적 합리성
+              2. SevenNet-Omni 기반 물리 Descriptor 체계 및 판정 지표의 물리적 합리성
             </div>
             <p style="font-size:0.88rem; color:#475569; line-height:1.6; margin-bottom:14px;">
               분자 자체의 열적 안정성, 입체 차폐 구조 및 결합 열역학을 정량화하기 위해 범용 MLIAP인 SevenNet의 LBFGS 구조 최적화를 수행하고, 무기·유기금속 화학의 제1원리에 기반한 4가지 상호 직교적 물리 지표를 결합합니다. 중심 원자의 주기율표 물성(공유반지름 $R_{\text{cov}}$, 전기음성도 $\chi_P$, 원자가 전자수 $N_{\text{val}}$)과 리간드 환경에 의해 연속 산출되는 상태-의존 유효 반지름($R_{\text{eff}}(M\mid\text{env})$)·유효 전기음성도($\chi_{\text{eff}}$)·극성-하이드라이드 가중 매몰부피($\%V_{\text{bur}}^{\text{D2}}$)·개방 원추각($\theta_{\max}^{\text{void}}$)을 통합하여, 원소 기호별 예외 분기 없이 주기율표 전반에서 일관된 물리적 판단 근거를 확보합니다.

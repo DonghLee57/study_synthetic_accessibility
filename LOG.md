@@ -135,6 +135,14 @@
 
 ## 2026-12-15 — omni dimer v2 committed; upstream main (after PR #1) merged into dev_sw
 
-- Uncommitted omni run committed (35505ba): Delta E_dimer v2 with 7net-omni, 295/295 dimers ok (MACE/ORB single points on 292); tiered dimer re-evaluation 209/209, tier1/tier2 121/88.
+- Uncommitted omni run committed (35505ba): Delta E_dimer v2 with 7net-omni, 292/295 with a value (LiN(SiMe3)2, [Cu(sBuAMD)]2, W(CO)6: every pose rejected by `_valid`; the commit message says 295/295) and MACE/ORB single points on those 292; tiered dimer re-evaluation 209/209, tier1/tier2 121/88.
 - Merge of origin/main (90bac9e): only the two generated HTML files conflicted; regenerated with `generate_html.py`. Upstream set `mlip.DEFAULT = "7net-0"` until the omni dimer v2 exists (README 2026-12-15), so the report is 7net-0; it equals upstream's except RDKit depiction coordinates in two drawings. Whether to switch DEFAULT back to omni now that its dimer v2 exists is open.
 - `pytest tests`: 65 passed, 2 failed (test_05, test_09, environment-only, as before).
+
+## 2026-12-15 — report back on 7net-omni; dative-SMILES descriptor regression fixed
+
+- `mlip.DEFAULT` = `7net-omni_matpes_pbe` (README decision); hard-coded report text rewritten to omni data (flags 32/227, 3/40; dimer v2 summary; outlier audit; CpZr walkthrough text; ZEN table; Zenodo r/rho) and 35 current-pipeline `SevenNet-0` labels -> `SevenNet-Omni`.
+- Regression found: the omni rerun of the unified 160 analysis (35505ba) read eta1 SMILES with the dative-group pi count, so 28 records lost pi (CpZr cn_eff 6 -> 4, n_ve 12 -> 8, V_min 39 -> 44); test_18 (OCSVM TNR 0.841 < 0.85) and test_22 (2D AUROC < full) failed. Also `n_ve` undercounted charge-separated dative SMILES by 1 e per Cp^- (fixed, test_30).
+- Fix: dative SMILES from `hapto_dative_sevenn.json` for descriptors (unified) and probe radius (tiered). Tiered dimer rerun for the 28 affected records (GPU, 1 worker, 0.6 cap, 405 s, peak about 1.5 GB total): only Y(MeCp)3 changed tier (55.0 -> 54.5 %, Tier 1 -> 2), tier1/tier2 121/88 -> 120/89; dE_dimer within 0.7 kcal/mol. Then reran model tuning, unified 160, neg-control search, latent projection, patent expansion, rxn check. Remaining pi differences vs 0fc6c5e are the intended migration ones (14 records).
+- Patent expansion rerun had restored the patent tags upstream removed in 6590efb; the script spec now carries the scrubbed values (0 mismatches with the committed file).
+- `pytest tests`: 66 passed, 2 failed (test_05, test_09, environment-only).

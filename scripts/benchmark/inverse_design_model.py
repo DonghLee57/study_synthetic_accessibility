@@ -579,7 +579,7 @@ def build_inverse_design_storyline_html(
             </div>
 
             <p style="font-size:0.88rem; color:#334155; line-height:1.65; margin-bottom:14px;">
-              앞서 <strong>Step 4-2</strong>에서 확인한 <code>{inv_stats['n_metals']}</code>종 중심 원자와 <code>{inv_stats['n_mono_ligs']}</code>종 1가 리간드 라이브러리 위에서 원자가&middot;$18e^-$ 규칙을 강제하면, $10^{{18}}$ 무제약 SMILES 공간이 <strong>{inv_stats['n_candidates']:,}종 화학적 타당 후보</strong>로 압축됩니다. 기존 유기 생성 모델(<code>RxnFlow</code>&middot;<code>SynFlowNet</code>&middot;<code>ReaSyn</code>: 금속 규칙 <code>0</code>건) 및 3D 확산 모델(<code>IDEAL</code>: 합성성 미보장)의 공백을 메우기 위해, 본 연구는 <strong>배위 문법 + <code>M&times;L</code> 불확실성 대리모델 + <code>SAPIENS</code> 판정 기준 + <code>SevenNet-0 CI-NEB</code> 검증</strong>을 결합한 <strong>4계층 <code>CoOrd-Inv</code> 역설계 모델</strong>을 정립했습니다.
+              앞서 <strong>Step 4-2</strong>에서 확인한 <code>{inv_stats['n_metals']}</code>종 중심 원자와 <code>{inv_stats['n_mono_ligs']}</code>종 1가 리간드 라이브러리 위에서 원자가&middot;$18e^-$ 규칙을 강제하면, $10^{{18}}$ 무제약 SMILES 공간이 <strong>{inv_stats['n_candidates']:,}종 화학적 타당 후보</strong>로 압축됩니다. 기존 유기 생성 모델(<code>RxnFlow</code>&middot;<code>SynFlowNet</code>&middot;<code>ReaSyn</code>: 금속 규칙 <code>0</code>건) 및 3D 확산 모델(<code>IDEAL</code>: 합성성 미보장)의 공백을 메우기 위해, 본 연구는 <strong>배위 문법 + <code>M&times;L</code> 불확실성 대리모델 + <code>SAPIENS</code> 판정 기준 + <code>SevenNet-Omni CI-NEB</code> 검증</strong>을 결합한 <strong>4계층 <code>CoOrd-Inv</code> 역설계 모델</strong>을 정립했습니다.
             </p>
 
             <div class="kpi-row" style="margin-bottom:14px;">
@@ -598,7 +598,7 @@ def build_inverse_design_storyline_html(
             </div>
 
             <div style="background:#ffffff; border:1px solid #99f6e4; border-radius:8px; padding:12px 14px; font-size:0.84rem; color:#334155; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span><strong>설계 결론:</strong> 연속 <code>M&times;L</code> 대리모델 기반 <code>CoOrd-Inv</code>로 후보를 상위 <code>1~5%</code> 파레토 프론트로 수 밀리초 내 압축한 뒤, <strong>Step 5</strong>의 <code>SevenNet-0</code> 3D 이완 및 <code>CI-NEB</code> 분해 장벽($E_a^{{\\text{{decomp}}}} \\ge 30\\,\\text{{kcal/mol}}$)으로 최종 걸러내는 하이브리드 역설계가 가장 실용적입니다.</span>
+              <span><strong>설계 결론:</strong> 연속 <code>M&times;L</code> 대리모델 기반 <code>CoOrd-Inv</code>로 후보를 상위 <code>1~5%</code> 파레토 프론트로 수 밀리초 내 압축한 뒤, <strong>Step 5</strong>의 <code>SevenNet-Omni</code> 3D 이완 및 <code>CI-NEB</code> 분해 장벽($E_a^{{\\text{{decomp}}}} \\ge 30\\,\\text{{kcal/mol}}$)으로 최종 걸러내는 하이브리드 역설계가 가장 실용적입니다.</span>
               <button type="button" onclick="switchViewTab('technical'); setTimeout(()=>{{document.getElementById('precursor-inverse-model-synthesis').scrollIntoView({{behavior:'smooth'}});}}, 120);" class="btn-pdf" style="padding:6px 14px; font-size:0.8rem; background:#0d9488; color:#fff; border-color:#0d9488; cursor:pointer;">
                 Section 19 역설계 모델 상세 &rarr;
               </button>
@@ -682,7 +682,7 @@ def build_inverse_design_technical_html(
                   <td><strong>Family IV (본 연구 제안)<br><code>CoOrd-Inv</code> 통합 모델</strong></td>
                   <td><strong>배위&middot;조성 제약 연속 대리모델 + 불확실성 획득 + CI-NEB 폐루프</strong><br><code>CN_eff</code> 문법 + <code>M&times;L</code> RF 앙상블($\\hat{{\\mu}},\\hat{{\\sigma}}$) + <code>SAPIENS</code> + <code>SevenNet</code></td>
                   <td><strong>{inv_stats['n_candidates']:,}종</strong> 원자가&middot;$18e^-$ 정합 매니폴드<br>(전체 전수 평가 &lt; 1초)</td>
-                  <td>2D SMILES 가교 이합체 인식을 위해 Tier-2 <code>SevenNet-0</code> 3D 이완 및 표면 슬랩 VASP 검증 필수</td>
+                  <td>2D SMILES 가교 이합체 인식을 위해 Tier-2 <code>SevenNet-Omni</code> 3D 이완 및 표면 슬랩 VASP 검증 필수</td>
                   <td><strong>Core Tier 0&ndash;3 반도체 프리커서 역설계 표준 아키텍처</strong></td>
                 </tr>
               </tbody>
@@ -717,7 +717,7 @@ def build_inverse_design_technical_html(
             <div class="versus-card" style="border-left:4px solid #7c3aed;">
               <div class="versus-header" style="color:#6d28d9;">Tier 2 &rarr; Tier 3: SevenNet CI-NEB 동역학 판정 기준 &amp; VASP 슬랩</div>
               <ul style="font-size:0.82rem; color:#334155; line-height:1.6; padding-left:18px; margin:0;">
-                <li><strong>Tier 2 (3D MLIP + CI-NEB 검증)</strong>: 상위 후보를 3D 조립한 뒤 <code>SevenNet-0</code> 이완($\\%V_{{\\text{{bur}}}}^{{\\text{{D2}}}}, \\theta_{{\\max}}^{{\\text{{void}}}}$ 재측정)과 Section 17의 템플릿화 <strong>CI-NEB</strong>로 $E_a^{{\\text{{decomp}}}} \\ge 30\\,\\text{{kcal/mol}}$($T_{{\\text{{decomp}}}}$ 창) 여부를 검증합니다.</li>
+                <li><strong>Tier 2 (3D MLIP + CI-NEB 검증)</strong>: 상위 후보를 3D 조립한 뒤 <code>SevenNet-Omni</code> 이완($\\%V_{{\\text{{bur}}}}^{{\\text{{D2}}}}, \\theta_{{\\max}}^{{\\text{{void}}}}$ 재측정)과 Section 17의 템플릿화 <strong>CI-NEB</strong>로 $E_a^{{\\text{{decomp}}}} \\ge 30\\,\\text{{kcal/mol}}$($T_{{\\text{{decomp}}}}$ 창) 여부를 검증합니다.</li>
                 <li><strong>Tier 3 (VASP PBE+D3 &amp; Active Learning)</strong>: 최종 후보의 웨이퍼 표면 흡착 자유에너지($\\Delta G_{{\\text{{ALD}}}}$) 및 ASD 선택도($\\Delta\\Delta G_{{\\text{{ads}}}}$)를 연산한 뒤 실측 라벨을 <code>CoOrd-Inv</code> 학습셋에 재주입합니다.</li>
               </ul>
             </div>
@@ -779,7 +779,7 @@ def build_inverse_design_technical_html(
                 </table>
               </div>
               <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px; font-size:0.79rem; color:#78350f; line-height:1.55;">
-                <strong>인식론적 주의사항 (Epistemic Boundary):</strong> 아래 TOP 10 신규 조합은 학습 DB({inv_stats['n_known_in_space']}종 기지 포함)에 없는 <em>Tier-1 대리모델 예측 파레토 후보</em>입니다. <code>M&times;L</code> 대리모델은 열역학&middot;입체&middot;합성성 창을 신속히 좁히지만, 이종 리간드 간 협동 $\\beta$-H 전이 장벽과 표면 흡착 반응성은 <strong>Tier-2 <code>SevenNet-0 CI-NEB</code> 및 VASP 슬랩 검증 후 최종 확정</strong>해야 합니다.
+                <strong>인식론적 주의사항 (Epistemic Boundary):</strong> 아래 TOP 10 신규 조합은 학습 DB({inv_stats['n_known_in_space']}종 기지 포함)에 없는 <em>Tier-1 대리모델 예측 파레토 후보</em>입니다. <code>M&times;L</code> 대리모델은 열역학&middot;입체&middot;합성성 창을 신속히 좁히지만, 이종 리간드 간 협동 $\\beta$-H 전이 장벽과 표면 흡착 반응성은 <strong>Tier-2 <code>SevenNet-Omni CI-NEB</code> 및 VASP 슬랩 검증 후 최종 확정</strong>해야 합니다.
               </div>
             </div>
           </div>

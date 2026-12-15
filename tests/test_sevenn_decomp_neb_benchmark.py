@@ -182,7 +182,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
             "history": build_analysis_history_technical_html(
                 unified_path, neb_path, mlip.derived_path("patent_lit_expansion_candidates.json")),
         }
-        current = {f"{v:.2f}" for v in (ea, bde, chan_b)}  # with the report on 7net-0, BDE_min 69.96 is current data
+        current = {f"{v:.2f}" for v in (ea, bde, chan_b)}  # with PRECURSOR_MLIP=7net-0, BDE_min 69.96 is current data
         for name, page in pages.items():
             for old in ("56.57", "34.67", "69.96", "21.90", "52.40"):  # whole numbers, not SVG coordinates like 134.67
                 if old in current:

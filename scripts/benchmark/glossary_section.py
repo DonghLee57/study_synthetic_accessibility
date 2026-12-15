@@ -21,7 +21,7 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "%V_bur / BDE_min / ΔE_dimer",
         "Buried Volume / Minimum Bond Dissociation Energy / Dimerization Energy",
         "금속 중심 주변의 입체적 보호 정도(%V_bur), 가장 약한 금속–리간드 결합 세기(BDE_min), 두 분자가 이합체를 이룰 때의 에너지 변화(ΔE_dimer)를 뜻하는 3D 물리 지표입니다. v3에서 원자당 응집 에너지(E_coh)는 C–C/C–H 결합 희석과 할라이드 편향 때문에 판정·플래그에서 제외했습니다.",
-        "유기 SA 모델이 구별하지 못하는 금속 Precursor의 열분해 안정성, 이합체화(고분자화) 위험, 휘발성을 정량 검증하기 위해 SevenNet-0 구조 최적화로부터 직접 계산합니다.",
+        "유기 SA 모델이 구별하지 못하는 금속 Precursor의 열분해 안정성, 이합체화(고분자화) 위험, 휘발성을 정량 검증하기 위해 SevenNet-Omni 구조 최적화로부터 직접 계산합니다.",
     ),
     (
         "gl-addhs-chiral",
@@ -120,7 +120,7 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "반도체 공정·물리 지표",
         "uMLIP 앙상블",
         "Universal Machine-Learned Interatomic Potential Ensemble",
-        "같은 3D 구조에 범용 기계학습 원자간 퍼텐셜 4개 모델(SevenNet-0, MACE-OMol, MACE-MP-0, ORB-v3-omol)을 함께 적용해 물리 지표를 계산하는 방식입니다.",
+        "같은 3D 구조에 범용 기계학습 원자간 퍼텐셜 4개 모델(SevenNet-Omni, MACE-OMol, MACE-MP-0, ORB-v3-omol)을 함께 적용해 물리 지표를 계산하는 방식입니다.",
         "물리 값은 모델 간 중앙값(uMLIP 앙상블 중앙값)을 쓰고, 2차 물리 필터의 경고 플래그는 4개 모델 중 3개 이상이 합의할 때만 부여합니다. "
         "리포트에서는 모델 개수를 이름 앞에 붙인 변형 표기 대신 'uMLIP 앙상블'로 통일하며(폐기 표기 목록은 docs/TERMINOLOGY_DICTIONARY.md), 3D 계산 대상 집합은 데이터셋 코드 U(295종)로 표기합니다.",
     ),

@@ -160,7 +160,7 @@ def build_redistribution_technical_html(result_path: str) -> str:
                 <li>단위는 이종 Precursor 1 mol당 kcal/mol이며, <strong>음수일수록 재분배가 유리</strong>합니다.</li>
                 <li>같은 전하의 X형 리간드만 교환하고, L형(배위 결합, CO, cod 같은 고리 폴리올레핀)은 구경꾼으로 둡니다.</li>
                 <li>혼합 엔트로피 $-RT\\ln\\!\\big(N!/\\prod n_i!\\big)$ (298 K)를 더해 $\\Delta G_{{\\text{{est}}}}$를 추정합니다.</li>
-                <li>주족·일반 Precursor: 형태 3개를 SevenNet-0로 이완(미수렴 시 LBFGS+FIRE 연장)하고, 그 구조에서 MACE-OMol·MACE-MP-0·ORB-v3-omol 단일점을 계산합니다.</li>
+                <li>주족·일반 Precursor: 형태 3개를 SevenNet-Omni로 이완(미수렴 시 LBFGS+FIRE 연장)하고, 그 구조에서 MACE-OMol·MACE-MP-0·ORB-v3-omol 단일점을 계산합니다.</li>
                 <li>Cp Precursor: SMILES가 η¹로 그려지므로 η⁵/η¹ 조합 변이체를 만들고, <strong>네 모델이 각자 구조를 이완</strong>해 자기 최소 구조의 에너지를 씁니다.</li>
               </ul>
             </div>

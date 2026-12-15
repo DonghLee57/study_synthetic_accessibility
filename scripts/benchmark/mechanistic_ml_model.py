@@ -564,6 +564,7 @@ def build_mechanistic_technical_html(
         mech_stats = evaluate_mechanistic_ml_models(unified_json_path, neb_json_path)
 
     reg_svg = _build_generalization_regime_svg(mech_stats["reg_rows"])
+    ef_coef = {c["term"]: c["coef"] for c in mech_stats["ef_coefs"]}
     ef_coef_rows = "".join(
         f'<tr><td><code>{html.escape(c["term"])}</code></td><td style="text-align:center; font-family:\'JetBrains Mono\'; font-weight:700; color:{"#0284c7" if c["coef"] < 0 else "#be123c"};">{c["coef"]:+.2f}</td></tr>'
         for c in mech_stats["ef_coefs"]
@@ -620,7 +621,7 @@ def build_mechanistic_technical_html(
                 <tbody>__EF_COEFS__</tbody>
               </table>
               <p style="font-size:0.79rem; color:#475569; margin:0; line-height:1.5;">
-                <strong>화학적 해석:</strong> Pauling 이온성 $(\Delta\chi)^2$ (<code>-16.24</code>)과 경질 산소 주개 $f_O$ (<code>-6.53</code>)는 $M\text{--}L$ 결합을 강하게 안정화하며, 반대로 <code>CO</code>&middot;<code>Cp</code> 중심의 $\pi$-결합($\eta_\pi$, <code>+11.40</code>)은 표준원소 대비 결합당 안정화도를 완화합니다.
+                <strong>화학적 해석:</strong> Pauling 이온성 $(\Delta\chi)^2$ (<code>__EF_ION__</code>)과 경질 산소 주개 $f_O$ (<code>__EF_FO__</code>)는 $M\text{--}L$ 결합을 강하게 안정화합니다. __EF_PI_NOTE__
               </p>
             </div>
 
@@ -741,6 +742,13 @@ def build_mechanistic_technical_html(
             "__EF_FULL__": f"{mech_stats['ef_full_r2']:.3f}",
             "__VB_FULL__": f"{mech_stats['vb_full_r2']:.3f}",
             "__EF_COEFS__": ef_coef_rows,
+            "__EF_ION__": f"{ef_coef['(Δχ)² Pauling']:+.2f}",
+            "__EF_FO__": f"{ef_coef['f_O (Oxo/Alkoxide)']:+.2f}",
+            "__EF_PI_NOTE__": (
+                f"반대로 <code>CO</code>&middot;<code>Cp</code> 중심의 $\\pi$-결합($\\eta_\\pi$, <code>{ef_coef['η_π']:+.2f}</code>)은 표준원소 대비 결합당 안정화도를 완화합니다."
+                if abs(ef_coef["η_π"]) >= 0.01
+                else "$\\eta_\\pi$ 계수는 0입니다: 이 데이터의 $\\pi$-hapticity 지수가 모든 분자에서 0이어서(η<sup>1</sup> SMILES는 dative 결합 그룹으로 세지 않음) 이 항은 회귀에 기여하지 않습니다."
+            ),
             "__VB_COEFS__": vb_coef_rows,
             "__VB_HOMO__": f"{r_vb_map['homo_het_phys_r2']:+.3f}",
             "__VB_MAE__": f"{r_vb_map['homo_het_phys_mae']:.2f}",

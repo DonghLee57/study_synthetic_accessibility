@@ -172,7 +172,10 @@ def compute_coordination_state(
     r_eff = max(0.75 * r_cov1, min(1.22 * r_cov1, r_cov1 * r_scale))  # units: A
     r_probe_d2 = r_eff + DELTA_R_SHELL_ANG  # units: A
 
-    n_ve = n_val - float(atom.GetFormalCharge()) + e_lig + 4.0 * float(pi_h)
+    # Charge-separated dative SMILES put the anion charge on the pi-ligand (Cp^- balances [M+]); count
+    # the neutral ligand and metal, as for the eta^1 form, by adding that charge back.
+    q_pi = sum(mol.GetAtomWithIdx(i).GetFormalCharge() for grp in hapto_groups(mol, atom_idx) for i in grp)
+    n_ve = n_val - float(atom.GetFormalCharge() + q_pi) + e_lig + 4.0 * float(pi_h)
     n_sat = 18.0 if is_tm else 8.0
     ve_deficit = max(0.0, (n_sat - n_ve) / n_sat)
 

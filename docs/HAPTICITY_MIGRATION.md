@@ -45,7 +45,8 @@ SMILES를 쓰므로 SAPIENS 쪽은 모두 배위결합이다. 옛 결과 파일(
      Cp₂AlH·Cp₂GaH·실라사이클은 π 수가 0이 되어도 계속 차단된다.
    - `overcrowded_poly_aryl_tm`은 방향족 고리 수에서 금속에 면으로 배위한 고리(Cp⁻, 아렌)를 뺀 σ-아릴 수로 판단한다.
    - 기술자(`metal_c_sigma_frac`, 배위 상태 `cn_eff`·`n_ve`)는 π-리간드 하나를 결합 하나로 센다(`ligand_attachment_atoms`).
-     η¹ 표기 때와 같은 값이다.
+     η¹ 표기 때와 같은 값이다. `n_ve`는 금속 형식전하와 함께 π-리간드 배위 원자의 전하도 되돌려 중성 리간드로 센다
+     (2026-12-15 수정 전에는 Cp⁻ 하나당 전자 1개씩 적었다: CpZr(NMe₂)₃ 11e, Ru(EtCp)₂ 16e).
 4. **3D** (`hapticity.embed_hapto_3d`, `embed_etkdg_3d`·`compute_precursor_physical_features`에서 호출):
    ETKDG는 배위결합을 2중심 결합으로 다뤄 η⁵ 고리가 기울고 M–C가 1.2~2.9 Å로 흩어졌으며 12건은 임베딩에 실패했다.
    그래서 금속 코어를 리간드 자리표시 원자(I)와 함께 임베딩해 방향을 정하고, 리간드는 따로 임베딩해

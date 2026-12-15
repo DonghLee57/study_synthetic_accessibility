@@ -46,7 +46,7 @@
         "cv5_balanced_acc": 0.678,
         "cv5_tpr_sensitivity": 0.956,
         "cv5_tnr_specificity": 0.4,
-        "loocv_roc_auc": 0.736,
+        "loocv_roc_auc": 0.738,
         "loocv_balanced_acc": 0.7,
         "loocv_tpr_sensitivity": 1.0,
         "loocv_tnr_specificity": 0.4
@@ -179,7 +179,7 @@
         "cv5_balanced_acc": 0.596,
         "cv5_tpr_sensitivity": 0.992,
         "cv5_tnr_specificity": 0.2,
-        "loocv_roc_auc": 0.581,
+        "loocv_roc_auc": 0.58,
         "loocv_balanced_acc": 0.596,
         "loocv_tpr_sensitivity": 0.992,
         "loocv_tnr_specificity": 0.2
