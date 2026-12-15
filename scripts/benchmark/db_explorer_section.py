@@ -178,10 +178,14 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         smi = exp.get("smiles") or ""
         _ensure_svg(smi)
         ev7 = exp_sevenn_by_id.get(pid, {})
+        is_lit_exp = (exp.get("atomiclimits_process_count", 0) == 0 and "Literature/Patent" in str(exp.get("origin") or ""))
+        lit_refs_parts = [f"DOI:{d}" for d in (exp.get("sample_dois") or []) if d]
+        if is_lit_exp and exp.get("property_source"):
+            lit_refs_parts.append(str(exp.get("property_source")))
         _register_db_rec({
             "id": pid,
             "db_type": "expanded",
-            "db_label": "AtomicLimits ALD",
+            "db_label": "Literature / Patent" if is_lit_exp else "AtomicLimits ALD",
             "is_expanded_master": True,
             "name": exp.get("name", "-"),
             "chemical_name": exp.get("chemical_name") or exp.get("atomiclimits_name") or "-",
@@ -193,12 +197,13 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             "smiles": smi,
             "has_2d": bool(smi and smi in svg_dict),
             "target_films": ", ".join(exp.get("atomiclimits_materials", [])) or "-",
-            "process_type": "ALD",
+            "process_type": "CVD / ALD" if is_lit_exp else "ALD",
+            "patent_references": "; ".join(lit_refs_parts) if is_lit_exp else "",
             "atomiclimits_name": exp.get("atomiclimits_name", ""),
             "atomiclimits_process_count": exp.get("atomiclimits_process_count", 0),
             "atomiclimits_materials": exp.get("atomiclimits_materials", []),
             "atomiclimits_co_reactants": exp.get("atomiclimits_co_reactants", []),
-            "atomiclimits_doi_count": exp.get("atomiclimits_unique_doi_count", 0),
+            "atomiclimits_doi_count": 0 if is_lit_exp else exp.get("atomiclimits_unique_doi_count", 0),
             "bde_min": ev7.get("bde_min_kcal_mol"),
             "vbur": ev7.get("vbur_percent"),
             "de_dimer": ev7.get("delta_e_dimer_kcal_mol"),
