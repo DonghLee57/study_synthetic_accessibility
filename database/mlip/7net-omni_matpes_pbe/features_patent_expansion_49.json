@@ -66,7 +66,10 @@
       "delta_e_form_kcal_mol": -167.87,
       "delta_e_form_per_bond_kcal_mol": -41.97,
       "radius_of_gyration_ang": 1.49,
-      "mol_volume_ang3": 149.0
+      "mol_volume_ang3": 149.0,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "EXP_02",
@@ -80,7 +83,7 @@
       "is_fallback": false,
       "mono_relax_steps": 72,
       "mono_fmax_ev_ang": 0.0317,
-      "dimer_init_gap_ang": 2.35,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -23.336,
@@ -90,15 +93,18 @@
       "vbur_rprobe_7net": 49.07,
       "vbur_d2_7net": 56.23,
       "void_cone_deg_7net": 69.2,
-      "delta_e_dimer_kcal_mol": -0.35,
+      "delta_e_dimer_kcal_mol": 0.73,
       "td_s_dimer_373_kcal_mol": 26.31,
-      "delta_g_dimer_373_kcal_mol": 25.96,
-      "delta_e_complex_kcal_mol": -24.3,
+      "delta_g_dimer_373_kcal_mol": 27.04,
+      "delta_e_complex_kcal_mol": -25.0,
       "delta_e_form_ev_per_atom": -0.5666,
       "delta_e_form_kcal_mol": -78.4,
       "delta_e_form_per_bond_kcal_mol": -15.68,
       "radius_of_gyration_ang": 2.17,
-      "mol_volume_ang3": 263.1
+      "mol_volume_ang3": 263.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_03",
@@ -122,15 +128,18 @@
       "vbur_rprobe_7net": 65.44,
       "vbur_d2_7net": 69.86,
       "void_cone_deg_7net": 53.22,
-      "delta_e_dimer_kcal_mol": -5.68,
+      "delta_e_dimer_kcal_mol": -5.67,
       "td_s_dimer_373_kcal_mol": 26.37,
-      "delta_g_dimer_373_kcal_mol": 20.69,
-      "delta_e_complex_kcal_mol": 52.47,
+      "delta_g_dimer_373_kcal_mol": 20.7,
+      "delta_e_complex_kcal_mol": 52.45,
       "delta_e_form_ev_per_atom": -0.6041,
       "delta_e_form_kcal_mol": -181.1,
       "delta_e_form_per_bond_kcal_mol": -30.18,
       "radius_of_gyration_ang": 2.23,
-      "mol_volume_ang3": 273.3
+      "mol_volume_ang3": 273.3,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_04",
@@ -154,15 +163,18 @@
       "vbur_rprobe_7net": 64.49,
       "vbur_d2_7net": 76.96,
       "void_cone_deg_7net": 47.33,
-      "delta_e_dimer_kcal_mol": -3.98,
+      "delta_e_dimer_kcal_mol": -3.97,
       "td_s_dimer_373_kcal_mol": 28.79,
-      "delta_g_dimer_373_kcal_mol": 24.81,
-      "delta_e_complex_kcal_mol": -17.04,
+      "delta_g_dimer_373_kcal_mol": 24.82,
+      "delta_e_complex_kcal_mol": -17.06,
       "delta_e_form_ev_per_atom": -0.3604,
       "delta_e_form_kcal_mol": -556.8,
       "delta_e_form_per_bond_kcal_mol": -139.2,
       "radius_of_gyration_ang": 3.63,
-      "mol_volume_ang3": 669.4
+      "mol_volume_ang3": 669.4,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_05",
@@ -194,7 +206,10 @@
       "delta_e_form_kcal_mol": -111.64,
       "delta_e_form_per_bond_kcal_mol": -22.33,
       "radius_of_gyration_ang": 1.6,
-      "mol_volume_ang3": 164.3
+      "mol_volume_ang3": 164.3,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_06",
@@ -209,7 +224,7 @@
       "mono_relax_steps": 76,
       "mono_fmax_ev_ang": 0.0384,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 34,
+      "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -104.111,
       "e_coh_ev_per_atom": 6.305,
@@ -226,7 +241,10 @@
       "delta_e_form_kcal_mol": -163.54,
       "delta_e_form_per_bond_kcal_mol": -27.26,
       "radius_of_gyration_ang": 1.9,
-      "mol_volume_ang3": 212.6
+      "mol_volume_ang3": 212.6,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_07",
@@ -258,7 +276,10 @@
       "delta_e_form_kcal_mol": -445.48,
       "delta_e_form_per_bond_kcal_mol": -89.1,
       "radius_of_gyration_ang": 2.8,
-      "mol_volume_ang3": 408.1
+      "mol_volume_ang3": 408.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_08",
@@ -273,7 +294,7 @@
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0477,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 4,
+      "dimer_relax_steps": 1,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -332.849,
       "e_coh_ev_per_atom": 4.363,
@@ -282,15 +303,18 @@
       "vbur_rprobe_7net": 70.85,
       "vbur_d2_7net": 74.24,
       "void_cone_deg_7net": 38.0,
-      "delta_e_dimer_kcal_mol": -0.79,
+      "delta_e_dimer_kcal_mol": -0.69,
       "td_s_dimer_373_kcal_mol": 27.83,
-      "delta_g_dimer_373_kcal_mol": 27.04,
-      "delta_e_complex_kcal_mol": -23.42,
+      "delta_g_dimer_373_kcal_mol": 27.14,
+      "delta_e_complex_kcal_mol": -23.62,
       "delta_e_form_ev_per_atom": -0.1911,
       "delta_e_form_kcal_mol": -264.37,
       "delta_e_form_per_bond_kcal_mol": -66.09,
       "radius_of_gyration_ang": 2.98,
-      "mol_volume_ang3": 457.9
+      "mol_volume_ang3": 457.9,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_09",
@@ -304,8 +328,8 @@
       "is_fallback": false,
       "mono_relax_steps": 55,
       "mono_fmax_ev_ang": 0.0341,
-      "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 32,
+      "dimer_init_gap_ang": 2.6,
+      "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -26.68,
       "e_coh_ev_per_atom": 3.556,
@@ -314,15 +338,18 @@
       "vbur_rprobe_7net": 54.88,
       "vbur_d2_7net": 65.51,
       "void_cone_deg_7net": 63.53,
-      "delta_e_dimer_kcal_mol": -0.32,
+      "delta_e_dimer_kcal_mol": -0.13,
       "td_s_dimer_373_kcal_mol": 26.04,
-      "delta_g_dimer_373_kcal_mol": 25.72,
-      "delta_e_complex_kcal_mol": -24.36,
+      "delta_g_dimer_373_kcal_mol": 25.91,
+      "delta_e_complex_kcal_mol": -24.74,
       "delta_e_form_ev_per_atom": -1.2627,
       "delta_e_form_kcal_mol": -174.72,
       "delta_e_form_per_bond_kcal_mol": -34.94,
       "radius_of_gyration_ang": 1.88,
-      "mol_volume_ang3": 207.9
+      "mol_volume_ang3": 207.9,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_10",
@@ -354,7 +381,10 @@
       "delta_e_form_kcal_mol": -183.59,
       "delta_e_form_per_bond_kcal_mol": -36.72,
       "radius_of_gyration_ang": 2.14,
-      "mol_volume_ang3": 257.2
+      "mol_volume_ang3": 257.2,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_11",
@@ -368,8 +398,8 @@
       "is_fallback": false,
       "mono_relax_steps": 65,
       "mono_fmax_ev_ang": 0.0377,
-      "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 32,
+      "dimer_init_gap_ang": 2.6,
+      "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -28.98,
       "e_coh_ev_per_atom": 3.821,
@@ -378,15 +408,18 @@
       "vbur_rprobe_7net": 54.06,
       "vbur_d2_7net": 64.37,
       "void_cone_deg_7net": 61.61,
-      "delta_e_dimer_kcal_mol": -0.78,
+      "delta_e_dimer_kcal_mol": -0.56,
       "td_s_dimer_373_kcal_mol": 26.34,
-      "delta_g_dimer_373_kcal_mol": 25.56,
-      "delta_e_complex_kcal_mol": -23.44,
+      "delta_g_dimer_373_kcal_mol": 25.78,
+      "delta_e_complex_kcal_mol": -23.88,
       "delta_e_form_ev_per_atom": -1.3607,
       "delta_e_form_kcal_mol": -188.27,
       "delta_e_form_per_bond_kcal_mol": -37.65,
       "radius_of_gyration_ang": 1.62,
-      "mol_volume_ang3": 167.5
+      "mol_volume_ang3": 167.5,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_12",
@@ -418,7 +451,10 @@
       "delta_e_form_kcal_mol": -127.91,
       "delta_e_form_per_bond_kcal_mol": -31.98,
       "radius_of_gyration_ang": 2.29,
-      "mol_volume_ang3": 287.6
+      "mol_volume_ang3": 287.6,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_13",
@@ -433,7 +469,7 @@
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0583,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 6,
+      "dimer_relax_steps": 13,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -236.616,
       "e_coh_ev_per_atom": 4.539,
@@ -442,15 +478,18 @@
       "vbur_rprobe_7net": 74.31,
       "vbur_d2_7net": 77.04,
       "void_cone_deg_7net": 40.38,
-      "delta_e_dimer_kcal_mol": -0.54,
+      "delta_e_dimer_kcal_mol": -0.7,
       "td_s_dimer_373_kcal_mol": 27.13,
-      "delta_g_dimer_373_kcal_mol": 26.59,
-      "delta_e_complex_kcal_mol": -23.92,
+      "delta_g_dimer_373_kcal_mol": 26.43,
+      "delta_e_complex_kcal_mol": -23.6,
       "delta_e_form_ev_per_atom": -0.1862,
       "delta_e_form_kcal_mol": -176.09,
       "delta_e_form_per_bond_kcal_mol": -44.02,
       "radius_of_gyration_ang": 2.14,
-      "mol_volume_ang3": 255.7
+      "mol_volume_ang3": 255.7,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_14",
@@ -482,7 +521,10 @@
       "delta_e_form_kcal_mol": -209.67,
       "delta_e_form_per_bond_kcal_mol": -52.42,
       "radius_of_gyration_ang": 1.54,
-      "mol_volume_ang3": 155.8
+      "mol_volume_ang3": 155.8,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "EXP_15",
@@ -496,7 +538,7 @@
       "is_fallback": false,
       "mono_relax_steps": 10,
       "mono_fmax_ev_ang": 0.0272,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 21,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -22.982,
@@ -506,15 +548,18 @@
       "vbur_rprobe_7net": 47.71,
       "vbur_d2_7net": 57.77,
       "void_cone_deg_7net": 67.61,
-      "delta_e_dimer_kcal_mol": -1.16,
+      "delta_e_dimer_kcal_mol": -1.13,
       "td_s_dimer_373_kcal_mol": 25.27,
-      "delta_g_dimer_373_kcal_mol": 24.11,
-      "delta_e_complex_kcal_mol": -22.68,
+      "delta_g_dimer_373_kcal_mol": 24.14,
+      "delta_e_complex_kcal_mol": -22.74,
       "delta_e_form_ev_per_atom": -1.595,
       "delta_e_form_kcal_mol": -183.91,
       "delta_e_form_per_bond_kcal_mol": -45.98,
       "radius_of_gyration_ang": 1.89,
-      "mol_volume_ang3": 210.5
+      "mol_volume_ang3": 210.5,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_16",
@@ -529,7 +574,7 @@
       "mono_relax_steps": 69,
       "mono_fmax_ev_ang": 0.0323,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 34,
+      "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -100.442,
       "e_coh_ev_per_atom": 5.454,
@@ -538,15 +583,18 @@
       "vbur_rprobe_7net": 67.94,
       "vbur_d2_7net": 70.4,
       "void_cone_deg_7net": 66.88,
-      "delta_e_dimer_kcal_mol": -2.07,
+      "delta_e_dimer_kcal_mol": -2.05,
       "td_s_dimer_373_kcal_mol": 25.12,
-      "delta_g_dimer_373_kcal_mol": 23.05,
-      "delta_e_complex_kcal_mol": -11.62,
+      "delta_g_dimer_373_kcal_mol": 23.07,
+      "delta_e_complex_kcal_mol": -11.66,
       "delta_e_form_ev_per_atom": -0.194,
       "delta_e_form_kcal_mol": -67.1,
       "delta_e_form_per_bond_kcal_mol": -22.37,
       "radius_of_gyration_ang": 1.98,
-      "mol_volume_ang3": 225.5
+      "mol_volume_ang3": 225.5,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_17",
@@ -561,7 +609,7 @@
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0582,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 2,
+      "dimer_relax_steps": 4,
       "bde_mode": "default_unreactive",
       "e_pot_ev": -367.816,
       "e_coh_ev_per_atom": 4.493,
@@ -570,15 +618,18 @@
       "vbur_rprobe_7net": 77.31,
       "vbur_d2_7net": 81.45,
       "void_cone_deg_7net": 38.67,
-      "delta_e_dimer_kcal_mol": -0.44,
+      "delta_e_dimer_kcal_mol": -0.7,
       "td_s_dimer_373_kcal_mol": 28.04,
-      "delta_g_dimer_373_kcal_mol": 27.6,
-      "delta_e_complex_kcal_mol": -24.12,
+      "delta_g_dimer_373_kcal_mol": 27.34,
+      "delta_e_complex_kcal_mol": -23.6,
       "delta_e_form_ev_per_atom": -0.149,
       "delta_e_form_kcal_mol": -223.29,
       "delta_e_form_per_bond_kcal_mol": -55.82,
       "radius_of_gyration_ang": 3.15,
-      "mol_volume_ang3": 507.1
+      "mol_volume_ang3": 507.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_18",
@@ -602,15 +653,18 @@
       "vbur_rprobe_7net": 35.83,
       "vbur_d2_7net": 41.1,
       "void_cone_deg_7net": 68.26,
-      "delta_e_dimer_kcal_mol": -3.26,
+      "delta_e_dimer_kcal_mol": -3.24,
       "td_s_dimer_373_kcal_mol": 27.41,
-      "delta_g_dimer_373_kcal_mol": 24.15,
-      "delta_e_complex_kcal_mol": -18.48,
+      "delta_g_dimer_373_kcal_mol": 24.17,
+      "delta_e_complex_kcal_mol": -18.52,
       "delta_e_form_ev_per_atom": -0.1941,
       "delta_e_form_kcal_mol": -201.38,
       "delta_e_form_per_bond_kcal_mol": -100.69,
       "radius_of_gyration_ang": 3.86,
-      "mol_volume_ang3": 758.1
+      "mol_volume_ang3": 758.1,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az90"
     },
     {
       "id": "EXP_19",
@@ -634,15 +688,18 @@
       "vbur_rprobe_7net": 48.99,
       "vbur_d2_7net": 51.87,
       "void_cone_deg_7net": 58.75,
-      "delta_e_dimer_kcal_mol": -7.01,
+      "delta_e_dimer_kcal_mol": -7.08,
       "td_s_dimer_373_kcal_mol": 27.87,
-      "delta_g_dimer_373_kcal_mol": 20.86,
-      "delta_e_complex_kcal_mol": 19.39,
+      "delta_g_dimer_373_kcal_mol": 20.79,
+      "delta_e_complex_kcal_mol": 19.52,
       "delta_e_form_ev_per_atom": -0.1029,
       "delta_e_form_kcal_mol": -130.53,
       "delta_e_form_per_bond_kcal_mol": -65.26,
       "radius_of_gyration_ang": 3.52,
-      "mol_volume_ang3": 630.2
+      "mol_volume_ang3": 630.2,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "EXP_20",
@@ -674,7 +731,10 @@
       "delta_e_form_kcal_mol": -173.43,
       "delta_e_form_per_bond_kcal_mol": -86.72,
       "radius_of_gyration_ang": 3.95,
-      "mol_volume_ang3": 797.9
+      "mol_volume_ang3": 797.9,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "EXP_21",
@@ -706,7 +766,10 @@
       "delta_e_form_kcal_mol": -424.25,
       "delta_e_form_per_bond_kcal_mol": -141.42,
       "radius_of_gyration_ang": 4.01,
-      "mol_volume_ang3": 820.6
+      "mol_volume_ang3": 820.6,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az90"
     },
     {
       "id": "EXP_22",
@@ -730,15 +793,18 @@
       "vbur_rprobe_7net": 68.35,
       "vbur_d2_7net": 67.07,
       "void_cone_deg_7net": 47.28,
-      "delta_e_dimer_kcal_mol": -37.23,
+      "delta_e_dimer_kcal_mol": -37.46,
       "td_s_dimer_373_kcal_mol": 26.06,
-      "delta_g_dimer_373_kcal_mol": -11.17,
-      "delta_e_complex_kcal_mol": 84.96,
+      "delta_g_dimer_373_kcal_mol": -11.4,
+      "delta_e_complex_kcal_mol": 85.43,
       "delta_e_form_ev_per_atom": 0.0021,
       "delta_e_form_kcal_mol": 1.25,
       "delta_e_form_per_bond_kcal_mol": 0.31,
       "radius_of_gyration_ang": 1.67,
-      "mol_volume_ang3": 175.0
+      "mol_volume_ang3": 175.0,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_23",
@@ -770,7 +836,10 @@
       "delta_e_form_kcal_mol": -373.01,
       "delta_e_form_per_bond_kcal_mol": -124.34,
       "radius_of_gyration_ang": 3.9,
-      "mol_volume_ang3": 777.2
+      "mol_volume_ang3": 777.2,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_24",
@@ -802,7 +871,10 @@
       "delta_e_form_kcal_mol": -46.67,
       "delta_e_form_per_bond_kcal_mol": -15.56,
       "radius_of_gyration_ang": 3.09,
-      "mol_volume_ang3": 489.7
+      "mol_volume_ang3": 489.7,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_25",
@@ -834,7 +906,10 @@
       "delta_e_form_kcal_mol": -36.13,
       "delta_e_form_per_bond_kcal_mol": -18.07,
       "radius_of_gyration_ang": 1.82,
-      "mol_volume_ang3": 198.3
+      "mol_volume_ang3": 198.3,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_26",
@@ -858,15 +933,18 @@
       "vbur_rprobe_7net": 78.75,
       "vbur_d2_7net": 83.87,
       "void_cone_deg_7net": 39.56,
-      "delta_e_dimer_kcal_mol": -0.42,
+      "delta_e_dimer_kcal_mol": -0.41,
       "td_s_dimer_373_kcal_mol": 26.26,
-      "delta_g_dimer_373_kcal_mol": 25.84,
-      "delta_e_complex_kcal_mol": -24.16,
+      "delta_g_dimer_373_kcal_mol": 25.85,
+      "delta_e_complex_kcal_mol": -24.18,
       "delta_e_form_ev_per_atom": -0.1329,
       "delta_e_form_kcal_mol": -113.38,
       "delta_e_form_per_bond_kcal_mol": -28.34,
       "radius_of_gyration_ang": 2.25,
-      "mol_volume_ang3": 278.3
+      "mol_volume_ang3": 278.3,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_27",
@@ -890,15 +968,18 @@
       "vbur_rprobe_7net": 68.08,
       "vbur_d2_7net": 72.66,
       "void_cone_deg_7net": 46.65,
-      "delta_e_dimer_kcal_mol": -1.8,
+      "delta_e_dimer_kcal_mol": -1.78,
       "td_s_dimer_373_kcal_mol": 26.59,
-      "delta_g_dimer_373_kcal_mol": 24.79,
-      "delta_e_complex_kcal_mol": 3.56,
+      "delta_g_dimer_373_kcal_mol": 24.81,
+      "delta_e_complex_kcal_mol": 3.52,
       "delta_e_form_ev_per_atom": -0.0961,
       "delta_e_form_kcal_mol": -81.98,
       "delta_e_form_per_bond_kcal_mol": -20.5,
       "radius_of_gyration_ang": 2.21,
-      "mol_volume_ang3": 269.1
+      "mol_volume_ang3": 269.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_28",
@@ -930,7 +1011,10 @@
       "delta_e_form_kcal_mol": -167.95,
       "delta_e_form_per_bond_kcal_mol": -55.98,
       "radius_of_gyration_ang": 3.13,
-      "mol_volume_ang3": 502.3
+      "mol_volume_ang3": 502.3,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_29",
@@ -945,7 +1029,7 @@
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0748,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 9,
+      "dimer_relax_steps": 18,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -148.23,
       "e_coh_ev_per_atom": 4.218,
@@ -954,15 +1038,18 @@
       "vbur_rprobe_7net": 74.78,
       "vbur_d2_7net": 76.15,
       "void_cone_deg_7net": 44.73,
-      "delta_e_dimer_kcal_mol": -0.96,
+      "delta_e_dimer_kcal_mol": -1.18,
       "td_s_dimer_373_kcal_mol": 25.03,
-      "delta_g_dimer_373_kcal_mol": 24.07,
-      "delta_e_complex_kcal_mol": -23.08,
+      "delta_g_dimer_373_kcal_mol": 23.85,
+      "delta_e_complex_kcal_mol": -22.64,
       "delta_e_form_ev_per_atom": -0.2248,
       "delta_e_form_kcal_mol": -145.13,
       "delta_e_form_per_bond_kcal_mol": -36.28,
       "radius_of_gyration_ang": 2.24,
-      "mol_volume_ang3": 277.2
+      "mol_volume_ang3": 277.2,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_30",
@@ -994,7 +1081,10 @@
       "delta_e_form_kcal_mol": -295.77,
       "delta_e_form_per_bond_kcal_mol": -73.94,
       "radius_of_gyration_ang": 2.73,
-      "mol_volume_ang3": 389.8
+      "mol_volume_ang3": 389.8,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_31",
@@ -1026,7 +1116,10 @@
       "delta_e_form_kcal_mol": -362.44,
       "delta_e_form_per_bond_kcal_mol": -90.61,
       "radius_of_gyration_ang": 2.97,
-      "mol_volume_ang3": 454.1
+      "mol_volume_ang3": 454.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_32",
@@ -1058,7 +1151,10 @@
       "delta_e_form_kcal_mol": -152.71,
       "delta_e_form_per_bond_kcal_mol": -38.18,
       "radius_of_gyration_ang": 2.2,
-      "mol_volume_ang3": 267.7
+      "mol_volume_ang3": 267.7,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_33",
@@ -1090,7 +1186,10 @@
       "delta_e_form_kcal_mol": -240.77,
       "delta_e_form_per_bond_kcal_mol": -60.19,
       "radius_of_gyration_ang": 2.38,
-      "mol_volume_ang3": 306.4
+      "mol_volume_ang3": 306.4,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_34",
@@ -1104,7 +1203,7 @@
       "is_fallback": false,
       "mono_relax_steps": 55,
       "mono_fmax_ev_ang": 0.039,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -107.496,
@@ -1114,15 +1213,18 @@
       "vbur_rprobe_7net": 63.37,
       "vbur_d2_7net": 72.82,
       "void_cone_deg_7net": 65.49,
-      "delta_e_dimer_kcal_mol": -18.84,
+      "delta_e_dimer_kcal_mol": -18.41,
       "td_s_dimer_373_kcal_mol": 25.08,
-      "delta_g_dimer_373_kcal_mol": 6.24,
-      "delta_e_complex_kcal_mol": 12.68,
+      "delta_g_dimer_373_kcal_mol": 6.67,
+      "delta_e_complex_kcal_mol": 11.82,
       "delta_e_form_ev_per_atom": -0.7429,
       "delta_e_form_kcal_mol": -291.23,
       "delta_e_form_per_bond_kcal_mol": -72.81,
       "radius_of_gyration_ang": 2.33,
-      "mol_volume_ang3": 294.6
+      "mol_volume_ang3": 294.6,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_35",
@@ -1136,7 +1238,7 @@
       "is_fallback": false,
       "mono_relax_steps": 49,
       "mono_fmax_ev_ang": 0.0391,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -55.675,
@@ -1146,15 +1248,18 @@
       "vbur_rprobe_7net": 60.61,
       "vbur_d2_7net": 70.44,
       "void_cone_deg_7net": 63.78,
-      "delta_e_dimer_kcal_mol": -19.44,
+      "delta_e_dimer_kcal_mol": -0.57,
       "td_s_dimer_373_kcal_mol": 23.05,
-      "delta_g_dimer_373_kcal_mol": 3.61,
-      "delta_e_complex_kcal_mol": 13.88,
+      "delta_g_dimer_373_kcal_mol": 22.48,
+      "delta_e_complex_kcal_mol": -23.86,
       "delta_e_form_ev_per_atom": -1.3107,
       "delta_e_form_kcal_mol": -302.25,
       "delta_e_form_per_bond_kcal_mol": -75.56,
       "radius_of_gyration_ang": 1.45,
-      "mol_volume_ang3": 143.2
+      "mol_volume_ang3": 143.2,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_36",
@@ -1168,8 +1273,8 @@
       "is_fallback": false,
       "mono_relax_steps": 42,
       "mono_fmax_ev_ang": 0.0399,
-      "dimer_init_gap_ang": 2.35,
-      "dimer_relax_steps": 35,
+      "dimer_init_gap_ang": 2.6,
+      "dimer_relax_steps": 8,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -89.488,
       "e_coh_ev_per_atom": 4.769,
@@ -1178,15 +1283,18 @@
       "vbur_rprobe_7net": 70.3,
       "vbur_d2_7net": 87.02,
       "void_cone_deg_7net": 62.42,
-      "delta_e_dimer_kcal_mol": -0.93,
+      "delta_e_dimer_kcal_mol": 0.81,
       "td_s_dimer_373_kcal_mol": 26.03,
-      "delta_g_dimer_373_kcal_mol": 25.1,
-      "delta_e_complex_kcal_mol": -23.14,
+      "delta_g_dimer_373_kcal_mol": 26.84,
+      "delta_e_complex_kcal_mol": -25.0,
       "delta_e_form_ev_per_atom": -1.0886,
       "delta_e_form_kcal_mol": -376.54,
       "delta_e_form_per_bond_kcal_mol": -94.14,
       "radius_of_gyration_ang": 2.66,
-      "mol_volume_ang3": 370.6
+      "mol_volume_ang3": 370.6,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_37",
@@ -1200,7 +1308,7 @@
       "is_fallback": false,
       "mono_relax_steps": 21,
       "mono_fmax_ev_ang": 0.0318,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "hybrid_fragment_and_ring",
       "e_pot_ev": -105.365,
@@ -1210,15 +1318,18 @@
       "vbur_rprobe_7net": 66.65,
       "vbur_d2_7net": 70.76,
       "void_cone_deg_7net": 87.31,
-      "delta_e_dimer_kcal_mol": -1.06,
+      "delta_e_dimer_kcal_mol": -0.48,
       "td_s_dimer_373_kcal_mol": 24.96,
-      "delta_g_dimer_373_kcal_mol": 23.9,
-      "delta_e_complex_kcal_mol": -22.88,
+      "delta_g_dimer_373_kcal_mol": 24.48,
+      "delta_e_complex_kcal_mol": -24.04,
       "delta_e_form_ev_per_atom": -0.0734,
       "delta_e_form_kcal_mol": -27.09,
       "delta_e_form_per_bond_kcal_mol": -9.03,
       "radius_of_gyration_ang": 2.51,
-      "mol_volume_ang3": 335.1
+      "mol_volume_ang3": 335.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_38",
@@ -1232,7 +1343,7 @@
       "is_fallback": false,
       "mono_relax_steps": 55,
       "mono_fmax_ev_ang": 0.0385,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -179.623,
@@ -1242,15 +1353,18 @@
       "vbur_rprobe_7net": 75.76,
       "vbur_d2_7net": 96.4,
       "void_cone_deg_7net": 64.58,
-      "delta_e_dimer_kcal_mol": -0.8,
+      "delta_e_dimer_kcal_mol": -1.03,
       "td_s_dimer_373_kcal_mol": 28.71,
-      "delta_g_dimer_373_kcal_mol": 27.91,
-      "delta_e_complex_kcal_mol": -23.4,
+      "delta_g_dimer_373_kcal_mol": 27.68,
+      "delta_e_complex_kcal_mol": -22.94,
       "delta_e_form_ev_per_atom": -1.1182,
       "delta_e_form_kcal_mol": -850.92,
       "delta_e_form_per_bond_kcal_mol": -212.73,
       "radius_of_gyration_ang": 3.92,
-      "mol_volume_ang3": 783.9
+      "mol_volume_ang3": 783.9,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_39",
@@ -1264,8 +1378,8 @@
       "is_fallback": false,
       "mono_relax_steps": 38,
       "mono_fmax_ev_ang": 0.0298,
-      "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 28,
+      "dimer_init_gap_ang": 2.6,
+      "dimer_relax_steps": 34,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -29.835,
       "e_coh_ev_per_atom": 3.157,
@@ -1274,7 +1388,7 @@
       "vbur_rprobe_7net": 53.67,
       "vbur_d2_7net": 70.85,
       "void_cone_deg_7net": 51.97,
-      "delta_e_dimer_kcal_mol": -0.0,
+      "delta_e_dimer_kcal_mol": 0.0,
       "td_s_dimer_373_kcal_mol": 25.22,
       "delta_g_dimer_373_kcal_mol": 25.22,
       "delta_e_complex_kcal_mol": -25.0,
@@ -1282,7 +1396,10 @@
       "delta_e_form_kcal_mol": -229.61,
       "delta_e_form_per_bond_kcal_mol": -38.27,
       "radius_of_gyration_ang": 1.14,
-      "mol_volume_ang3": 106.9
+      "mol_volume_ang3": 106.9,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_40",
@@ -1314,7 +1431,10 @@
       "delta_e_form_kcal_mol": -1191.89,
       "delta_e_form_per_bond_kcal_mol": -297.97,
       "radius_of_gyration_ang": 3.19,
-      "mol_volume_ang3": 521.0
+      "mol_volume_ang3": 521.0,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_41",
@@ -1341,12 +1461,15 @@
       "delta_e_dimer_kcal_mol": -8.73,
       "td_s_dimer_373_kcal_mol": 28.13,
       "delta_g_dimer_373_kcal_mol": 19.4,
-      "delta_e_complex_kcal_mol": 61.21,
+      "delta_e_complex_kcal_mol": 61.22,
       "delta_e_form_ev_per_atom": -2.8718,
       "delta_e_form_kcal_mol": -1192.06,
       "delta_e_form_per_bond_kcal_mol": -238.41,
       "radius_of_gyration_ang": 2.42,
-      "mol_volume_ang3": 315.0
+      "mol_volume_ang3": 315.0,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_42",
@@ -1378,7 +1501,10 @@
       "delta_e_form_kcal_mol": -1217.33,
       "delta_e_form_per_bond_kcal_mol": -304.33,
       "radius_of_gyration_ang": 3.47,
-      "mol_volume_ang3": 613.1
+      "mol_volume_ang3": 613.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_43",
@@ -1402,15 +1528,18 @@
       "vbur_rprobe_7net": 65.1,
       "vbur_d2_7net": 68.48,
       "void_cone_deg_7net": 62.47,
-      "delta_e_dimer_kcal_mol": -29.5,
+      "delta_e_dimer_kcal_mol": -12.27,
       "td_s_dimer_373_kcal_mol": 27.93,
-      "delta_g_dimer_373_kcal_mol": -1.57,
-      "delta_e_complex_kcal_mol": 103.8,
+      "delta_g_dimer_373_kcal_mol": 15.66,
+      "delta_e_complex_kcal_mol": 69.35,
       "delta_e_form_ev_per_atom": -2.8568,
       "delta_e_form_kcal_mol": -1185.83,
       "delta_e_form_per_bond_kcal_mol": -237.17,
       "radius_of_gyration_ang": 2.65,
-      "mol_volume_ang3": 368.3
+      "mol_volume_ang3": 368.3,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_44",
@@ -1442,7 +1571,10 @@
       "delta_e_form_kcal_mol": -1505.05,
       "delta_e_form_per_bond_kcal_mol": -301.01,
       "radius_of_gyration_ang": 2.71,
-      "mol_volume_ang3": 384.2
+      "mol_volume_ang3": 384.2,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_45",
@@ -1469,12 +1601,15 @@
       "delta_e_dimer_kcal_mol": -6.49,
       "td_s_dimer_373_kcal_mol": 28.16,
       "delta_g_dimer_373_kcal_mol": 21.67,
-      "delta_e_complex_kcal_mol": 37.67,
+      "delta_e_complex_kcal_mol": 37.66,
       "delta_e_form_ev_per_atom": -3.0706,
       "delta_e_form_kcal_mol": -1203.75,
       "delta_e_form_per_bond_kcal_mol": -300.94,
       "radius_of_gyration_ang": 2.4,
-      "mol_volume_ang3": 310.1
+      "mol_volume_ang3": 310.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_46",
@@ -1501,12 +1636,15 @@
       "delta_e_dimer_kcal_mol": -8.08,
       "td_s_dimer_373_kcal_mol": 27.78,
       "delta_g_dimer_373_kcal_mol": 19.7,
-      "delta_e_complex_kcal_mol": 38.66,
+      "delta_e_complex_kcal_mol": 38.67,
       "delta_e_form_ev_per_atom": -3.0213,
       "delta_e_form_kcal_mol": -1184.42,
       "delta_e_form_per_bond_kcal_mol": -296.1,
       "radius_of_gyration_ang": 2.7,
-      "mol_volume_ang3": 381.1
+      "mol_volume_ang3": 381.1,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_47",
@@ -1538,7 +1676,10 @@
       "delta_e_form_kcal_mol": -310.17,
       "delta_e_form_per_bond_kcal_mol": -155.09,
       "radius_of_gyration_ang": 1.89,
-      "mol_volume_ang3": 210.3
+      "mol_volume_ang3": 210.3,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_48",
@@ -1570,7 +1711,10 @@
       "delta_e_form_kcal_mol": -1482.1,
       "delta_e_form_per_bond_kcal_mol": -296.42,
       "radius_of_gyration_ang": 2.7,
-      "mol_volume_ang3": 381.4
+      "mol_volume_ang3": 381.4,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "EXP_49",
@@ -1602,7 +1746,11 @@
       "delta_e_form_kcal_mol": -1781.19,
       "delta_e_form_per_bond_kcal_mol": -296.86,
       "radius_of_gyration_ang": 2.91,
-      "mol_volume_ang3": 436.5
+      "mol_volume_ang3": 436.5,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     }
-  ]
+  ],
+  "dimer_protocol": "Void-Vector-Aligned Tiered Protocol (v_void from 200-pt Fibonacci S^2): Tier 1 (%V_bur^D2 >= 55.0%, 1 pose, d_gap=2.60 A) vs Tier 2 (%V_bur^D2 < 55.0%, 4 poses: az 0/90/180 deg + mu2-bridge slip, min energy)"
 }

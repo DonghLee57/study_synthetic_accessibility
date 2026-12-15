@@ -36,12 +36,15 @@
       "e_coh_ev_per_atom": 4.123,
       "bde_min_kcal_mol": 76.85,
       "vbur_percent": 41.22,
-      "delta_e_dimer_kcal_mol": -6.83,
-      "delta_e_complex_kcal_mol": -11.34,
+      "delta_e_dimer_kcal_mol": -6.84,
+      "delta_e_complex_kcal_mol": -11.32,
       "radius_of_gyration_ang": 2.11,
       "mol_volume_ang3": 251.2,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "PREC_SI_02",
@@ -67,7 +70,10 @@
       "radius_of_gyration_ang": 2.93,
       "mol_volume_ang3": 443.5,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az90"
     },
     {
       "id": "PREC_SI_03",
@@ -93,7 +99,10 @@
       "radius_of_gyration_ang": 2.28,
       "mol_volume_ang3": 284.9,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_SI_04",
@@ -114,12 +123,15 @@
       "e_coh_ev_per_atom": 4.196,
       "bde_min_kcal_mol": 78.79,
       "vbur_percent": 76.18,
-      "delta_e_dimer_kcal_mol": -5.71,
-      "delta_e_complex_kcal_mol": -13.58,
+      "delta_e_dimer_kcal_mol": -5.72,
+      "delta_e_complex_kcal_mol": -13.56,
       "radius_of_gyration_ang": 2.42,
       "mol_volume_ang3": 314.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_SI_05",
@@ -145,7 +157,10 @@
       "radius_of_gyration_ang": 1.73,
       "mol_volume_ang3": 184.5,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "PREC_SI_06",
@@ -171,7 +186,10 @@
       "radius_of_gyration_ang": 2.45,
       "mol_volume_ang3": 321.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_SI_07",
@@ -197,7 +215,10 @@
       "radius_of_gyration_ang": 2.78,
       "mol_volume_ang3": 402.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_SI_08",
@@ -211,19 +232,22 @@
       "is_fallback": false,
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0553,
-      "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 19,
+      "dimer_init_gap_ang": 2.35,
+      "dimer_relax_steps": 23,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -147.197,
       "e_coh_ev_per_atom": 4.182,
       "bde_min_kcal_mol": 79.92,
       "vbur_percent": 48.91,
-      "delta_e_dimer_kcal_mol": -0.16,
-      "delta_e_complex_kcal_mol": -24.68,
+      "delta_e_dimer_kcal_mol": -0.25,
+      "delta_e_complex_kcal_mol": -24.5,
       "radius_of_gyration_ang": 2.25,
       "mol_volume_ang3": 278.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "PREC_HK_01",
@@ -238,18 +262,21 @@
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0676,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 5,
+      "dimer_relax_steps": 4,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -271.61,
       "e_coh_ev_per_atom": 4.315,
       "bde_min_kcal_mol": 81.69,
       "vbur_percent": 65.49,
-      "delta_e_dimer_kcal_mol": -0.41,
-      "delta_e_complex_kcal_mol": -24.18,
+      "delta_e_dimer_kcal_mol": -0.39,
+      "delta_e_complex_kcal_mol": -24.22,
       "radius_of_gyration_ang": 2.48,
       "mol_volume_ang3": 329.4,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_HK_02",
@@ -270,12 +297,15 @@
       "e_coh_ev_per_atom": 4.257,
       "bde_min_kcal_mol": 79.64,
       "vbur_percent": 63.37,
-      "delta_e_dimer_kcal_mol": -2.19,
-      "delta_e_complex_kcal_mol": -20.62,
+      "delta_e_dimer_kcal_mol": -2.22,
+      "delta_e_complex_kcal_mol": -20.56,
       "radius_of_gyration_ang": 2.05,
       "mol_volume_ang3": 238.7,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_HK_03",
@@ -289,19 +319,22 @@
       "is_fallback": false,
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0679,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 18,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -321.594,
       "e_coh_ev_per_atom": 4.513,
       "bde_min_kcal_mol": 101.53,
       "vbur_percent": 52.5,
-      "delta_e_dimer_kcal_mol": -1.59,
-      "delta_e_complex_kcal_mol": -21.82,
+      "delta_e_dimer_kcal_mol": -1.18,
+      "delta_e_complex_kcal_mol": -22.64,
       "radius_of_gyration_ang": 2.87,
       "mol_volume_ang3": 425.4,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_HK_04",
@@ -327,7 +360,10 @@
       "radius_of_gyration_ang": 2.81,
       "mol_volume_ang3": 410.0,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_HK_05",
@@ -348,12 +384,15 @@
       "e_coh_ev_per_atom": 4.249,
       "bde_min_kcal_mol": 76.41,
       "vbur_percent": 62.79,
-      "delta_e_dimer_kcal_mol": -2.26,
-      "delta_e_complex_kcal_mol": -20.48,
+      "delta_e_dimer_kcal_mol": -2.37,
+      "delta_e_complex_kcal_mol": -20.26,
       "radius_of_gyration_ang": 2.37,
       "mol_volume_ang3": 303.9,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_HK_06",
@@ -374,12 +413,15 @@
       "e_coh_ev_per_atom": 4.835,
       "bde_min_kcal_mol": 64.87,
       "vbur_percent": 51.98,
-      "delta_e_dimer_kcal_mol": -2.63,
-      "delta_e_complex_kcal_mol": -19.74,
+      "delta_e_dimer_kcal_mol": -2.59,
+      "delta_e_complex_kcal_mol": -19.82,
       "radius_of_gyration_ang": 3.15,
       "mol_volume_ang3": 508.3,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "PREC_HK_07",
@@ -405,7 +447,10 @@
       "radius_of_gyration_ang": 2.62,
       "mol_volume_ang3": 361.0,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_TI_01",
@@ -426,12 +471,15 @@
       "e_coh_ev_per_atom": 4.198,
       "bde_min_kcal_mol": 69.73,
       "vbur_percent": 68.34,
-      "delta_e_dimer_kcal_mol": -0.33,
-      "delta_e_complex_kcal_mol": -24.34,
+      "delta_e_dimer_kcal_mol": -0.38,
+      "delta_e_complex_kcal_mol": -24.24,
       "radius_of_gyration_ang": 2.47,
       "mol_volume_ang3": 326.6,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_TI_02",
@@ -445,19 +493,22 @@
       "is_fallback": false,
       "mono_relax_steps": 72,
       "mono_fmax_ev_ang": 0.04,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 1,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -252.039,
       "e_coh_ev_per_atom": 4.453,
       "bde_min_kcal_mol": 89.05,
       "vbur_percent": 52.08,
-      "delta_e_dimer_kcal_mol": -0.33,
-      "delta_e_complex_kcal_mol": -24.34,
+      "delta_e_dimer_kcal_mol": -0.02,
+      "delta_e_complex_kcal_mol": -24.96,
       "radius_of_gyration_ang": 3.12,
       "mol_volume_ang3": 497.4,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_TI_03",
@@ -472,18 +523,21 @@
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0808,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 2,
+      "dimer_relax_steps": 5,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -216.142,
       "e_coh_ev_per_atom": 4.448,
       "bde_min_kcal_mol": 73.17,
       "vbur_percent": 67.53,
-      "delta_e_dimer_kcal_mol": -0.92,
-      "delta_e_complex_kcal_mol": -23.16,
+      "delta_e_dimer_kcal_mol": -0.98,
+      "delta_e_complex_kcal_mol": -23.04,
       "radius_of_gyration_ang": 2.73,
       "mol_volume_ang3": 388.4,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_AL_01",
@@ -509,7 +563,10 @@
       "radius_of_gyration_ang": 1.67,
       "mol_volume_ang3": 174.4,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "PREC_AL_02",
@@ -535,7 +592,10 @@
       "radius_of_gyration_ang": 1.47,
       "mol_volume_ang3": 146.3,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "PREC_MET_01",
@@ -561,7 +621,10 @@
       "radius_of_gyration_ang": 2.47,
       "mol_volume_ang3": 326.2,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_MET_02",
@@ -587,7 +650,10 @@
       "radius_of_gyration_ang": 2.72,
       "mol_volume_ang3": 387.3,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_MET_03",
@@ -608,12 +674,15 @@
       "e_coh_ev_per_atom": 4.842,
       "bde_min_kcal_mol": 81.38,
       "vbur_percent": 35.75,
-      "delta_e_dimer_kcal_mol": -59.46,
-      "delta_e_complex_kcal_mol": 93.92,
+      "delta_e_dimer_kcal_mol": -58.94,
+      "delta_e_complex_kcal_mol": 92.88,
       "radius_of_gyration_ang": 3.37,
       "mol_volume_ang3": 579.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "PREC_MET_04",
@@ -627,19 +696,22 @@
       "is_fallback": false,
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.0727,
-      "dimer_init_gap_ang": 2.35,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -308.118,
       "e_coh_ev_per_atom": 4.416,
       "bde_min_kcal_mol": 66.61,
       "vbur_percent": 53.39,
-      "delta_e_dimer_kcal_mol": -3.41,
-      "delta_e_complex_kcal_mol": -18.18,
+      "delta_e_dimer_kcal_mol": -2.99,
+      "delta_e_complex_kcal_mol": -19.02,
       "radius_of_gyration_ang": 3.7,
       "mol_volume_ang3": 698.3,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_MET_05",
@@ -660,12 +732,15 @@
       "e_coh_ev_per_atom": 5.305,
       "bde_min_kcal_mol": 27.88,
       "vbur_percent": 70.1,
-      "delta_e_dimer_kcal_mol": -2.83,
-      "delta_e_complex_kcal_mol": 13.84,
+      "delta_e_dimer_kcal_mol": -2.8,
+      "delta_e_complex_kcal_mol": 13.78,
       "radius_of_gyration_ang": 2.91,
       "mol_volume_ang3": 437.6,
       "is_monomer_volatile": true,
-      "is_thermally_labile": true
+      "is_thermally_labile": true,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_MET_06",
@@ -680,18 +755,21 @@
       "mono_relax_steps": 100,
       "mono_fmax_ev_ang": 0.1315,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 34,
+      "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -335.131,
       "e_coh_ev_per_atom": 4.39,
       "bde_min_kcal_mol": 80.12,
       "vbur_percent": 71.76,
-      "delta_e_dimer_kcal_mol": -4.19,
-      "delta_e_complex_kcal_mol": -16.62,
+      "delta_e_dimer_kcal_mol": -4.31,
+      "delta_e_complex_kcal_mol": -16.38,
       "radius_of_gyration_ang": 2.68,
       "mol_volume_ang3": 375.5,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "PREC_EUV_01",
@@ -717,7 +795,10 @@
       "radius_of_gyration_ang": 2.71,
       "mol_volume_ang3": 383.6,
       "is_monomer_volatile": true,
-      "is_thermally_labile": true
+      "is_thermally_labile": true,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-001",
@@ -738,12 +819,15 @@
       "e_coh_ev_per_atom": 4.169,
       "bde_min_kcal_mol": 80.8,
       "vbur_percent": 66.46,
-      "delta_e_dimer_kcal_mol": 0.01,
-      "delta_e_complex_kcal_mol": -25.0,
+      "delta_e_dimer_kcal_mol": -0.06,
+      "delta_e_complex_kcal_mol": -24.88,
       "radius_of_gyration_ang": 2.15,
       "mol_volume_ang3": 257.5,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-002",
@@ -769,7 +853,10 @@
       "radius_of_gyration_ang": 1.94,
       "mol_volume_ang3": 218.6,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-003",
@@ -795,7 +882,10 @@
       "radius_of_gyration_ang": 2.45,
       "mol_volume_ang3": 322.7,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-004",
@@ -821,7 +911,10 @@
       "radius_of_gyration_ang": 2.41,
       "mol_volume_ang3": 311.5,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-005",
@@ -835,19 +928,22 @@
       "is_fallback": false,
       "mono_relax_steps": 76,
       "mono_fmax_ev_ang": 0.0368,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -70.018,
       "e_coh_ev_per_atom": 4.05,
       "bde_min_kcal_mol": 89.25,
       "vbur_percent": 54.43,
-      "delta_e_dimer_kcal_mol": -1.67,
-      "delta_e_complex_kcal_mol": -21.66,
+      "delta_e_dimer_kcal_mol": 0.56,
+      "delta_e_complex_kcal_mol": -25.0,
       "radius_of_gyration_ang": 1.91,
       "mol_volume_ang3": 213.3,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-006",
@@ -862,18 +958,21 @@
       "mono_relax_steps": 14,
       "mono_fmax_ev_ang": 0.0172,
       "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 35,
+      "dimer_relax_steps": 1,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -51.493,
       "e_coh_ev_per_atom": 4.46,
       "bde_min_kcal_mol": 113.8,
       "vbur_percent": 30.74,
-      "delta_e_dimer_kcal_mol": -1.11,
-      "delta_e_complex_kcal_mol": -22.78,
+      "delta_e_dimer_kcal_mol": -0.31,
+      "delta_e_complex_kcal_mol": -24.38,
       "radius_of_gyration_ang": 1.52,
       "mol_volume_ang3": 153.3,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-007",
@@ -888,18 +987,21 @@
       "mono_relax_steps": 41,
       "mono_fmax_ev_ang": 0.035,
       "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 1,
+      "dimer_relax_steps": 0,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -60.393,
       "e_coh_ev_per_atom": 4.285,
       "bde_min_kcal_mol": 88.23,
       "vbur_percent": 34.56,
-      "delta_e_dimer_kcal_mol": -0.04,
-      "delta_e_complex_kcal_mol": -24.92,
+      "delta_e_dimer_kcal_mol": -0.28,
+      "delta_e_complex_kcal_mol": -24.44,
       "radius_of_gyration_ang": 1.52,
       "mol_volume_ang3": 153.8,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-008",
@@ -913,19 +1015,22 @@
       "is_fallback": false,
       "mono_relax_steps": 93,
       "mono_fmax_ev_ang": 0.0397,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -316.516,
       "e_coh_ev_per_atom": 4.366,
       "bde_min_kcal_mol": 83.86,
       "vbur_percent": 54.12,
-      "delta_e_dimer_kcal_mol": 2.55,
+      "delta_e_dimer_kcal_mol": 2.12,
       "delta_e_complex_kcal_mol": -25.0,
       "radius_of_gyration_ang": 7.0,
       "mol_volume_ang3": 2851.4,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-009",
@@ -951,7 +1056,10 @@
       "radius_of_gyration_ang": 4.19,
       "mol_volume_ang3": 902.2,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-010",
@@ -972,12 +1080,15 @@
       "e_coh_ev_per_atom": 4.34,
       "bde_min_kcal_mol": 86.19,
       "vbur_percent": 39.66,
-      "delta_e_dimer_kcal_mol": -0.23,
-      "delta_e_complex_kcal_mol": -24.54,
+      "delta_e_dimer_kcal_mol": -0.03,
+      "delta_e_complex_kcal_mol": -24.94,
       "radius_of_gyration_ang": 4.56,
       "mol_volume_ang3": 1078.0,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az90"
     },
     {
       "id": "INHIB-011",
@@ -998,12 +1109,15 @@
       "e_coh_ev_per_atom": 4.283,
       "bde_min_kcal_mol": 86.28,
       "vbur_percent": 42.52,
-      "delta_e_dimer_kcal_mol": -0.55,
-      "delta_e_complex_kcal_mol": -23.9,
+      "delta_e_dimer_kcal_mol": 0.03,
+      "delta_e_complex_kcal_mol": -25.0,
       "radius_of_gyration_ang": 3.49,
       "mol_volume_ang3": 620.0,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "INHIB-012",
@@ -1018,18 +1132,21 @@
       "mono_relax_steps": 48,
       "mono_fmax_ev_ang": 0.0346,
       "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 0,
+      "dimer_relax_steps": 22,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -44.242,
       "e_coh_ev_per_atom": 3.908,
       "bde_min_kcal_mol": 72.8,
       "vbur_percent": 34.74,
-      "delta_e_dimer_kcal_mol": -0.16,
-      "delta_e_complex_kcal_mol": -24.68,
+      "delta_e_dimer_kcal_mol": 0.08,
+      "delta_e_complex_kcal_mol": -25.0,
       "radius_of_gyration_ang": 1.58,
       "mol_volume_ang3": 162.3,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-013",
@@ -1044,18 +1161,21 @@
       "mono_relax_steps": 14,
       "mono_fmax_ev_ang": 0.0365,
       "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 35,
+      "dimer_relax_steps": 0,
       "bde_mode": "constrained_ring_stretch",
       "e_pot_ev": -95.965,
       "e_coh_ev_per_atom": 5.359,
       "bde_min_kcal_mol": 33.89,
       "vbur_percent": 47.1,
-      "delta_e_dimer_kcal_mol": -2.77,
-      "delta_e_complex_kcal_mol": 4.71,
+      "delta_e_dimer_kcal_mol": -0.14,
+      "delta_e_complex_kcal_mol": -0.55,
       "radius_of_gyration_ang": 1.96,
       "mol_volume_ang3": 222.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": true
+      "is_thermally_labile": true,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-014",
@@ -1069,19 +1189,22 @@
       "is_fallback": false,
       "mono_relax_steps": 16,
       "mono_fmax_ev_ang": 0.0285,
-      "dimer_init_gap_ang": 2.35,
-      "dimer_relax_steps": 35,
+      "dimer_init_gap_ang": 2.45,
+      "dimer_relax_steps": 8,
       "bde_mode": "hybrid_fragment_and_ring",
       "e_pot_ev": -112.602,
       "e_coh_ev_per_atom": 5.21,
       "bde_min_kcal_mol": 40.23,
       "vbur_percent": 46.36,
-      "delta_e_dimer_kcal_mol": -1.47,
-      "delta_e_complex_kcal_mol": -7.4,
+      "delta_e_dimer_kcal_mol": 0.74,
+      "delta_e_complex_kcal_mol": -10.34,
       "radius_of_gyration_ang": 2.28,
       "mol_volume_ang3": 283.9,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az90"
     },
     {
       "id": "INHIB-015",
@@ -1107,7 +1230,10 @@
       "radius_of_gyration_ang": 1.27,
       "mol_volume_ang3": 121.1,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-016",
@@ -1133,7 +1259,10 @@
       "radius_of_gyration_ang": 1.28,
       "mol_volume_ang3": 121.9,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-017",
@@ -1147,19 +1276,22 @@
       "is_fallback": false,
       "mono_relax_steps": 90,
       "mono_fmax_ev_ang": 0.0388,
-      "dimer_init_gap_ang": 2.35,
+      "dimer_init_gap_ang": 2.6,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -336.099,
       "e_coh_ev_per_atom": 4.427,
       "bde_min_kcal_mol": 80.5,
       "vbur_percent": 44.51,
-      "delta_e_dimer_kcal_mol": -19.31,
-      "delta_e_complex_kcal_mol": 13.62,
+      "delta_e_dimer_kcal_mol": 1.64,
+      "delta_e_complex_kcal_mol": -25.0,
       "radius_of_gyration_ang": 6.34,
       "mol_volume_ang3": 2255.2,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "INHIB-018",
@@ -1173,19 +1305,22 @@
       "is_fallback": false,
       "mono_relax_steps": 25,
       "mono_fmax_ev_ang": 0.0387,
-      "dimer_init_gap_ang": 2.45,
+      "dimer_init_gap_ang": 2.35,
       "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -87.926,
       "e_coh_ev_per_atom": 4.703,
       "bde_min_kcal_mol": 71.01,
       "vbur_percent": 43.02,
-      "delta_e_dimer_kcal_mol": -3.97,
-      "delta_e_complex_kcal_mol": -17.06,
+      "delta_e_dimer_kcal_mol": -1.35,
+      "delta_e_complex_kcal_mol": -22.3,
       "radius_of_gyration_ang": 2.0,
       "mol_volume_ang3": 229.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "mu2_bridge_slip"
     },
     {
       "id": "NEG-001",
@@ -1211,7 +1346,10 @@
       "radius_of_gyration_ang": 2.36,
       "mol_volume_ang3": 301.4,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "NEG-002",
@@ -1237,7 +1375,10 @@
       "radius_of_gyration_ang": 1.49,
       "mol_volume_ang3": 149.7,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az90"
     },
     {
       "id": "NEG-003",
@@ -1259,11 +1400,14 @@
       "bde_min_kcal_mol": 17.5,
       "vbur_percent": 32.99,
       "delta_e_dimer_kcal_mol": 0.03,
-      "delta_e_complex_kcal_mol": 23.74,
+      "delta_e_complex_kcal_mol": 23.75,
       "radius_of_gyration_ang": 1.22,
       "mol_volume_ang3": 115.0,
       "is_monomer_volatile": false,
-      "is_thermally_labile": true
+      "is_thermally_labile": true,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az90"
     },
     {
       "id": "NEG-004",
@@ -1289,7 +1433,10 @@
       "radius_of_gyration_ang": 3.19,
       "mol_volume_ang3": 520.0,
       "is_monomer_volatile": true,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "NEG-005",
@@ -1310,12 +1457,15 @@
       "e_coh_ev_per_atom": 4.365,
       "bde_min_kcal_mol": 85.65,
       "vbur_percent": 39.84,
-      "delta_e_dimer_kcal_mol": -0.22,
-      "delta_e_complex_kcal_mol": -24.56,
+      "delta_e_dimer_kcal_mol": 0.0,
+      "delta_e_complex_kcal_mol": -25.0,
       "radius_of_gyration_ang": 3.33,
       "mol_volume_ang3": 566.3,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "NEG-006",
@@ -1329,8 +1479,8 @@
       "is_fallback": false,
       "mono_relax_steps": 16,
       "mono_fmax_ev_ang": 0.0334,
-      "dimer_init_gap_ang": 2.45,
-      "dimer_relax_steps": 27,
+      "dimer_init_gap_ang": 2.6,
+      "dimer_relax_steps": 26,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -41.455,
       "e_coh_ev_per_atom": 4.097,
@@ -1341,7 +1491,10 @@
       "radius_of_gyration_ang": 1.99,
       "mol_volume_ang3": 227.6,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "NEG-007",
@@ -1362,12 +1515,15 @@
       "e_coh_ev_per_atom": 4.463,
       "bde_min_kcal_mol": 110.76,
       "vbur_percent": 37.58,
-      "delta_e_dimer_kcal_mol": -4.83,
-      "delta_e_complex_kcal_mol": -15.34,
+      "delta_e_dimer_kcal_mol": -4.7,
+      "delta_e_complex_kcal_mol": -15.6,
       "radius_of_gyration_ang": 1.44,
       "mol_volume_ang3": 142.5,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "NEG-008",
@@ -1382,18 +1538,21 @@
       "mono_relax_steps": 75,
       "mono_fmax_ev_ang": 0.0346,
       "dimer_init_gap_ang": 2.6,
-      "dimer_relax_steps": 1,
+      "dimer_relax_steps": 35,
       "bde_mode": "fragment_dissociation",
       "e_pot_ev": -149.654,
       "e_coh_ev_per_atom": 4.114,
       "bde_min_kcal_mol": 37.99,
       "vbur_percent": 70.66,
-      "delta_e_dimer_kcal_mol": -1.66,
-      "delta_e_complex_kcal_mol": -3.67,
+      "delta_e_dimer_kcal_mol": -4.28,
+      "delta_e_complex_kcal_mol": 1.57,
       "radius_of_gyration_ang": 2.09,
       "mol_volume_ang3": 247.4,
       "is_monomer_volatile": true,
-      "is_thermally_labile": true
+      "is_thermally_labile": true,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     },
     {
       "id": "NEG-009",
@@ -1419,7 +1578,10 @@
       "radius_of_gyration_ang": 2.16,
       "mol_volume_ang3": 259.8,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier2_4pose_void_bridge",
+      "dimer_n_poses": 4,
+      "dimer_best_pose": "void_az180"
     },
     {
       "id": "NEG-010",
@@ -1445,7 +1607,11 @@
       "radius_of_gyration_ang": 2.37,
       "mol_volume_ang3": 304.8,
       "is_monomer_volatile": false,
-      "is_thermally_labile": false
+      "is_thermally_labile": false,
+      "dimer_tier": "Tier1_1pose_void_aligned",
+      "dimer_n_poses": 1,
+      "dimer_best_pose": "void_az0"
     }
-  ]
+  ],
+  "dimer_protocol": "Void-Vector-Aligned Tiered Protocol (v_void from 200-pt Fibonacci S^2): Tier 1 (%V_bur^D2 >= 55.0%, 1 pose, d_gap=2.60 A) vs Tier 2 (%V_bur^D2 < 55.0%, 4 poses: az 0/90/180 deg + mu2-bridge slip, min energy)"
 }

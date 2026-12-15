@@ -12,6 +12,7 @@ Physics/Algorithm:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -213,7 +214,7 @@ def _eval_one_molecule(task: Tuple[str, str, str, float]) -> Dict[str, Any]:
     }
 
 
-def main() -> None:
+def main(workers: int) -> None:
     t_start = time.time()
     caches: List[Tuple[str, Dict[str, Any]]] = []
     tasks: List[Tuple[str, str, str, float]] = []
@@ -248,13 +249,13 @@ def main() -> None:
     pending = [t for t in tasks if t[0] not in results_by_id]
     print(
         f"Re-evaluating {len(pending)}/{len(tasks)} molecules with Void-Vector-Aligned "
-        f"Tiered Dimer Protocol (6 workers, {len(results_by_id)} cached)...",
+        f"Tiered Dimer Protocol ({workers} workers, {len(results_by_id)} cached)...",
         flush=True,
     )
     done_cnt = len(results_by_id)
 
     if pending:
-        with ProcessPoolExecutor(max_workers=6, initializer=_init_worker) as pool:
+        with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as pool:
             futs = {pool.submit(_eval_one_molecule, t): t for t in pending}
             with open(CKPT_PATH, "a", encoding="utf-8") as ckpt_fh:
                 for fut in as_completed(futs):
@@ -357,4 +358,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    # one calculator per worker: on a small GPU (6 GB) six omni workers overflow into host memory
+    ap.add_argument("--workers", type=int, default=6)
+    main(ap.parse_args().workers)
