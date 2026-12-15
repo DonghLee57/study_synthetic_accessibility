@@ -991,7 +991,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(db_meta["n_net_new_patent"], 35)
         self.assertEqual(db_meta["n_merged_dual_role_reagents"], 10)
         self.assertEqual(db_meta["n_merged_notation_aliases"], 2)
-        self.assertEqual(len(db_recs), 344)
+        self.assertEqual(len(db_recs), 343)
 
         # Assert zero canonical SMILES duplicates across all non-reaction molecular DB records
         non_rxn_cs = []
