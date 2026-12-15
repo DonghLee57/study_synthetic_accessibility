@@ -167,6 +167,62 @@ def minify_rdkit_svg(svg: str) -> str:
     return s
 
 
+def _try_tris_4ring_chelate_2d(mol: Chem.Mol) -> bool:
+    """Assign clean 120-degree C3 propeller 2D coordinates for tris(4-membered chelate) complexes."""
+    import math
+    from rdkit.Geometry import Point3D
+
+    _ORGANIC = {1, 5, 6, 7, 8, 9, 15, 16, 17, 35, 53}
+    metals = [a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() not in _ORGANIC]
+    if len(metals) != 1:
+        return False
+    metal = metals[0]
+    mnbrs = {nb.GetIdx() for nb in mol.GetAtomWithIdx(metal).GetNeighbors()}
+    if len(mnbrs) != 6:
+        return False
+
+    seen_bridge = set()
+    chelates = []
+    for d1 in sorted(mnbrs):
+        for b_nb in mol.GetAtomWithIdx(d1).GetNeighbors():
+            b_idx = b_nb.GetIdx()
+            if b_idx == metal or b_idx in seen_bridge:
+                continue
+            d2s = [nb.GetIdx() for nb in b_nb.GetNeighbors() if nb.GetIdx() in mnbrs and nb.GetIdx() != d1]
+            if len(d2s) == 1:
+                seen_bridge.add(b_idx)
+                chelates.append((d1, b_idx, d2s[0]))
+    if len(chelates) != 3:
+        return False
+
+    covered = {metal}
+    for d1, b_idx, d2 in chelates:
+        covered.update((d1, b_idx, d2))
+        for nb in mol.GetAtomWithIdx(b_idx).GetNeighbors():
+            if nb.GetIdx() not in (d1, d2):
+                covered.add(nb.GetIdx())
+    if len(covered) != mol.GetNumAtoms():
+        return False
+
+    conf = Chem.Conformer(mol.GetNumAtoms())
+    conf.Set3D(False)
+    conf.SetAtomPosition(metal, Point3D(0.0, 0.0, 0.0))
+    for k, (d1, b_idx, d2) in enumerate(chelates):
+        theta = math.radians(90.0 + k * 120.0)
+        ux, uy = math.cos(theta), math.sin(theta)
+        vx, vy = -uy, ux
+        conf.SetAtomPosition(d1, Point3D(1.55 * ux + 0.85 * vx, 1.55 * uy + 0.85 * vy, 0.0))
+        conf.SetAtomPosition(d2, Point3D(1.55 * ux - 0.85 * vx, 1.55 * uy - 0.85 * vy, 0.0))
+        conf.SetAtomPosition(b_idx, Point3D(2.85 * ux, 2.85 * uy, 0.0))
+        ex = [nb.GetIdx() for nb in mol.GetAtomWithIdx(b_idx).GetNeighbors() if nb.GetIdx() not in (d1, d2)]
+        for j, e_idx in enumerate(ex):
+            ang = theta + (0.55 if j == 0 else -0.55)
+            conf.SetAtomPosition(e_idx, Point3D(2.85 * ux + 1.35 * math.cos(ang), 2.85 * uy + 1.35 * math.sin(ang), 0.0))
+    mol.RemoveAllConformers()
+    mol.AddConformer(conf, assignId=True)
+    return True
+
+
 def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
     """Render a compact standalone RDKit 2D SVG for a SMILES string.
 
@@ -206,7 +262,9 @@ def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
         a.GetAtomicNum() not in _ORGANIC_ONLY_Z for a in mol.GetAtoms()
     ) or any(b.GetBondType() == Chem.BondType.DATIVE for b in mol.GetBonds())
     try:
-        if has_metal_or_dative:
+        if _try_tris_4ring_chelate_2d(mol):
+            pass
+        elif has_metal_or_dative:
             # Native RDKit layout preserves radial star symmetry for metal/chelate complexes
             # (avoids CoordGen squashing TDMAH or vertically collapsing Hf(acac)4).
             rdDepictor.SetPreferCoordGen(False)
