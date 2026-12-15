@@ -786,7 +786,7 @@ def build_neb_storyline_html(
     neb_bench_path: str,
     unified_db_path: str,
 ) -> str:
-    """Build concise Storyline Step 5 summary cards, interactive MEP/3D explorer, and plot."""
+    """Build concise Storyline Step 5 summary cards and plot (the 3D path explorer is in the technical tab, 1-B)."""
     ctx = compute_neb_kinetics_context(neb_bench_path, unified_db_path)
     s = ctx["summary"]
     cg = ctx["corr_gas"]
@@ -796,7 +796,6 @@ def build_neb_storyline_html(
     ex_prop = [abs(r["signed_err"]) for r in ctx["rows"] if r["reaction_id"] != "TTIP_propene_elim"]
     mae_ex_propene = sum(ex_prop) / len(ex_prop)
     svg_html = _build_neb_kinetics_svg(ctx)
-    explorer_html = _build_neb_explorer_shell("storyline", "CpZr_NMe2_betaH_elim")
 
     return rf"""
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px;">
@@ -825,7 +824,6 @@ def build_neb_storyline_html(
               </div>
             </div>
 
-            {explorer_html}
 
             <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:16px; margin-bottom:18px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
@@ -840,7 +838,7 @@ def build_neb_storyline_html(
                   <strong>핵심 결론:</strong> 정적 균일 해리 지표(<code>BDE_min</code>)는 <code>CpZr(NMe2)3</code>({cpzr['bde_min']:.2f} kcal/mol) &gt; <code>HCDS</code>({hcds['bde_min']:.2f} kcal/mol)로 내열성을 오판하지만, SevenNet 경로 E<sub>a</sub>는 리간드 간 협동 &beta;-H 제거 경로(CpZr {cpzr['ea_7n']:.2f} &lt; HCDS {hcds['ea_7n']:.2f} kcal/mol)로 실험 $T_{{\text{{decomp}}}}$ 순서를 따릅니다. 두 값의 차이({hcds['ea_7n'] - cpzr['ea_7n']:.1f} kcal/mol, 문헌 {hcds['ea_lit'] - cpzr['ea_lit']:.1f})는 MAE({s['mae_ea_path_kcal_mol']:.2f})보다 {'작습니다' if hcds['ea_7n'] - cpzr['ea_7n'] < s['mae_ea_path_kcal_mol'] else '큽니다'}. 단, <code>TTIP</code>의 산화물 표면 자가촉매 하강과 <code>TDMAT</code>/<code>CpZr</code>의 공반응 교환 대비 자가분해 차이로 인해, ALD 공정창 판정은 이중 장벽($E_a^{{\text{{self-decomp}}}} - E_a^{{\text{{surface/ALD}}}}$) 체계로 해석해야 합니다.
                 </div>
                 <button type="button" onclick="jumpToTechnicalSection('neb-decomp-kinetics')" class="btn-pdf" style="background:#0369a1; color:#fff; border-color:#0369a1; cursor:pointer;">
-                  Section 17 상세 분석 보기 &rarr;
+                  상세 분석 · 3D 경로 탐색기 보기 &rarr;
                 </button>
               </div>
             </div>"""
