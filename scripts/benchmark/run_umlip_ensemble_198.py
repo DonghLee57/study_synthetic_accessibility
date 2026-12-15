@@ -214,7 +214,7 @@ def export_shared_geometries() -> None:
                 "gate_reasons": [],
             })
 
-    # Dative (eta3-eta6) pi-ligand SMILES and their SevenNet-0 re-evaluation (run_hapto_dative_sevenn.py)
+    # Dative (eta3-eta6) pi-ligand SMILES and their active-MLIP re-evaluation (run_hapto_dative_sevenn.py)
     hd_by_id = _hapto_dative_by_id()
     for item in combined:
         hd = hd_by_id.get(item["id"])
