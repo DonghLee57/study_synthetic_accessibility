@@ -1,0 +1,3124 @@
+{
+  "cohort_130_sa_rdkit": {
+    "total": 130,
+    "features": [
+      "sascore",
+      "syba",
+      "scscore",
+      "rascore",
+      "br_sascore",
+      "mw",
+      "logp",
+      "tpsa",
+      "heavy_atoms",
+      "ring_count",
+      "rot_bonds"
+    ],
+    "pca_explained_variance_ratio": [
+      0.4009,
+      0.1782
+    ],
+    "pca_top_loadings": {
+      "PC1": [
+        [
+          "heavy_atoms",
+          0.461
+        ],
+        [
+          "mw",
+          0.425
+        ],
+        [
+          "logp",
+          0.361
+        ],
+        [
+          "rot_bonds",
+          0.36
+        ]
+      ],
+      "PC2": [
+        [
+          "syba",
+          0.581
+        ],
+        [
+          "ring_count",
+          -0.554
+        ],
+        [
+          "scscore",
+          -0.419
+        ],
+        [
+          "rot_bonds",
+          0.277
+        ]
+      ]
+    },
+    "separability": {
+      "single_descriptors": {
+        "sascore": {
+          "cv5_roc_auc": 0.183,
+          "cv5_balanced_acc": 0.263
+        },
+        "syba": {
+          "cv5_roc_auc": 0.388,
+          "cv5_balanced_acc": 0.487
+        },
+        "scscore": {
+          "cv5_roc_auc": 0.575,
+          "cv5_balanced_acc": 0.592
+        },
+        "rascore": {
+          "cv5_roc_auc": 0.51,
+          "cv5_balanced_acc": 0.554
+        },
+        "br_sascore": {
+          "cv5_roc_auc": 0.363,
+          "cv5_balanced_acc": 0.412
+        },
+        "mw": {
+          "cv5_roc_auc": 0.701,
+          "cv5_balanced_acc": 0.742
+        },
+        "logp": {
+          "cv5_roc_auc": 0.26,
+          "cv5_balanced_acc": 0.35
+        },
+        "tpsa": {
+          "cv5_roc_auc": 0.61,
+          "cv5_balanced_acc": 0.579
+        },
+        "heavy_atoms": {
+          "cv5_roc_auc": 0.652,
+          "cv5_balanced_acc": 0.725
+        },
+        "ring_count": {
+          "cv5_roc_auc": 0.395,
+          "cv5_balanced_acc": 0.467
+        },
+        "rot_bonds": {
+          "cv5_roc_auc": 0.518,
+          "cv5_balanced_acc": 0.525
+        }
+      },
+      "best_single_descriptor": {
+        "name": "mw",
+        "cv5_roc_auc": 0.701,
+        "cv5_balanced_acc": 0.742
+      },
+      "pca_2d": {
+        "lr_cv5_roc_auc": 0.562,
+        "lr_cv5_balanced_acc": 0.554,
+        "knn5_cv5_roc_auc": 0.561,
+        "knn5_cv5_balanced_acc": 0.5,
+        "silhouette_score": -0.115
+      },
+      "tsne_2d": {
+        "lr_cv5_roc_auc": 0.633,
+        "lr_cv5_balanced_acc": 0.6,
+        "knn5_cv5_roc_auc": 0.49,
+        "knn5_cv5_balanced_acc": 0.5,
+        "silhouette_score": -0.027
+      },
+      "full_scaled_space": {
+        "lr_cv5_roc_auc": 0.455,
+        "lr_cv5_balanced_acc": 0.475
+      }
+    },
+    "points": [
+      {
+        "id": "PREC_SI_01",
+        "name": "DIPAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.1821,
+        "pc2": 0.5834,
+        "tsne1": -0.1525,
+        "tsne2": 1.6692
+      },
+      {
+        "id": "PREC_SI_02",
+        "name": "BTBAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.8076,
+        "pc2": 0.8964,
+        "tsne1": -0.0187,
+        "tsne2": -0.0674
+      },
+      {
+        "id": "PREC_SI_03",
+        "name": "3DMAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.2033,
+        "pc2": 0.7496,
+        "tsne1": 0.3324,
+        "tsne2": 0.6257
+      },
+      {
+        "id": "PREC_SI_04",
+        "name": "4DMAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.5748,
+        "pc2": 0.8867,
+        "tsne1": 1.5807,
+        "tsne2": -0.3538
+      },
+      {
+        "id": "PREC_SI_05",
+        "name": "TSA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -3.535,
+        "pc2": 0.1366,
+        "tsne1": -15.2453,
+        "tsne2": -5.9923
+      },
+      {
+        "id": "PREC_SI_06",
+        "name": "HCDS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.8043,
+        "pc2": 0.6369,
+        "tsne1": 2.631,
+        "tsne2": 3.3916
+      },
+      {
+        "id": "PREC_SI_07",
+        "name": "TEOS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.0822,
+        "pc2": 1.8686,
+        "tsne1": 3.1713,
+        "tsne2": -3.5812
+      },
+      {
+        "id": "PREC_SI_08",
+        "name": "SAM.24",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.9382,
+        "pc2": 0.6823,
+        "tsne1": 0.5466,
+        "tsne2": 1.9118
+      },
+      {
+        "id": "PREC_HK_01",
+        "name": "TEMAH",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.9745,
+        "pc2": 1.0729,
+        "tsne1": 6.4157,
+        "tsne2": -1.3346
+      },
+      {
+        "id": "PREC_HK_02",
+        "name": "TDMAH",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.0286,
+        "pc2": 0.532,
+        "tsne1": 3.5308,
+        "tsne2": 0.5627
+      },
+      {
+        "id": "PREC_HK_03",
+        "name": "Hf(OtBu)4",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.781,
+        "pc2": 1.1124,
+        "tsne1": 8.2208,
+        "tsne2": -0.7412
+      },
+      {
+        "id": "PREC_HK_04",
+        "name": "TEMAZ",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.6484,
+        "pc2": 1.0785,
+        "tsne1": 5.9143,
+        "tsne2": -1.1054
+      },
+      {
+        "id": "PREC_HK_05",
+        "name": "TDMAZ",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.3209,
+        "pc2": 0.5831,
+        "tsne1": 2.7524,
+        "tsne2": 0.4884
+      },
+      {
+        "id": "PREC_HK_06",
+        "name": "ZMA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.0314,
+        "pc2": -3.0178,
+        "tsne1": 2.3627,
+        "tsne2": 13.1832
+      },
+      {
+        "id": "PREC_HK_07",
+        "name": "Cp(NMe2)3Zr",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.1776,
+        "pc2": -2.1227,
+        "tsne1": -0.1182,
+        "tsne2": 13.2644
+      },
+      {
+        "id": "PREC_TI_01",
+        "name": "TDMAT",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.5587,
+        "pc2": 0.8937,
+        "tsne1": 1.8017,
+        "tsne2": 0.2487
+      },
+      {
+        "id": "PREC_TI_02",
+        "name": "TTIP",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.9597,
+        "pc2": 1.3711,
+        "tsne1": 5.496,
+        "tsne2": -1.7265
+      },
+      {
+        "id": "PREC_TI_03",
+        "name": "CpTi(NMe2)3",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.0686,
+        "pc2": -2.0378,
+        "tsne1": -0.2141,
+        "tsne2": 13.0928
+      },
+      {
+        "id": "PREC_AL_01",
+        "name": "TMA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -2.6853,
+        "pc2": 0.7238,
+        "tsne1": -11.1318,
+        "tsne2": -6.0582
+      },
+      {
+        "id": "PREC_AL_02",
+        "name": "DMAH",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -3.2102,
+        "pc2": 0.5805,
+        "tsne1": -13.2071,
+        "tsne2": -6.0157
+      },
+      {
+        "id": "PREC_MET_01",
+        "name": "BTBMW",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.1016,
+        "pc2": 0.6072,
+        "tsne1": 8.7951,
+        "tsne2": 0.3264
+      },
+      {
+        "id": "PREC_MET_02",
+        "name": "BTBMMo",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.0981,
+        "pc2": 0.4751,
+        "tsne1": 9.2143,
+        "tsne2": 0.6926
+      },
+      {
+        "id": "PREC_MET_03",
+        "name": "Ru(EtCp)2",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.6708,
+        "pc2": -2.5392,
+        "tsne1": 1.5529,
+        "tsne2": 12.9598
+      },
+      {
+        "id": "PREC_MET_04",
+        "name": "Co(AMD)2",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 2.1035,
+        "pc2": 0.126,
+        "tsne1": 10.0592,
+        "tsne2": -0.2873
+      },
+      {
+        "id": "PREC_MET_05",
+        "name": "CCTBA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 2.3313,
+        "pc2": -2.9386,
+        "tsne1": 11.0334,
+        "tsne2": -4.4693
+      },
+      {
+        "id": "PREC_MET_06",
+        "name": "TBTDET",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 2.1954,
+        "pc2": 0.9193,
+        "tsne1": 7.9069,
+        "tsne2": -2.07
+      },
+      {
+        "id": "PREC_EUV_01",
+        "name": "tBuSn(OiPr)3",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.3517,
+        "pc2": 0.8597,
+        "tsne1": 7.3772,
+        "tsne2": -0.8064
+      },
+      {
+        "id": "INHIB-001",
+        "name": "DMADMS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.1763,
+        "pc2": 0.8268,
+        "tsne1": -0.7556,
+        "tsne2": 0.7756
+      },
+      {
+        "id": "INHIB-002",
+        "name": "DMATMS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.3963,
+        "pc2": 0.9984,
+        "tsne1": -1.7308,
+        "tsne2": 0.479
+      },
+      {
+        "id": "INHIB-003",
+        "name": "BEMS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.5119,
+        "pc2": 0.7852,
+        "tsne1": 1.3353,
+        "tsne2": 1.6781
+      },
+      {
+        "id": "INHIB-004",
+        "name": "HMDS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.0661,
+        "pc2": 1.1825,
+        "tsne1": -1.6233,
+        "tsne2": -0.2592
+      },
+      {
+        "id": "INHIB-005",
+        "name": "TMSCl",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -2.2509,
+        "pc2": 1.2147,
+        "tsne1": -9.5022,
+        "tsne2": -5.1456
+      },
+      {
+        "id": "INHIB-006",
+        "name": "PA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -2.024,
+        "pc2": 0.6354,
+        "tsne1": -3.4892,
+        "tsne2": 0.8976
+      },
+      {
+        "id": "INHIB-007",
+        "name": "AA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.8333,
+        "pc2": 0.2086,
+        "tsne1": -3.4747,
+        "tsne2": 1.3746
+      },
+      {
+        "id": "INHIB-008",
+        "name": "ODTS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 2.8729,
+        "pc2": 2.5066,
+        "tsne1": 6.9953,
+        "tsne2": -5.0555
+      },
+      {
+        "id": "INHIB-009",
+        "name": "FDTS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 3.0686,
+        "pc2": 1.5247,
+        "tsne1": 7.4872,
+        "tsne2": -4.1685
+      },
+      {
+        "id": "INHIB-010",
+        "name": "1-DDT",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.421,
+        "pc2": 1.7128,
+        "tsne1": 3.6094,
+        "tsne2": -5.0354
+      },
+      {
+        "id": "INHIB-011",
+        "name": "OT",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.6461,
+        "pc2": 1.4168,
+        "tsne1": 3.2199,
+        "tsne2": -4.9752
+      },
+      {
+        "id": "INHIB-012",
+        "name": "EtSH",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -2.6247,
+        "pc2": 0.8615,
+        "tsne1": -9.53,
+        "tsne2": -4.9773
+      },
+      {
+        "id": "INHIB-013",
+        "name": "BTA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.3249,
+        "pc2": 0.8735,
+        "tsne1": -5.7812,
+        "tsne2": -1.9376
+      },
+      {
+        "id": "INHIB-014",
+        "name": "TTA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.7877,
+        "pc2": 0.3884,
+        "tsne1": -5.8117,
+        "tsne2": -1.985
+      },
+      {
+        "id": "INHIB-015",
+        "name": "IMID",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -2.0803,
+        "pc2": 0.2966,
+        "tsne1": -4.7102,
+        "tsne2": -0.2591
+      },
+      {
+        "id": "INHIB-016",
+        "name": "PYR",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.6253,
+        "pc2": -0.1799,
+        "tsne1": -4.2611,
+        "tsne2": 0.5642
+      },
+      {
+        "id": "INHIB-017",
+        "name": "ODPA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 3.2617,
+        "pc2": 2.6542,
+        "tsne1": 7.2302,
+        "tsne2": -5.6079
+      },
+      {
+        "id": "INHIB-018",
+        "name": "Hacac",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.3482,
+        "pc2": 1.6293,
+        "tsne1": -2.9876,
+        "tsne2": -1.0224
+      },
+      {
+        "id": "NEG-001",
+        "name": "Ti(Et)4 (Tetraethyltitanium)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -0.503,
+        "pc2": 0.3647,
+        "tsne1": 1.9425,
+        "tsne2": 4.9968
+      },
+      {
+        "id": "NEG-002",
+        "name": "ZrMe4 (Tetramethylzirconium)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -2.1766,
+        "pc2": 0.2444,
+        "tsne1": -11.6387,
+        "tsne2": -7.4182
+      },
+      {
+        "id": "NEG-003",
+        "name": "Silacyclobutadiene",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -2.6123,
+        "pc2": -1.3228,
+        "tsne1": -1.0938,
+        "tsne2": 8.144
+      },
+      {
+        "id": "NEG-004",
+        "name": "WPh5 (Pentaphenyltungsten)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": 2.802,
+        "pc2": -2.0795,
+        "tsne1": 4.8988,
+        "tsne2": 11.2887
+      },
+      {
+        "id": "NEG-005",
+        "name": "Decane (Non-functionalized alkane)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -0.1124,
+        "pc2": 1.7086,
+        "tsne1": 3.3109,
+        "tsne2": -5.397
+      },
+      {
+        "id": "NEG-006",
+        "name": "Trichloroacetic acid",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -1.013,
+        "pc2": 0.8646,
+        "tsne1": -2.873,
+        "tsne2": 0.2017
+      },
+      {
+        "id": "NEG-007",
+        "name": "Ti(OH)4 (Titanium tetrahydroxide sol)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -2.005,
+        "pc2": 0.3178,
+        "tsne1": -13.9257,
+        "tsne2": -3.4377
+      },
+      {
+        "id": "NEG-008",
+        "name": "CoEt4 (Tetraethylcobalt)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -0.5878,
+        "pc2": 0.5716,
+        "tsne1": 2.1075,
+        "tsne2": 4.538
+      },
+      {
+        "id": "NEG-009",
+        "name": "1,2-Dichlorodisilane",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -1.9342,
+        "pc2": -0.3945,
+        "tsne1": -1.275,
+        "tsne2": 5.1328
+      },
+      {
+        "id": "NEG-010",
+        "name": "Cp2AlH (Bis(cyclopentadienyl)aluminium hydride)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -0.2913,
+        "pc2": -1.484,
+        "tsne1": -0.7991,
+        "tsne2": 10.2816
+      },
+      {
+        "id": "EXT-ALD-030",
+        "name": "GaMe3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -2.651,
+        "pc2": 0.4353,
+        "tsne1": -12.3501,
+        "tsne2": -6.3465
+      },
+      {
+        "id": "EXT-ALD-034",
+        "name": "InMe3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -2.5067,
+        "pc2": 0.3828,
+        "tsne1": -12.3329,
+        "tsne2": -6.8692
+      },
+      {
+        "id": "EXT-ALD-035",
+        "name": "GaEt3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -1.1314,
+        "pc2": 0.5018,
+        "tsne1": 1.0732,
+        "tsne2": 4.3624
+      },
+      {
+        "id": "EXT-ALD-040",
+        "name": "AsH3",
+        "group": "Expanded Precursor (75)",
+        "element": "As",
+        "label": 1,
+        "pc1": -3.697,
+        "pc2": -0.2397,
+        "tsne1": -15.3546,
+        "tsne2": -7.0661
+      },
+      {
+        "id": "EXT-ALD-053",
+        "name": "In(PrNMe2)Me2",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.5045,
+        "pc2": 0.3569,
+        "tsne1": 7.2937,
+        "tsne2": 3.9099
+      },
+      {
+        "id": "EXT-ALD-074",
+        "name": "GaCl3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -2.4722,
+        "pc2": 0.3494,
+        "tsne1": -12.8589,
+        "tsne2": -7.387
+      },
+      {
+        "id": "EXT-ALD-094",
+        "name": "InEt3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.9412,
+        "pc2": 0.3983,
+        "tsne1": 1.2828,
+        "tsne2": 3.9011
+      },
+      {
+        "id": "EXT-ALD-100",
+        "name": "Ru(DMBD)(CO)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": -0.0696,
+        "pc2": -0.6482,
+        "tsne1": -1.0751,
+        "tsne2": -5.3862
+      },
+      {
+        "id": "EXT-ALD-109",
+        "name": "InCl3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -2.3193,
+        "pc2": 0.2637,
+        "tsne1": -13.0134,
+        "tsne2": -8.0126
+      },
+      {
+        "id": "EXT-ALD-114",
+        "name": "Ru(CO)2(mhdk)2",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 3.8924,
+        "pc2": 0.1276,
+        "tsne1": 14.2684,
+        "tsne2": -0.912
+      },
+      {
+        "id": "EXT-ALD-115",
+        "name": "RuO4",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": -1.8635,
+        "pc2": 0.5735,
+        "tsne1": -13.8614,
+        "tsne2": -3.556
+      },
+      {
+        "id": "EXT-ALD-121",
+        "name": "Ga2(NMe2)6",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 0.5015,
+        "pc2": -0.3869,
+        "tsne1": 5.8263,
+        "tsne2": 6.2894
+      },
+      {
+        "id": "EXT-ALD-122",
+        "name": "In(acac)3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 3.6448,
+        "pc2": 0.6401,
+        "tsne1": 14.9142,
+        "tsne2": -0.971
+      },
+      {
+        "id": "EXT-ALD-123",
+        "name": "InCp",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -1.6074,
+        "pc2": -1.1022,
+        "tsne1": -0.4418,
+        "tsne2": 9.2012
+      },
+      {
+        "id": "EXT-ALD-124",
+        "name": "In(iPrAMD)3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 4.3696,
+        "pc2": 0.3606,
+        "tsne1": 13.6934,
+        "tsne2": -2.5539
+      },
+      {
+        "id": "EXT-ALD-125",
+        "name": "InEt2(N(SiMe3)2)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.5096,
+        "pc2": 0.5398,
+        "tsne1": 6.2939,
+        "tsne2": 0.06
+      },
+      {
+        "id": "EXT-ALD-126",
+        "name": "Ir(CpEt)(CHD)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 0.8577,
+        "pc2": -4.0019,
+        "tsne1": 1.73,
+        "tsne2": 14.4745
+      },
+      {
+        "id": "EXT-ALD-127",
+        "name": "Ir(acac)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 3.9923,
+        "pc2": 0.4421,
+        "tsne1": 14.6113,
+        "tsne2": -1.5357
+      },
+      {
+        "id": "EXT-ALD-128",
+        "name": "Ru(IMBCH)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.3404,
+        "pc2": -2.3504,
+        "tsne1": 4.0776,
+        "tsne2": 12.489
+      },
+      {
+        "id": "EXT-ALD-129",
+        "name": "As(NMe2)3",
+        "group": "Expanded Precursor (75)",
+        "element": "As",
+        "label": 1,
+        "pc1": -1.0728,
+        "pc2": 0.7763,
+        "tsne1": 0.8271,
+        "tsne2": 0.145
+      },
+      {
+        "id": "EXT-ALD-130",
+        "name": "Ga(acac)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 3.3251,
+        "pc2": 0.8998,
+        "tsne1": 15.3482,
+        "tsne2": -1.0792
+      },
+      {
+        "id": "EXT-ALD-131",
+        "name": "In(EtCp)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -1.0509,
+        "pc2": -2.4003,
+        "tsne1": -0.3731,
+        "tsne2": 12.2642
+      },
+      {
+        "id": "EXT-ALD-132",
+        "name": "Rh(acac)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Rh",
+        "label": 1,
+        "pc1": 3.483,
+        "pc2": 0.7594,
+        "tsne1": 15.1365,
+        "tsne2": -1.5086
+      },
+      {
+        "id": "EXT-ALD-133",
+        "name": "[Ga(NMe2)3]2",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 0.5015,
+        "pc2": -0.3869,
+        "tsne1": 5.8263,
+        "tsne2": 6.2894
+      },
+      {
+        "id": "EXT-ALD-134",
+        "name": "tBuAsH2",
+        "group": "Expanded Precursor (75)",
+        "element": "As",
+        "label": 1,
+        "pc1": -2.2576,
+        "pc2": 0.8,
+        "tsne1": -10.3644,
+        "tsne2": -5.49
+      },
+      {
+        "id": "EXT-ALD-135",
+        "name": "GaCl",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -3.1815,
+        "pc2": 0.3139,
+        "tsne1": -14.0169,
+        "tsne2": -6.4238
+      },
+      {
+        "id": "EXT-ALD-136",
+        "name": "In(thd)3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 6.3233,
+        "pc2": 1.4648,
+        "tsne1": 15.3871,
+        "tsne2": -3.8266
+      },
+      {
+        "id": "EXT-ALD-138",
+        "name": "InCl",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -2.7702,
+        "pc2": 0.104,
+        "tsne1": -13.3615,
+        "tsne2": -6.844
+      },
+      {
+        "id": "EXT-ALD-139",
+        "name": "InMe2(edpa)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.2387,
+        "pc2": 0.6234,
+        "tsne1": 7.0134,
+        "tsne2": 2.3685
+      },
+      {
+        "id": "EXT-ALD-140",
+        "name": "InMe3(NMe2Bu)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.7081,
+        "pc2": 1.4528,
+        "tsne1": 10.8947,
+        "tsne2": 2.0631
+      },
+      {
+        "id": "EXT-ALD-141",
+        "name": "Ir(CO)3(tBu3Cyp)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 2.2294,
+        "pc2": -1.5485,
+        "tsne1": 11.2894,
+        "tsne2": -2.0594
+      },
+      {
+        "id": "EXT-ALD-142",
+        "name": "Ir(CpEt)(cod)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 1.3927,
+        "pc2": -3.6502,
+        "tsne1": 2.8821,
+        "tsne2": 14.1887
+      },
+      {
+        "id": "EXT-ALD-143",
+        "name": "Ir(CpMe)(CHD)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 0.7398,
+        "pc2": -4.3653,
+        "tsne1": 2.0651,
+        "tsne2": 14.9954
+      },
+      {
+        "id": "EXT-ALD-145",
+        "name": "Ru(EBCHD)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.4592,
+        "pc2": -2.3468,
+        "tsne1": 3.9889,
+        "tsne2": 12.4735
+      },
+      {
+        "id": "EXT-ALD-146",
+        "name": "Ru(TMM)(CO)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": -0.2572,
+        "pc2": -2.3335,
+        "tsne1": -0.9788,
+        "tsne2": -5.5433
+      },
+      {
+        "id": "EXT-ALD-147",
+        "name": "Ga(CpMe5)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.4333,
+        "pc2": -1.3668,
+        "tsne1": 0.592,
+        "tsne2": 10.2196
+      },
+      {
+        "id": "EXT-ALD-148",
+        "name": "Ga(NMe2)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -1.0785,
+        "pc2": 0.748,
+        "tsne1": 0.9521,
+        "tsne2": 0.598
+      },
+      {
+        "id": "EXT-ALD-149",
+        "name": "Ga(iPr-triaz)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 3.9664,
+        "pc2": 1.0416,
+        "tsne1": 13.0325,
+        "tsne2": -2.9094
+      },
+      {
+        "id": "EXT-ALD-150",
+        "name": "GaEt2Cl",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -1.2325,
+        "pc2": 0.1395,
+        "tsne1": 0.3752,
+        "tsne2": 4.8855
+      },
+      {
+        "id": "EXT-ALD-151",
+        "name": "GaI3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -1.5576,
+        "pc2": 0.1712,
+        "tsne1": -13.1038,
+        "tsne2": -9.4552
+      },
+      {
+        "id": "EXT-ALD-153",
+        "name": "In(iPrFMD)3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 4.2583,
+        "pc2": 0.3011,
+        "tsne1": 13.788,
+        "tsne2": -2.2531
+      },
+      {
+        "id": "EXT-ALD-154",
+        "name": "InEtMe2",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -1.457,
+        "pc2": 0.1296,
+        "tsne1": -0.3263,
+        "tsne2": 4.4923
+      },
+      {
+        "id": "EXT-ALD-155",
+        "name": "InMe3(MeO(CH2)2NHtBu)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.071,
+        "pc2": 0.4182,
+        "tsne1": 5.9266,
+        "tsne2": 3.1655
+      },
+      {
+        "id": "EXT-ALD-156",
+        "name": "InMe3(THF)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.6304,
+        "pc2": -1.1347,
+        "tsne1": -0.053,
+        "tsne2": 6.2164
+      },
+      {
+        "id": "EXT-ALD-157",
+        "name": "Ru(CpEt)(pyr)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 0.4184,
+        "pc2": -2.5655,
+        "tsne1": 2.1332,
+        "tsne2": 12.3648
+      },
+      {
+        "id": "EXT-ALD-158",
+        "name": "Ru(CpMe)(pyr)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 0.2495,
+        "pc2": -2.8093,
+        "tsne1": 1.783,
+        "tsne2": 12.2669
+      },
+      {
+        "id": "EXT-ALD-159",
+        "name": "Ru(DMPD)2",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.3192,
+        "pc2": -0.1879,
+        "tsne1": 10.8444,
+        "tsne2": 1.7674
+      },
+      {
+        "id": "EXT-ALD-161",
+        "name": "Ru(tBuAMD)2(CO)2",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 3.2746,
+        "pc2": -0.1272,
+        "tsne1": 11.8455,
+        "tsne2": -1.9237
+      },
+      {
+        "id": "EXT-ALD-162",
+        "name": "Ru(thd)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 6.5331,
+        "pc2": 1.178,
+        "tsne1": 14.9697,
+        "tsne2": -3.9652
+      },
+      {
+        "id": "EXT-ALD-163",
+        "name": "RuCp(CO)2Et",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": -0.1332,
+        "pc2": -1.4574,
+        "tsne1": -0.9276,
+        "tsne2": -5.0347
+      },
+      {
+        "id": "EXT-ALD-164",
+        "name": "RuCp2",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": -0.337,
+        "pc2": -2.9834,
+        "tsne1": 0.5724,
+        "tsne2": 12.5156
+      },
+      {
+        "id": "EXT-ALD-165",
+        "name": "(Et3Si)3As",
+        "group": "Expanded Precursor (75)",
+        "element": "As",
+        "label": 1,
+        "pc1": 2.3346,
+        "pc2": 1.2344,
+        "tsne1": 7.1601,
+        "tsne2": -3.5437
+      },
+      {
+        "id": "EXT-ALD-166",
+        "name": "(GaMe2NH2)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.9773,
+        "pc2": -1.0111,
+        "tsne1": -1.6648,
+        "tsne2": -6.0062
+      },
+      {
+        "id": "EXT-ALD-167",
+        "name": "EtAsH2",
+        "group": "Expanded Precursor (75)",
+        "element": "As",
+        "label": 1,
+        "pc1": -2.9358,
+        "pc2": 0.773,
+        "tsne1": -11.7576,
+        "tsne2": -5.586
+      },
+      {
+        "id": "EXT-ALD-168",
+        "name": "Ga(OiPr)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 0.173,
+        "pc2": 1.0715,
+        "tsne1": 4.8021,
+        "tsne2": -1.0752
+      },
+      {
+        "id": "EXT-ALD-169",
+        "name": "Ga(thd)3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 6.4632,
+        "pc2": 1.0766,
+        "tsne1": 15.0191,
+        "tsne2": -3.5944
+      },
+      {
+        "id": "EXT-ALD-171",
+        "name": "GaBr",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -3.0073,
+        "pc2": 0.18,
+        "tsne1": -14.0485,
+        "tsne2": -7.1804
+      },
+      {
+        "id": "EXT-ALD-172",
+        "name": "GaBr3",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -2.0176,
+        "pc2": 0.2189,
+        "tsne1": -12.797,
+        "tsne2": -8.767
+      },
+      {
+        "id": "EXT-ALD-173",
+        "name": "GaEt2Me",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -1.4403,
+        "pc2": 0.4064,
+        "tsne1": 0.328,
+        "tsne2": 4.294
+      },
+      {
+        "id": "EXT-ALD-174",
+        "name": "GaI",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -2.6934,
+        "pc2": -0.1526,
+        "tsne1": -14.2798,
+        "tsne2": -7.9146
+      },
+      {
+        "id": "EXT-ALD-175",
+        "name": "GaMe2(NtBu(CH2)2NMe2)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 0.1861,
+        "pc2": 0.2513,
+        "tsne1": 7.4229,
+        "tsne2": 3.3818
+      },
+      {
+        "id": "EXT-ALD-176",
+        "name": "GaMe2(OiPr)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -1.0835,
+        "pc2": 0.3285,
+        "tsne1": 0.3056,
+        "tsne2": 3.4924
+      },
+      {
+        "id": "EXT-ALD-177",
+        "name": "GaMe2NH2",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -2.5168,
+        "pc2": 0.3578,
+        "tsne1": -13.3266,
+        "tsne2": -5.2389
+      },
+      {
+        "id": "EXT-ALD-178",
+        "name": "GaMe3(CH3OCH2CH2NHtBu)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 0.0121,
+        "pc2": 0.3038,
+        "tsne1": 6.0196,
+        "tsne2": 3.5366
+      },
+      {
+        "id": "EXT-ALD-179",
+        "name": "GaMe3[MeO(CH2)2NHtBu]",
+        "group": "Expanded Precursor (75)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 0.0121,
+        "pc2": 0.3038,
+        "tsne1": 6.0196,
+        "tsne2": 3.5366
+      },
+      {
+        "id": "EXT-ALD-181",
+        "name": "In(NMe2)Me2",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -1.4883,
+        "pc2": 0.3955,
+        "tsne1": -0.481,
+        "tsne2": 3.3364
+      },
+      {
+        "id": "EXT-ALD-182",
+        "name": "In(dmamp)2(OiPr)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 2.1297,
+        "pc2": 1.0551,
+        "tsne1": 8.8661,
+        "tsne2": -2.3705
+      },
+      {
+        "id": "EXT-ALD-183",
+        "name": "In(dmamp)3",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 2.4747,
+        "pc2": 1.4307,
+        "tsne1": 8.7204,
+        "tsne2": -2.7259
+      },
+      {
+        "id": "EXT-ALD-184",
+        "name": "InClMe2",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -2.4048,
+        "pc2": 0.2543,
+        "tsne1": -12.2961,
+        "tsne2": -7.6142
+      },
+      {
+        "id": "EXT-ALD-186",
+        "name": "InMe2(NtBu(CH2)2NMe2)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.2371,
+        "pc2": 0.3489,
+        "tsne1": 7.3459,
+        "tsne2": 3.1787
+      },
+      {
+        "id": "EXT-ALD-187",
+        "name": "InMe2(tBuAMD)",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.7894,
+        "pc2": -0.2937,
+        "tsne1": 8.4447,
+        "tsne2": 1.9921
+      },
+      {
+        "id": "EXT-ALD-188",
+        "name": "InN(SiMe3)2",
+        "group": "Expanded Precursor (75)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.4597,
+        "pc2": 0.3322,
+        "tsne1": 1.9896,
+        "tsne2": 2.6696
+      },
+      {
+        "id": "EXT-ALD-189",
+        "name": "Ir(CpMe)(COD)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 0.9944,
+        "pc2": -3.6226,
+        "tsne1": 2.2946,
+        "tsne2": 13.9979
+      },
+      {
+        "id": "EXT-ALD-190",
+        "name": "Ru(CpEt)(CpMe)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 0.5342,
+        "pc2": -3.608,
+        "tsne1": 1.158,
+        "tsne2": 13.8282
+      },
+      {
+        "id": "EXT-ALD-191",
+        "name": "Ru(CpEt)(DMPD)",
+        "group": "Expanded Precursor (75)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.1837,
+        "pc2": -2.9818,
+        "tsne1": 0.8452,
+        "tsne2": 14.7298
+      }
+    ]
+  },
+  "cohort_85_sa_sevenn_physics": {
+    "total": 130,
+    "features": [
+      "sascore",
+      "syba",
+      "scscore",
+      "rascore",
+      "br_sascore",
+      "e_coh_ev_per_atom",
+      "bde_min_kcal_mol",
+      "vbur_percent",
+      "delta_e_dimer_kcal_mol",
+      "radius_of_gyration_ang",
+      "mol_volume_ang3"
+    ],
+    "pca_explained_variance_ratio": [
+      0.3357,
+      0.1883
+    ],
+    "pca_top_loadings": {
+      "PC1": [
+        [
+          "radius_of_gyration_ang",
+          0.436
+        ],
+        [
+          "e_coh_ev_per_atom",
+          0.373
+        ],
+        [
+          "mol_volume_ang3",
+          0.351
+        ],
+        [
+          "scscore",
+          0.341
+        ]
+      ],
+      "PC2": [
+        [
+          "syba",
+          0.591
+        ],
+        [
+          "delta_e_dimer_kcal_mol",
+          0.544
+        ],
+        [
+          "scscore",
+          -0.357
+        ],
+        [
+          "sascore",
+          -0.312
+        ]
+      ]
+    },
+    "separability": {
+      "single_descriptors": {
+        "sascore": {
+          "cv5_roc_auc": 0.17,
+          "cv5_balanced_acc": 0.3
+        },
+        "syba": {
+          "cv5_roc_auc": 0.445,
+          "cv5_balanced_acc": 0.467
+        },
+        "scscore": {
+          "cv5_roc_auc": 0.584,
+          "cv5_balanced_acc": 0.592
+        },
+        "rascore": {
+          "cv5_roc_auc": 0.542,
+          "cv5_balanced_acc": 0.558
+        },
+        "br_sascore": {
+          "cv5_roc_auc": 0.327,
+          "cv5_balanced_acc": 0.408
+        },
+        "e_coh_ev_per_atom": {
+          "cv5_roc_auc": 0.424,
+          "cv5_balanced_acc": 0.504
+        },
+        "bde_min_kcal_mol": {
+          "cv5_roc_auc": 0.278,
+          "cv5_balanced_acc": 0.287
+        },
+        "vbur_percent": {
+          "cv5_roc_auc": 0.279,
+          "cv5_balanced_acc": 0.283
+        },
+        "delta_e_dimer_kcal_mol": {
+          "cv5_roc_auc": 0.666,
+          "cv5_balanced_acc": 0.688
+        },
+        "radius_of_gyration_ang": {
+          "cv5_roc_auc": 0.583,
+          "cv5_balanced_acc": 0.596
+        },
+        "mol_volume_ang3": {
+          "cv5_roc_auc": 0.581,
+          "cv5_balanced_acc": 0.617
+        }
+      },
+      "best_single_descriptor": {
+        "name": "delta_e_dimer_kcal_mol",
+        "cv5_roc_auc": 0.666,
+        "cv5_balanced_acc": 0.688
+      },
+      "pca_2d": {
+        "lr_cv5_roc_auc": 0.429,
+        "lr_cv5_balanced_acc": 0.475,
+        "knn5_cv5_roc_auc": 0.49,
+        "knn5_cv5_balanced_acc": 0.5,
+        "silhouette_score": -0.142
+      },
+      "tsne_2d": {
+        "lr_cv5_roc_auc": 0.483,
+        "lr_cv5_balanced_acc": 0.508,
+        "knn5_cv5_roc_auc": 0.52,
+        "knn5_cv5_balanced_acc": 0.496,
+        "silhouette_score": -0.1
+      },
+      "full_scaled_space": {
+        "lr_cv5_roc_auc": 0.406,
+        "lr_cv5_balanced_acc": 0.367
+      }
+    },
+    "points": [
+      {
+        "id": "PREC_SI_01",
+        "name": "DIPAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.5351,
+        "pc2": 0.3805,
+        "tsne1": -0.2457,
+        "tsne2": -5.9001
+      },
+      {
+        "id": "PREC_SI_02",
+        "name": "BTBAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.1945,
+        "pc2": 1.1443,
+        "tsne1": -1.4885,
+        "tsne2": -3.6523
+      },
+      {
+        "id": "PREC_SI_03",
+        "name": "3DMAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.3991,
+        "pc2": 1.1002,
+        "tsne1": -0.7898,
+        "tsne2": -1.3438
+      },
+      {
+        "id": "PREC_SI_04",
+        "name": "4DMAS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.3082,
+        "pc2": 1.2459,
+        "tsne1": -0.9987,
+        "tsne2": 0.8304
+      },
+      {
+        "id": "PREC_SI_05",
+        "name": "TSA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -3.052,
+        "pc2": -0.3364,
+        "tsne1": -11.228,
+        "tsne2": -13.6701
+      },
+      {
+        "id": "PREC_SI_06",
+        "name": "HCDS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.8736,
+        "pc2": 1.1637,
+        "tsne1": 2.0072,
+        "tsne2": -3.1038
+      },
+      {
+        "id": "PREC_SI_07",
+        "name": "TEOS",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.6904,
+        "pc2": 1.5013,
+        "tsne1": -4.3867,
+        "tsne2": -2.2704
+      },
+      {
+        "id": "PREC_SI_08",
+        "name": "SAM.24",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.4656,
+        "pc2": 0.8096,
+        "tsne1": -0.3069,
+        "tsne2": -5.0054
+      },
+      {
+        "id": "PREC_HK_01",
+        "name": "TEMAH",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.0409,
+        "pc2": 1.1754,
+        "tsne1": 0.1778,
+        "tsne2": -0.4554
+      },
+      {
+        "id": "PREC_HK_02",
+        "name": "TDMAH",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.139,
+        "pc2": 0.7388,
+        "tsne1": 0.2103,
+        "tsne2": -1.4447
+      },
+      {
+        "id": "PREC_HK_03",
+        "name": "Hf(OtBu)4",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.0878,
+        "pc2": 1.2275,
+        "tsne1": -2.4966,
+        "tsne2": -3.1487
+      },
+      {
+        "id": "PREC_HK_04",
+        "name": "TEMAZ",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.2376,
+        "pc2": 1.2116,
+        "tsne1": 0.9992,
+        "tsne2": -0.3054
+      },
+      {
+        "id": "PREC_HK_05",
+        "name": "TDMAZ",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.013,
+        "pc2": 0.8184,
+        "tsne1": 0.7551,
+        "tsne2": -1.1715
+      },
+      {
+        "id": "PREC_HK_06",
+        "name": "ZMA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.3765,
+        "pc2": -1.4543,
+        "tsne1": -5.3986,
+        "tsne2": 7.0579
+      },
+      {
+        "id": "PREC_HK_07",
+        "name": "Cp(NMe2)3Zr",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.4508,
+        "pc2": -1.2208,
+        "tsne1": -4.8722,
+        "tsne2": 6.2746
+      },
+      {
+        "id": "PREC_TI_01",
+        "name": "TDMAT",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.0589,
+        "pc2": 1.2546,
+        "tsne1": -0.5955,
+        "tsne2": -0.1302
+      },
+      {
+        "id": "PREC_TI_02",
+        "name": "TTIP",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.011,
+        "pc2": 1.2097,
+        "tsne1": -1.7725,
+        "tsne2": -3.1873
+      },
+      {
+        "id": "PREC_TI_03",
+        "name": "CpTi(NMe2)3",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.6923,
+        "pc2": -1.0428,
+        "tsne1": -4.7784,
+        "tsne2": 6.2414
+      },
+      {
+        "id": "PREC_AL_01",
+        "name": "TMA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -2.3521,
+        "pc2": 0.3626,
+        "tsne1": -9.5207,
+        "tsne2": -11.3087
+      },
+      {
+        "id": "PREC_AL_02",
+        "name": "DMAH",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": -3.1691,
+        "pc2": -0.1011,
+        "tsne1": -10.8411,
+        "tsne2": -12.8334
+      },
+      {
+        "id": "PREC_MET_01",
+        "name": "BTBMW",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.3896,
+        "pc2": 0.9039,
+        "tsne1": 1.1535,
+        "tsne2": 1.694
+      },
+      {
+        "id": "PREC_MET_02",
+        "name": "BTBMMo",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.9126,
+        "pc2": 0.8557,
+        "tsne1": 1.7016,
+        "tsne2": 2.2945
+      },
+      {
+        "id": "PREC_MET_03",
+        "name": "Ru(EtCp)2",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.2259,
+        "pc2": -3.4075,
+        "tsne1": -8.1693,
+        "tsne2": 11.1583
+      },
+      {
+        "id": "PREC_MET_04",
+        "name": "Co(AMD)2",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 1.761,
+        "pc2": 0.2104,
+        "tsne1": 8.5661,
+        "tsne2": 5.5793
+      },
+      {
+        "id": "PREC_MET_05",
+        "name": "CCTBA",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 2.3168,
+        "pc2": -0.1889,
+        "tsne1": 11.2268,
+        "tsne2": 3.4183
+      },
+      {
+        "id": "PREC_MET_06",
+        "name": "TBTDET",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.6807,
+        "pc2": 0.9796,
+        "tsne1": 1.4705,
+        "tsne2": 0.6361
+      },
+      {
+        "id": "PREC_EUV_01",
+        "name": "tBuSn(OiPr)3",
+        "group": "Baseline Precursor (27)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.8816,
+        "pc2": 1.068,
+        "tsne1": 5.2986,
+        "tsne2": -0.7928
+      },
+      {
+        "id": "INHIB-001",
+        "name": "DMADMS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.3107,
+        "pc2": 1.3072,
+        "tsne1": -1.4429,
+        "tsne2": -0.6331
+      },
+      {
+        "id": "INHIB-002",
+        "name": "DMATMS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.5521,
+        "pc2": 1.4377,
+        "tsne1": -2.3799,
+        "tsne2": -0.8859
+      },
+      {
+        "id": "INHIB-003",
+        "name": "BEMS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.1147,
+        "pc2": 1.2318,
+        "tsne1": 0.147,
+        "tsne2": 0.2018
+      },
+      {
+        "id": "INHIB-004",
+        "name": "HMDS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.6344,
+        "pc2": 1.467,
+        "tsne1": -3.0632,
+        "tsne2": -1.4645
+      },
+      {
+        "id": "INHIB-005",
+        "name": "TMSCl",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.7319,
+        "pc2": 1.1473,
+        "tsne1": -8.175,
+        "tsne2": -8.426
+      },
+      {
+        "id": "INHIB-006",
+        "name": "PA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.6951,
+        "pc2": 0.3001,
+        "tsne1": -4.1912,
+        "tsne2": -7.1582
+      },
+      {
+        "id": "INHIB-007",
+        "name": "AA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.4027,
+        "pc2": -0.1095,
+        "tsne1": -3.8076,
+        "tsne2": -7.3553
+      },
+      {
+        "id": "INHIB-008",
+        "name": "ODTS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 4.0426,
+        "pc2": 3.4009,
+        "tsne1": 5.3408,
+        "tsne2": 9.6953
+      },
+      {
+        "id": "INHIB-009",
+        "name": "FDTS",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.9664,
+        "pc2": 1.8729,
+        "tsne1": 4.216,
+        "tsne2": 7.1979
+      },
+      {
+        "id": "INHIB-010",
+        "name": "1-DDT",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.8626,
+        "pc2": 1.5804,
+        "tsne1": 3.5505,
+        "tsne2": 7.7771
+      },
+      {
+        "id": "INHIB-011",
+        "name": "OT",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.0763,
+        "pc2": 1.2698,
+        "tsne1": 2.798,
+        "tsne2": 7.511
+      },
+      {
+        "id": "INHIB-012",
+        "name": "EtSH",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -2.1356,
+        "pc2": 0.4216,
+        "tsne1": -8.7655,
+        "tsne2": -9.3103
+      },
+      {
+        "id": "INHIB-013",
+        "name": "BTA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.2974,
+        "pc2": 1.6838,
+        "tsne1": -7.3288,
+        "tsne2": -3.9766
+      },
+      {
+        "id": "INHIB-014",
+        "name": "TTA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 0.2138,
+        "pc2": 1.4265,
+        "tsne1": -7.4186,
+        "tsne2": -3.8338
+      },
+      {
+        "id": "INHIB-015",
+        "name": "IMID",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.8951,
+        "pc2": 0.2732,
+        "tsne1": -5.1079,
+        "tsne2": -7.4374
+      },
+      {
+        "id": "INHIB-016",
+        "name": "PYR",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -1.0152,
+        "pc2": 0.0195,
+        "tsne1": -2.9624,
+        "tsne2": -8.0276
+      },
+      {
+        "id": "INHIB-017",
+        "name": "ODPA",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": 3.6278,
+        "pc2": 2.0019,
+        "tsne1": 5.3117,
+        "tsne2": 9.6506
+      },
+      {
+        "id": "INHIB-018",
+        "name": "Hacac",
+        "group": "AS-ALD Inhibitor (18)",
+        "element": "",
+        "label": 1,
+        "pc1": -0.6955,
+        "pc2": 1.1457,
+        "tsne1": -5.8711,
+        "tsne2": -5.0774
+      },
+      {
+        "id": "NEG-001",
+        "name": "Ti(Et)4 (Tetraethyltitanium)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -0.0184,
+        "pc2": 0.6541,
+        "tsne1": 3.9986,
+        "tsne2": -2.3131
+      },
+      {
+        "id": "NEG-002",
+        "name": "ZrMe4 (Tetramethylzirconium)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -2.0845,
+        "pc2": -0.05,
+        "tsne1": -9.6102,
+        "tsne2": -12.2813
+      },
+      {
+        "id": "NEG-003",
+        "name": "Silacyclobutadiene",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -1.4681,
+        "pc2": -1.1211,
+        "tsne1": 5.3329,
+        "tsne2": -7.6105
+      },
+      {
+        "id": "NEG-004",
+        "name": "WPh5 (Pentaphenyltungsten)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": 2.0954,
+        "pc2": 1.9723,
+        "tsne1": 3.7721,
+        "tsne2": 0.7266
+      },
+      {
+        "id": "NEG-005",
+        "name": "Decane (Non-functionalized alkane)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": 0.0603,
+        "pc2": 1.3986,
+        "tsne1": 2.3549,
+        "tsne2": 7.5774
+      },
+      {
+        "id": "NEG-006",
+        "name": "Trichloroacetic acid",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -0.4304,
+        "pc2": 1.0244,
+        "tsne1": 1.0388,
+        "tsne2": -3.7853
+      },
+      {
+        "id": "NEG-007",
+        "name": "Ti(OH)4 (Titanium tetrahydroxide sol)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -2.3249,
+        "pc2": -0.7274,
+        "tsne1": -8.7908,
+        "tsne2": -13.3702
+      },
+      {
+        "id": "NEG-008",
+        "name": "CoEt4 (Tetraethylcobalt)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -0.0091,
+        "pc2": 0.8705,
+        "tsne1": 5.3257,
+        "tsne2": -2.7934
+      },
+      {
+        "id": "NEG-009",
+        "name": "1,2-Dichlorodisilane",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": -1.3997,
+        "pc2": -0.3066,
+        "tsne1": 2.9004,
+        "tsne2": -8.65
+      },
+      {
+        "id": "NEG-010",
+        "name": "Cp2AlH (Bis(cyclopentadienyl)aluminium hydride)",
+        "group": "Negative Control (10)",
+        "element": "",
+        "label": 0,
+        "pc1": 0.5826,
+        "pc2": -0.097,
+        "tsne1": 1.0078,
+        "tsne2": 3.3606
+      },
+      {
+        "id": "EXT-ALD-040",
+        "name": "AsH3",
+        "group": "Expanded Precursor (30)",
+        "element": "As",
+        "label": 1,
+        "pc1": -4.5924,
+        "pc2": -1.3353,
+        "tsne1": -13.3935,
+        "tsne2": -17.0623
+      },
+      {
+        "id": "EXT-ALD-129",
+        "name": "As(NMe2)3",
+        "group": "Expanded Precursor (30)",
+        "element": "As",
+        "label": 1,
+        "pc1": -0.3511,
+        "pc2": 0.869,
+        "tsne1": 3.3538,
+        "tsne2": -3.9947
+      },
+      {
+        "id": "EXT-ALD-134",
+        "name": "tBuAsH2",
+        "group": "Expanded Precursor (30)",
+        "element": "As",
+        "label": 1,
+        "pc1": -1.7035,
+        "pc2": 0.3286,
+        "tsne1": -9.5651,
+        "tsne2": -9.9532
+      },
+      {
+        "id": "EXT-ALD-165",
+        "name": "(Et3Si)3As",
+        "group": "Expanded Precursor (30)",
+        "element": "As",
+        "label": 1,
+        "pc1": 1.0797,
+        "pc2": 1.3682,
+        "tsne1": 4.6253,
+        "tsne2": 0.2253
+      },
+      {
+        "id": "EXT-ALD-167",
+        "name": "EtAsH2",
+        "group": "Expanded Precursor (30)",
+        "element": "As",
+        "label": 1,
+        "pc1": -2.6148,
+        "pc2": 0.0852,
+        "tsne1": -10.379,
+        "tsne2": -10.6703
+      },
+      {
+        "id": "EXT-ALD-030",
+        "name": "GaMe3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -2.6586,
+        "pc2": 0.0074,
+        "tsne1": -10.2511,
+        "tsne2": -12.1961
+      },
+      {
+        "id": "EXT-ALD-035",
+        "name": "GaEt3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.8182,
+        "pc2": 0.5596,
+        "tsne1": 2.9896,
+        "tsne2": -5.4328
+      },
+      {
+        "id": "EXT-ALD-074",
+        "name": "GaCl3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -3.5168,
+        "pc2": 0.0103,
+        "tsne1": -12.177,
+        "tsne2": -14.2357
+      },
+      {
+        "id": "EXT-ALD-121",
+        "name": "Ga2(NMe2)6",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 1.0553,
+        "pc2": 0.8925,
+        "tsne1": 6.5366,
+        "tsne2": -0.6614
+      },
+      {
+        "id": "EXT-ALD-130",
+        "name": "Ga(acac)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 2.3997,
+        "pc2": 0.3037,
+        "tsne1": 11.4586,
+        "tsne2": 8.1629
+      },
+      {
+        "id": "EXT-ALD-133",
+        "name": "[Ga(NMe2)3]2",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 1.0553,
+        "pc2": 0.8925,
+        "tsne1": 6.5369,
+        "tsne2": -0.6617
+      },
+      {
+        "id": "EXT-ALD-135",
+        "name": "GaCl",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -4.8128,
+        "pc2": -0.676,
+        "tsne1": -12.1953,
+        "tsne2": -16.531
+      },
+      {
+        "id": "EXT-ALD-147",
+        "name": "Ga(CpMe5)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.0169,
+        "pc2": -0.6206,
+        "tsne1": -1.4446,
+        "tsne2": -8.2346
+      },
+      {
+        "id": "EXT-ALD-148",
+        "name": "Ga(NMe2)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.4298,
+        "pc2": 0.777,
+        "tsne1": 2.6352,
+        "tsne2": -3.945
+      },
+      {
+        "id": "EXT-ALD-149",
+        "name": "Ga(iPr-triaz)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 1.9437,
+        "pc2": 0.6038,
+        "tsne1": 9.7892,
+        "tsne2": 4.5831
+      },
+      {
+        "id": "EXT-ALD-150",
+        "name": "GaEt2Cl",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.7465,
+        "pc2": -0.1229,
+        "tsne1": 2.2992,
+        "tsne2": -7.1645
+      },
+      {
+        "id": "EXT-ALD-151",
+        "name": "GaI3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -3.1527,
+        "pc2": 0.1013,
+        "tsne1": -13.8619,
+        "tsne2": -14.4816
+      },
+      {
+        "id": "EXT-ALD-166",
+        "name": "(GaMe2NH2)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.4991,
+        "pc2": -0.1685,
+        "tsne1": 9.0169,
+        "tsne2": -3.4206
+      },
+      {
+        "id": "EXT-ALD-168",
+        "name": "Ga(OiPr)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.1717,
+        "pc2": 0.859,
+        "tsne1": -0.6618,
+        "tsne2": -4.1372
+      },
+      {
+        "id": "EXT-ALD-169",
+        "name": "Ga(thd)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 4.2651,
+        "pc2": 0.5552,
+        "tsne1": 14.0338,
+        "tsne2": 7.3386
+      },
+      {
+        "id": "EXT-ALD-171",
+        "name": "GaBr",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -4.7461,
+        "pc2": -0.728,
+        "tsne1": -12.829,
+        "tsne2": -16.0554
+      },
+      {
+        "id": "EXT-ALD-172",
+        "name": "GaBr3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -3.3334,
+        "pc2": 0.098,
+        "tsne1": -13.182,
+        "tsne2": -14.2526
+      },
+      {
+        "id": "EXT-ALD-173",
+        "name": "GaEt2Me",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -1.0901,
+        "pc2": 0.4287,
+        "tsne1": 2.7834,
+        "tsne2": -6.1475
+      },
+      {
+        "id": "EXT-ALD-174",
+        "name": "GaI",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -4.492,
+        "pc2": -0.9845,
+        "tsne1": -13.5575,
+        "tsne2": -16.036
+      },
+      {
+        "id": "EXT-ALD-175",
+        "name": "GaMe2(NtBu(CH2)2NMe2)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 0.5441,
+        "pc2": 0.4519,
+        "tsne1": 6.5553,
+        "tsne2": 3.6786
+      },
+      {
+        "id": "EXT-ALD-176",
+        "name": "GaMe2(OiPr)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -0.8042,
+        "pc2": 0.3347,
+        "tsne1": 1.4615,
+        "tsne2": -6.5486
+      },
+      {
+        "id": "EXT-ALD-177",
+        "name": "GaMe2NH2",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": -2.3927,
+        "pc2": -1.4883,
+        "tsne1": -12.3988,
+        "tsne2": -11.4095
+      },
+      {
+        "id": "EXT-ALD-178",
+        "name": "GaMe3(CH3OCH2CH2NHtBu)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 1.17,
+        "pc2": 0.6117,
+        "tsne1": 9.9669,
+        "tsne2": -0.1097
+      },
+      {
+        "id": "EXT-ALD-179",
+        "name": "GaMe3[MeO(CH2)2NHtBu]",
+        "group": "Expanded Precursor (30)",
+        "element": "Ga",
+        "label": 1,
+        "pc1": 1.17,
+        "pc2": 0.6117,
+        "tsne1": 9.7182,
+        "tsne2": -0.0094
+      },
+      {
+        "id": "EXT-ALD-034",
+        "name": "InMe3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -2.7,
+        "pc2": -0.1199,
+        "tsne1": -10.7126,
+        "tsne2": -11.8261
+      },
+      {
+        "id": "EXT-ALD-053",
+        "name": "In(PrNMe2)Me2",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.0334,
+        "pc2": 0.3287,
+        "tsne1": 5.4558,
+        "tsne2": 3.4825
+      },
+      {
+        "id": "EXT-ALD-094",
+        "name": "InEt3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.8171,
+        "pc2": 0.3617,
+        "tsne1": 3.7542,
+        "tsne2": -6.2156
+      },
+      {
+        "id": "EXT-ALD-109",
+        "name": "InCl3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -3.5802,
+        "pc2": -0.0929,
+        "tsne1": -12.6147,
+        "tsne2": -14.6967
+      },
+      {
+        "id": "EXT-ALD-122",
+        "name": "In(acac)3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 2.6651,
+        "pc2": -0.0988,
+        "tsne1": 12.0642,
+        "tsne2": 7.9023
+      },
+      {
+        "id": "EXT-ALD-123",
+        "name": "InCp",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -1.0796,
+        "pc2": -0.9432,
+        "tsne1": -2.2983,
+        "tsne2": -8.2897
+      },
+      {
+        "id": "EXT-ALD-124",
+        "name": "In(iPrAMD)3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 2.7705,
+        "pc2": 0.299,
+        "tsne1": 11.1876,
+        "tsne2": 5.408
+      },
+      {
+        "id": "EXT-ALD-125",
+        "name": "InEt2(N(SiMe3)2)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.2425,
+        "pc2": 0.7947,
+        "tsne1": 4.3492,
+        "tsne2": -1.9211
+      },
+      {
+        "id": "EXT-ALD-131",
+        "name": "In(EtCp)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.4235,
+        "pc2": -2.1589,
+        "tsne1": -6.1209,
+        "tsne2": 4.6929
+      },
+      {
+        "id": "EXT-ALD-136",
+        "name": "In(thd)3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 3.4401,
+        "pc2": 1.0126,
+        "tsne1": 13.7648,
+        "tsne2": 8.373
+      },
+      {
+        "id": "EXT-ALD-138",
+        "name": "InCl",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -4.4504,
+        "pc2": -0.7104,
+        "tsne1": -12.0752,
+        "tsne2": -15.8917
+      },
+      {
+        "id": "EXT-ALD-139",
+        "name": "InMe2(edpa)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.1523,
+        "pc2": 0.6696,
+        "tsne1": 5.7542,
+        "tsne2": 3.0021
+      },
+      {
+        "id": "EXT-ALD-140",
+        "name": "InMe3(NMe2Bu)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 1.2884,
+        "pc2": 1.3662,
+        "tsne1": 11.9352,
+        "tsne2": 9.4668
+      },
+      {
+        "id": "EXT-ALD-153",
+        "name": "In(iPrFMD)3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 2.6219,
+        "pc2": -0.3305,
+        "tsne1": 11.2786,
+        "tsne2": 6.1665
+      },
+      {
+        "id": "EXT-ALD-154",
+        "name": "InEtMe2",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -1.2369,
+        "pc2": 0.0717,
+        "tsne1": 3.6611,
+        "tsne2": -7.3445
+      },
+      {
+        "id": "EXT-ALD-155",
+        "name": "InMe3(MeO(CH2)2NHtBu)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.8447,
+        "pc2": 0.5909,
+        "tsne1": 9.692,
+        "tsne2": -0.5923
+      },
+      {
+        "id": "EXT-ALD-156",
+        "name": "InMe3(THF)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.2812,
+        "pc2": -0.3387,
+        "tsne1": 9.5823,
+        "tsne2": -1.9763
+      },
+      {
+        "id": "EXT-ALD-181",
+        "name": "In(NMe2)Me2",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -1.1614,
+        "pc2": 0.3137,
+        "tsne1": 3.1697,
+        "tsne2": -6.8669
+      },
+      {
+        "id": "EXT-ALD-182",
+        "name": "In(dmamp)2(OiPr)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 1.3527,
+        "pc2": 0.7401,
+        "tsne1": 6.6651,
+        "tsne2": 5.0548
+      },
+      {
+        "id": "EXT-ALD-183",
+        "name": "In(dmamp)3",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 1.3919,
+        "pc2": 1.086,
+        "tsne1": 6.3155,
+        "tsne2": 5.8707
+      },
+      {
+        "id": "EXT-ALD-184",
+        "name": "InClMe2",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -2.3573,
+        "pc2": -1.0579,
+        "tsne1": -12.0577,
+        "tsne2": -11.6841
+      },
+      {
+        "id": "EXT-ALD-186",
+        "name": "InMe2(NtBu(CH2)2NMe2)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.4847,
+        "pc2": 0.4638,
+        "tsne1": 6.2019,
+        "tsne2": 3.5772
+      },
+      {
+        "id": "EXT-ALD-187",
+        "name": "InMe2(tBuAMD)",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": 0.9915,
+        "pc2": -0.2446,
+        "tsne1": 7.3247,
+        "tsne2": 3.3001
+      },
+      {
+        "id": "EXT-ALD-188",
+        "name": "InN(SiMe3)2",
+        "group": "Expanded Precursor (30)",
+        "element": "In",
+        "label": 1,
+        "pc1": -0.4755,
+        "pc2": 0.1115,
+        "tsne1": 0.2132,
+        "tsne2": -7.3601
+      },
+      {
+        "id": "EXT-ALD-126",
+        "name": "Ir(CpEt)(CHD)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 1.5115,
+        "pc2": -3.8024,
+        "tsne1": -6.2499,
+        "tsne2": 9.4667
+      },
+      {
+        "id": "EXT-ALD-127",
+        "name": "Ir(acac)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 2.6148,
+        "pc2": -0.3461,
+        "tsne1": 11.9875,
+        "tsne2": 7.3336
+      },
+      {
+        "id": "EXT-ALD-141",
+        "name": "Ir(CO)3(tBu3Cyp)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 2.1046,
+        "pc2": -0.6589,
+        "tsne1": 10.9058,
+        "tsne2": 1.169
+      },
+      {
+        "id": "EXT-ALD-142",
+        "name": "Ir(CpEt)(cod)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 1.4601,
+        "pc2": -2.8382,
+        "tsne1": -6.2887,
+        "tsne2": 8.4538
+      },
+      {
+        "id": "EXT-ALD-143",
+        "name": "Ir(CpMe)(CHD)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 1.5986,
+        "pc2": -4.5848,
+        "tsne1": -6.1171,
+        "tsne2": 10.1409
+      },
+      {
+        "id": "EXT-ALD-189",
+        "name": "Ir(CpMe)(COD)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ir",
+        "label": 1,
+        "pc1": 1.1901,
+        "pc2": -3.2992,
+        "tsne1": -7.0038,
+        "tsne2": 9.084
+      },
+      {
+        "id": "EXT-ALD-132",
+        "name": "Rh(acac)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Rh",
+        "label": 1,
+        "pc1": 2.6283,
+        "pc2": 0.0539,
+        "tsne1": 12.5496,
+        "tsne2": 8.1171
+      },
+      {
+        "id": "EXT-ALD-100",
+        "name": "Ru(DMBD)(CO)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 0.8818,
+        "pc2": -0.934,
+        "tsne1": 11.1288,
+        "tsne2": -3.364
+      },
+      {
+        "id": "EXT-ALD-114",
+        "name": "Ru(CO)2(mhdk)2",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 3.1795,
+        "pc2": -0.336,
+        "tsne1": 12.6272,
+        "tsne2": 6.7214
+      },
+      {
+        "id": "EXT-ALD-115",
+        "name": "RuO4",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": -2.8511,
+        "pc2": -0.4099,
+        "tsne1": -8.4447,
+        "tsne2": -13.2763
+      },
+      {
+        "id": "EXT-ALD-128",
+        "name": "Ru(IMBCH)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 2.3293,
+        "pc2": -0.707,
+        "tsne1": 11.7471,
+        "tsne2": 1.0144
+      },
+      {
+        "id": "EXT-ALD-145",
+        "name": "Ru(EBCHD)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 2.987,
+        "pc2": -1.7116,
+        "tsne1": 12.4728,
+        "tsne2": 0.9535
+      },
+      {
+        "id": "EXT-ALD-146",
+        "name": "Ru(TMM)(CO)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.0345,
+        "pc2": -1.9262,
+        "tsne1": 11.7277,
+        "tsne2": -3.2834
+      },
+      {
+        "id": "EXT-ALD-157",
+        "name": "Ru(CpEt)(pyr)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.4223,
+        "pc2": -3.5783,
+        "tsne1": -7.5456,
+        "tsne2": 11.3648
+      },
+      {
+        "id": "EXT-ALD-158",
+        "name": "Ru(CpMe)(pyr)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.4126,
+        "pc2": -3.8942,
+        "tsne1": -7.1019,
+        "tsne2": 11.2226
+      },
+      {
+        "id": "EXT-ALD-159",
+        "name": "Ru(DMPD)2",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.7763,
+        "pc2": -2.3537,
+        "tsne1": -8.4507,
+        "tsne2": 12.367
+      },
+      {
+        "id": "EXT-ALD-161",
+        "name": "Ru(tBuAMD)2(CO)2",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 2.5527,
+        "pc2": 0.476,
+        "tsne1": 10.7557,
+        "tsne2": 4.439
+      },
+      {
+        "id": "EXT-ALD-162",
+        "name": "Ru(thd)3",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 4.0768,
+        "pc2": 0.8049,
+        "tsne1": 14.1978,
+        "tsne2": 7.8656
+      },
+      {
+        "id": "EXT-ALD-163",
+        "name": "RuCp(CO)2Et",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 0.5058,
+        "pc2": -0.7841,
+        "tsne1": 11.2134,
+        "tsne2": -3.7746
+      },
+      {
+        "id": "EXT-ALD-164",
+        "name": "RuCp2",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 0.5135,
+        "pc2": -4.1019,
+        "tsne1": -8.6002,
+        "tsne2": 10.5667
+      },
+      {
+        "id": "EXT-ALD-190",
+        "name": "Ru(CpEt)(CpMe)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.3799,
+        "pc2": -4.5493,
+        "tsne1": -7.9957,
+        "tsne2": 10.0406
+      },
+      {
+        "id": "EXT-ALD-191",
+        "name": "Ru(CpEt)(DMPD)",
+        "group": "Expanded Precursor (30)",
+        "element": "Ru",
+        "label": 1,
+        "pc1": 1.9516,
+        "pc2": -4.3648,
+        "tsne1": -7.2851,
+        "tsne2": 10.2616
+      }
+    ]
+  }
+}

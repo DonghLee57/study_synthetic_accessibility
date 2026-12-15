@@ -31,6 +31,8 @@ if PROJECT_ROOT not in sys.path:
 sys.path.append(os.path.join(RDConfig.RDContribDir, "SA_Score"))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "external", "scscore"))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "external", "reasyn"))
+sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
+import mlip  # noqa: E402
 
 import sascorer
 from scscore.standalone_model_numpy import SCScorer
@@ -406,7 +408,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         with open(p1_path, "r", encoding="utf-8") as f:
             p1_rows = json.load(f)["results"]
 
-        p2_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_physical_features.json")
+        p2_path = mlip.data_path("features_phase2_55.json")
         with open(p2_path, "r", encoding="utf-8") as f:
             p2_json = json.load(f)
 
@@ -438,7 +440,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         evaluate_unbiased_analytical_models = tuning_mod.evaluate_unbiased_analytical_models
         load_merged_data = tuning_mod.load_merged_data
 
-        tuned_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+        tuned_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
         with open(tuned_path, "r", encoding="utf-8") as f:
             stored = json.load(f)
 
@@ -460,10 +462,18 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             os.path.join("scripts", "benchmark", "run_phase2_sevenn_features.py"),
             "repo_run_phase2_sevenn_features",
         )
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from element_physics import is_coordination_center_atom
+        from rdkit import Chem as _Chem
+
+        _pt = _Chem.GetPeriodicTable()
         for el in focus_elements:
-            self.assertIn(el, sevenn_mod.ISOLATED_ATOM_ENERGIES)
+            self.assertIn(el, mlip.element_refs()["isolated_atom_ev"])
             self.assertIn(el, sevenn_mod.BONDI_RADII)
-            self.assertIn(el, sevenn_mod.METAL_SET)
+            # METAL_SET whitelist was replaced by the intrinsic coordination-center rule
+            self.assertTrue(is_coordination_center_atom(el, _pt.GetAtomicNumber(el)))
 
         curated_path = os.path.join(PROJECT_ROOT, "database", "external", "curated_target_element_identifiers.json")
         with open(curated_path, "r", encoding="utf-8") as f:
@@ -484,21 +494,23 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         master_focus_with_smi = {r["center_element"] for r in master if r.get("center_element") in focus_elements and r.get("smiles")}
         self.assertEqual(master_focus_with_smi, focus_elements)
 
-        exp_sevenn_path = os.path.join(PROJECT_ROOT, "database", "external", "expanded_elements_sevenn_features.json")
+        exp_sevenn_path = mlip.data_path("features_expanded_elements_75.json")
         if os.path.exists(exp_sevenn_path):
             with open(exp_sevenn_path, "r", encoding="utf-8") as f:
                 exp_sevenn = json.load(f)
             feats = exp_sevenn["features"]
             self.assertEqual(len(feats), 75)
-            self.assertEqual(exp_sevenn["metadata"].get("fallback_count", -1), 0)
+            # Known BDE fallbacks per MLIP (LOG 2026-12-12: omni finds no BDE for AsH3, default 60 kcal/mol).
+            known_fallbacks = {"7net-0": set(), "7net-omni_matpes_pbe": {"EXT-ALD-040"}}[mlip.ACTIVE]
+            self.assertEqual(exp_sevenn["metadata"].get("fallback_count", -1), len(known_fallbacks))
             for feat in feats:
-                self.assertFalse(feat.get("is_fallback", True), f"Fallback triggered for {feat['id']}")
+                self.assertEqual(feat.get("is_fallback", True), feat["id"] in known_fallbacks, f"Fallback state for {feat['id']}")
                 self.assertGreaterEqual(feat.get("dimer_init_gap_ang", 0.0), 2.3)
                 self.assertGreater(feat["e_coh_ev_per_atom"], 0.0)
                 for key in ("e_pot_ev", "e_coh_ev_per_atom", "bde_min_kcal_mol", "vbur_percent", "delta_e_dimer_kcal_mol"):
                     self.assertTrue(math.isfinite(float(feat[key])), f"Non-finite {key} for {feat['id']}")
 
-        exp_neg_sevenn_path = os.path.join(PROJECT_ROOT, "database", "external", "expanded_neg_sevenn_features.json")
+        exp_neg_sevenn_path = mlip.data_path("features_expanded_neg_30.json")
         if os.path.exists(exp_neg_sevenn_path):
             with open(exp_neg_sevenn_path, "r", encoding="utf-8") as f:
                 exp_neg_sevenn = json.load(f)
@@ -536,30 +548,40 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
     def test_15_neg_control_descriptor_and_model_search(self):
         """Verify expanded descriptors, OneClassSVM_RBF, and physics coordination gate results."""
-        path = os.path.join(PROJECT_ROOT, "database", "benchmark_neg_control_model_search.json")
-        self.assertTrue(os.path.exists(path), "Missing database/benchmark_neg_control_model_search.json")
+        path = mlip.derived_path("benchmark_neg_control_model_search.json")
+        self.assertTrue(os.path.exists(path), "Missing database/mlip/<tag>/derived/benchmark_neg_control_model_search.json")
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
         self.assertIn("is_homoleptic_tm_sp3", data["new_descriptors_added"])
         gate = data["physics_coord_gate_eval"]
-        self.assertEqual(gate["cohort_55"]["precursor_27"]["with_coord_gate_pass"], 22)
+        # Per-MLIP reference (README 4.1 MLIP switch): omni lets 2/10 negatives through the gate.
+        ref = {
+            "7net-0": {"prec": 22, "neg": 0, "tnr": 1.0},
+            "7net-omni_matpes_pbe": {"prec": 23, "neg": 2, "tnr": 0.8},
+        }[mlip.ACTIVE]
+        self.assertEqual(gate["cohort_55"]["precursor_27"]["with_coord_gate_pass"], ref["prec"])
         self.assertEqual(gate["cohort_55"]["inhibitor_18"]["with_coord_gate_pass"], 16)
-        self.assertEqual(gate["cohort_55"]["negative_control_10"]["with_coord_gate_pass"], 0)
-        self.assertEqual(gate["negative_control_tnr_specificity"], 1.0)
+        self.assertEqual(gate["cohort_55"]["negative_control_10"]["with_coord_gate_pass"], ref["neg"])
+        self.assertEqual(gate["negative_control_tnr_specificity"], ref["tnr"])
         self.assertEqual(data["cohort_130_chem_coord"]["best_model_by_cv5_bal_acc"], "OneClassSVM_RBF")
 
     def test_16_refinement_and_rxn_check(self):
         """Verify Item 1 adaptive V_min, Item 4 pi-hapticity/chelate gate, and Item 2 SevenNet-0 reaction energies."""
-        path = os.path.join(PROJECT_ROOT, "database", "benchmark_refinement_and_rxn_check.json")
+        path = mlip.data_path("refinement_and_rxn_check.json")
         self.assertTrue(os.path.exists(path), "Missing database/benchmark_refinement_and_rxn_check.json")
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
         v2 = data["items_1_and_4"]["cohort_55_v2"]
-        self.assertEqual(v2["precursor_pass"], "25/27")
-        self.assertEqual(v2["neg_control_pass"], "0/10")
-        self.assertEqual(v2["neg_control_tnr_pct"], 100.0)
+        # Per-MLIP reference (README 4.1 MLIP switch, LOG 2026-12-12).
+        ref = {
+            "7net-0": ("25/27", "0/10", 100.0),
+            "7net-omni_matpes_pbe": ("24/27", "2/10", 80.0),
+        }[mlip.ACTIVE]
+        self.assertEqual(v2["precursor_pass"], ref[0])
+        self.assertEqual(v2["neg_control_pass"], ref[1])
+        self.assertEqual(v2["neg_control_tnr_pct"], ref[2])
 
         exp75 = data["items_1_and_4"]["expanded_75_topology"]
         self.assertEqual(exp75["total"], 75)
@@ -567,9 +589,9 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(exp75["unflagged_count"], 75)
 
         rxns = {r["id"]: r for r in data["item_2_reaction_energy_check"]["reactions"]}
-        self.assertLess(rxns["SYN_TEOS"]["delta_e_kcal_mol"]["SevenNet-0"], 0.0)
-        self.assertLess(rxns["SYN_TDMAT"]["delta_e_with_solid_licl_kcal_mol"]["SevenNet-0"], -100.0)
-        self.assertLess(rxns["SYN_TEMAH"]["delta_e_with_solid_licl_kcal_mol"]["SevenNet-0"], -100.0)
+        self.assertLess(rxns["SYN_TEOS"]["delta_e_kcal_mol"][mlip.label()], 0.0)
+        self.assertLess(rxns["SYN_TDMAT"]["delta_e_with_solid_licl_kcal_mol"][mlip.label()], -100.0)
+        self.assertLess(rxns["SYN_TEMAH"]["delta_e_with_solid_licl_kcal_mol"][mlip.label()], -100.0)
 
     def test_17_expanded_neg_control_validation(self):
         """Verify Proposal 5 failure-mechanism-stratified 40 Negative Control & 160-cohort validation."""
@@ -604,8 +626,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
     def test_18_unified_latest_160_analysis(self):
         """Verify unified latest 160-molecule evaluation JSON and clean HTML terminology/plots."""
-        res_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-        self.assertTrue(os.path.exists(res_path), "Missing database/benchmark_unified_latest_160.json")
+        res_path = mlip.derived_path("benchmark_unified_latest_160.json")
+        self.assertTrue(os.path.exists(res_path), "Missing database/mlip/<tag>/derived/benchmark_unified_latest_160.json")
         with open(res_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
@@ -717,7 +739,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertAlmostEqual(DELTA_R_SHELL_ANG, 1.85, places=2)
 
         # Verify Design 1+2 specs & Descriptor 4 replacement in unified 160 JSON
-        res_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        res_path = mlip.derived_path("benchmark_unified_latest_160.json")
         with open(res_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
@@ -763,7 +785,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             build_ligand_coord_technical_html,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         stats = analyze_precursor_coordination_and_ligands(unified_path)
         self.assertEqual(stats["n_precursors"], 102)
         self.assertEqual(stats["n_unique_metals"], 16)
@@ -805,7 +827,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             compute_inverse_design_analysis,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
         inv = compute_inverse_design_analysis(unified_path)
         self.assertEqual(inv["n_metals"], 16)
         self.assertGreater(inv["n_candidates"], 30000)
@@ -846,8 +868,8 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             evaluate_mechanistic_ml_models,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-        neb_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_decomp_neb_benchmark.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
+        neb_path = mlip.data_path("decomp_neb_benchmark.json")
         stats = evaluate_mechanistic_ml_models(unified_path, neb_path)
 
         self.assertEqual(stats["n_precs"], 102)
@@ -912,15 +934,17 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             build_patent_expansion_technical_html,
         )
 
-        unified_path = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-        neb_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_decomp_neb_benchmark.json")
-        exp_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json")
+        unified_path = mlip.derived_path("benchmark_unified_latest_160.json")
+        neb_path = mlip.data_path("decomp_neb_benchmark.json")
+        exp_path = mlip.derived_path("patent_lit_expansion_candidates.json")
 
-        exp_7n_path = os.path.join(PROJECT_ROOT, "database", "external", "patent_expansion_sevenn_features.json")
+        exp_7n_path = mlip.data_path("features_patent_expansion_49.json")
         with open(exp_7n_path, "r", encoding="utf-8") as fh:
             exp_7n_data = json.load(fh)
         self.assertEqual(exp_7n_data["metadata"]["total_molecules_computed"], 49)
-        self.assertEqual(exp_7n_data["metadata"]["fallback_count"], 0)
+        # Known BDE fallbacks per MLIP (LOG 2026-12-12: omni finds no BDE for Co(tBu2DAD)2, default 60 kcal/mol).
+        known_fallbacks = {"7net-0": set(), "7net-omni_matpes_pbe": {"EXP_17"}}[mlip.ACTIVE]
+        self.assertEqual(exp_7n_data["metadata"]["fallback_count"], len(known_fallbacks))
         self.assertEqual(len(exp_7n_data["features"]), 49)
 
         with open(exp_path, "r", encoding="utf-8") as fh:
@@ -934,7 +958,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(s["n_inhibitors_pass"], 10)
         self.assertEqual(s["n_precursors_pass"], 39)
         self.assertEqual(s["n_sevenn_computed"], 49)
-        self.assertEqual(s["n_sevenn_fallback"], 0)
+        self.assertEqual(s["n_sevenn_fallback"], len(known_fallbacks))
         self.assertEqual(s["n_precursors_pass_7net"], 39)
         self.assertEqual(s["n_inhibitors_pass_7net"], 10)
 
@@ -953,7 +977,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             self.assertIsNotNone(rec.get("tmc_sa_7net"))
             self.assertIsNotNone(rec.get("bde_min_kcal_mol"))
             self.assertIsNotNone(rec.get("delta_e_form_per_bond_kcal_mol"))
-            self.assertFalse(rec.get("sevenn_is_fallback"))
+            self.assertEqual(bool(rec.get("sevenn_is_fallback")), rec["id"] in known_fallbacks, f"Fallback state for {rec['id']}")
         self.assertTrue(rec_by_name["PDMAT"]["pass_7net"])
         self.assertTrue(rec_by_name["Ge(NMe2)4"]["pass_7net"])
 
@@ -1326,7 +1350,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         recs = data.get("records", {})
         self.assertGreaterEqual(len(recs), 30)
 
-        ens_path = os.path.join(PROJECT_ROOT, "database", "external", "umlip_ensemble_198.json")
+        ens_path = mlip.derived_path("umlip_ensemble_198.json")
         with open(ens_path, "r", encoding="utf-8") as fh:
             valid_ids = set(json.load(fh).get("records", {}).keys())
 

@@ -4,14 +4,14 @@
 Evaluates the 198 benchmark & patent-expansion molecules (160 unified benchmark +
 38 patent/literature expansion) across four heterogeneous uMLIPs on identical
 3D geometries:
-  1. ``SevenNet-0`` (precomputed LBFGS-relaxed baseline in DB JSONs)
+  1. active SevenNet model (``mlip.ACTIVE``; precomputed LBFGS-relaxed features in database/mlip/<tag>)
   2. ``MACE-OMol`` (OMol25 molecular/organometallic equivariant GNN, via ``.venv_mace``)
   3. ``MACE-MP-0`` (MPtrj universal equivariant GNN, via ``.venv_mace``)
   4. ``ORB-v3`` (non-equivariant fast GNN, via ``.venv_orb``)
 
 Aggregates per-model ``BDE_min`` (# units: kcal/mol), ``E_coh`` (# units: eV/atom),
 and ``Delta E_dimer`` (# units: kcal/mol) via :func:`compute_ensemble_sapis_metrics`
-into ``database/external/umlip_ensemble_198.json``.
+into ``database/mlip/<tag>/derived/umlip_ensemble_198.json``.
 """
 
 from __future__ import annotations
@@ -26,16 +26,16 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+import mlip  # noqa: E402
 
 EV_TO_KCAL: float = 23.060548  # units: (kcal/mol) / eV
 
-GEOMS_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_geoms_198.json")
-MACE_OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_mace_198.json")
-ORB_OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_orb_198.json")
-FINAL_OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "umlip_ensemble_198.json")
+GEOMS_PATH = mlip.derived_path("ensemble_geoms_198.json")
+MACE_OUT_PATH = mlip.data_path("ensemble_sp_198.json", "mace")
+ORB_OUT_PATH = mlip.data_path("ensemble_sp_198.json", "orb-v3-omol")
+FINAL_OUT_PATH = mlip.derived_path("umlip_ensemble_198.json")
 
 
 def _build_dimer_positions(pos: np.ndarray, gap_ang: float = 3.2) -> np.ndarray:
@@ -82,7 +82,7 @@ def _extract_ligand_split(mol_h: Any, c_idx: int) -> Optional[Tuple[List[int], L
 
 def _hapto_dative_by_id() -> Dict[str, Dict[str, Any]]:
     """Successful records of ``hapto_dative_sevenn.json`` keyed by id and every secondary id."""
-    path = os.path.join(PROJECT_ROOT, "database", "external", "hapto_dative_sevenn.json")
+    path = mlip.data_path("hapto_dative_sevenn.json")
     if not os.path.exists(path):
         return {}
     with open(path, "r", encoding="utf-8") as fh:
@@ -96,14 +96,14 @@ def export_shared_geometries() -> None:
     from element_physics import embed_etkdg_3d, find_central_atom_intrinsic, get_element_properties
     from tmc_sa_scorer import build_coordination_template_3d
 
-    with open(os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json"), "r", encoding="utf-8") as fh:
+    with open(mlip.derived_path("benchmark_unified_latest_160.json"), "r", encoding="utf-8") as fh:
         u160 = json.load(fh)["records"]
 
-    with open(os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json"), "r", encoding="utf-8") as fh:
+    with open(mlip.derived_path("patent_lit_expansion_candidates.json"), "r", encoding="utf-8") as fh:
         pat_raw = json.load(fh)
     pat38 = pat_raw.get("records", pat_raw.get("candidates", pat_raw))
 
-    with open(os.path.join(PROJECT_ROOT, "database", "external", "patent_expansion_sevenn_features.json"), "r", encoding="utf-8") as fh:
+    with open(mlip.data_path("features_patent_expansion_49.json"), "r", encoding="utf-8") as fh:
         pat7_raw = json.load(fh)
     pat7_list = pat7_raw.get("records", pat7_raw.get("results", pat7_raw))
     if isinstance(pat7_list, dict):
@@ -159,7 +159,7 @@ def export_shared_geometries() -> None:
         })
 
     # Include curated 12 non-Si Zenodo 2026 ALD precursors (ZEN_01..ZEN_12)
-    zen_path = os.path.join(PROJECT_ROOT, "database", "external", "zenodo_2026_external_validation.json")
+    zen_path = mlip.data_path("zenodo_external_validation.json")
     if os.path.exists(zen_path):
         with open(zen_path, "r", encoding="utf-8") as fh:
             zen_data = json.load(fh)
@@ -187,7 +187,7 @@ def export_shared_geometries() -> None:
             })
 
     # Include all 74 DB Explorer backfilled SMILES-bearing precursors (EXT-ALD-033 .. EXT-ALD-205)
-    bf74_path = os.path.join(PROJECT_ROOT, "database", "external", "db_explorer_backfill_74_sevenn.json")
+    bf74_path = mlip.data_path("features_db_backfill_74.json")
     if os.path.exists(bf74_path):
         with open(bf74_path, "r", encoding="utf-8") as fh:
             bf74_data = json.load(fh)
@@ -268,6 +268,7 @@ def export_shared_geometries() -> None:
             "rem_idxs": split[1] if split else [],
         })
 
+    os.makedirs(os.path.dirname(GEOMS_PATH), exist_ok=True)
     with open(GEOMS_PATH, "w", encoding="utf-8") as fh:
         json.dump({"count": len(geoms), "records": geoms}, fh, ensure_ascii=False)
     print(f"Exported {len(geoms)} shared 3D geometries to {GEOMS_PATH}")
@@ -431,7 +432,7 @@ def run_eval_orb(only_changed: bool = False) -> None:
 
 
 def run_aggregate() -> None:
-    """Aggregate SevenNet-0 + MACE-OMol + MACE-MP-0 + ORB-v3 into database/external/umlip_ensemble_198.json."""
+    """Aggregate the active SevenNet model + MACE-OMol + MACE-MP-0 + ORB-v3 into database/mlip/<tag>/derived/umlip_ensemble_198.json."""
     from tmc_sa_scorer import compute_ensemble_sapis_metrics
 
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
@@ -443,7 +444,8 @@ def run_aggregate() -> None:
 
     # Delta E_dimer v2 (bridge-aware SevenNet-0 dimer + single points of the other models on it) replaces
     # the v1 non-interacting dimer for every model when available (run_dimer_ensemble_v2.py).
-    dimer_v2_path = os.path.join(PROJECT_ROOT, "database", "external", "ensemble_dimer_v2.json")
+    # Built on SevenNet-0 dimers (run_dimer_ensemble_v2.py), so it exists only under the 7net-0 tag.
+    dimer_v2_path = mlip.derived_path("ensemble_dimer_v2.json")
     dimer_v2 = json.load(open(dimer_v2_path, "r", encoding="utf-8"))["records"] if os.path.exists(dimer_v2_path) else None
 
     out_records: Dict[str, Dict[str, Any]] = {}
@@ -454,7 +456,7 @@ def run_aggregate() -> None:
         model_metrics: Dict[str, Dict[str, Optional[float]]] = {}
         s7 = rec.get("sevenn_0") or {}
         if any(v is not None for v in s7.values()):
-            model_metrics["SevenNet-0"] = s7
+            model_metrics[mlip.label()] = s7
         m_entry = mace_res.get(rid, {})
         if "MACE-OMol" in m_entry:
             model_metrics["MACE-OMol"] = m_entry["MACE-OMol"]
@@ -491,12 +493,13 @@ def run_aggregate() -> None:
 
     payload = {
         "metadata": {
-            "models": ["SevenNet-0", "MACE-OMol", "MACE-MP-0", orb_model_name],
+            "models": [mlip.label(), "MACE-OMol", "MACE-MP-0", orb_model_name],
             "n_molecules": len(out_records),
             "confidence_summary": grade_counts,
         },
         "records": out_records,
     }
+    os.makedirs(os.path.dirname(FINAL_OUT_PATH), exist_ok=True)
     with open(FINAL_OUT_PATH, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=2, ensure_ascii=False)
     print(f"Saved 4-uMLIP ensemble results ({len(out_records)} molecules) to {FINAL_OUT_PATH}")

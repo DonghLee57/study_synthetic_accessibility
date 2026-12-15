@@ -10,13 +10,14 @@ multiple linear, kernel, neural, and tree-ensemble classifiers across:
   3. 130-Molecule Expanded Cohort (55 Audited + 75 Expanded Ir/Rh/As/Ga/In/Ru, no 7net needed)
 
 Outputs:
-  - database/benchmark_neg_control_model_search.json
+  - database/mlip/<tag>/derived/benchmark_neg_control_model_search.json
 """
 
 from __future__ import annotations
 
 import json
 import os
+import sys
 from typing import Any, Dict, List
 
 import numpy as np
@@ -31,6 +32,9 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import OneClassSVM, SVC
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mlip  # noqa: E402
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -220,9 +224,9 @@ def _eval_cohort(X: np.ndarray, y: np.ndarray, feat_names: List[str], run_loocv:
 
 def main() -> None:
     p1_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase1_baseline.json")
-    p2_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+    p2_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
     exp_db_path = os.path.join(PROJECT_ROOT, "database", "benchmark_expanded_models_db.json")
-    exp_7n_path = os.path.join(PROJECT_ROOT, "database", "external", "expanded_elements_sevenn_features.json")
+    exp_7n_path = mlip.data_path("features_expanded_elements_75.json")
 
     with open(p1_path, "r", encoding="utf-8") as f:
         p1_by_id = {r["id"]: r for r in json.load(f)["results"]}
@@ -370,7 +374,8 @@ def main() -> None:
         },
     }
 
-    out_path = os.path.join(PROJECT_ROOT, "database", "benchmark_neg_control_model_search.json")
+    out_path = mlip.derived_path("benchmark_neg_control_model_search.json")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
 

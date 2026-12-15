@@ -26,6 +26,8 @@ from sklearn.model_selection import GroupKFold, KFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from neb_html_section import NEB_BENCH_PATH, compute_neb_kinetics_context
+
 # Human-readable chemical shorthand for canonical fragment SMILES
 LIGAND_COMMON_LABELS: Dict[str, str] = {
     "C": "Me (-CH3)",
@@ -600,6 +602,7 @@ def build_ligand_coord_technical_html(
     """Build Section 18 HTML cards for Technical Report tab."""
     if stats is None:
         stats = analyze_precursor_coordination_and_ligands(unified_json_path)
+    cpzr = compute_neb_kinetics_context(NEB_BENCH_PATH, unified_json_path)["by_id"]["CpZr_NMe2_betaH_elim"]
     cn_svg = _build_cn_eff_svg(stats["cn_eff_counts"], stats["n_precursors"])
     lig_svg = _build_top_ligands_svg(
         stats["top15_ligands"], stats["total_ligand_instances"], stats["n_unique_ligands"]
@@ -863,7 +866,7 @@ def build_ligand_coord_technical_html(
             <div class="versus-card" style="border-left:4px solid #e11d48;">
               <div class="versus-header" style="color:#be123c;">근본 한계 및 쌍별 상호작용 &Psi;<sub>LL</sub>&middot;CI-NEB 보완</div>
               <ul style="font-size:0.82rem; color:#334155; line-height:1.6; padding-left:18px; margin:0;">
-                <li><strong>전자쌍 특이성 및 협동 분해 한계</strong>: <code>BDE<sub>min</sub></code>은 <code>5-CV</code>(__BDE_CV5__) 대비 <code>LOMO-5</code>(__BDE_LOMO__)에서 크게 하락하는데, 이는 <code>CO</code>&middot;<code>Cp</code>의 $\pi$-역결합과 산화환원 재편성이 금속&ndash;리간드 궤도 정합에 민감하기 때문입니다. 특히 Section 17에서 입증한 <code>Cp(NMe2)3Zr</code>의 저에너지 $\beta$-H 이동($E_a=34.67$ vs $\text{BDE}_{\min}=69.96\,\text{kcal/mol}$)은 리간드 간 쌍별 상호작용 $\Psi_{LL}$과 3D <code>SevenNet</code> CI-NEB 계산으로만 포착 가능합니다.</li>
+                <li><strong>전자쌍 특이성 및 협동 분해 한계</strong>: <code>BDE<sub>min</sub></code>은 <code>5-CV</code>(__BDE_CV5__) 대비 <code>LOMO-5</code>(__BDE_LOMO__)에서 크게 하락하는데, 이는 <code>CO</code>&middot;<code>Cp</code>의 $\pi$-역결합과 산화환원 재편성이 금속&ndash;리간드 궤도 정합에 민감하기 때문입니다. 특히 Section 17에서 입증한 <code>Cp(NMe2)3Zr</code>의 저에너지 $\beta$-H 이동($E_a=__CPZR_EA__$ vs $\text{BDE}_{\min}=__CPZR_BDE__\,\text{kcal/mol}$)은 리간드 간 쌍별 상호작용 $\Psi_{LL}$과 3D <code>SevenNet</code> CI-NEB 계산으로만 포착 가능합니다.</li>
                 <li><strong>필수 누수 방지 검증 프로토콜</strong>: 조합형 ML 학습 시 무작위 분할이 아닌 <strong>LOMO</strong>(미관측 금속), <strong>LOLO</strong>(미관측 리간드), 및 <strong>Homoleptic &rarr; Heteroleptic 외삽</strong>을 표준 벤치마크로 강제해야 합니다.</li>
               </ul>
             </div>
@@ -904,6 +907,8 @@ def build_ligand_coord_technical_html(
             "__EF_LOMO__": f"{r_ef['cont_lomo_r2']:.3f}",
             "__VB_LOMO__": f"{r_vb['coup_lomo_r2']:.3f}",
             "__BDE_CV5__": f"{r_bde['cont_cv5_r2']:.3f}",
+            "__CPZR_EA__": f"{cpzr['ea_7n']:.2f}",
+            "__CPZR_BDE__": f"{cpzr['bde_min']:.2f}",
             "__BDE_LOMO__": f"{r_bde['cont_lomo_r2']:.3f}",
         },
     )

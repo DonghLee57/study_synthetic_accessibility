@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
-"""HTML and SVG section builders for Section 17 / Storyline Step 5 (CI-NEB Kinetics).
+"""HTML and SVG section builders for Section 17 / Storyline Step 5 (NEB Kinetics).
 
-Consumes `database/external/sevenn_decomp_neb_benchmark.json` and
-`database/benchmark_unified_latest_160.json` to compute Arrhenius 1% decomposition
+Consumes `database/mlip/<tag>/decomp_neb_benchmark.json` (NEB_BENCH_PATH) and
+`database/mlip/<tag>/derived/benchmark_unified_latest_160.json` to compute Arrhenius 1% decomposition
 temperatures, barrier-to-temperature uncertainty propagation, and Pearson
 correlations against experimental ALD/CVD T_decomp ranges without hardcoded drift.
+The SevenNet Ea is the highest point of the resolved IS -> FS path (`path_resolution`,
+stages 2-3 of run_sevenn_decomp_neb_benchmark.py); the stage-1 CI-NEB top image is
+shown alongside, and the 3D explorer steps through the stage-3 landscape (whole resolved path,
+`neb_traj/<rxn>_landscape.traj`).
 """
 
 from __future__ import annotations
 
 import json
 import math
+import os
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+
+import mlip
+
+NEB_BENCH_PATH = mlip.data_path("decomp_neb_benchmark.json")  # active MLIP's NEB benchmark
 
 R_KCAL_MOL_K: float = 1.98720425864083e-3  # units: kcal/(mol*K)
 
@@ -122,6 +131,51 @@ def _load_bde_map(unified_db_path: str) -> Dict[str, float]:
     return out
 
 
+def _join_landscape(segments: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Join the stage-3 landscape segments into one arc-length profile.
+
+    Each segment runs from one path minimum to the next; its arc restarts at 0, so arcs are offset and the
+    shared joint frame is kept once. `minima_idx` are the frame indices of the path minima (IS ... FS).
+    """
+    arc: List[float] = []
+    rel: List[float] = []
+    minima_idx: List[int] = [0]
+    for seg in segments:
+        a, e = seg["arc_A"], seg["rel_kcal_mol"]
+        off = arc[-1] if arc else 0.0
+        start = 1 if arc else 0
+        arc.extend(off + float(v) for v in a[start:])
+        rel.extend(float(v) for v in e[start:])
+        minima_idx.append(len(arc) - 1)
+    return {"arc_A": arc, "rel_kcal_mol": rel, "minima_idx": minima_idx}
+
+
+_POINT_LABEL = {"min": "min", "ts": "TS", "band_max": "band top", "band_max_flat": "band top (flat)"}
+
+
+def _path_str(r: Dict[str, Any]) -> str:
+    """Resolved path as text: IS 0.0 -> TS 26.3 (1113i) -> Int 17.8 -> FS 38.8."""
+    pts = r["path_points"]
+    out: List[str] = []
+    n_int = 0
+    for i, p in enumerate(pts):
+        if p["type"] == "min":
+            if i == 0:
+                lab = "IS"
+            elif i == len(pts) - 1:
+                lab = "FS"
+            else:
+                n_int += 1
+                lab = f"Int{n_int}"
+        else:
+            lab = _POINT_LABEL.get(p["type"], p["type"])
+        txt = f"{lab} {p['rel']:.1f}"
+        if p["type"] == "ts" and p["imag"] is not None:
+            txt += f" ({abs(p['imag']):.0f}i)"
+        out.append(txt)
+    return " &rarr; ".join(out)
+
+
 def compute_neb_kinetics_context(
     neb_bench_path: str,
     unified_db_path: str,
@@ -133,7 +187,7 @@ def compute_neb_kinetics_context(
 
     summary = bench["summary"]
     reactions = bench["reactions"]
-    mae = float(summary["mae_ea_kcal_mol"])
+    mae = float(summary["mae_ea_path_kcal_mol"])
     dt_half = (
         compute_arrhenius_t_threshold_c(40.0 + mae)
         - compute_arrhenius_t_threshold_c(40.0 - mae)
@@ -149,7 +203,8 @@ def compute_neb_kinetics_context(
         pid = spec["precursor_id"]
         meta = LITERATURE_TDECOMP_META.get(rid, {})
         ea_lit = float(en["lit_ea_kcal_mol"])
-        ea_7n = float(en["sevenn_ea_cineb_kcal_mol"])
+        ea_7n = float(en["sevenn_ea_path_kcal_mol"])
+        path = rxn["path_resolution"]
         enriched.append(
             {
                 "reaction_id": rid,
@@ -166,9 +221,19 @@ def compute_neb_kinetics_context(
                 "bde_min": bde_by_id.get(pid),
                 "ea_lit": ea_lit,
                 "ea_7n": ea_7n,
-                "signed_err": float(en["signed_error_ea_kcal_mol"]),
+                "signed_err": float(en["signed_error_ea_path_kcal_mol"]),
+                "ea_cineb": float(en["sevenn_ea_cineb_kcal_mol"]),
+                "signed_err_cineb": float(en["signed_error_ea_kcal_mol"]),
+                "ea_point_type": path["ea_point_type"],
+                "path_points": [
+                    {"type": p["type"], "rel": float(p["rel_kcal_mol"]), "imag": p.get("imag_cm1")}
+                    for p in path["points"]
+                ],
+                "landscape": _join_landscape(path["landscape"]),
+                "path_wall_time_s": float(path["wall_time_s"]),
                 "de_adduct": float(en["sevenn_delta_e_adduct_kcal_mol"]),
                 "de_sep": float(en["sevenn_delta_e_sep_kcal_mol"]),
+                "de_sep_channel_b": en.get("sevenn_delta_e_sep_channel_b_kcal_mol"),  # CpZr only
                 "fmax": float(st["final_neb_fmax_ev_A"]),
                 "converged": bool(st["converged_cineb"]),
                 "ts_image_index": int(st["ts_image_index"]),
@@ -208,6 +273,8 @@ def compute_neb_kinetics_context(
 
     return {
         "summary": summary,
+        "model": bench["model"],
+        "settings": bench["settings"],
         "dt_halfwidth_c": dt_half,
         "rows": enriched,
         "by_id": {r["reaction_id"]: r for r in enriched},
@@ -217,10 +284,10 @@ def compute_neb_kinetics_context(
 
 
 def _build_neb_kinetics_svg(ctx: Dict[str, Any]) -> str:
-    """Build dual-panel SVG: (L) Lit vs 7net-0 parity, (R) Ea vs T_decomp."""
+    """Build dual-panel SVG: (L) Lit vs SevenNet path-Ea parity, (R) Ea vs T_decomp."""
     rows = ctx["rows"]
 
-    # Left Panel: X = Lit Ea (0..75), Y = 7net-0 Ea (0..75)
+    # Left Panel: X = Lit Ea (0..75), Y = SevenNet path Ea (0..75)
     lx0, lx1, ly0, ly1 = 58.0, 392.0, 42.0, 294.0
 
     def _lx(v: float) -> float:
@@ -262,13 +329,13 @@ def _build_neb_kinetics_svg(ctx: Dict[str, Any]) -> str:
         else:
             col, rad = "#64748b", 4.6
         dx, dy = label_offsets_left.get(r["reaction_id"], (7, -6))
-        tip = f"{r['short']}: Lit {r['ea_lit']:.2f} vs 7net-0 {r['ea_7n']:.2f} kcal/mol (err {r['signed_err']:+.2f})"
+        tip = f"{r['short']}: Lit {r['ea_lit']:.2f} vs SevenNet path {r['ea_7n']:.2f} kcal/mol (err {r['signed_err']:+.2f}; CI-NEB {r['ea_cineb']:.2f})"
         left_pts_svg.append(
             f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{rad}" fill="{col}" stroke="#ffffff" stroke-width="1.3"><title>{tip}</title></circle>'
             f'<text x="{px + dx:.1f}" y="{py + dy:.1f}" font-size="9.2" font-weight="700" fill="{col}">{r["short"]}</text>'
         )
 
-    # Right Panel: X = 7net-0 Ea (30..60), Y = Experimental T_decomp (150..700 C)
+    # Right Panel: X = SevenNet path Ea (30..60), Y = Experimental T_decomp (150..700 C)
     rx0, rx1, ry0, ry1 = 480.0, 825.0, 42.0, 294.0
 
     def _rx(ea: float) -> float:
@@ -327,14 +394,14 @@ def _build_neb_kinetics_svg(ctx: Dict[str, Any]) -> str:
             <rect x="{rx0:.1f}" y="{ry0:.1f}" width="{rx1-rx0:.1f}" height="{ry1-ry0:.1f}" fill="#ffffff" stroke="#cbd5e1" />
 
             <!-- Left Panel Titles & Parity -->
-            <text x="{(lx0+lx1)/2:.1f}" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">A. 8대 채널 문헌 vs SevenNet CI-NEB 활성화 장벽 (MAE {ctx['summary']['mae_ea_kcal_mol']:.2f} kcal/mol)</text>
+            <text x="{(lx0+lx1)/2:.1f}" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">A. 8대 채널 문헌 vs SevenNet 경로 최고점 활성화 장벽 (MAE {ctx['summary']['mae_ea_path_kcal_mol']:.2f} kcal/mol)</text>
             <polygon points="{band_pts}" fill="#dbeafe" fill-opacity="0.55" />
             <line x1="{_lx(0):.1f}" y1="{_ly(0):.1f}" x2="{_lx(75):.1f}" y2="{_ly(75):.1f}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,4" />
             {''.join(left_pts_svg)}
             <!-- Left Axes Ticks -->
             {''.join(f'<text x="{_lx(v):.1f}" y="{ly1+14:.1f}" text-anchor="middle" font-size="9.5" fill="#475569">{v}</text><text x="{lx0-7:.1f}" y="{_ly(v)+3:.1f}" text-anchor="end" font-size="9.5" fill="#475569">{v}</text>' for v in [0, 15, 30, 45, 60, 75])}
             <text x="{(lx0+lx1)/2:.1f}" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Literature DFT / Exp Ea (kcal/mol)</text>
-            <text x="16" y="{(ly0+ly1)/2:.1f}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" transform="rotate(-90 16 {(ly0+ly1)/2:.1f})">SevenNet CI-NEB Ea (kcal/mol)</text>
+            <text x="16" y="{(ly0+ly1)/2:.1f}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" transform="rotate(-90 16 {(ly0+ly1)/2:.1f})">SevenNet path Ea (kcal/mol)</text>
 
             <!-- Right Panel Titles & Arrhenius T1% Curve -->
             <text x="{(rx0+rx1)/2:.1f}" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">B. SevenNet Ea vs 실험 T_decomp (기상 5종 r = {cg['r_7n']:.3f} vs BDE r = {cg['r_bde']:.3f})</text>
@@ -347,7 +414,7 @@ def _build_neb_kinetics_svg(ctx: Dict[str, Any]) -> str:
             <!-- Right Axes Ticks -->
             {''.join(f'<text x="{_rx(v):.1f}" y="{ry1+14:.1f}" text-anchor="middle" font-size="9.5" fill="#475569">{v}</text>' for v in [30, 35, 40, 45, 50, 55, 60])}
             {''.join(f'<text x="{rx0-7:.1f}" y="{_ry(t)+3:.1f}" text-anchor="end" font-size="9.5" fill="#475569">{t}</text>' for t in [200, 300, 400, 500, 600, 700])}
-            <text x="{(rx0+rx1)/2:.1f}" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">SevenNet CI-NEB Ea (kcal/mol)</text>
+            <text x="{(rx0+rx1)/2:.1f}" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">SevenNet path Ea (kcal/mol)</text>
             <text x="438" y="{(ry0+ry1)/2:.1f}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" transform="rotate(-90 438 {(ry0+ry1)/2:.1f})">Experimental T_decomp (deg C)</text>
           </svg>"""
 
@@ -431,7 +498,7 @@ def _catmull_rom_svg_path(pts: List[Tuple[float, float]], samples_per_seg: int =
 
 
 def _build_multi_neb_mep_overlay_svg(ctx: Dict[str, Any]) -> str:
-    """Build 8-channel normalized CI-NEB reaction-coordinate MEP overlay SVG."""
+    """Build 8-channel resolved-path energy landscape overlay SVG (stage 3, normalized arc length)."""
     x0, x1, y0, y1 = 62.0, 675.0, 28.0, 268.0
     e_min, e_max = -8.0, 76.0
 
@@ -477,39 +544,37 @@ def _build_multi_neb_mep_overlay_svg(ctx: Dict[str, Any]) -> str:
     for r in ctx["rows"]:
         rid = r["reaction_id"]
         col, label, sw, dash = palette.get(rid, ("#475569", r["short"], "1.8", ""))
-        traj = r.get("band_trajectory")
-        if traj and traj.get("images"):
-            coords = [
-                (_px(float(im["reaction_coord_norm"])), _py(float(im["energy_rel_kcal_mol"])))
-                for im in traj["images"]
-            ]
-        else:
-            prof = r["band_profile"]
-            n_pts = max(2, len(prof))
-            coords = [(_px(idx / (n_pts - 1)), _py(float(ev))) for idx, ev in enumerate(prof)]
+        land = r["landscape"]
+        total = land["arc_A"][-1]
+        coords = [(_px(a / total), _py(e)) for a, e in zip(land["arc_A"], land["rel_kcal_mol"])]
 
         path_d = _catmull_rom_svg_path(coords)
         dash_attr = f'stroke-dasharray="{dash}"' if dash else ""
         curves_svg.append(
             f'<path d="{path_d}" fill="none" stroke="{col}" stroke-width="{sw}" {dash_attr} stroke-linecap="round" opacity="0.92" />'
         )
-        ts_idx = min(len(coords) - 1, max(0, r["ts_image_index"]))
+        minima = set(land["minima_idx"])
         for idx, (cx, cy) in enumerate(coords):
-            rad = 4.6 if idx == ts_idx else 2.6
-            stroke_w = "1.6" if idx == ts_idx else "0.9"
-            curves_svg.append(
-                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad}" fill="{"#ffffff" if idx != ts_idx else col}" '
-                f'stroke="{col}" stroke-width="{stroke_w}"><title>{label} Img {idx}: {r["band_profile"][idx]:.2f} kcal/mol</title></circle>'
-            )
-        tx, ty = coords[ts_idx]
+            tip = f'{label} frame {idx}: {land["rel_kcal_mol"][idx]:.2f} kcal/mol'
+            if idx in minima:
+                curves_svg.append(
+                    f'<rect x="{cx - 3.4:.1f}" y="{cy - 3.4:.1f}" width="6.8" height="6.8" fill="#0f172a" '
+                    f'stroke="#ffffff" stroke-width="1.0"><title>{tip} (minimum)</title></rect>'
+                )
+            else:
+                curves_svg.append(
+                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.9" fill="#ffffff" stroke="{col}" stroke-width="0.8"><title>{tip}</title></circle>'
+                )
+        top = max(range(len(coords)), key=lambda i: land["rel_kcal_mol"][i])
+        tx, ty = coords[top]
         curves_svg.append(
-            f'<text x="{tx:.1f}" y="{ty - 8:.1f}" text-anchor="middle" font-size="8.4" font-weight="700" fill="{col}">{r["ea_7n"]:.1f}</text>'
+            f'<text x="{tx:.1f}" y="{ty - 7:.1f}" text-anchor="middle" font-size="8.4" font-weight="700" fill="{col}">{r["ea_7n"]:.1f}</text>'
         )
         legend_svg.append(
             f'<line x1="690" y1="{leg_y:.1f}" x2="712" y2="{leg_y:.1f}" stroke="{col}" stroke-width="{sw}" {dash_attr} />'
             f'<circle cx="701" cy="{leg_y:.1f}" r="3.2" fill="{col}" />'
             f'<text x="718" y="{leg_y + 3.5:.1f}" font-size="9.5" font-weight="700" fill="#1e293b">{label}</text>'
-            f'<text x="718" y="{leg_y + 14.0:.1f}" font-size="8.3" fill="#64748b">Ea={r["ea_7n"]:.2f} kcal/mol</text>'
+            f'<text x="718" y="{leg_y + 14.0:.1f}" font-size="8.3" fill="#64748b">Ea={r["ea_7n"]:.2f} ({"FS" if r["ea_point_type"] == "min" else _POINT_LABEL.get(r["ea_point_type"], r["ea_point_type"])})</text>'
         )
         leg_y += 28.5
 
@@ -519,26 +584,26 @@ def _build_multi_neb_mep_overlay_svg(ctx: Dict[str, Any]) -> str:
             {''.join(grid_svg)}
             {''.join(curves_svg)}
             {''.join(legend_svg)}
-            <text x="{(x0 + x1) / 2:.1f}" y="17" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">All-8 CI-NEB Minimum Energy Paths vs Normalized Reaction Coordinate (&xi; = s / s_total)</text>
-            <text x="{(x0 + x1) / 2:.1f}" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Normalized Reaction Coordinate &xi; (0 = IS &rarr; 1 = Adduct FS)</text>
+            <text x="{(x0 + x1) / 2:.1f}" y="17" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">All-8 Resolved-Path Energy Landscapes (EW-CI-NEB between minima, &#9632; = IS / Int / FS) vs &xi; = s / s_total</text>
+            <text x="{(x0 + x1) / 2:.1f}" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Normalized Cartesian Arc Length &xi; (0 = IS &rarr; 1 = Adduct FS)</text>
             <text x="18" y="{(y0 + y1) / 2:.1f}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" transform="rotate(-90 18 {(y0 + y1) / 2:.1f})">Relative Energy &Delta;E (kcal/mol)</text>
           </svg>"""
 
 
 def _build_neb_explorer_shell(explorer_id: str, default_rxn: str = "CpZr_NMe2_betaH_elim") -> str:
-    """Render mount container hydrated by client-side interactive CI-NEB visualizer."""
+    """Render mount container hydrated by client-side interactive visualizer of the stage-3 landscape."""
     return f"""
             <div class="neb-explorer-widget" id="neb-explorer-{explorer_id}" data-explorer-id="{explorer_id}" data-default-rxn="{default_rxn}" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:16px; margin-bottom:20px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                 <div>
                   <div style="font-weight:800; font-size:1.02rem; color:#0f172a;">
-                    [CI-NEB 인터랙티브 탐색기] 반응좌표(&xi;) 에너지 프로파일 &amp; 단계별 3D 전이상태 구조
+                    [경로 인터랙티브 탐색기] 해결된 전체 경로(3단계 landscape)의 반응좌표(&xi;) 에너지 프로파일 &amp; 단계별 3D 구조
                   </div>
                   <div style="font-size:0.8rem; color:#64748b;">
-                    반응 채널을 선택한 뒤 에너지 곡선 노드, 슬라이더 또는 자동 재생 버튼을 통해 Image 0(IS) &rarr; TS &rarr; Image 6(FS) 기하 변화를 탐색합니다.
+                    반응 채널을 선택한 뒤 에너지 곡선 노드, 슬라이더 또는 자동 재생 버튼을 통해 IS &rarr; (TS, 중간체 Int) &rarr; FS 기하 변화를 탐색합니다. 이웃한 극소점 사이의 EW-CI-NEB 밴드를 이어 붙인 것으로, 극소점 frame은 정지점 그대로이고 TS frame은 성긴 밴드의 최고 이미지라 IRC로 확인한 saddle보다 최대 수 kcal/mol 낮을 수 있습니다(곡선 위 숫자는 정지점 값인 경로 E<sub>a</sub>).
                   </div>
                 </div>
-                <span class="badge badge-3g" id="neb-badge-{explorer_id}" style="font-size:0.75rem;">7 Images &bull; SevenNet CI-NEB</span>
+                <span class="badge badge-3g" id="neb-badge-{explorer_id}" style="font-size:0.75rem;">SevenNet stage-3 landscape</span>
               </div>
               <div class="neb-rxn-tabs" id="neb-tabs-{explorer_id}" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:16px; align-items:start;">
@@ -565,20 +630,72 @@ def _build_neb_explorer_shell(explorer_id: str, default_rxn: str = "CpZr_NMe2_be
                     <button type="button" class="neb-ctrl-btn" data-act="prev" style="padding:4px 10px; font-size:0.78rem; font-weight:700; border:1px solid #cbd5e1; background:#fff; border-radius:5px; cursor:pointer;">&lsaquo; 이전</button>
                     <button type="button" class="neb-ctrl-btn" data-act="play" id="neb-play-btn-{explorer_id}" style="padding:4px 12px; font-size:0.78rem; font-weight:700; border:1px solid #0284c7; background:#0284c7; color:#fff; border-radius:5px; cursor:pointer;">자동 재생</button>
                     <button type="button" class="neb-ctrl-btn" data-act="next" style="padding:4px 10px; font-size:0.78rem; font-weight:700; border:1px solid #cbd5e1; background:#fff; border-radius:5px; cursor:pointer;">다음 &rsaquo;</button>
-                    <input type="range" min="0" max="6" value="0" id="neb-slider-{explorer_id}" style="flex:1; min-width:110px; accent-color:#7c3aed; cursor:pointer;" />
+                    <input type="range" min="0" max="1" value="0" id="neb-slider-{explorer_id}" style="flex:1; min-width:110px; accent-color:#7c3aed; cursor:pointer;" />
                     <button type="button" class="neb-ctrl-btn" data-act="jump-ts" style="padding:4px 9px; font-size:0.75rem; font-weight:700; border:1px solid #7c3aed; background:#f5f3ff; color:#6d28d9; border-radius:5px; cursor:pointer;">TS 이동</button>
                   </div>
-                  <div id="neb-step-strip-{explorer_id}" style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; margin-top:10px;"></div>
+                  <div id="neb-step-strip-{explorer_id}" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(52px, 1fr)); gap:4px; margin-top:10px;"></div>
                 </div>
               </div>
             </div>"""
+
+
+def _landscape_explorer_images(
+    r: Dict[str, Any], traj_dir: str
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], int]:
+    """Explorer frames of the stage-3 landscape: (images, point_frames, frame of the path Ea point).
+
+    `<rxn>_landscape.traj` can number equivalent atoms differently from the stage-1 band (segments are
+    matched end to end, HCDS swaps its Cl/Si atoms), so every frame is renumbered onto the stage-1 FS and
+    the band's bond-probe indices then read the right atoms. The stationary FS is not used: it is renumbered
+    onto the path's TS, which can move a different equivalent atom (HCDS: Cl7 instead of the band's Cl5).
+    Positions are kept to 0.01 A and the explorer computes the bond-probe lengths from them (keeps the
+    report under its 4 MB budget).
+    """
+    from ase import Atoms
+    from ase.io import read
+    from run_sevenn_decomp_neb_benchmark import match_atoms
+
+    rid = r["reaction_id"]
+    frames = read(os.path.join(traj_dir, f"{rid}_landscape.traj"), ":")
+    fs = Atoms(frames[-1].get_chemical_symbols(), positions=r["band_trajectory"]["images"][-1]["positions_A"])
+    _, perm = match_atoms(frames[-1], fs)
+    land = r["landscape"]
+    arc, rel = land["arc_A"], land["rel_kcal_mol"]
+    images: List[Dict[str, Any]] = []
+    for k, at in enumerate(frames):
+        images.append(
+            {
+                "index": k,
+                "reaction_coord_A": round(arc[k], 3),
+                "reaction_coord_norm": round(arc[k] / arc[-1], 4),
+                "energy_rel_kcal_mol": round(rel[k], 2),
+                "positions_A": np.round(at.get_positions()[perm], 2).tolist(),
+            }
+        )
+    # Path points -> frames: minima are the segment joints, a TS / band top is its segment's highest frame.
+    mins = land["minima_idx"]
+    pts = r["path_points"]
+    point_frames: List[Dict[str, Any]] = []
+    n_min = 0
+    for i, p in enumerate(pts):
+        if p["type"].startswith("min"):
+            frame = mins[n_min]
+            label = "IS" if i == 0 else ("FS" if i == len(pts) - 1 else "Int")
+            n_min += 1
+        else:
+            lo, hi = mins[n_min - 1], mins[n_min]
+            frame = lo + int(np.argmax(rel[lo:hi + 1]))
+            label = "TS" if p["type"] == "ts" else "top"
+        point_frames.append({"frame": frame, "label": label, "rel": p["rel"]})
+    ea_frame = point_frames[int(np.argmax([p["rel"] for p in pts]))]["frame"]
+    return images, point_frames, ea_frame
 
 
 def build_neb_trajectory_payload_json(
     neb_bench_path: str,
     unified_db_path: str,
 ) -> str:
-    """Serialize 8-channel CI-NEB reaction-coordinate profiles & 3D coordinates for HTML."""
+    """Serialize the 8 stage-3 landscapes (whole resolved paths) & 3D coordinates for the HTML explorer."""
     ctx = compute_neb_kinetics_context(neb_bench_path, unified_db_path)
     ordered_ids = [
         "CpZr_NMe2_betaH_elim",
@@ -590,34 +707,21 @@ def build_neb_trajectory_payload_json(
         "TTIP_propene_elim",
         "TDMAT_NH3_transam",
     ]
+    traj_dir = os.path.join(os.path.dirname(neb_bench_path), "neb_traj")
     rows_out: List[Dict[str, Any]] = []
     for rid in ordered_ids:
         r = ctx["by_id"].get(rid)
         if not r:
             continue
-        traj = r.get("band_trajectory")
-        basis, view_radius = _compute_reaction_camera_basis(traj)
-        if traj and traj.get("images"):
-            images_payload = traj["images"]
-            symbols = traj["symbols"]
-            reactive_indices = traj["reactive_indices"]
-            bond_pairs = traj["bond_probe_pairs"]
-            total_arc = traj["total_arc_length_A"]
-        else:
-            prof = r["band_profile"]
-            n_pts = max(2, len(prof))
-            images_payload = [
-                {
-                    "index": idx,
-                    "reaction_coord_A": round(idx * 1.0, 4),
-                    "reaction_coord_norm": round(idx / (n_pts - 1), 4),
-                    "energy_rel_kcal_mol": float(ev),
-                    "bond_lengths_A": {},
-                    "positions_A": [],
-                }
-                for idx, ev in enumerate(prof)
-            ]
-            symbols, reactive_indices, bond_pairs, total_arc = [], [], [], float(n_pts - 1)
+        traj = r["band_trajectory"]
+        images_payload, point_frames, ea_frame = _landscape_explorer_images(r, traj_dir)
+        symbols = traj["symbols"]
+        reactive_indices = traj["reactive_indices"]
+        bond_pairs = traj["bond_probe_pairs"]
+        total_arc = images_payload[-1]["reaction_coord_A"]
+        basis, view_radius = _compute_reaction_camera_basis(
+            {"images": images_payload, "symbols": symbols, "reactive_indices": reactive_indices}
+        )
 
         rows_out.append(
             {
@@ -629,28 +733,53 @@ def build_neb_trajectory_payload_json(
                 "mechanism": r["mechanism"],
                 "lit_doi": r["lit_doi"],
                 "ea_lit": r["ea_lit"],
-                "ea_7n": r["ea_7n"],
+                "ea_cineb": r["ea_cineb"],
+                "ea_path": r["ea_7n"],
                 "de_adduct": r["de_adduct"],
                 "de_sep": r["de_sep"],
-                "ts_image_index": r["ts_image_index"],
-                "converged": r["converged"],
-                "fmax": r["fmax"],
-                "n_imag": r["n_imag"],
-                "imag_freqs": r["imag_freqs"],
+                "ts_image_index": ea_frame,
+                "point_frames": point_frames,
+                "ea_point_type": r["ea_point_type"],
                 "t_range_c": r["t_range_c"],
                 "t1_7n_1e13": round(r["t1_7n_1e13"], 1),
                 "symbols": symbols,
                 "reactive_indices": reactive_indices,
                 "bond_probe_pairs": bond_pairs,
-                "bond_summary_A": r["bond_lengths_A"],
                 "best_basis": basis,
                 "view_radius_A": view_radius,
                 "total_arc_length_A": total_arc,
                 "images": images_payload,
             }
         )
+    # Frames travel as columns (arc length, energy) and positions as integers in 0.01 A, frame 0 absolute and
+    # later frames as deltas to the previous frame (about 60% smaller than per-frame float objects);
+    # report_neb.js and decode_trajectory_payload rebuild ``images``.
+    for row in rows_out:
+        imgs = row.pop("images")
+        row["frame_arc_A"] = [im["reaction_coord_A"] for im in imgs]
+        row["frame_e_rel"] = [im["energy_rel_kcal_mol"] for im in imgs]
+        q = np.rint(np.array([im["positions_A"] for im in imgs]) * 100.0).astype(int)
+        row["pos_q"] = np.concatenate([q[:1], np.diff(q, axis=0)]).reshape(len(q), -1).tolist()
     raw = json.dumps({"reactions": rows_out}, separators=(",", ":"))
     return raw.replace("</", "<\\/")
+
+
+def decode_trajectory_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Rebuild ``images`` (as ``_landscape_explorer_images`` makes them) in a parsed trajectory payload, in place."""
+    for row in payload["reactions"]:
+        arc, e_rel = row.pop("frame_arc_A"), row.pop("frame_e_rel")
+        q = np.cumsum(np.asarray(row.pop("pos_q"), dtype=int), axis=0)
+        row["images"] = [
+            {
+                "index": k,
+                "reaction_coord_A": arc[k],
+                "reaction_coord_norm": round(arc[k] / arc[-1], 4),
+                "energy_rel_kcal_mol": e_rel[k],
+                "positions_A": (q[k].reshape(-1, 3) / 100.0).tolist(),
+            }
+            for k in range(len(arc))
+        ]
+    return payload
 
 
 def build_neb_storyline_html(
@@ -662,6 +791,7 @@ def build_neb_storyline_html(
     s = ctx["summary"]
     cg = ctx["corr_gas"]
     cpzr = ctx["by_id"]["CpZr_NMe2_betaH_elim"]
+    hcds = ctx["by_id"]["HCDS_SiCl2_elim"]
     sel = s["ttip_selectivity"]
     ex_prop = [abs(r["signed_err"]) for r in ctx["rows"] if r["reaction_id"] != "TTIP_propene_elim"]
     mae_ex_propene = sum(ex_prop) / len(ex_prop)
@@ -671,27 +801,27 @@ def build_neb_storyline_html(
     return rf"""
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px;">
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; border-radius:6px; padding:16px;">
-                <div style="font-size:0.8rem; font-weight:700; color:#64748b;">8대 반응경로 장벽 정합성 (CI-NEB)</div>
-                <div style="font-size:1.75rem; font-weight:800; color:#0369a1; margin:4px 0;">MAE {s['mae_ea_kcal_mol']:.2f} kcal/mol</div>
-                <div style="font-size:0.8rem; color:#475569;">RMSE <strong>{s['rmse_ea_kcal_mol']:.2f}</strong>, Bias <strong>{s['bias_mean_signed_err_kcal_mol']:+.2f}</strong> kcal/mol; <code>TTIP(pro)</code> 단계적 C&ndash;O 신장 제외 7종 MAE <strong>{mae_ex_propene:.2f}</strong></div>
+                <div style="font-size:0.8rem; font-weight:700; color:#64748b;">8대 반응경로 장벽 정합성 (경로 최고점 E<sub>a</sub>)</div>
+                <div style="font-size:1.75rem; font-weight:800; color:#0369a1; margin:4px 0;">MAE {s['mae_ea_path_kcal_mol']:.2f} kcal/mol</div>
+                <div style="font-size:0.8rem; color:#475569;">RMSE <strong>{s['rmse_ea_path_kcal_mol']:.2f}</strong>, Bias <strong>{s['bias_ea_path_kcal_mol']:+.2f}</strong> kcal/mol; <code>TTIP(pro)</code> 제외 7종 MAE <strong>{mae_ex_propene:.2f}</strong>; CI-NEB 최고 이미지 기준 MAE {s['mae_ea_kcal_mol']:.2f}</div>
               </div>
 
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #7c3aed; border-radius:6px; padding:16px;">
                 <div style="font-size:0.8rem; font-weight:700; color:#64748b;">CpZr(NMe<sub>2</sub>)<sub>3</sub> 신규 검증 (ZAC)</div>
                 <div style="font-size:1.75rem; font-weight:800; color:#6d28d9; margin:4px 0;">{cpzr['ea_7n']:.2f} vs {cpzr['ea_lit']:.2f} kcal/mol</div>
-                <div style="font-size:0.8rem; color:#475569;">&beta;-H 제거 HNMe<sub>2</sub> 이탈 TS (<code>n_imag=1 [{cpzr['imag_freqs'][0]} cm<sup>-1</sup>]</code>), 예측 $T_{{1\%}}$ = <strong>{cpzr['t1_7n_1e13']:.1f}&deg;C</strong> (실험 305&ndash;350&deg;C)</div>
+                <div style="font-size:0.8rem; color:#475569;">해결된 경로 {_path_str(cpzr)}: 최고점은 흡열 FS(HNMe<sub>2</sub> 부가체), 예측 $T_{{1\%}}$ = <strong>{cpzr['t1_7n_1e13']:.1f}&deg;C</strong> (실험 305&ndash;350&deg;C)</div>
               </div>
 
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #059669; border-radius:6px; padding:16px;">
                 <div style="font-size:0.8rem; font-weight:700; color:#64748b;">기상 단분자 T<sub>decomp</sub> 상관성 (N={cg['n']})</div>
                 <div style="font-size:1.75rem; font-weight:800; color:#047857; margin:4px 0;">r = {cg['r_7n']:.3f} (BDE {cg['r_bde']:.3f})</div>
-                <div style="font-size:0.8rem; color:#475569;">문헌 장벽 $r={cg['r_lit']:.3f}$; 정적 <code>BDE_min</code>이 역전시키는 <code>CpZr</code>&middot;<code>GaEt3</code>&middot;<code>HCDS</code> 내열성 서열 복원</div>
+                <div style="font-size:0.8rem; color:#475569;">문헌 장벽 $r={cg['r_lit']:.3f}$; SevenNet 경로 E<sub>a</sub> vs 기상 5종 실험 T<sub>decomp</sub> 중간값 (표본 5개)</div>
               </div>
 
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #d97706; border-radius:6px; padding:16px;">
                 <div style="font-size:0.8rem; font-weight:700; color:#64748b;">NEB 자동화 판정 &amp; 온도 불확도</div>
-                <div style="font-size:1.75rem; font-weight:800; color:#b45309; margin:4px 0;">&plusmn;{ctx['dt_halfwidth_c']:.1f}&deg;C / Stage-3</div>
-                <div style="font-size:0.8rem; color:#475569;">무작위 IDPP 실패 방지 위해 SMARTS 템플릿 &middot; 고리 TS 시딩 &middot; 부분 헤시안 판정 기준 기반 선별 자동화 적용</div>
+                <div style="font-size:1.75rem; font-weight:800; color:#b45309; margin:4px 0;">&plusmn;{ctx['dt_halfwidth_c']:.1f}&deg;C</div>
+                <div style="font-size:0.8rem; color:#475569;">경로 분할(Sella saddle + IRC): IRC로 확인한 saddle <strong>{s['n_path_saddles_irc_checked']}</strong>개, 쓸 수 있는 saddle이 없어 band 최고점을 쓴 구간 <strong>{s['n_path_band_tops_without_saddle']}</strong>개, E<sub>a</sub> = FS인 반응 {s['n_ea_path_at_fs']}개</div>
               </div>
             </div>
 
@@ -700,14 +830,14 @@ def build_neb_storyline_html(
             <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:16px; margin-bottom:18px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                 <div style="font-weight:700; font-size:1.0rem; color:#0f172a;">
-                  [NEB Kinetics Plot] 8대 반응 장벽 정합성 및 E<sub>a</sub><sup>CI-NEB</sup> 대 실험 T<sub>decomp</sub> 연계 분포
+                  [NEB Kinetics Plot] 8대 반응 장벽 정합성 및 E<sub>a</sub><sup>path</sup> 대 실험 T<sub>decomp</sub> 연계 분포
                 </div>
-                <span class="badge badge-3g" style="font-size:0.74rem;">8 Channels &bull; FS Topology {s['n_valid_fs_topology']}/{s['n_reactions']} &bull; Core TS 1-Imag {s['n_exact_1_imag_core_ts']}/{s['n_reactions']}</span>
+                <span class="badge badge-3g" style="font-size:0.74rem;">8 Channels &bull; FS Topology {s['n_valid_fs_topology']}/{s['n_reactions']} &bull; IRC-checked saddles {s['n_path_saddles_irc_checked']}</span>
               </div>
               {svg_html}
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:12px; padding:12px 14px; background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:6px;">
                 <div style="font-size:0.83rem; color:#1e3a8a; line-height:1.55; max-width:740px;">
-                  <strong>핵심 결론:</strong> 정적 균일 해리 지표(<code>BDE_min</code>)는 <code>CpZr(NMe2)3</code>(69.96 kcal/mol) &gt; <code>HCDS</code>(42.16 kcal/mol)로 내열성을 오판하지만, SevenNet CI-NEB는 리간드 간 협동 &beta;-H 제거({cpzr['ea_7n']:.2f} kcal/mol)를 포착하여 실제 $T_{{\text{{decomp}}}}$ 서열을 복원합니다. 단, <code>TTIP</code>의 산화물 표면 자가촉매 하강과 <code>TDMAT</code>/<code>CpZr</code>의 공반응 교환 대비 자가분해 차이로 인해, ALD 공정창 판정은 이중 장벽($E_a^{{\text{{self-decomp}}}} - E_a^{{\text{{surface/ALD}}}}$) 체계로 해석해야 합니다.
+                  <strong>핵심 결론:</strong> 정적 균일 해리 지표(<code>BDE_min</code>)는 <code>CpZr(NMe2)3</code>({cpzr['bde_min']:.2f} kcal/mol) &gt; <code>HCDS</code>({hcds['bde_min']:.2f} kcal/mol)로 내열성을 오판하지만, SevenNet 경로 E<sub>a</sub>는 리간드 간 협동 &beta;-H 제거 경로(CpZr {cpzr['ea_7n']:.2f} &lt; HCDS {hcds['ea_7n']:.2f} kcal/mol)로 실험 $T_{{\text{{decomp}}}}$ 순서를 따릅니다. 두 값의 차이({hcds['ea_7n'] - cpzr['ea_7n']:.1f} kcal/mol, 문헌 {hcds['ea_lit'] - cpzr['ea_lit']:.1f})는 MAE({s['mae_ea_path_kcal_mol']:.2f})보다 {'작습니다' if hcds['ea_7n'] - cpzr['ea_7n'] < s['mae_ea_path_kcal_mol'] else '큽니다'}. 단, <code>TTIP</code>의 산화물 표면 자가촉매 하강과 <code>TDMAT</code>/<code>CpZr</code>의 공반응 교환 대비 자가분해 차이로 인해, ALD 공정창 판정은 이중 장벽($E_a^{{\text{{self-decomp}}}} - E_a^{{\text{{surface/ALD}}}}$) 체계로 해석해야 합니다.
                 </div>
                 <button type="button" onclick="jumpToTechnicalSection('neb-decomp-kinetics')" class="btn-pdf" style="background:#0369a1; color:#fff; border-color:#0369a1; cursor:pointer;">
                   Section 17 상세 분석 보기 &rarr;
@@ -727,6 +857,10 @@ def build_neb_technical_html(
     ca = ctx["corr_all_uni"]
     cpzr = ctx["by_id"]["CpZr_NMe2_betaH_elim"]
     cpzr_bonds = cpzr["bond_lengths_A"]
+    by_id = ctx["by_id"]
+    st1 = ctx["settings"]
+    psett = st1["path_resolution"]
+    cpzr_ts = next(p for p in cpzr["path_points"] if p["type"] == "ts")
     svg_html = _build_neb_kinetics_svg(ctx)
     mep_overlay_svg = _build_multi_neb_mep_overlay_svg(ctx)
     explorer_tech_html = _build_neb_explorer_shell("technical", "CpZr_NMe2_betaH_elim")
@@ -739,11 +873,6 @@ def build_neb_technical_html(
             '<span style="color:#059669; font-weight:700;">Yes</span>'
             if r["converged"]
             else '<span style="color:#b45309; font-weight:600;">No</span>'
-        )
-        vib_str = (
-            f"<strong style='color:#059669;'>1</strong> ({r['imag_freqs'][0]} cm<sup>-1</sup>)"
-            if r["n_imag"] == 1
-            else f"{r['n_imag']} ({', '.join(str(x) for x in r['imag_freqs']) if r['imag_freqs'] else 'endpoint/flat'})"
         )
         bond_summary = ", ".join(
             f"{k.split('_', 1)[1]}: {v['IS_A']}→<strong>{v['TS_A']}</strong>→{v['FS_A']}"
@@ -760,10 +889,10 @@ def build_neb_technical_html(
                 <td style="text-align:center; font-family:'JetBrains Mono';"><strong>{r['ea_lit']:.2f}</strong><br><a href="{doi_url}" target="_blank" style="font-size:0.7rem;">{r['lit_doi']}</a></td>
                 <td style="text-align:center; font-family:'JetBrains Mono'; color:#0369a1;"><strong>{r['ea_7n']:.2f}</strong></td>
                 <td style="text-align:center; font-family:'JetBrains Mono';">{r['signed_err']:+.2f}</td>
+                <td style="font-size:0.74rem; font-family:'JetBrains Mono';">{_path_str(r)}</td>
+                <td style="text-align:center; font-family:'JetBrains Mono';">{r['ea_cineb']:.2f}<br>{r['fmax']:.3f} ({conv_badge})</td>
                 <td style="text-align:center; font-family:'JetBrains Mono';">{r['de_sep']:.2f}</td>
-                <td style="text-align:center; font-family:'JetBrains Mono';">{r['fmax']:.4f}<br>({conv_badge})</td>
-                <td style="text-align:center; font-size:0.77rem;">{vib_str}</td>
-                <td style="text-align:center; font-family:'JetBrains Mono';">{r['wall_time_s']:.1f} s</td>
+                <td style="text-align:center; font-family:'JetBrains Mono';">{r['wall_time_s']:.0f} + {r['path_wall_time_s']:.0f} s</td>
                 <td style="font-size:0.74rem; font-family:'JetBrains Mono';">{bond_summary}</td>
               </tr>"""
         )
@@ -804,14 +933,14 @@ def build_neb_technical_html(
         )
 
     return rf"""
-        <!-- Card 1: 8-Channel SevenNet CI-NEB Benchmark -->
+        <!-- Card 1: 8-Channel SevenNet NEB Benchmark (resolved-path Ea) -->
         <div class="card" style="margin-bottom:24px; border-top:3px solid #0284c7;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <h3 class="card-title" style="margin-bottom:0;">1. [8대 반응경로 CI-NEB 벤치마크] 문헌 DFT·실험 장벽 대비 SevenNet(7net-0) 정량 검증</h3>
-            <span class="badge badge-2g">MAE {s['mae_ea_kcal_mol']:.2f} &middot; RMSE {s['rmse_ea_kcal_mol']:.2f} kcal/mol &bull; FS {s['n_valid_fs_topology']}/{s['n_reactions']} &bull; Core TS 1-Imag {s['n_exact_1_imag_core_ts']}/{s['n_reactions']}</span>
+            <h3 class="card-title" style="margin-bottom:0;">1. [8대 반응경로 NEB 벤치마크] 문헌 DFT·실험 장벽 대비 {ctx['model']} 정량 검증</h3>
+            <span class="badge badge-2g">경로 E<sub>a</sub> MAE {s['mae_ea_path_kcal_mol']:.2f} &middot; RMSE {s['rmse_ea_path_kcal_mol']:.2f} kcal/mol &bull; FS {s['n_valid_fs_topology']}/{s['n_reactions']} &bull; IRC-checked saddles {s['n_path_saddles_irc_checked']}</span>
           </div>
           <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.65; margin-bottom:14px;">
-            <code>database/benchmark_unified_latest_160.json</code> 내 실존 반도체 프리커서 및 대조군 7종(총 8개 반응 채널)을 대상으로 ASE <code>improvedtangent</code> NEB + CI-NEB(총 7개 이미지, <code>k_spring=0.10 eV/&Aring;&sup2;</code>, 조기 CI 점화 <code>neb_steps=15&ndash;75</code>, <code>FIRE maxstep=0.035&ndash;0.05 &Aring;</code>)를 일관 적용한 결과입니다. 모든 계산에서 최종 상태(FS) 위상 검증 <strong>{s['n_valid_fs_topology']}/{s['n_reactions']}</strong>을 통과하였으며, 전체 활성화 장벽 오차는 <strong>MAE {s['mae_ea_kcal_mol']:.2f} kcal/mol</strong>(<code>TTIP propene</code> C&ndash;O 우회 편차를 사후 제외한 7종 참고값 {sum(abs(r['signed_err']) for r in ctx['rows'] if r['reaction_id'] != 'TTIP_propene_elim') / 7.0:.2f} kcal/mol), 평균 부호 편향 <strong>{s['bias_mean_signed_err_kcal_mol']:+.2f} kcal/mol</strong>입니다. 단, CI-NEB 수렴은 <strong>{s['n_converged_cineb']}/{s['n_reactions']}</strong>, 허수 진동수 1개의 핵심 TS 확인은 <strong>{s['n_exact_1_imag_core_ts']}/{s['n_reactions']}</strong>뿐이므로 나머지 채널의 장벽은 TS가 확인되지 않은 근사치이며, 표본 8개로 산출한 MAE는 통계적 정밀도가 낮습니다.
+            <code>database/mlip/{mlip.ACTIVE}/derived/benchmark_unified_latest_160.json</code> 내 실존 반도체 프리커서 및 대조군 7종(총 8개 반응 채널)을 3단계로 계산했습니다. (1) ASE <code>improvedtangent</code> NEB + CI-NEB: 총 {st1['n_intermediate_images'] + 2}개 이미지, 에너지 가중 스프링 <code>k={st1['k_spring']:.2f}&ndash;{st1['k_spring_max']:.2f} eV/&Aring;&sup2;</code>, <code>FIRE maxstep={st1['maxstep_A']} &Aring;</code>, NEB f<sub>max</sub> {st1['neb_fmax_ev_A']} &rarr; CI f<sub>max</sub> {st1['cineb_fmax_ev_A']} eV/&Aring;. (2) 경로 분할: 밴드를 중간체에서 나누고 구간마다 Sella saddle 탐색, 허수 진동수 1개(&gt; {psett['imag_min_cm1']:.0f} cm<sup>-1</sup>) 확인, Sella IRC로 양 끝을 연결합니다. (3) 이웃한 극소점 사이를 성긴 EW-CI-NEB({psett['landscape_spacing_A']} &Aring; 간격, f<sub>max</sub> {psett['landscape_fmax_ev_A']})로 이어 전체 landscape를 얻습니다. SevenNet E<sub>a</sub>는 해결된 IS &rarr; FS 경로의 최고점이며(흡열 FS 포함), 1차 saddle 하나는 자신과 IRC 양 끝만 보증하므로 CI-NEB 최고 이미지 대신 이 값을 씁니다. FS 위상 검증 <strong>{s['n_valid_fs_topology']}/{s['n_reactions']}</strong>, 경로 E<sub>a</sub> 오차 <strong>MAE {s['mae_ea_path_kcal_mol']:.2f} kcal/mol</strong>(<code>TTIP propene</code> 제외 7종 참고값 {sum(abs(r['signed_err']) for r in ctx['rows'] if r['reaction_id'] != 'TTIP_propene_elim') / 7.0:.2f}), 평균 부호 편향 <strong>{s['bias_ea_path_kcal_mol']:+.2f} kcal/mol</strong>입니다(CI-NEB 최고 이미지 기준 MAE {s['mae_ea_kcal_mol']:.2f}, CI-NEB 수렴 {s['n_converged_cineb']}/{s['n_reactions']}). IRC로 확인한 saddle은 {s['n_path_saddles_irc_checked']}개이고, 쓸 수 있는 saddle이 없어 band 최고점을 쓴 구간이 {s['n_path_band_tops_without_saddle']}개입니다. 판정 기준값({psett['same_state_kcal_mol']} kcal/mol, {psett['imag_min_cm1']:.0f} cm<sup>-1</sup>, {psett['flat_kcal_mol']} kcal/mol, {psett['max_atom_jump_A']} &Aring;)은 이 8개 반응에서 정했고, 표본 8개로 산출한 MAE는 통계적 정밀도가 낮습니다.
           </p>
 
           <div style="margin-bottom:16px;">
@@ -826,13 +955,13 @@ def build_neb_technical_html(
                   <th>반응식 &amp; 메커니즘</th>
                   <th style="text-align:center;">DB BDE<sub>min</sub><br>(kcal/mol)</th>
                   <th style="text-align:center;">문헌 E<sub>a</sub> &amp; DOI<br>(kcal/mol)</th>
-                  <th style="text-align:center;">SevenNet E<sub>a</sub><br>(kcal/mol)</th>
+                  <th style="text-align:center;">SevenNet 경로 E<sub>a</sub><br>(kcal/mol)</th>
                   <th style="text-align:center;">Signed Error<br>(kcal/mol)</th>
+                  <th>해결된 경로 정지점 (kcal/mol)</th>
+                  <th style="text-align:center;">CI-NEB 최고 이미지<br>f<sub>max</sub> (eV/&Aring;, 수렴)</th>
                   <th style="text-align:center;">&Delta;E<sub>sep</sub><sup>&infin;</sup><br>(kcal/mol)</th>
-                  <th style="text-align:center;">f<sub>max</sub> (eV/&Aring;)<br>(Convergence)</th>
-                  <th style="text-align:center;">핵심 헤시안<br>n<sub>imag</sub></th>
-                  <th style="text-align:center;">CPU 시간</th>
-                  <th>전이상태 결합 길이 변화 (&Aring;)</th>
+                  <th style="text-align:center;">계산 시간<br>(CI-NEB + 경로)</th>
+                  <th>CI-NEB 밴드 결합 길이 (IS&rarr;최고 이미지&rarr;FS, &Aring;)</th>
                 </tr>
               </thead>
               <tbody>
@@ -842,14 +971,14 @@ def build_neb_technical_html(
           </div>
         </div>
 
-        <!-- Card 1-B: Normalized Reaction-Coordinate Profiles & Step-by-Step 3D Structure Explorer -->
+        <!-- Card 1-B: Resolved-Path Landscapes & Step-by-Step 3D Explorer of the Stage-1 CI-NEB Band -->
         <div class="card" id="neb-mep-explorer-card" style="margin-bottom:24px; border-top:3px solid #6366f1;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <h3 class="card-title" style="margin-bottom:0;">1-B. [반응좌표 에너지 프로파일 및 단계별 3D 구조 시각화] 8대 CI-NEB 최소에너지경로(MEP) 탐색기</h3>
-            <span class="badge" style="background:#e0e7ff; color:#3730a3; border:1px solid #c7d2fe;">Reaction Coordinate &xi; = s / s_total &bull; 7-Image Structural Stepping</span>
+            <h3 class="card-title" style="margin-bottom:0;">1-B. [해결된 경로 에너지 landscape 및 단계별 3D 구조 시각화] 8대 반응 경로 탐색기</h3>
+            <span class="badge" style="background:#e0e7ff; color:#3730a3; border:1px solid #c7d2fe;">Arc Length &xi; = s / s_total &bull; {st1['n_intermediate_images'] + 2}-Image CI-NEB Stepping</span>
           </div>
           <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.65; margin-bottom:14px;">
-            각 CI-NEB 밴드의 전체 7개 이미지(&Delta;s<sub>k</sub> = &#8214;<b>R</b><sub>k</sub> &minus; <b>R</b><sub>k&minus;1</sub>&#8214;<sub>F</sub> 누적 데카르트 경로 길이 기준 정규화 반응좌표 &xi; &isin; [0, 1])에 따른 상대 에너지 프로파일을 비교하고, 하단 인터랙티브 탐색기에서 반응별 &Delta;E(&xi;) 곡선과 각 이미지 단계(IS &rarr; TS &rarr; FS)의 3D 배위 구조 및 활성 결합 길이 변화를 직접 확인할 수 있습니다.
+            상단 그림은 3단계 landscape입니다: 해결된 경로의 이웃한 극소점(&#9632;: IS, 중간체, FS) 사이를 EW-CI-NEB로 이어 붙인 전체 경로의 상대 에너지를 누적 데카르트 경로 길이(&Delta;s<sub>k</sub> = &#8214;<b>R</b><sub>k</sub> &minus; <b>R</b><sub>k&minus;1</sub>&#8214;<sub>F</sub>)로 정규화한 &xi; &isin; [0, 1]에 대해 그렸고, 숫자는 경로 E<sub>a</sub>입니다. 같은 경로는 <code>neb_traj/&lt;반응&gt;_landscape.traj</code>(전체 밴드)와 <code>&lt;반응&gt;_stationary.traj</code>(정지점)에 에너지와 함께 저장되어 <code>ase gui</code>로 열 수 있습니다. 하단 인터랙티브 탐색기는 같은 landscape의 모든 frame에 대해 &Delta;E(&xi;) 곡선, 3D 배위 구조, 활성 결합 길이 변화를 보여줍니다.
           </p>
           <div style="margin-bottom:18px;">
             {mep_overlay_svg}
@@ -873,9 +1002,10 @@ def build_neb_technical_html(
               <div style="font-size:0.83rem; color:#334155; line-height:1.6;">
                 $$\text{{CpZr(NMe}}_2)_3 \longrightarrow \text{{CpZr(NMe}}_2)(\eta^2\text{{-N(Me)CH}}_2) + \text{{HNMe}}_2$$
                 <ul style="margin:6px 0 0 18px; padding:0;">
-                  <li><strong>활성화 장벽:</strong> SevenNet CI-NEB <strong>{cpzr['ea_7n']:.2f} kcal/mol</strong> vs 문헌 M06L DFT <strong>{cpzr['ea_lit']:.2f} kcal/mol</strong> (144.9 kJ/mol, Signed Error {cpzr['signed_err']:+.2f} kcal/mol).</li>
-                  <li><strong>전이상태 기하 및 진동 모드:</strong> <code>n_imag = 1 [{cpzr['imag_freqs'][0]} cm<sup>-1</sup>]</code>의 순수 양성자 이동 안장점 확보 (<code>C<sub>&alpha;</sub>&ndash;H</code>: {cpzr_bonds['breaking_Ca_H']['IS_A']}&rarr;<strong>{cpzr_bonds['breaking_Ca_H']['TS_A']}</strong>&rarr;{cpzr_bonds['breaking_Ca_H']['FS_A']} &Aring;; <code>N<sub>leave</sub>&ndash;H</code>: {cpzr_bonds['forming_Nleave_H']['IS_A']}&rarr;<strong>{cpzr_bonds['forming_Nleave_H']['TS_A']}</strong>&rarr;{cpzr_bonds['forming_Nleave_H']['FS_A']} &Aring;; 메탈라사이클 <code>Zr&ndash;C<sub>&alpha;</sub></code>: {cpzr_bonds['forming_Zr_Ca']['IS_A']}&rarr;<strong>{cpzr_bonds['forming_Zr_Ca']['TS_A']}</strong>&rarr;{cpzr_bonds['forming_Zr_Ca']['FS_A']} &Aring;).</li>
-                  <li><strong>결합 열역학:</strong> 반응 부가체(&Delta;E<sub>adduct</sub> = +{cpzr['de_adduct']:.2f} kcal/mol, <code>Zr&ndash;N<sub>leave</sub></code> 2.375 &Aring;) 거쳐 기상 완전 분리 시 &Delta;E<sub>sep</sub> = +{cpzr['de_sep']:.2f} kcal/mol (문헌 ~20.8 kcal/mol).</li>
+                  <li><strong>활성화 장벽:</strong> SevenNet 경로 최고점 <strong>{cpzr['ea_7n']:.2f} kcal/mol</strong>(흡열 FS, CI-NEB 최고 이미지 {cpzr['ea_cineb']:.2f}) vs 문헌 M06L DFT <strong>{cpzr['ea_lit']:.2f} kcal/mol</strong> (144.9 kJ/mol, Signed Error {cpzr['signed_err']:+.2f} kcal/mol).</li>
+                  <li><strong>해결된 경로:</strong> {_path_str(cpzr)}. 내부 TS({cpzr_ts['rel']:.2f} kcal/mol, 허수 진동수 1개 {abs(cpzr_ts['imag']):.0f}i)는 C<sub>&alpha;</sub>&ndash;H &rarr; N<sub>leave</sub>&ndash;H 양성자 이동이고, IRC 끝은 H가 옮겨간 HNMe<sub>2</sub> 배위 중간체입니다. 이후 HNMe<sub>2</sub> 이탈은 장벽 없이 FS까지 오르므로(Zr&ndash;N 이완 scan으로 확인) 최고점은 FS입니다. FS는 agostic Zr&middot;&middot;&middot;H 접촉이 있는 배좌이며, 이 접촉이 없는 배좌가 3.7 kcal/mol 낮습니다(배좌 탐색은 보류).</li>
+                  <li><strong>CI-NEB 밴드 결합 길이 (IS &rarr; 최고 이미지 &rarr; FS):</strong> (<code>C<sub>&alpha;</sub>&ndash;H</code>: {cpzr_bonds['breaking_Ca_H']['IS_A']}&rarr;<strong>{cpzr_bonds['breaking_Ca_H']['TS_A']}</strong>&rarr;{cpzr_bonds['breaking_Ca_H']['FS_A']} &Aring;; <code>N<sub>leave</sub>&ndash;H</code>: {cpzr_bonds['forming_Nleave_H']['IS_A']}&rarr;<strong>{cpzr_bonds['forming_Nleave_H']['TS_A']}</strong>&rarr;{cpzr_bonds['forming_Nleave_H']['FS_A']} &Aring;; 메탈라사이클 <code>Zr&ndash;C<sub>&alpha;</sub></code>: {cpzr_bonds['forming_Zr_Ca']['IS_A']}&rarr;<strong>{cpzr_bonds['forming_Zr_Ca']['TS_A']}</strong>&rarr;{cpzr_bonds['forming_Zr_Ca']['FS_A']} &Aring;).</li>
+                  <li><strong>결합 열역학:</strong> 반응 부가체(&Delta;E<sub>adduct</sub> = +{cpzr['de_adduct']:.2f} kcal/mol)를 거쳐 기상 완전 분리 시 &Delta;E<sub>sep</sub> = +{cpzr['de_sep']:.2f} kcal/mol (문헌 ~20.8 kcal/mol).</li>
                 </ul>
               </div>
             </div>
@@ -885,7 +1015,7 @@ def build_neb_technical_html(
               <div style="font-size:0.83rem; color:#334155; line-height:1.6;">
                 $$\text{{CpZr(NMe}}_2)_3 \longrightarrow \text{{Zr(NMe}}_2)_2(\eta^2\text{{-N(Me)CH}}_2) + \text{{C}}_5\text{{H}}_6$$
                 <ul style="margin:6px 0 0 18px; padding:0;">
-                  <li><strong>Cp 이탈 열역학 장벽:</strong> SevenNet 분리 생성물 에너지차 &Delta;E<sub>sep</sub> = <strong>+56.57 kcal/mol</strong>로, Channel A 전체 전이상태 장벽({cpzr['ea_7n']:.2f} kcal/mol)을 +{56.57 - cpzr['ea_7n']:.2f} kcal/mol 상회하여 초기 열분해에서 Cp 탈리가 억제됨을 재현합니다.</li>
+                  <li><strong>Cp 이탈 열역학 장벽:</strong> 분리 생성물 에너지차 &Delta;E<sub>sep</sub> = <strong>+{cpzr['de_sep_channel_b']:.2f} kcal/mol</strong>로 Channel A 경로 E<sub>a</sub>({cpzr['ea_7n']:.2f})보다 {cpzr['de_sep_channel_b'] - cpzr['ea_7n']:+.2f} kcal/mol {'높아, 초기 열분해에서 Cp 탈리가 억제된다는 문헌 결론과 일치합니다' if cpzr['de_sep_channel_b'] > cpzr['ea_7n'] else '낮아, Cp 탈리가 억제된다는 문헌 결론과 어긋납니다'}(열역학 하한이며 Channel B 장벽은 계산하지 않음).</li>
                   <li><strong>TDMAZ 대비 ALD 창 확장 원리:</strong> <code>Zr(NMe2)4</code>(TDMAZ)은 &minus;NMe<sub>2</sub> 4개가 순차 탈리되며 반응성 높은 Zr 표면을 노출하는 반면, <code>CpZr(NMe2)3</code>는 처음 2개의 &minus;NMe<sub>2</sub>만 표면 &minus;OH와 저에너지(0.22/0.16 eV) 교환 후 난분해성 <code>O<sub>2</sub>ZrCp(NMe<sub>2</sub>)<sup>*</sup></code> 표면을 유지(Cp 탈리 장벽 1.66&ndash;2.26 eV)하여 305&ndash;350&deg;C 영역까지 자기제한적 성장을 보존합니다.</li>
                 </ul>
               </div>
@@ -896,7 +1026,7 @@ def build_neb_technical_html(
         <!-- Card 3: ALD T_decomp Kinetic Linkage -->
         <div class="card" style="margin-bottom:24px; border-top:3px solid #059669;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <h3 class="card-title" style="margin-bottom:0;">3. [ALD 열분해 온도(T<sub>decomp</sub>) 연계 분석] E<sub>a</sub><sup>CI-NEB</sup> &middot; BDE<sub>min</sub> 및 이중 장벽 공정창</h3>
+            <h3 class="card-title" style="margin-bottom:0;">3. [ALD 열분해 온도(T<sub>decomp</sub>) 연계 분석] E<sub>a</sub><sup>path</sup> &middot; BDE<sub>min</sub> 및 이중 장벽 공정창</h3>
             <span class="badge" style="background:#dcfce7; color:#166534; border:1px solid #86efac;">Gas-Phase r = {cg['r_7n']:.3f} vs BDE r = {cg['r_bde']:.3f}</span>
           </div>
 
@@ -930,7 +1060,7 @@ def build_neb_technical_html(
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; border-radius:6px; padding:12px;">
               <div style="font-weight:700; color:#166534; font-size:0.88rem; margin-bottom:4px;">(1) 무촉매 기상 5종에서의 BDE<sub>min</sub> 한계 극복</div>
               <p style="font-size:0.81rem; color:#14532d; line-height:1.55; margin:0;">
-                무촉매 기상 분해 5종(<code>CpZr</code>, <code>GaEt3</code>, <code>DCDS</code>, <code>HCDS</code>, <code>TEOS</code>)에서 실험 $T_{{\text{{decomp}}}}$ 중간값과의 Pearson Correlation은 <strong>문헌 E<sub>a</sub> $r={cg['r_lit']:.3f}$</strong>, <strong>SevenNet CI-NEB $r={cg['r_7n']:.3f}$</strong>인 반면 정적 <code>BDE_min</code>은 <strong>$r={cg['r_bde']:.3f}$</strong>에 그칩니다. 특히 <code>CpZr(NMe2)3</code>(BDE 69.96 &gt; HCDS 42.16)와 <code>GaEt3</code>(44.86 &gt; HCDS 42.16)는 균일 해리 에너지 기준과 달리 저에너지 협동 &beta;-H 제거 경로를 통해 <code>HCDS</code>보다 약 200&deg;C 낮은 온도에서 열분해되며, SevenNet CI-NEB는 이를 정확히 분리합니다.
+                무촉매 기상 분해 5종(<code>CpZr</code>, <code>GaEt3</code>, <code>DCDS</code>, <code>HCDS</code>, <code>TEOS</code>)에서 실험 $T_{{\text{{decomp}}}}$ 중간값과의 Pearson Correlation은 <strong>문헌 E<sub>a</sub> $r={cg['r_lit']:.3f}$</strong>, <strong>SevenNet 경로 E<sub>a</sub> $r={cg['r_7n']:.3f}$</strong>인 반면 정적 <code>BDE_min</code>은 <strong>$r={cg['r_bde']:.3f}$</strong>에 그칩니다. 특히 <code>CpZr(NMe2)3</code>(BDE {by_id['CpZr_NMe2_betaH_elim']['bde_min']:.2f})와 <code>GaEt3</code>(BDE {by_id['GaEt3_betaH_elim']['bde_min']:.2f})는 BDE로는 <code>HCDS</code>(BDE {by_id['HCDS_SiCl2_elim']['bde_min']:.2f})와 비슷하거나 높지만, 저에너지 협동 &beta;-H 제거 경로를 통해 <code>HCDS</code>보다 약 200&deg;C 낮은 온도에서 열분해됩니다. SevenNet 경로 E<sub>a</sub>(CpZr {by_id['CpZr_NMe2_betaH_elim']['ea_7n']:.2f}, GaEt3 {by_id['GaEt3_betaH_elim']['ea_7n']:.2f}, HCDS {by_id['HCDS_SiCl2_elim']['ea_7n']:.2f} kcal/mol)도 같은 순서를 주지만, HCDS와의 차이는 문헌(CpZr {by_id['CpZr_NMe2_betaH_elim']['ea_lit']:.2f}, GaEt3 {by_id['GaEt3_betaH_elim']['ea_lit']:.2f}, HCDS {by_id['HCDS_SiCl2_elim']['ea_lit']:.2f})보다 작습니다.
               </p>
             </div>
             <div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #d97706; border-radius:6px; padding:12px;">
@@ -946,7 +1076,7 @@ def build_neb_technical_html(
         <div class="card" style="margin-bottom:24px; border-top:3px solid #d97706;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <h3 class="card-title" style="margin-bottom:0;">4. [NEB 자동화 타당성 평가] 연산 비용 &middot; 실패 모드 진단 및 Stage-3 계층형 파이프라인 설계</h3>
-            <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">Stage-3 Selective Pipeline &bull; Guarded CI-NEB</span>
+            <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">Stage-3 Selective Pipeline &bull; CI-NEB + 경로 분할</span>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:16px;">
@@ -957,15 +1087,15 @@ def build_neb_technical_html(
               </div>
             </div>
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:13px;">
-              <div style="font-weight:700; color:#0f172a; font-size:0.86rem; margin-bottom:4px;">CPU 연산 비용 및 GPU 가속 요구사항</div>
+              <div style="font-weight:700; color:#0f172a; font-size:0.86rem; margin-bottom:4px;">연산 비용 (GPU, flash)</div>
               <div style="font-size:0.8rem; color:#475569; line-height:1.5;">
-                CPU(1&ndash;4스레드) 기준 소형 실란(8원자)은 <code>{min(r['wall_time_s'] for r in ctx['rows'] if 'Si' in r['reaction_id'] and r['reaction_id'] != 'TEOS_C2H4_elim'):.1f}&ndash;{max(r['wall_time_s'] for r in ctx['rows'] if 'Si' in r['reaction_id'] and r['reaction_id'] != 'TEOS_C2H4_elim'):.1f} s</code>로 신속하나, 중대형 알콕사이드&middot;아마이드(22&ndash;45원자)는 밴드당 <code>{min(r['wall_time_s'] for r in ctx['rows'] if r['reaction_id'] not in {'HCDS_SiCl2_elim', 'DCDS_SiHCl_elim'}):.1f}&ndash;{max(r['wall_time_s'] for r in ctx['rows'] if r['reaction_id'] not in {'HCDS_SiCl2_elim', 'DCDS_SiHCl_elim'}):.1f} s</code>가 소요됩니다. 대량 자동화에는 <strong>Stage 1&ndash;2 통과 후보 한정 실행</strong> 및 GPU/cuEquivariance 가속이 필수입니다.
+                반응당 1단계 CI-NEB <code>{min(r['wall_time_s'] for r in ctx['rows']):.0f}&ndash;{max(r['wall_time_s'] for r in ctx['rows']):.0f} s</code>, 경로 분할 + landscape <code>{min(r['path_wall_time_s'] for r in ctx['rows']):.0f}&ndash;{max(r['path_wall_time_s'] for r in ctx['rows']):.0f} s</code>가 소요됩니다. 연한 진동 모드 영역에서 saddle 후보가 많은 반응(<code>TTIP</code> acetone)이 가장 오래 걸립니다. 대량 자동화에는 <strong>Stage 1&ndash;2 통과 후보 한정 실행</strong>이 필요합니다.
               </div>
             </div>
             <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:13px;">
-              <div style="font-weight:700; color:#991b1b; font-size:0.86rem; margin-bottom:4px;">비편향 IDPP 자동화의 3대 실패 유형</div>
+              <div style="font-weight:700; color:#991b1b; font-size:0.86rem; margin-bottom:4px;">TS seed 없는 시작 밴드의 3대 실패 유형 (SevenNet-0 초기 시도)</div>
               <div style="font-size:0.8rem; color:#7f1d1d; line-height:1.5;">
-                단순 선형 보간은 (1) <code>GaEt3</code> C&ndash;H 균일 해리 이탈(102.70 kcal/mol), (2) <code>TTIP</code> 선행 Ti&ndash;O 절단 우회(71.23 kcal/mol), (3) <code>TEOS</code> 늦은 CI 점화로 인한 좁은 능선 미끄러짐(21.46 kcal/mol) 및 <code>CpZr</code> RDKit &eta;<sup>1</sup> 붕괴를 유발하므로 규칙 기반 시딩이 필수입니다.
+                TS seed 없이 IS&ndash;FS만으로 만든 시작 밴드는 (1) <code>GaEt3</code> C&ndash;H 균일 해리 이탈(102.70 kcal/mol), (2) <code>TTIP</code> 선행 Ti&ndash;O 절단 우회(71.23 kcal/mol), (3) <code>TEOS</code> 늦은 CI 점화로 인한 좁은 능선 미끄러짐(21.46 kcal/mol)으로 이어졌고, 별도로 <code>CpZr</code>는 RDKit 임베딩에서 &eta;<sup>1</sup>로 붕괴했습니다. 그래서 8개 반응 모두 반응 규칙으로 만든 TS seed를 거쳐 시작 밴드를 만듭니다(IS &rarr; seed, seed &rarr; FS 각각 선형 보간 후 IDPP). (3)과 같은 유형은 현재 모델에서도 균일 스프링으로 재현되어(TEOS 13&ndash;21 kcal/mol) 에너지 가중 스프링으로 해결했습니다.
               </div>
             </div>
           </div>
@@ -974,8 +1104,8 @@ def build_neb_technical_html(
 flowchart LR
   S1["Stage 1-2: 정적 물리 스크리닝<br>(SAPIENS, V_bur, BDE_min)"] --> S2["반응 클래스 SMARTS 매칭<br>(beta-H, 4/6-원 고리, 1,2-이동)"]
   S2 --> S3["배위 보정 초기구조 생성<br>(eta^5 Piano-Stool / Kabsch 정렬)"]
-  S3 --> S4["TS 중심 25~45 percent 고리형 시딩<br>+ 조기 CI-NEB (FIRE maxstep=0.05)"]
-  S4 --> G{{"자동 품질 판정 기준<br>valid_fs &amp; TS결합 &amp; n_imag=1"}}
+  S3 --> S4["EW-CI-NEB 밴드<br>+ 경로 분할 (Sella saddle + IRC)"]
+  S4 --> G{{"자동 품질 판정 기준<br>valid_fs &amp; IRC 연결 &amp; n_imag=1"}}
   G -- "Pass" --> K["Arrhenius T_1pct &amp; 이중 장벽<br>ALD 공정창(Delta E_window) 판정"]
   G -- "Fail / Flat" --> R["시딩/스텝 보정 재시도<br>또는 VASP DFT 이관"]
           </div>

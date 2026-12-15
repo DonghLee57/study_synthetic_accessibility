@@ -31,3 +31,6 @@ database/external/atomiclimits_raw.json
 .venv_mace/
 .venv_orb/
 
+
+# per-MLIP run checkpoints
+database/mlip/*/_*ckpt.jsonl

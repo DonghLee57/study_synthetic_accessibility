@@ -16,18 +16,18 @@ import time
 from typing import Dict, List, Set
 
 import torch
-from sevenn.calculator import SevenNetCalculator
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+import mlip  # noqa: E402
 
 from run_phase2_sevenn_features import compute_precursor_physical_features  # noqa: E402
 
 MASTER_PATH = os.path.join(PROJECT_ROOT, "database", "external", "expanded_semiconductor_precursors_master.json")
-BASE_SEVENN_PATH = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_physical_features.json")
-OUT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "expanded_elements_sevenn_features.json")
+BASE_SEVENN_PATH = mlip.data_path("features_phase2_55.json")
+OUT_PATH = mlip.data_path("features_expanded_elements_75.json")
 
 
 def select_target_precursors(
@@ -92,7 +92,7 @@ def run_expanded_calculation(num_threads: int = 6, resume: bool = True) -> None:
     targets = select_target_precursors(master_records, existing_ids)
     print(f"Selected {len(targets)} expanded precursors (cached={len(cached_by_id)}, to_compute={len(targets) - len(cached_by_id)}).", flush=True)
 
-    calc = SevenNetCalculator(model="7net-0", device="cpu")
+    calc = mlip.make_calculator()
     frag_cache: dict = {}
     results_by_id = dict(cached_by_id)
     results: List[dict] = []
@@ -160,7 +160,8 @@ def _write_payload(results: List[dict], elapsed_s: float) -> None:
         by_el[el] = by_el.get(el, 0) + 1
     payload = {
         "metadata": {
-            "framework": "SevenNet (7net-0 LBFGS Relaxed) + Cavallo SambVca Sphere",
+            "framework": f"{mlip.label()} LBFGS Relaxed + Cavallo SambVca Sphere",
+            "mlip": mlip.ACTIVE,
             "selection_mode": "all_verified_expanded_precursors",
             "total_molecules_computed": len(results),
             "counts_by_element": by_el,

@@ -28,6 +28,7 @@ for _p in (HERE, os.path.join(ROOT, "external", "br_sascore")):
 
 from rdkit import Chem, RDLogger  # noqa: E402
 
+import mlip  # noqa: E402
 import tmc_sa_scorer as T  # noqa: E402
 from element_physics import compute_intrinsic_topology  # noqa: E402
 
@@ -53,15 +54,15 @@ def _cohort_smiles() -> Dict[str, Dict[str, Any]]:
         if rec.get("smiles"):
             for key in [rec.get("id")] + list(rec.get("secondary_ids") or []):
                 smi[key] = rec["smiles"]
-    zen = json.load(open(os.path.join(ROOT, "database", "external", "zenodo_2026_external_validation.json"), encoding="utf-8"))
+    zen = json.load(open(mlip.data_path("zenodo_external_validation.json"), encoding="utf-8"))
     zen12 = zen.get("curated_12_sevenn_expansion") or []
     if isinstance(zen12, dict):
         zen12 = zen12.get("records") or []
     for z in zen12:
         if isinstance(z, dict) and z.get("smiles"):
             smi.setdefault(z["id"], z["smiles"])
-    ens = json.load(open(os.path.join(ROOT, "database", "external", "umlip_ensemble_198.json"), encoding="utf-8"))["records"]
-    pat = json.load(open(os.path.join(ROOT, "database", "external", "patent_lit_expansion_candidates.json"), encoding="utf-8"))["records"]
+    ens = json.load(open(mlip.derived_path("umlip_ensemble_198.json"), encoding="utf-8"))["records"]
+    pat = json.load(open(mlip.derived_path("patent_lit_expansion_candidates.json"), encoding="utf-8"))["records"]
     inh = {r["id"] for r in pat if r.get("target_type") == "inhibitor"}
     cohort = {}
     for key, rec in ens.items():

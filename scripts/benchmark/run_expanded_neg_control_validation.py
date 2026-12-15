@@ -38,6 +38,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 sys.path.insert(0, os.path.join(RDConfig.RDContribDir, "SA_Score"))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
 
+import mlip
 import sascorer  # type: ignore
 from syba.syba import SybaClassifier  # type: ignore
 from run_refinement_and_rxn_check import compute_topology_descriptors
@@ -49,7 +50,7 @@ from tmc_sa_scorer import (
 
 def main() -> None:
     neg_db_path = os.path.join(PROJECT_ROOT, "database", "expanded_negative_controls.json")
-    p2_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+    p2_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
     exp_db_path = os.path.join(PROJECT_ROOT, "database", "benchmark_expanded_models_db.json")
 
     with open(neg_db_path, "r", encoding="utf-8") as f:

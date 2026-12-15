@@ -27,6 +27,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+import mlip  # noqa: E402
 
 ZENODO_CLEANED_CSV = os.path.join(
     PROJECT_ROOT, "database", "external", "zenodo_ald_thermal_2026", "ALD_precursor_cleaned_.csv"
@@ -34,9 +35,9 @@ ZENODO_CLEANED_CSV = os.path.join(
 ZENODO_RAW_CSV = os.path.join(
     PROJECT_ROOT, "database", "external", "zenodo_ald_thermal_2026", "ALD_precursor_raw_.csv"
 )
-UNIFIED_160_JSON = os.path.join(PROJECT_ROOT, "database", "benchmark_unified_latest_160.json")
-PATENT_49_JSON = os.path.join(PROJECT_ROOT, "database", "external", "patent_lit_expansion_candidates.json")
-OUT_JSON = os.path.join(PROJECT_ROOT, "database", "external", "zenodo_2026_external_validation.json")
+UNIFIED_160_JSON = mlip.derived_path("benchmark_unified_latest_160.json")
+PATENT_49_JSON = mlip.derived_path("patent_lit_expansion_candidates.json")
+OUT_JSON = mlip.data_path("zenodo_external_validation.json")
 
 # 12 curated flagship non-Si ALD precursors from Zenodo 20247105 not yet in our 209-mol 3D DB
 # Adds 5 brand-new elements (V, Li, Bi, Sb, B) -> expands 3D benchmark coverage from 26 to 31 elements
@@ -67,7 +68,6 @@ def main() -> None:
         find_central_atom_intrinsic,
     )
     from run_phase2_sevenn_features import compute_precursor_physical_features
-    from sevenn.calculator import SevenNetCalculator
     from tmc_sa_scorer import compute_ligand_sa
 
     br_scorer = SAScorer()
@@ -177,7 +177,7 @@ def main() -> None:
     # 4. Full SevenNet-0 3D Evaluation (LBFGS + BDE_min + %V_bur^D2 + Void-Aligned Tiered Dimer) on 12 Curated Flagship Precursors
     print(f"Running SevenNet-0 3D + Void-Aligned Tiered Dimer on {len(CURATED_12_NEW_PRECURSORS)} curated Zenodo precursors...", flush=True)
     torch.set_num_threads(4)
-    calc = SevenNetCalculator(model="7net-0", device="cpu")
+    calc = mlip.make_calculator()
     frag_cache: Dict[Any, float] = {}
     curated_results: List[Dict[str, Any]] = []
 

@@ -12,6 +12,8 @@ import os
 from collections import Counter
 from typing import Any, Dict, List, Optional
 
+from neb_html_section import compute_neb_kinetics_context
+
 
 def _render_template(tpl: str, mapping: Dict[str, Any]) -> str:
     """Substitute __TOKEN__ placeholders safely without str.format brace collisions."""
@@ -96,6 +98,9 @@ def build_analysis_history_technical_html(
     n_neb = len(n_data.get("reactions", []))
     n_exp = exp_data["summary"]["n_total"]
     timeline_svg = _build_history_timeline_svg()
+    neb_ctx = compute_neb_kinetics_context(neb_json_path, unified_json_path)
+    cpzr = neb_ctx["by_id"]["CpZr_NMe2_betaH_elim"]
+    cg = neb_ctx["corr_gas"]
 
     history_rows = [
         (
@@ -127,7 +132,7 @@ def build_analysis_history_technical_html(
             "CI-NEB 8대 분해경로 & CpZr 이중 채널",
             "8개 반응 (Si2Cl6, Si2H2Cl4, GaEt3, TEOS, TTIPx2, TDMAT+NH3, CpZr)",
             "run_sevenn_decomp_neb_benchmark.py / neb_html_section.py",
-            "정적 BDE(69.96) 대비 Cp(NMe2)3Zr β-H 협동 장벽(34.67 vs 문헌 34.63) 재현; T_decomp 상관 r=0.507->0.879 상승 및 7-이미지 3D 가시화.",
+            f"정적 BDE({cpzr['bde_min']:.2f}) 대비 Cp(NMe2)3Zr β-H 협동 경로 장벽({cpzr['ea_7n']:.2f} vs 문헌 {cpzr['ea_lit']:.2f}); 기상 T_decomp 상관 r={cg['r_bde']:.3f}(BDE)->{cg['r_7n']:.3f}(경로 Ea) 및 해결된 전체 경로 3D 가시화.",
             "Sec 17 / Step 5",
         ),
         (

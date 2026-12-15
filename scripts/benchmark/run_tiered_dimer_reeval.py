@@ -29,15 +29,16 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
+import mlip  # noqa: E402
 
 CACHE_FILES = [
-    os.path.join(PROJECT_ROOT, "database", "external", "sevenn_physical_features.json"),
-    os.path.join(PROJECT_ROOT, "database", "external", "expanded_elements_sevenn_features.json"),
-    os.path.join(PROJECT_ROOT, "database", "external", "expanded_neg_sevenn_features.json"),
-    os.path.join(PROJECT_ROOT, "database", "external", "patent_expansion_sevenn_features.json"),
+    mlip.data_path("features_phase2_55.json"),
+    mlip.data_path("features_expanded_elements_75.json"),
+    mlip.data_path("features_expanded_neg_30.json"),
+    mlip.data_path("features_patent_expansion_49.json"),
 ]
-SUMMARY_OUT = os.path.join(PROJECT_ROOT, "database", "external", "tiered_dimer_reeval_summary.json")
-CKPT_PATH = os.path.join(PROJECT_ROOT, "database", "external", "_tiered_dimer_ckpt.jsonl")
+SUMMARY_OUT = mlip.data_path("tiered_dimer_reeval_summary.json")
+CKPT_PATH = mlip.data_path("_tiered_dimer_ckpt.jsonl")
 
 _WORKER_CALC = None
 
@@ -46,9 +47,8 @@ def _init_worker() -> None:
     """Initialize one SevenNet-0 CPU calculator per worker process."""
     global _WORKER_CALC
     torch.set_num_threads(2)
-    from sevenn.calculator import SevenNetCalculator
 
-    _WORKER_CALC = SevenNetCalculator(model="7net-0", device="cpu")
+    _WORKER_CALC = mlip.make_calculator()
 
 
 def _embed_molecule_3d(smi: str) -> Chem.Mol | None:

@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from typing import Dict, List, Tuple
 
+import mlip
 from generate_pres_svgs import FONT_SANS, OUT_DIR, _rdkit_mol_svg_inner
 
 
@@ -501,8 +502,8 @@ def _flag_breakdown(recs: List[dict]) -> str:
 def build_sec04_fig03_svg() -> str:
     """Section 4 Fig 3 (Option A): 1st Synthetic Filter (Score) vs 2nd Physical Filter (Risk Flag Grouping)."""
     import json
-    ens = json.load(open("database/external/umlip_ensemble_198.json", encoding="utf-8"))["records"]
-    pat = json.load(open("database/external/patent_lit_expansion_candidates.json", encoding="utf-8"))["records"]
+    ens = json.load(open(mlip.derived_path("umlip_ensemble_198.json"), encoding="utf-8"))["records"]
+    pat = json.load(open(mlip.derived_path("patent_lit_expansion_candidates.json"), encoding="utf-8"))["records"]
     inh_pat = {r["id"] for r in pat if r.get("target_type") == "inhibitor"}
     cohort = [v for k, v in ens.items() if not k.startswith("INH") and k not in inh_pat]
     pos = sorted([v for v in cohort if not v["id"].startswith("NEG-")], key=lambda r: float(r.get("sapis_median") or 0.0))
@@ -593,7 +594,7 @@ def _sec04_fig04_cohort() -> List[dict]:
             continue
         for key in [rec.get("id")] + list(rec.get("secondary_ids") or []):
             vbur[key] = float(rec["vbur"])
-    zen = json.load(open("database/external/zenodo_2026_external_validation.json", encoding="utf-8"))
+    zen = json.load(open(mlip.data_path("zenodo_external_validation.json"), encoding="utf-8"))
     zen12 = zen.get("curated_12_sevenn_expansion") or []
     if isinstance(zen12, dict):
         zen12 = zen12.get("records") or []
@@ -601,8 +602,8 @@ def _sec04_fig04_cohort() -> List[dict]:
         if isinstance(zrec, dict) and zrec.get("vbur_d2_percent") is not None:
             vbur.setdefault(zrec["id"], float(zrec["vbur_d2_percent"]))
 
-    ens = json.load(open("database/external/umlip_ensemble_198.json", encoding="utf-8"))["records"]
-    pat = json.load(open("database/external/patent_lit_expansion_candidates.json", encoding="utf-8"))["records"]
+    ens = json.load(open(mlip.derived_path("umlip_ensemble_198.json"), encoding="utf-8"))["records"]
+    pat = json.load(open(mlip.derived_path("patent_lit_expansion_candidates.json"), encoding="utf-8"))["records"]
     inh_pat = {r["id"] for r in pat if r.get("target_type") == "inhibitor"}
     cohort = []
     for key, rec in ens.items():

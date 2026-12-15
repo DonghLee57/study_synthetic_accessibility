@@ -25,6 +25,7 @@ from rdkit.Chem import Crippen, Descriptors, Lipinski, RDConfig, rdMolDescriptor
 sys.path.insert(0, os.path.join(RDConfig.RDContribDir, "SA_Score"))
 import sascorer  # type: ignore
 
+import mlip
 from element_physics import (
     calc_buried_volume_sphere,
     calc_design2_steric_electronic_metrics,
@@ -393,9 +394,8 @@ def relax_3d_structure_with_sevenn(
     """
     from ase import Atoms
     from ase.optimize import LBFGS
-    from sevenn.calculator import SevenNetCalculator
 
-    calc = sevenn_calc if sevenn_calc is not None else SevenNetCalculator(model="7net-0", device="cpu")
+    calc = sevenn_calc if sevenn_calc is not None else mlip.make_calculator()
     atoms = Atoms(symbols=syms, positions=np.asarray(pos, dtype=float))
     atoms.calc = calc
     opt = LBFGS(atoms, logfile=None)
@@ -433,6 +433,12 @@ def detach_pro_ligands(smi: str) -> Optional[List[str]]:
         inorganic ligands (H, halide, CO, O, S) are dropped. Returns ``None`` when ``smi`` has no
         coordination center (or does not parse).
     """
+    detached = _detach_pro_ligands_counted(smi)
+    return None if detached is None else detached[0]
+
+
+def _detach_pro_ligands_counted(smi: str) -> Optional[Tuple[List[str], int]]:
+    """:func:`detach_pro_ligands` plus the number of fragments dropped because sanitization failed."""
     mol = Chem.MolFromSmiles(smi)
     if mol is None:
         return None
@@ -451,6 +457,7 @@ def detach_pro_ligands(smi: str) -> Optional[List[str]]:
     for c_idx in idxs:
         rw.RemoveAtom(c_idx)
     out: List[str] = []
+    n_failed = 0
     for frag in Chem.GetMolFrags(rw.GetMol(), asMols=True, sanitizeFrags=False):
         try:
             for a in frag.GetAtoms():
@@ -462,8 +469,8 @@ def detach_pro_ligands(smi: str) -> Optional[List[str]]:
             if l_smi and l_smi not in _SIMPLE_INORGANIC_LIGANDS:
                 out.append(l_smi)
         except Exception:
-            pass
-    return out
+            n_failed += 1
+    return out, n_failed
 
 
 def compute_ligand_sa(
@@ -476,11 +483,12 @@ def compute_ligand_sa(
     Decompose coordination complex into detached organic pro-ligands (:func:`detach_pro_ligands`)
     and score the rate-limiting ligand fragment with ``min(BR-SAScore, SAScore)``.
     """
-    ligands = detach_pro_ligands(smi)
-    if ligands is None:
+    detached = _detach_pro_ligands_counted(smi)
+    if detached is None:
         if Chem.MolFromSmiles(smi) is None:
             return sa_val
         return round(min(sa_val, br_val) if br_val < 9.9 else sa_val, 3)
+    ligands, n_unscored = detached  # n_unscored: organic fragments whose sanitization failed
     lig_scores: List[float] = []
     for l_smi in ligands:
         cand: List[float] = []
@@ -492,10 +500,18 @@ def compute_ligand_sa(
                 pass
         l_mol = Chem.MolFromSmiles(l_smi)
         if l_mol is not None:
-            cand.append(float(sascorer.calculateScore(l_mol)))
+            try:
+                cand.append(float(sascorer.calculateScore(l_mol)))
+            except Exception:
+                pass
         if cand:
             lig_scores.append(min(cand))
-    return round(max(lig_scores), 3) if lig_scores else 1.00
+        else:
+            n_unscored += 1
+    if lig_scores:
+        return round(max(lig_scores), 3)
+    # 1.00 only when every ligand is a simple inorganic one; failed scoring falls back to sa_val
+    return 1.00 if n_unscored == 0 else round(sa_val, 3)
 
 
 def compute_tmc_sa_score(
@@ -618,8 +634,8 @@ def compute_ensemble_sapis_metrics(
         iqr_bde = 0.0
 
     # Consensus physical risk flags (>= 3/4 valid models; if fewer than 4 valid models, >= max(2, len-1))
-    req_bde = 3 if len(bdes) >= 4 else max(2, len(bdes))
-    req_dim = 3 if len(ddims) >= 4 else max(2, len(ddims))
+    req_bde = 3 if len(bdes) >= 4 else max(2, len(bdes) - 1)
+    req_dim = 3 if len(ddims) >= 4 else max(2, len(ddims) - 1)
     n_low_bde = sum(1 for v in bdes if v < bde_flag_threshold_kcal)
     n_strong_dim = sum(1 for v in ddims if v < dimer_flag_threshold_kcal)
 

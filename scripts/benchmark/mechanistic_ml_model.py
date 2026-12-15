@@ -3,7 +3,7 @@
 Interpretable Metal-Ligand Physics & Mechanistic Generalization Model
 ---------------------------------------------------------------------
 Builds and benchmarks first-principles interpretable Metal-Ligand models
-over the curated 160-molecule dataset and 8-channel SevenNet-0 CI-NEB paths:
+over the curated 160-molecule dataset and 8-channel SevenNet CI-NEB paths:
 
   1. Pauling-HSAB Thermodynamic Stabilization Law (Delta E_f^std / v_M)
   2. Spherical-Saturation Steric Packing Law (%V_bur = 100 * (1 - exp(-z)))
@@ -11,7 +11,7 @@ over the curated 160-molecule dataset and 8-channel SevenNet-0 CI-NEB paths:
      contrasting interpretable laws vs 19-feat RandomForest and exposing
      why min-operator BDE_min and dimerization cannot extrapolate cleanly.
   4. 142-Molecule (102 Prec + 40 Neg) 2D M+L + SMARTS Viability Classification.
-  5. 102-Precursor Kinetic Ligand-Motif Taxonomy linked to SevenNet-0 CI-NEB.
+  5. 102-Precursor Kinetic Ligand-Motif Taxonomy linked to SevenNet CI-NEB.
 """
 
 from __future__ import annotations
@@ -324,12 +324,23 @@ def evaluate_mechanistic_ml_models(
             return "-"
         sp = item["spec"]
         en = item["energies_kcal_mol"]
-        ea_7n = en["sevenn_ea_cineb_kcal_mol"]
+        ea_7n = en["sevenn_ea_path_kcal_mol"]  # resolved-path Ea (README decision 2026-12-13)
         ea_lit = sp["lit_ea_kcal_mol"]
         ea_sep = en.get("sevenn_ea_vs_sep_react_kcal_mol")
+        if ea_sep is not None:  # stored vs the CI-NEB top image: shift to the path Ea
+            ea_sep = float(ea_sep) - float(en["sevenn_ea_cineb_kcal_mol"]) + float(ea_7n)
         if ea_sep is not None and abs(float(ea_sep) - float(ea_7n)) > 0.1:
             return f"{sp['precursor_name']}: {ea_7n:.2f} [분리계 {ea_sep:.2f}] (문헌 {ea_lit:.2f})"
         return f"{sp['precursor_name']}: {ea_7n:.2f} (문헌 {ea_lit:.2f})"
+
+    bde_by_prec = {r.get("id"): r.get("bde_min_kcal_mol") for r in recs}
+    en_of = {rid: r["energies_kcal_mol"] for rid, r in neb_by_id.items()}
+    ea_cpzr = float(en_of["CpZr_NMe2_betaH_elim"]["sevenn_ea_path_kcal_mol"])
+    bde_cpzr = float(bde_by_prec[neb_by_id["CpZr_NMe2_betaH_elim"]["spec"]["precursor_id"]])
+    de_b_cpzr = float(en_of["CpZr_NMe2_betaH_elim"]["sevenn_delta_e_sep_channel_b_kcal_mol"])
+    ea_gaet3 = float(en_of["GaEt3_betaH_elim"]["sevenn_ea_path_kcal_mol"])
+    ea_teos = float(en_of["TEOS_C2H4_elim"]["sevenn_ea_path_kcal_mol"])
+    teos_top = ea_teos >= max(float(e["sevenn_ea_path_kcal_mol"]) for e in en_of.values())
 
     motif_rows = [
         {
@@ -338,14 +349,14 @@ def evaluate_mechanistic_ml_models(
             "examples": "-NMe2 (36), -NEtMe (8), -NHtBu (7), -NEt2 (3)",
             "mechanism": "이종·인접 리간드 간 4원환 양성이동 -> 이민/아민 탈리 (협동 분해)",
             "neb_anchor": f"{_neb_str('CpZr_NMe2_betaH_elim')}; +NH3 교환 {_neb_str('TDMAT_NH3_transam')}",
-            "design_rule": "정적 BDE(69.96) 대비 장벽이 절반(34.67); 비대칭 아민 도입 시 증기압 개선 대가로 T_decomp 하강 주의",
+            "design_rule": f"정적 BDE({bde_cpzr:.2f}) 대비 장벽 {ea_cpzr:.2f}(BDE의 {ea_cpzr / bde_cpzr:.0%}); 비대칭 아민 도입 시 증기압 개선 대가로 T_decomp 하강 주의",
         },
         {
             "motif": "Spectator π-Ring / Chelate (고리 안정화)",
             "count": motif_flags["spectator_pi_chelate"],
             "examples": "Cp/MeCp/EtCp (20), acac/thd (21), amd (8), CHD/DMPD",
             "mechanism": "π-역결합 및 킬레이트 입체 차폐 (%Vbur 상승); 직접 해리 >56 kcal/mol",
-            "neb_anchor": "CpZr 내 Cp 양성자화 ΔE_sep=+56.57 (+21.90 vs β-H 장벽)",
+            "neb_anchor": f"CpZr 내 Cp 양성자화 ΔE_sep=+{de_b_cpzr:.2f} ({de_b_cpzr - ea_cpzr:+.2f} vs β-H 경로 Ea)",
             "design_rule": "표면 노출을 가리고 단량체를 보존(혼합 구경꾼-활성 Precursor 4종 확인); co-ligand 취약점만 별도 차단 필요",
         },
         {
@@ -354,7 +365,7 @@ def evaluate_mechanistic_ml_models(
             "examples": "-Et (15), -iPr, -tBu, allyl/DMBD",
             "mechanism": "동기 4중심 β-H 제거 -> M-H + 알켄(C₂H₄/C₃H₆) 탈리",
             "neb_anchor": _neb_str("GaEt3_betaH_elim"),
-            "design_rule": "Ga-C 균일해리(65.0)보다 23.5 kcal/mol 낮은 경로; 250 °C 이상 순수 열 ALD 상한 제약",
+            "design_rule": f"Ga-C 균일해리(문헌 상한 65.0)보다 {65.0 - ea_gaet3:.1f} kcal/mol 낮은 경로; 250 °C 이상 순수 열 ALD 상한 제약",
         },
         {
             "motif": "Alkoxide (경쟁 α-H vs β-H-to-O)",
@@ -362,7 +373,7 @@ def evaluate_mechanistic_ml_models(
             "examples": "-OiPr (12), -OEt (4), -OtBu (4), dmamp (5)",
             "mechanism": "주족(TEOS) 4중심 β-H-to-O 알켄 탈리 vs 전이금속(TTIP) α-H-to-M 케톤 탈리",
             "neb_anchor": f"{_neb_str('TEOS_C2H4_elim')}; {_neb_str('TTIP_acetone_elim')}",
-            "design_rule": "TEOS(52.40)는 최고 내열성 보유; Ti 등 전이금속 알콕사이드는 아세톤 α-H 채널 및 -OH 자가촉매 유의",
+            "design_rule": f"TEOS({ea_teos:.2f}){'는 8개 반응 중 최고 내열성 보유' if teos_top else ''}; Ti 등 전이금속 알콕사이드는 아세톤 α-H 채널 및 -OH 자가촉매 유의",
         },
         {
             "motif": "Halide / Disilane (1,2-이동)",

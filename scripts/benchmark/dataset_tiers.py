@@ -18,10 +18,12 @@ import sys
 from collections import Counter
 from typing import Any, Dict, List, Tuple
 
-ENSEMBLE_PATH = os.path.join("database", "external", "umlip_ensemble_198.json")
-PATENT_PATH = os.path.join("database", "external", "patent_lit_expansion_candidates.json")
-ZENODO_PATH = os.path.join("database", "external", "zenodo_2026_external_validation.json")
-TIERED_DIMER_PATH = os.path.join("database", "external", "tiered_dimer_reeval_summary.json")
+import mlip
+
+ENSEMBLE_PATH = mlip.derived_path("umlip_ensemble_198.json")
+PATENT_PATH = mlip.derived_path("patent_lit_expansion_candidates.json")
+ZENODO_PATH = mlip.data_path("zenodo_external_validation.json")
+TIERED_DIMER_PATH = mlip.data_path("tiered_dimer_reeval_summary.json", "7net-0")  # run with 7net-0 only
 
 # Population numbers that no longer describe any current tier, with what replaced them.
 # Checked against the rendered report by check_report().

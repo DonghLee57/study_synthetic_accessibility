@@ -67,11 +67,16 @@
         return 'M ' + out.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' L ');
       }
 
+      function pointLabelAt(rxn, idx) {
+        const pf = (rxn.point_frames || []).find(p => p.frame === idx);
+        return pf ? pf.label : '';
+      }
+
       function renderEnergyProfileSvg(rxn, activeStep) {
         const W = 470, H = 278;
         const x0 = 52, x1 = 446, y0 = 26, y1 = 232;
         const imgs = rxn.images || [];
-        let maxE = Math.max(rxn.ea_lit || 0, rxn.ea_7n || 0, 20);
+        let maxE = Math.max(rxn.ea_lit || 0, rxn.ea_path || 0, 20);
         let minE = 0;
         imgs.forEach(im => {
           if (im.energy_rel_kcal_mol > maxE) maxE = im.energy_rel_kcal_mol;
@@ -123,9 +128,10 @@
         pts.forEach((p, idx) => {
           const isAct = (idx === activeStep);
           const isTs = (idx === tsIdx);
-          let fill = '#ffffff';
+          const ptLbl = pointLabelAt(rxn, idx);
+          let fill = ptLbl ? '#0284c7' : '#ffffff';
           let stroke = '#0284c7';
-          let rad = 4.5;
+          let rad = ptLbl ? 4.5 : 3.0;
           if (isTs) {
             fill = '#7c3aed';
             stroke = '#5b21b6';
@@ -142,11 +148,8 @@
             nodesSvg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10.5" fill="#fef3c7" opacity="0.85" />';
           }
           nodesSvg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" />';
-          const lblY = p.y - 10 < y0 + 10 ? p.y + 16 : p.y - 9;
-          let lblTxt = String(idx);
-          if (idx === 0) lblTxt = 'IS(0)';
-          else if (idx === pts.length - 1) lblTxt = 'FS(' + idx + ')';
-          else if (isTs) lblTxt = 'TS(' + idx + ')';
+          const lblY = (ptLbl === 'Int' || p.y - 10 < y0 + 10) ? p.y + 16 : p.y - 9;
+          const lblTxt = (ptLbl || isAct) ? (ptLbl || String(idx)) + '(' + idx + ')' : '';
           nodesSvg += '<text x="' + p.x.toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="' + (isAct || isTs ? '800' : '600') + '" fill="' + (isAct ? '#b45309' : (isTs ? '#6d28d9' : '#334155')) + '">' + lblTxt + '</text>';
           nodesSvg += '</g>';
         });
@@ -155,7 +158,8 @@
         const bannerTxt = 'Step ' + activeStep + '/' + (pts.length - 1) + '  |  xi=' + actPt.im.reaction_coord_norm.toFixed(3) + ' (s=' + actPt.im.reaction_coord_A.toFixed(2) + ' A)  |  dE=' + actPt.im.energy_rel_kcal_mol.toFixed(2) + ' kcal/mol';
         let tsTag = '';
         if (tsPt) {
-          tsTag = '<text x="' + Math.min(x1 - 55, Math.max(x0 + 55, tsPt.x)).toFixed(1) + '" y="' + (tsPt.y - 20 < y0 + 8 ? tsPt.y + 26 : tsPt.y - 18).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#5b21b6">CI-TS: ' + tsPt.im.energy_rel_kcal_mol.toFixed(2) + ' kcal/mol</text>';
+          const tagLeft = tsPt.x > (x0 + x1) / 2;  // put the tag on the side away from the Ea frame
+          tsTag = '<text x="' + (tagLeft ? x0 + 6 : x1 - 6) + '" y="' + (y0 + 12) + '" text-anchor="' + (tagLeft ? 'start' : 'end') + '" font-size="8.8" font-weight="800" fill="#5b21b6">path Ea (' + esc(pointLabelAt(rxn, tsIdx)) + '): ' + rxn.ea_path.toFixed(2) + ' kcal/mol</text>';
         }
 
         return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; height:auto; display:block; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px;">' +
@@ -308,7 +312,8 @@
           scene += '<text x="' + bd.mx.toFixed(1) + '" y="' + (bd.my + 2).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="700" font-family="JetBrains Mono, monospace" fill="' + bd.col + '" pointer-events="none">' + bd.txt + '</text>';
         });
 
-        const stepLabel = stepIdx === 0 ? 'Step 0: Initial State (IS)' : (stepIdx === rxn.ts_image_index ? 'Step ' + stepIdx + ': Climbing-Image TS' : (stepIdx === rxn.images.length - 1 ? 'Step ' + stepIdx + ': Final Adduct (FS)' : 'Step ' + stepIdx + ' / ' + (rxn.images.length - 1)));
+        const ptLbl = pointLabelAt(rxn, stepIdx);
+        const stepLabel = 'Step ' + stepIdx + ' / ' + (rxn.images.length - 1) + (ptLbl ? ': ' + ptLbl : '');
         return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; height:auto; display:block; background:radial-gradient(circle at 50% 42%, #1e293b 0%, #0f172a 100%); border-radius:6px; border:1px solid #334155;">' +
           defs + scene +
           '<rect x="10" y="9" width="225" height="20" rx="4" fill="#0f172a" fill-opacity="0.82" stroke="#475569" stroke-width="0.8" />' +
@@ -319,13 +324,21 @@
       }
 
       function renderBondTableHtml(rxn, stepIdx) {
-        const img = rxn.images[stepIdx] || {};
-        const stepBonds = img.bond_lengths_A || {};
-        const summaryBonds = rxn.bond_summary_A || {};
+        const lastIdx = rxn.images.length - 1;
         const pairs = rxn.bond_probe_pairs || [];
+        const bondsAt = k => {
+          const pos = (rxn.images[k] || {}).positions_A || [];
+          const out = {};
+          pairs.forEach(pr => {
+            if (pos[pr.i] && pos[pr.j]) out[pr.label] = Math.hypot(pos[pr.i][0] - pos[pr.j][0], pos[pr.i][1] - pos[pr.j][1], pos[pr.i][2] - pos[pr.j][2]);
+          });
+          return out;
+        };
+        const stepBonds = bondsAt(stepIdx);
+        const isB = bondsAt(0), eaB = bondsAt(rxn.ts_image_index), fsB = bondsAt(lastIdx);
+        const fmt = v => (v !== undefined ? v.toFixed(2) : '-');
         let rows = '';
         pairs.forEach(pr => {
-          const sum = summaryBonds[pr.label] || {};
           const curVal = stepBonds[pr.label];
           const isForm = pr.label.indexOf('forming') === 0;
           const badge = isForm
@@ -333,15 +346,15 @@
             : '<span style="color:#c2410c; font-weight:700;">Breaking</span>';
           rows += '<tr>' +
             '<td style="padding:4px 6px;"><code>' + esc(pr.label) + '</code> (' + badge + ')</td>' +
-            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace;">' + (sum.IS_A !== undefined ? sum.IS_A.toFixed(3) : '-') + '</td>' +
-            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace; background:#fef3c7; font-weight:800; color:#92400e;">' + (curVal !== undefined ? curVal.toFixed(3) : '-') + '</td>' +
-            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace;">' + (sum.TS_A !== undefined ? sum.TS_A.toFixed(3) : '-') + '</td>' +
-            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace;">' + (sum.FS_A !== undefined ? sum.FS_A.toFixed(3) : '-') + '</td>' +
+            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace;">' + fmt(isB[pr.label]) + '</td>' +
+            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace; background:#fef3c7; font-weight:800; color:#92400e;">' + fmt(curVal) + '</td>' +
+            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace;">' + fmt(eaB[pr.label]) + '</td>' +
+            '<td style="padding:4px 6px; text-align:center; font-family:JetBrains Mono,monospace;">' + fmt(fsB[pr.label]) + '</td>' +
             '</tr>';
         });
         return '<div style="font-size:0.77rem; margin-bottom:6px; color:#334155;"><strong>반응식:</strong> <code>' + esc(rxn.equation) + '</code> &bull; <strong>기구:</strong> ' + esc(rxn.mechanism) + '</div>' +
           '<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.74rem; background:#fff; border:1px solid #e2e8f0; border-radius:4px;">' +
-          '<thead><tr style="background:#f1f5f9; color:#334155;"><th style="padding:4px 6px; text-align:left;">활성 결합 (A)</th><th style="padding:4px 6px;">IS(0)</th><th style="padding:4px 6px; background:#fde68a;">현재(Step ' + stepIdx + ')</th><th style="padding:4px 6px;">TS(' + rxn.ts_image_index + ')</th><th style="padding:4px 6px;">FS(' + (rxn.images.length - 1) + ')</th></tr></thead>' +
+          '<thead><tr style="background:#f1f5f9; color:#334155;"><th style="padding:4px 6px; text-align:left;">활성 결합 (A)</th><th style="padding:4px 6px;">IS(0)</th><th style="padding:4px 6px; background:#fde68a;">현재(Step ' + stepIdx + ')</th><th style="padding:4px 6px;">Ea ' + esc(pointLabelAt(rxn, rxn.ts_image_index)) + '(' + rxn.ts_image_index + ')</th><th style="padding:4px 6px;">FS(' + lastIdx + ')</th></tr></thead>' +
           '<tbody>' + rows + '</tbody></table></div>';
       }
 
@@ -396,7 +409,7 @@
               const bg = active ? '#4f46e5' : '#f1f5f9';
               const fg = active ? '#ffffff' : '#334155';
               const br = active ? '#4338ca' : '#cbd5e1';
-              return '<button type="button" data-rxn="' + r.reaction_id + '" style="padding:5px 10px; font-size:0.77rem; font-weight:700; border-radius:999px; border:1px solid ' + br + '; background:' + bg + '; color:' + fg + '; cursor:pointer;">' + esc(r.short) + ' (' + r.ea_7n.toFixed(1) + ')</button>';
+              return '<button type="button" data-rxn="' + r.reaction_id + '" style="padding:5px 10px; font-size:0.77rem; font-weight:700; border-radius:999px; border:1px solid ' + br + '; background:' + bg + '; color:' + fg + '; cursor:pointer;">' + esc(r.short) + ' (' + r.ea_path.toFixed(1) + ')</button>';
             }).join('');
             tabsHost.querySelectorAll('button[data-rxn]').forEach(btn => {
               btn.addEventListener('click', () => {
@@ -413,10 +426,10 @@
           }
 
           if (badgeEl) {
-            badgeEl.textContent = rxn.short + ' | 7net Ea=' + rxn.ea_7n.toFixed(2) + ' vs Lit ' + rxn.ea_lit.toFixed(2) + ' kcal/mol | n_imag=' + rxn.n_imag;
+            badgeEl.textContent = rxn.short + ' | path Ea=' + rxn.ea_path.toFixed(2) + ' (CI-NEB band top ' + rxn.ea_cineb.toFixed(2) + ') vs Lit ' + rxn.ea_lit.toFixed(2) + ' kcal/mol';
           }
           if (curveMetaEl) {
-            curveMetaEl.textContent = 'TS=Img ' + rxn.ts_image_index + ' | fmax=' + rxn.fmax.toFixed(3) + ' eV/A';
+            curveMetaEl.textContent = 'stage-3 landscape: ' + rxn.images.length + ' frames | path Ea at frame ' + rxn.ts_image_index + ' (' + pointLabelAt(rxn, rxn.ts_image_index) + ')';
           }
 
           if (energyHost) {
@@ -437,10 +450,8 @@
             stripHost.innerHTML = rxn.images.map((im, idx) => {
               const isAct = (idx === state.step);
               const isTs = (idx === rxn.ts_image_index);
-              let tag = 'Step ' + idx;
-              if (idx === 0) tag = '0 (IS)';
-              else if (isTs) tag = idx + ' (TS)';
-              else if (idx === maxIdx) tag = idx + ' (FS)';
+              const ptLbl = pointLabelAt(rxn, idx);
+              const tag = ptLbl ? idx + ' (' + ptLbl + ')' : 'Step ' + idx;
               const br = isAct ? '#d97706' : (isTs ? '#7c3aed' : '#cbd5e1');
               const bg = isAct ? '#fef3c7' : (isTs ? '#f5f3ff' : '#ffffff');
               return '<button type="button" data-step="' + idx + '" style="padding:4px 2px; border-radius:5px; border:' + (isAct ? '2px' : '1px') + ' solid ' + br + '; background:' + bg + '; cursor:pointer; text-align:center; line-height:1.25;">' +
@@ -555,6 +566,28 @@
         }
         const reactions = payload.reactions || [];
         if (reactions.length === 0) return;
+        // Frames arrive as columns; pos_q holds integer 0.01 A positions, frame 0 absolute, later frames
+        // deltas to the previous frame (neb_html_section.build_neb_trajectory_payload_json).
+        reactions.forEach(rxn => {
+          const arc = rxn.frame_arc_A || [];
+          const eRel = rxn.frame_e_rel || [];
+          const q = rxn.pos_q || [];
+          const arcEnd = arc.length ? arc[arc.length - 1] : 0;
+          let acc = null;
+          rxn.images = arc.map((a, k) => {
+            const d = q[k] || [];
+            acc = acc ? acc.map((v, i) => v + d[i]) : d.slice();
+            const pos = [];
+            for (let i = 0; i + 2 < acc.length; i += 3) pos.push([acc[i] / 100, acc[i + 1] / 100, acc[i + 2] / 100]);
+            return {
+              index: k,
+              reaction_coord_A: a,
+              reaction_coord_norm: arcEnd ? a / arcEnd : 0,
+              energy_rel_kcal_mol: eRel[k],
+              positions_A: pos,
+            };
+          });
+        });
         document.querySelectorAll('.neb-explorer-widget').forEach(el => mountWidget(el, reactions));
       });
     })();

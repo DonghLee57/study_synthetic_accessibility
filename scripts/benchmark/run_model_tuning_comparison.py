@@ -17,7 +17,7 @@ Provides:
        - Precursor-Domain Subset (N=35: 27 Precursors vs 8 Organometallic/Silane Negatives)
        - Feature sets: Chemoinformatics Baseline vs 7net Physical Only vs Combined.
 
-Outputs complete audited results to database/benchmark_phase2_tuned_comparison.json.
+Outputs complete audited results to database/mlip/<tag>/derived/benchmark_phase2_tuned_comparison.json.
 """
 
 import json
@@ -45,6 +45,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts", "benchmark"))
+import mlip  # noqa: E402
 
 from tmc_sa_scorer import sigmoid
 
@@ -52,7 +53,7 @@ from tmc_sa_scorer import sigmoid
 def load_merged_data():
     """Merge Phase 1 baseline (with fixed BR-SAScore) and latest Phase 2 SevenNet features."""
     phase1_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase1_baseline.json")
-    phase2_path = os.path.join(PROJECT_ROOT, "database", "external", "sevenn_physical_features.json")
+    phase2_path = mlip.data_path("features_phase2_55.json")
 
     with open(phase1_path, "r", encoding="utf-8") as f:
         p1 = json.load(f)["results"]
@@ -367,7 +368,8 @@ def run_tuning():
         "molecules_evaluated": merged,
     }
 
-    out_path = os.path.join(PROJECT_ROOT, "database", "benchmark_phase2_tuned_comparison.json")
+    out_path = mlip.derived_path("benchmark_phase2_tuned_comparison.json")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out_payload, f, indent=2, ensure_ascii=False)
     print(f"\nSaved audited comparison results to: {out_path}")

@@ -15,6 +15,7 @@ from typing import Any, Dict
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 
+import mlip
 from dataset_tiers import build_dataset_tiers_html, compute_dataset_tiers
 from track1_ablation_section import build_track1_ablation_html
 from hapticity_meta import attach_hapticity
@@ -69,7 +70,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         return smi in svg_dict
 
 
-    expansion_cand_path = os.path.join("database", "external", "patent_lit_expansion_candidates.json")
+    expansion_cand_path = mlip.derived_path("patent_lit_expansion_candidates.json")
     with open(expansion_cand_path, "r", encoding="utf-8") as f:
         patent_exp_payload = json.load(f)
     patent_exp_records = patent_exp_payload.get("records", [])
@@ -622,7 +623,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         })
 
     # Integrate curated 12 non-Si Zenodo 2026 ALD precursors (Kwak & Kang, 2026; 26 -> 31 elements)
-    zen_path = os.path.join("database", "external", "zenodo_2026_external_validation.json")
+    zen_path = mlip.data_path("zenodo_external_validation.json")
     zen_id_alias: Dict[str, str] = {}
     if os.path.exists(zen_path):
         with open(zen_path, "r", encoding="utf-8") as fh:
@@ -715,13 +716,13 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             })
 
     # Attach SevenNet-0 3D + Tiered Dimer backfill for all 74 previously uncomputed SMILES-bearing precursors
-    bf74_path = os.path.join("database", "external", "db_explorer_backfill_74_sevenn.json")
+    bf74_path = mlip.data_path("features_db_backfill_74.json")
     if os.path.exists(bf74_path):
         with open(bf74_path, "r", encoding="utf-8") as fh:
             bf74_recs = json.load(fh).get("records", [])
         bf74_by_id = {str(x["id"]): x for x in bf74_recs}
-        # dative pi-ligand SMILES re-evaluated by run_hapto_dative_sevenn.py supersede eta1-era SevenNet-0 values
-        hd_path = os.path.join("database", "external", "hapto_dative_sevenn.json")
+        # dative pi-ligand SMILES re-evaluated by run_hapto_dative_sevenn.py supersede eta1-era values of the same MLIP
+        hd_path = mlip.data_path("hapto_dative_sevenn.json")
         if os.path.exists(hd_path):
             with open(hd_path, "r", encoding="utf-8") as fh:
                 bf74_by_id.update({str(x["id"]): x for x in json.load(fh).get("records", []) if x.get("ok")})
@@ -845,7 +846,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
     }
 
     ens_by_id: Dict[str, Dict[str, Any]] = {}
-    ens_path = os.path.join("database", "external", "umlip_ensemble_198.json")
+    ens_path = mlip.derived_path("umlip_ensemble_198.json")
     if os.path.exists(ens_path):
         with open(ens_path, "r", encoding="utf-8") as fh:
             ens_by_id = json.load(fh).get("records", {})
@@ -1031,7 +1032,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         n_pat_prec = int(pat_s.get("n_precursors", 0))
         n_pat_inh = int(pat_s.get("n_inhibitors", 0))
 
-        ens_path = os.path.join("database", "external", "umlip_ensemble_198.json")
+        ens_path = mlip.derived_path("umlip_ensemble_198.json")
         with open(ens_path, "r", encoding="utf-8") as f_ens:
             ens_records = json.load(f_ens).get("records", {})
         n_zen_tot = sum(1 for v in ens_records.values() if v.get("source_set") == "zenodo_2026_12")
@@ -1201,7 +1202,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
 
     def _build_umlip_ensemble_sankey_svg() -> str:
         """Build 3-column proportional Sankey SVG + per-class summary table for uMLIP ensemble (198)."""
-        ens_path = os.path.join("database", "external", "umlip_ensemble_198.json")
+        ens_path = mlip.derived_path("umlip_ensemble_198.json")
         if not os.path.exists(ens_path):
             return ""
         with open(ens_path, "r", encoding="utf-8") as fh:
