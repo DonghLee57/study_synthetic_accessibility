@@ -1,7 +1,7 @@
 """Main Report (Tab 1 Storyline & Tab 2 Technical Sections 1-16) HTML builders.
 
 Extracted from ``generate_html.py`` to modularize literature verification,
-18-model benchmark tables, VASP DFT tables, and Phase 1/2 unified 160-molecule
+18-model benchmark tables and Phase 1/2 unified 160-molecule
 evaluation sections.
 """
 
@@ -35,7 +35,6 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     """
     papers = load_meta("manifest.json")
     extra = load_meta("repos_and_precursors.json")
-    vasp_data = load_meta("vasp_frameworks.json")
 
     with open("database/precursors.json", "r", encoding="utf-8") as f:
         prec_db = json.load(f)
@@ -376,34 +375,6 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     multistage_joined = "\n".join(multistage_rows)
 
 
-    # Build VASP Framework rows without emojis
-    vasp_license_fix = {
-        "Pymatgen": "BSD-3-Clause",
-        "atomate2 + jobflow": "BSD-3-Clause",
-        "AiiDA-VASP": "MIT",
-        "Architector": "BSD-3-Clause",
-        "Sella + VTST Tools": "LGPL-3.0"
-    }
-    vasp_rows = []
-    for idx, vf in enumerate(vasp_data, 1):
-        doi_url = f"https://doi.org/{vf['doi']}"
-        lic = vasp_license_fix.get(vf["name"], vf["license"])
-        vasp_rows.append(f"""
-                <tr>
-                  <td style="text-align:center; font-family:'JetBrains Mono'; font-size:0.8rem; color:#64748b;">{idx:02d}</td>
-                  <td style="white-space:nowrap;"><span class="badge badge-2g">{vf['layer']}</span></td>
-                  <td>
-                    <strong style="color:#0f172a;">{vf['name']}</strong>
-                    <div style="font-size:0.8rem; color:#64748b; margin-top:2px; line-height:1.4;">{vf['role']}</div>
-                  </td>
-                  <td>
-                    <a href="{vf['url']}" target="_blank" style="font-family:'JetBrains Mono'; font-size:0.82rem; font-weight:600;">{vf['repo']}</a>
-                    <div style="font-size:0.75rem; color:#475569; margin-top:2px;">DOI: <a href="{doi_url}" target="_blank">{vf['doi']}</a></div>
-                  </td>
-                  <td style="white-space:nowrap; text-align:center;"><span class="badge badge-1g">{vf['stars']}</span></td>
-                  <td style="white-space:nowrap; text-align:center;"><span class="badge badge-3g">{lic}</span></td>
-                </tr>""")
-    vasp_joined = "\n".join(vasp_rows)
 
     # Build Precursor DB rows
     prec_rows = []
@@ -1699,7 +1670,6 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
         "<!-- LIT_ROWS_PLACEHOLDER -->": lit_rows_joined,
         "<!-- EMPIRICAL_BENCHMARK_ROWS_PLACEHOLDER -->": empirical_db_joined,
         "<!-- MULTISTAGE_BENCHMARK_ROWS_PLACEHOLDER -->": multistage_joined,
-        "<!-- VASP_ROWS_PLACEHOLDER -->": vasp_joined,
         "<!-- PREC_DB_ROWS_PLACEHOLDER -->": prec_db_joined,
         "<!-- BB_DB_ROWS_PLACEHOLDER -->": bb_db_joined,
         "<!-- RXN_DB_ROWS_PLACEHOLDER -->": rxn_db_joined,
