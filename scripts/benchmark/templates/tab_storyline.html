@@ -439,7 +439,7 @@ flowchart TD
                 <div style="font-weight:700; color:#0284c7; font-size:0.88rem; margin-bottom:4px;">Descriptor 4. Standard Formation Energy per Bond</div>
                 <div style="font-family:'JetBrains Mono'; font-size:0.8rem; color:#0f172a; margin-bottom:6px;">$$\Delta E_f^{\text{std}}/v_M = \frac{E_{\text{pot}} - \sum_Z n_Z \mu_Z^{\text{std}}}{\deg(M)} \times 23.0605$$</div>
                 <div style="font-size:0.8rem; color:#64748b; line-height:1.45;">
-                  <strong>물리적 의미</strong>: 범용 MLIAP인 SevenNet의 28원소 표준 화학퍼텐셜($\mu_Z^{\text{std}}$) 기준 배위결합당 표준 생성에너지(kcal/mol/bond)입니다. BDE·$\%V_{\text{bur}}$·$\Delta E_{\text{dimer}}$와 상관계수가 낮은 직교 열역학 지표($r_{\text{BDE}}=+0.22$)로서, 기존 경험식 대비 2배 이상 높은 변별력(핵심 대조군 기준 130종 AUROC <code>0.723</code> · 160종 전수 AUROC <code>0.633</code>, LOOCV <code>0.782</code>)으로 M&ndash;L 결합 안정화도를 분리합니다.
+                  <strong>물리적 의미</strong>: 범용 MLIAP인 SevenNet의 28원소 표준 화학퍼텐셜($\mu_Z^{\text{std}}$) 기준 배위결합당 표준 생성에너지(kcal/mol/bond)입니다. BDE·$\%V_{\text{bur}}$·$\Delta E_{\text{dimer}}$와 상관계수가 낮은 직교 열역학 지표($r_{\text{BDE}}=+0.08$)로서, 기존 경험식($\Delta E_{\text{complex}}$ proxy)보다 높은 변별력(핵심 대조군 기준 130종 AUROC <code>0.715</code> vs <code>0.491</code> · 160종 전수 AUROC <code>0.601</code> vs <code>0.356</code>, BDE·$E_{\text{coh}}$·$\%V_{\text{bur}}$·$\Delta E_{\text{dimer}}$에 더한 LOOCV <code>0.673</code> &rarr; <code>0.704</code>)으로 M&ndash;L 결합 안정화도를 분리합니다.
                 </div>
               </div>
             </div>

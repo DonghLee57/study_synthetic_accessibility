@@ -50,10 +50,10 @@
         "id": "SYN_TEMAH",
         "name": "HfCl4 + 4 LiNMeEt -> Hf(NMeEt)4 + 4 LiCl(gas)",
         "delta_e_kcal_mol": {
-          "SevenNet-Omni (MatPES-PBE)": -47.82
+          "SevenNet-Omni (MatPES-PBE)": -47.83
         },
         "delta_e_with_solid_licl_kcal_mol": {
-          "SevenNet-Omni (MatPES-PBE)": -232.54
+          "SevenNet-Omni (MatPES-PBE)": -232.55
         }
       }
     ]

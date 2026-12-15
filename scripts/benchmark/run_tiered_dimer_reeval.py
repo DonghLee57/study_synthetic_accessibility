@@ -66,6 +66,19 @@ def _embed_molecule_3d(smi: str) -> Chem.Mol | None:
         return None
     mol = Chem.AddHs(mol)
 
+    # Dative pi-ligands (eta3-eta6): face-on placement, as in compute_precursor_physical_features
+    from element_physics import hapto_groups
+    c_pi = find_central_atom_intrinsic(mol)[0]
+    if hapto_groups(mol, c_pi):
+        from hapticity import embed_hapto_3d
+        hapto_pos = embed_hapto_3d(mol, c_pi)
+        if hapto_pos is not None:
+            conf0 = Chem.Conformer(mol.GetNumAtoms())
+            for i, xyz in enumerate(hapto_pos):
+                conf0.SetAtomPosition(i, (float(xyz[0]), float(xyz[1]), float(xyz[2])))
+            mol.AddConformer(conf0, assignId=True)
+            return mol
+
     res = -1
     try:
         params = AllChem.ETKDGv3()
@@ -125,13 +138,13 @@ def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]
             "error": "invalid_smiles",
             "elapsed_s": round(time.time() - t0, 2),
         }
-    # The probe radius (and so the tier) counts pi-ligands, which only the dative SMILES carries
+    # The geometry and the probe radius (and so the tier) need the pi-ligands, which only the dative SMILES carries
     mol_coord = Chem.MolFromSmiles(coord_smi)
     c_idx_nh, _c_sym_nh, _c_z_nh = find_central_atom_intrinsic(mol_coord)
     pi_h = compute_refined_pi_hapticity(mol_coord, c_idx_nh)
     cstate = compute_coordination_state(mol_coord, c_idx_nh, pi_hapticity=pi_h)
 
-    mol = _embed_molecule_3d(smi)
+    mol = _embed_molecule_3d(coord_smi)
     if mol is None:
         return {
             "id": mol_id,

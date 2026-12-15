@@ -14,6 +14,10 @@ Run from the repo root (main env), then the MACE / ORB single points and the agg
     .venv_mace/Scripts/python scripts/benchmark/run_umlip_ensemble_198.py --mode eval-mace --only-changed
     .venv_orb/Scripts/python  scripts/benchmark/run_umlip_ensemble_198.py --mode eval-orb --only-changed
     python scripts/benchmark/run_umlip_ensemble_198.py --mode aggregate
+
+``--mode caches`` recomputes the same records in the four feature caches (features_phase2_55,
+features_expanded_elements_75, features_expanded_neg_30, features_patent_expansion_49) on the dative
+geometry; then rerun run_tiered_dimer_reeval.py for those ids and the analyses built on the caches.
 """
 from __future__ import annotations
 
@@ -31,6 +35,8 @@ if HERE not in sys.path:
 import mlip  # noqa: E402
 
 OUT_JSON = mlip.data_path("hapto_dative_sevenn.json")  # computed with the active MLIP (mlip.make_calculator)
+CACHE_FILES = ("features_phase2_55.json", "features_expanded_elements_75.json",
+               "features_expanded_neg_30.json", "features_patent_expansion_49.json")
 
 
 def dative_records() -> List[Dict[str, Any]]:
@@ -95,5 +101,75 @@ def main() -> None:
     print(f"saved {len(ordered)} records to {OUT_JSON}")
 
 
+def patch_feature_caches() -> None:
+    """Recompute the monomer physics of the feature-cache records that have a dative SMILES.
+
+    The caches keep the eta1 ``smiles`` for the Phase-1 scorers; this replaces the eta1-geometry
+    E_pot, E_coh, BDE, %V_bur, R_g and V_mol with values on the face-on dative geometry and records
+    that SMILES as ``geometry_smiles``. The Delta E_dimer fields come from the same call; rerun
+    ``run_tiered_dimer_reeval.py`` for these ids afterwards. Records already patched are skipped.
+    """
+    import torch
+
+    from hapticity_meta import dative_smiles_by_id
+    from run_patent_expansion_sevenn import design2_formation_fields
+    from run_phase2_sevenn_features import compute_precursor_physical_features
+
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
+    dative = dative_smiles_by_id()
+    calc = mlip.make_calculator()
+    frag_cache: Dict[Any, float] = {}
+    t0 = time.time()
+    for name in CACHE_FILES:
+        path = mlip.data_path(name)
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        for rec in data["features"]:
+            smi = dative.get(rec["id"])
+            if smi is None or rec.get("geometry_smiles") == smi:
+                continue
+            p = compute_precursor_physical_features(smi, calc, frag_cache=frag_cache, return_coords=True)
+            old = (rec["bde_min_kcal_mol"], rec["e_coh_ev_per_atom"], rec["vbur_percent"])
+            rec.update({
+                "geometry_smiles": smi,
+                "is_fallback": bool(p["is_fallback"]),
+                "mono_relax_steps": int(p["mono_relax_steps"]),
+                "mono_fmax_ev_ang": float(p["mono_fmax_ev_ang"]),  # units: eV/A
+                "dimer_init_gap_ang": float(p["dimer_init_gap_ang"]),  # units: A
+                "dimer_relax_steps": int(p["dimer_relax_steps"]),
+                "dimer_tier": p["dimer_tier"],
+                "dimer_n_poses": p["dimer_n_poses"],
+                "dimer_best_pose": p["dimer_best_pose"],
+                "bde_mode": p["bde_mode"],
+                "e_pot_ev": float(p["e_eq"]),  # units: eV
+                "e_coh_ev_per_atom": float(p["e_coh"]),  # units: eV/atom
+                "bde_min_kcal_mol": float(p["bde_min"]),  # units: kcal/mol
+                "vbur_percent": float(p["vbur_percent"]),  # units: %
+                "delta_e_dimer_kcal_mol": float(p["delta_e_dimer_kcal_mol"]),  # units: kcal/mol
+                "delta_e_complex_kcal_mol": float(p["delta_e_complex_kcal_mol"]),  # units: kcal/mol
+                "radius_of_gyration_ang": float(p["rg"]),  # units: A
+                "mol_volume_ang3": float(p["vol_mol"]),  # units: A^3
+            })
+            if "is_monomer_volatile" in rec:
+                rec["is_monomer_volatile"] = bool((60.0 <= p["vbur_percent"] <= 82.0) and (p["delta_e_dimer_kcal_mol"] >= -5.0))
+                rec["is_thermally_labile"] = bool(p["bde_min"] < 40.0 or p["e_coh"] < 3.0)
+            if "vbur_d2_7net" in rec:
+                extra = design2_formation_fields(smi, p)
+                rec.update({k: v for k, v in extra.items() if k != "center_atom"})
+            print(f"{name} {rec['id']}: BDE/E_coh/%Vbur {old} -> {(rec['bde_min_kcal_mol'], rec['e_coh_ev_per_atom'], rec['vbur_percent'])} "
+                  f"fb={rec['is_fallback']} {time.time() - t0:.0f}s", flush=True)
+            with open(path, "w", encoding="utf-8") as fh:  # after every record, so a rerun resumes
+                json.dump(data, fh, indent=2, ensure_ascii=False)
+
+
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--mode", choices=("explorer", "caches"), default="explorer",
+                        help="explorer: DB explorer records -> hapto_dative_sevenn.json; caches: patch the feature caches")
+    if parser.parse_args().mode == "caches":
+        patch_feature_caches()
+    else:
+        main()

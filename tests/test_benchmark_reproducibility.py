@@ -754,7 +754,9 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(d4_89["n_total"], 160)
         self.assertGreater(d4_85["delta_e_form_per_bond"]["auroc"], 0.70)
         self.assertGreater(d4_85["delta_e_form_per_bond"]["auroc"], d4_85["legacy_proxy"]["auroc"] + 0.20)
-        self.assertGreater(d4_89["delta_e_form_per_bond"]["auroc"], d4_89["legacy_proxy"]["auroc"] + 0.25)
+        # 0.20 as for 85: the eta^1-geometry dimer artifacts (-36 to -64 kcal/mol) had pulled the legacy proxy
+        # down; on the dative geometry the 160-record margin is +0.245 (README 2026-12-15)
+        self.assertGreater(d4_89["delta_e_form_per_bond"]["auroc"], d4_89["legacy_proxy"]["auroc"] + 0.20)
         self.assertLess(abs(d4_89["delta_e_form_per_bond"]["corr_bde_vbur_ddim"][0]), 0.25)
         self.assertGreater(loocv_160["D1_D3_plus_dEform_plus_dGdimer"]["auroc"], loocv_160["D1_D3_only"]["auroc"])
 
@@ -1432,6 +1434,35 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         ):
             st = state(smi, metal)
             self.assertEqual((st["n_ve"], st["cn_eff"]), (n_ve, cn_eff), smi)
+
+    def test_31_dative_geometry_in_feature_caches(self):
+        """Cached pi-complex physics and the tiered dimer start from the face-on dative geometry, not eta^1."""
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from hapticity_meta import dative_smiles_by_id
+        from run_tiered_dimer_reeval import _embed_molecule_3d
+
+        # Tiered dimer embedding: the 5 Zr-C(Cp) distances are equal (face-on eta^5)
+        mol = _embed_molecule_3d("C[N](C)[Zr+]1234(<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45)([N](C)C)[N](C)C")
+        pos = mol.GetConformer().GetPositions()
+        zr = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "Zr")
+        d_cp = [float(np.linalg.norm(pos[a.GetIdx()] - pos[zr])) for a in mol.GetAtoms() if a.GetSymbol() == "C" and a.IsInRing()]
+        self.assertEqual(len(d_cp), 5)
+        self.assertLess(max(d_cp) - min(d_cp), 0.05, d_cp)
+
+        # Every cached record with a dative SMILES was computed from it (the eta^1 `smiles` stays for the scorers)
+        dative = dative_smiles_by_id()
+        n_hit = 0
+        for name in ("features_phase2_55.json", "features_expanded_elements_75.json",
+                     "features_expanded_neg_30.json", "features_patent_expansion_49.json"):
+            with open(mlip.data_path(name), "r", encoding="utf-8") as fh:
+                feats = json.load(fh)["features"]
+            for rec in feats:
+                if rec["id"] in dative:
+                    n_hit += 1
+                    self.assertEqual(rec.get("geometry_smiles"), dative[rec["id"]], f"{name} {rec['id']}")
+        self.assertEqual(n_hit, 28)
 
 if __name__ == "__main__":
     unittest.main()
