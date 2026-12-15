@@ -1236,10 +1236,13 @@
       if (r.hapticity) addRow('Hapticity (π-결합 방식)', `<strong>${escapeHtmlStr(r.hapticity)}</strong>${r.hapticity_note ? ' <span style="font-size:0.76rem;color:#475569;">(' + escapeHtmlStr(r.hapticity_note) + ')</span>' : ''}<br><span style="font-size:0.74rem;color:#64748b;">SMILES의 배위결합(→) 수에서 계산한 η · 큐레이션 기준값과 일치</span>`);
       if (r.target_films) addRow('Target Films / Process', `${escapeHtmlStr(r.target_films)} (${escapeHtmlStr(r.process_type || '-')})`);
       if (r.jurisdictions || r.patent_references) {
-        const refLinked = escapeHtmlStr(r.patent_references || '')
+        const rawRef = r.patent_references || '';
+        const hasPatNum = /\b(?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}[A-Z]\d?\b/.test(rawRef);
+        const refLinked = escapeHtmlStr(rawRef)
           .replace(/DOI:(10\.\d{4,9}\/[^\s;,]+)/gi, '<a href="https://doi.org/$1" target="_blank" style="color:#0284c7;">DOI:$1</a>')
           .replace(/\b((?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}[A-Z]\d?)\b/g, '<a href="https://patents.google.com/patent/$1/en" target="_blank" style="color:#0284c7;">$1</a>');
-        addRow('Patent / Literature Expansion', `${r.jurisdictions ? '<strong>[' + escapeHtmlStr(r.jurisdictions) + ']</strong> ' : ''}${refLinked}`);
+        const jurTag = (r.jurisdictions && r.jurisdictions !== 'Literature') ? '<strong>[' + escapeHtmlStr(r.jurisdictions) + ']</strong> ' : '';
+        addRow(hasPatNum ? 'Patent / Literature' : 'Literature Reference', `${jurTag}${refLinked}`);
       }
       if (r.mechanism_note) addRow('Deposition / Chemical Note', escapeHtmlStr(r.mechanism_note));
       if (r.diag_note) addRow('SAPIENS Boundary Diagnostic', escapeHtmlStr(r.diag_note));
