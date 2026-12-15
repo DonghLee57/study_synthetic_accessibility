@@ -8727,5 +8727,95 @@
     "sample_dois": [
       "10.1021/ic50085a040"
     ]
+  },
+  {
+    "id": "EXT-ALD-215",
+    "name": "IrCl3",
+    "chemical_name": "Iridium(III) chloride",
+    "formula": "Cl3Ir",
+    "center_element": "Ir",
+    "category": "Binary Halide (Non-Volatile / High-T CVD Only)",
+    "smiles": "Cl[Ir](Cl)Cl",
+    "cas_number": null,
+    "molecular_weight": 298.58,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": "763",
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (High-T CVD Historical)",
+    "property_source": "Macklin & Withers (1967), Proc. Conf. CVD Refractory Metals, pp. 161-173; AFML-TR-67-195 (1967)",
+    "usage_note": "비휘발성 2D 층상 가교 고체(분해 ~763 °C). 저온 ALD 불가; 1960년대 >700 °C H2/CO 초고온 CVD·CVT 및 유기금속/PF3 프리커서 출발 시약 용도.",
+    "identifier_status": "verified: historical high-T CVD literature (non-volatile halide)",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2",
+      "CO"
+    ],
+    "atomiclimits_unique_doi_count": 0,
+    "sample_dois": []
+  },
+  {
+    "id": "EXT-ALD-216",
+    "name": "IrCl4",
+    "chemical_name": "Iridium(IV) chloride",
+    "formula": "Cl4Ir",
+    "center_element": "Ir",
+    "category": "Binary Halide (Non-Volatile / High-T CVD Only)",
+    "smiles": "Cl[Ir](Cl)(Cl)Cl",
+    "cas_number": null,
+    "molecular_weight": 334.03,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (High-T CVD Historical)",
+    "property_source": "Macklin & Withers (1967), Proc. Conf. CVD Refractory Metals, pp. 161-173; Powell, Oxley & Blocher (1966)",
+    "usage_note": "무수 단량체 열불안정(가열 시 IrCl3 + 1/2 Cl2 분해), 시판품은 주로 수화물/H2IrCl6. 저온 ALD 불가; 1965년 초고온 할라이드 CVD 및 용액/에어로졸(AACVD) 이력만 존재.",
+    "identifier_status": "verified: historical high-T CVD literature (non-volatile halide)",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2",
+      "CO"
+    ],
+    "atomiclimits_unique_doi_count": 0,
+    "sample_dois": []
+  },
+  {
+    "id": "EXT-ALD-217",
+    "name": "IrBr3",
+    "chemical_name": "Iridium(III) bromide",
+    "formula": "Br3Ir",
+    "center_element": "Ir",
+    "category": "Binary Halide (Non-Volatile / High-T CVD Only)",
+    "smiles": "Br[Ir](Br)Br",
+    "cas_number": null,
+    "molecular_weight": 431.93,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (High-T CVD Historical)",
+    "property_source": "Macklin & Withers (1967), Proc. Conf. CVD Refractory Metals, pp. 161-173; AFML-TR-67-195 (1967)",
+    "usage_note": "비휘발성 층상 가교 고체로 기화 전 Ir + 3/2 Br2 선분해 발생. 저온 ALD 불가; 1960년대 >700 °C 고온 할라이드 CVD 코팅 이력만 존재.",
+    "identifier_status": "verified: historical high-T CVD literature (non-volatile halide)",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Ir"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2",
+      "CO"
+    ],
+    "atomiclimits_unique_doi_count": 0,
+    "sample_dois": []
   }
 ]
