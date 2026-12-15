@@ -132,3 +132,9 @@
 - Omni side: SMILES-only upstream edits copied into the omni copies (patent candidates 10 fields, ligand redistribution 4 + 4). `run_hapto_dative_sevenn.py` with omni: 40/40 ok, 235 s (6 workers). `export-geoms` + splice of the 40 dative records (positions identical to the 7net-0 export, max diff 0.0000 A, so upstream's MACE/ORB points apply); `--mode aggregate`: only the 40 records change; confidence High/Medium/Low 35/180/80 -> 37/171/87; low-BDE flags 17 -> 15; no dimer flags (v1 dimer, README 2026-12-15).
 - NEB explorer payload: frames as columns and positions as integer 0.01 A deltas, 157 KB -> 66 KB; JS rebuilds `images` (checked in the browser: 8 reactions, 3D view and bond table render, no console errors). Report 3.983 MB (test measure).
 - `pytest tests`: 65 passed, 2 failed (test_05, test_09, environment-only).
+
+## 2026-12-15 — omni dimer v2 committed; upstream main (after PR #1) merged into dev_sw
+
+- Uncommitted omni run committed (35505ba): Delta E_dimer v2 with 7net-omni, 295/295 dimers ok (MACE/ORB single points on 292); tiered dimer re-evaluation 209/209, tier1/tier2 121/88.
+- Merge of origin/main (90bac9e): only the two generated HTML files conflicted; regenerated with `generate_html.py`. Upstream set `mlip.DEFAULT = "7net-0"` until the omni dimer v2 exists (README 2026-12-15), so the report is 7net-0; it equals upstream's except RDKit depiction coordinates in two drawings. Whether to switch DEFAULT back to omni now that its dimer v2 exists is open.
+- `pytest tests`: 65 passed, 2 failed (test_05, test_09, environment-only, as before).
