@@ -6,7 +6,7 @@
   **배위된 원자마다 금속으로 향하는 배위결합(`->`)** 으로 쓴다. 음이온 리간드는 전하를 리간드에 두고
   금속 형식전하로 맞춘다 (예: Mn(EtCp)₂ = EtCp⁻ 두 개가 `->` 5개씩, `[Mn+2]`).
 - η는 SMILES에서 계산한다: `element_physics.hapto_groups()` (리간드별 배위 원자 묶음, η = 묶음 크기).
-- `database/external/hapticity_annotations.json`(44건)은 **검증 기준값**이다.
+- `database/external/hapticity_annotations.json`(45건; 2026-12-16 EXP_21 Cu(hfac)(vtms) η² 추가)은 **검증 기준값**이다.
   `hapticity_meta.check_hapticity_reference()`가 계산한 η와 비교하고 `test_29`가 불일치 0건을 확인한다.
   일부러 배위결합으로 바꾸지 않은 레코드는 `smiles_form`으로 표시한다.
 
@@ -31,6 +31,11 @@ Phase-1 기존 점수기 비교(SAScore·SCScore·SYBA·RAscore, test_02~05)가 
 SMILES를 쓰므로 SAPIENS 쪽은 모두 배위결합이다. 옛 결과 파일(`benchmark_*.json`, `sevenn_physical_features.json` 등)도 손대지 않았다.
 (2026-12-15, dev_sw) 7net-omni feature cache 4개의 π-착물 28건은 `run_hapto_dative_sevenn.py --mode caches`로 배위결합 구조에서 다시 계산했다.
 `smiles`는 η¹ 그대로 두고 계산에 쓴 SMILES를 `geometry_smiles`에 적는다. tiered dimer도 배위결합 SMILES로 임베딩한다 (README 2026-12-15).
+(2026-12-16, dev_sw) 화살표가 잘못된 원자에 붙은 SMILES 4개를 고쳤다. RDKit `A->B`의 공여 원자는 화살표 바로 앞 원자다.
+Mo(CO)₆·W(CO)₆ `[C-]#[O+]->M` → `[O+]#[C-]->M` (O 결합 CO 하나), Ag(fod)(PEt₃) `CCP(CC)CC->[Ag]` → `CCP(CC)(CC)->[Ag]`
+(에틸 CH₃ 결합), Cu(hfac)(vtms) Si-CH₃→Cu → η² 비닐 `[CH]1=[CH2]->[Cu]<-1`. 이 넷은 원본(`run_patent_lit_expansion.py`,
+`_CURATED_DISPLAY_2D_SMILES`)에서 고쳤고 `smiles` 자체가 바뀌었다. EXT-ALD-141의 Phase-1 η¹ `smiles`(O 결합 CO)는
+기존 점수기 값이 걸려 있어 그대로 두었다 (`test_33`은 구조 계산용 SMILES만 검사).
 
 ## 코드 변경
 
@@ -135,7 +140,7 @@ Cp 고리의 기울기는 0°, 고리 안 M–C 편차는 0.02 Å 이하다. 2�
   MACE·ORB(고정 구조 단일점)는 같은 착물에 60~80 kcal/mol을 준다. 그래서 DFT 확인 플래그가 늘어난 것은 의도대로다.
 
 ### 남은 일
-- `ligand_redistribution*.json`(리간드 재분배 모듈)은 아직 η¹ SMILES로 계산된 값이다. 배위결합 SMILES로 다시 계산하지 않았다.
+- `ligand_redistribution*.json`(리간드 재분배 모듈)은 아직 η¹ SMILES로 계산된 값이다. 배위결합 SMILES로 다시 계산하지 않았다. 화살표가 잘못된 SMILES 4개(Mo(CO)₆, W(CO)₆, Cu(hfac)(vtms), Ag(fod)(PEt₃); 2026-12-16 원본 수정)도 이 파일과 `7net-0` 태그 파일에는 옛 문자열로 남아 있다.
 - `precursors.json`·`precursors.csv`(1단계 기준선 입력)는 의도적으로 η¹로 남겼다(위 "SMILES 출처").
 - Ru(DMPD)₂·사이클로프로펜일의 음수 BDE와 SevenNet-0의 Ru 고리 미끄러짐은 DFT로 확인해야 한다.
 - 남은 근접 접촉: CpTi(NMe₂)₃ 1.36 Å, Ru(thd)₂(cod) 1.53 Å.

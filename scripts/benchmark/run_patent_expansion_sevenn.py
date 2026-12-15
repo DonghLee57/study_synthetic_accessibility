@@ -126,16 +126,21 @@ def run_patent_expansion_sevenn(num_threads: int = 6, resume: bool = True) -> No
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
     torch.set_num_threads(num_threads)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
 
     with open(IN_PATH, "r", encoding="utf-8") as fh:
         candidates = json.load(fh)["records"]
+    smiles_by_id = {c["id"]: c["smiles"] for c in candidates}
 
     cached_by_id: Dict[str, Dict[str, Any]] = {}
     if resume and os.path.exists(OUT_PATH):
         with open(OUT_PATH, "r", encoding="utf-8") as fh:
             prev = json.load(fh)
         for rec in prev.get("features", []):
-            if rec.get("id") and not rec.get("is_fallback"):
+            # a record whose input SMILES changed is recomputed (the dative-patched ones carry it as geometry_smiles)
+            same_input = (rec.get("geometry_smiles") or rec.get("smiles")) == smiles_by_id.get(rec.get("id"))
+            if rec.get("id") and not rec.get("is_fallback") and same_input:
                 cached_by_id[rec["id"]] = rec
 
     print(

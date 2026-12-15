@@ -90,11 +90,59 @@ def _hapto_dative_by_id() -> Dict[str, Dict[str, Any]]:
     return {key: r for r in recs for key in [r["id"]] + list(r.get("secondary_ids") or [])}
 
 
-def export_shared_geometries() -> None:
-    """Export shared 3D monomer, fragment, and dimer geometries for all 198 molecules."""
+def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str], int, str, int]]:
+    """Start geometry shared by every model: ``embed_etkdg_3d`` (or the coordination template), then each
+    single-donor single/dative M-L bond moved to the R_cov sum if more than 15 % off, at every
+    coordination center (``hapticity.set_sigma_bond_lengths``). A complex with dative pi-ligands is
+    embedded with ``embed_hapto_3d(require_bonded=True)``, which also rejects seeds that leave a
+    chelating donor off its covalent distance.
+
+    ETKDG without UFF parameters left the CCTBA carbonyls at Co-C 2.55-2.78 A and Ir/Rh/Ru-PF3 at
+    0.76 x R_cov; the hapto embed left a Cu(hfac)(vtms) hfac O at 2.66 A. MACE/ORB single points
+    are taken on this geometry without relaxation.
+    Returns ``(mol_h, pos [A], symbols, center, center symbol, center Z)`` or ``None``.
+    """
     from rdkit import Chem
-    from element_physics import embed_etkdg_3d, find_central_atom_intrinsic, get_element_properties
+
+    from element_physics import embed_etkdg_3d, find_central_atom_intrinsic, hapto_groups, is_coordination_center_atom
+    from hapticity import embed_hapto_3d, set_sigma_bond_lengths
     from tmc_sa_scorer import build_coordination_template_3d
+
+    mol = Chem.MolFromSmiles(smi)
+    if mol is None:
+        return None
+    c_idx, c_sym, c_z = find_central_atom_intrinsic(mol)
+    mol_h = Chem.AddHs(mol)
+    hpos = embed_hapto_3d(mol_h, c_idx, require_bonded=True) if hapto_groups(mol_h, c_idx) else None
+    if hpos is not None:
+        emb = (mol_h, hpos, [a.GetSymbol() for a in mol_h.GetAtoms()], c_idx, c_sym, c_z)
+    else:
+        try:
+            emb = embed_etkdg_3d(smi)
+        except Exception:
+            emb = None
+    if emb is None:
+        emb = build_coordination_template_3d(mol, c_idx)
+    if emb is None:
+        return None
+    mol_h, pos, syms, c_idx_h, c_sym, c_z = emb
+    pos = np.asarray(pos, dtype=float)
+    every = list(range(mol_h.GetNumAtoms()))
+    for a in mol_h.GetAtoms():
+        if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum()):
+            c = a.GetIdx()
+            pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
+    return mol_h, pos, syms, c_idx_h, c_sym, c_z
+
+
+def export_shared_geometries(ids: Optional[List[str]] = None) -> None:
+    """Export shared 3D monomer, fragment, and dimer geometries for all 198 molecules.
+
+    With ``ids`` only those records are rebuilt; the others are kept as stored (a full export would
+    reset metadata patched into unchanged records).
+    """
+    from rdkit import Chem
+    from element_physics import find_central_atom_intrinsic, get_element_properties
 
     with open(mlip.derived_path("benchmark_unified_latest_160.json"), "r", encoding="utf-8") as fh:
         u160 = json.load(fh)["records"]
@@ -230,18 +278,15 @@ def export_shared_geometries() -> None:
 
     geoms: List[Dict[str, Any]] = []
     for item in combined:
+        if ids and item["id"] not in ids:
+            continue
         smi = item["smiles"]
         mol = Chem.MolFromSmiles(smi)
         if mol is None:
             continue
         c_idx, c_sym, c_z = find_central_atom_intrinsic(mol)
         props = get_element_properties(c_sym, c_z)
-        try:
-            emb = embed_etkdg_3d(smi)
-        except Exception:
-            emb = None
-        if emb is None:
-            emb = build_coordination_template_3d(mol, c_idx)
+        emb = shared_start_geometry(smi)
         if emb is None:
             continue
         mol_h, pos, syms, c_idx_h, c_sym, c_z = emb
@@ -268,6 +313,11 @@ def export_shared_geometries() -> None:
             "rem_idxs": split[1] if split else [],
         })
 
+    if ids:
+        with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
+            stored = json.load(fh)["records"]
+        new_by_id = {g["id"]: g for g in geoms}
+        geoms = [new_by_id.pop(g["id"], g) for g in stored] + list(new_by_id.values())
     os.makedirs(os.path.dirname(GEOMS_PATH), exist_ok=True)
     with open(GEOMS_PATH, "w", encoding="utf-8") as fh:
         json.dump({"count": len(geoms), "records": geoms}, fh, ensure_ascii=False)
@@ -336,7 +386,7 @@ def _eval_single_point_metrics(
     }
 
 
-def run_eval_mace(only_changed: bool = False) -> None:
+def run_eval_mace(only_changed: bool = False, ids: Optional[List[str]] = None) -> None:
     """Evaluate MACE-OMol and MACE-MP-0 on all 198 shared geometries (run inside .venv_mace)."""
     from mace.calculators import mace_mp, mace_omol
 
@@ -361,6 +411,8 @@ def run_eval_mace(only_changed: bool = False) -> None:
     if only_changed:
         for key in _hapto_dative_by_id():
             results.pop(key, None)  # recompute only the dative pi-ligand molecules
+    for key in ids or []:
+        results.pop(key, None)
     for idx, rec in enumerate(geoms, start=1):
         rid = rec["id"]
         entry: Dict[str, Any] = dict(results.get(rid, {}))
@@ -383,7 +435,7 @@ def run_eval_mace(only_changed: bool = False) -> None:
             print(f"[MACE] {idx}/{len(geoms)} done ({time.time() - t0:.1f}s)")
 
 
-def run_eval_orb(only_changed: bool = False) -> None:
+def run_eval_orb(only_changed: bool = False, ids: Optional[List[str]] = None) -> None:
     """Evaluate ORB-v3 on all 198 shared geometries (run inside .venv_orb)."""
     from orb_models.forcefield import pretrained
     from orb_models.forcefield.calculator import ORBCalculator
@@ -409,14 +461,15 @@ def run_eval_orb(only_changed: bool = False) -> None:
     cache_orb: Dict[str, float] = {}
     results: Dict[str, Dict[str, Any]] = {}
     is_omol = "omol" in orb_name.lower()
-    changed = set(_hapto_dative_by_id()) if only_changed else set()
-    if only_changed and os.path.exists(ORB_OUT_PATH):
+    partial = only_changed or bool(ids)
+    changed = (set(_hapto_dative_by_id()) if only_changed else set()) | set(ids or [])
+    if partial and os.path.exists(ORB_OUT_PATH):
         with open(ORB_OUT_PATH, "r", encoding="utf-8") as fh:
             results = json.load(fh).get("records", {})
 
     for idx, rec in enumerate(geoms, start=1):
         rid = rec["id"]
-        if only_changed and rid not in changed and rid in results:
+        if partial and rid not in changed and rid in results:
             continue
         try:
             results[rid] = {orb_name: _eval_single_point_metrics(rec, calc_orb, cache_orb, set_spin_charge=is_omol)}
@@ -510,13 +563,15 @@ def main() -> None:
     parser.add_argument("--mode", choices=["export-geoms", "eval-mace", "eval-orb", "aggregate"], required=True)
     parser.add_argument("--only-changed", action="store_true",
                         help="eval-mace/eval-orb: recompute only the dative pi-ligand molecules (hapto_dative_sevenn.json)")
+    parser.add_argument("--ids", nargs="*", default=None,
+                        help="export-geoms/eval-mace/eval-orb: rebuild or recompute only these ids, keep the rest")
     args = parser.parse_args()
     if args.mode == "export-geoms":
-        export_shared_geometries()
+        export_shared_geometries(args.ids)
     elif args.mode == "eval-mace":
-        run_eval_mace(args.only_changed)
+        run_eval_mace(args.only_changed, args.ids)
     elif args.mode == "eval-orb":
-        run_eval_orb(args.only_changed)
+        run_eval_orb(args.only_changed, args.ids)
     elif args.mode == "aggregate":
         run_aggregate()
 

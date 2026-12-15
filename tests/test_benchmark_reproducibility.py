@@ -1462,7 +1462,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                 if rec["id"] in dative:
                     n_hit += 1
                     self.assertEqual(rec.get("geometry_smiles"), dative[rec["id"]], f"{name} {rec['id']}")
-        self.assertEqual(n_hit, 28)
+        self.assertEqual(n_hit, 29)  # 28 + EXP_21 Cu(hfac)(vtms), eta2 vinyl since 2026-12-16
 
     def test_32_dative_embed_sigma_donors_and_detached_check(self):
         """Sigma donors of a dative piano stool start bonded and clear of the pi-ligand; a lost ligand is flagged."""
@@ -1503,6 +1503,115 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         slipped = pos.copy()
         slipped[ring[0]] += 1.5 * (pos[ring[0]] - pos[ir]) / np.linalg.norm(pos[ring[0]] - pos[ir])
         self.assertEqual(detached_donors(mol, slipped, ir), [])
+
+    def test_33_dative_donor_atoms_in_smiles(self):
+        """A dative bond starts at the donor atom: never at the O of a C#O ligand or at a saturated carbon.
+
+        SMILES puts the arrow after the atom written last, so `[C-]#[O+]->[W]` bonds the O and
+        `CCP(CC)CC->[Ag]` bonds a CH3 instead of P (fixed 2026-12-16). Checked: the SMILES that 3D
+        geometries are built from. The frozen Phase-1 eta1 strings (`smiles` of a record that has a
+        `geometry_smiles`) are not: EXT-ALD-141's still has an O-bound CO.
+        """
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from rdkit import Chem
+        from run_patent_lit_expansion import EXPANSION_SPECS
+
+        smiles = {f"spec {spec[0]}": spec[1] for spec in EXPANSION_SPECS}
+        for name in ("features_phase2_55.json", "features_expanded_elements_75.json", "features_expanded_neg_30.json",
+                     "features_patent_expansion_49.json", "features_db_backfill_74.json"):
+            with open(mlip.data_path(name), "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            for rec in data.get("features", data.get("records", [])):
+                smiles[f"{name} {rec['id']}"] = rec.get("geometry_smiles") or rec["smiles"]
+        with open(mlip.derived_path("ensemble_geoms_198.json"), "r", encoding="utf-8") as fh:
+            for rec in json.load(fh)["records"]:
+                smiles[f"ensemble {rec['id']}"] = rec["smiles"]
+
+        bad = []
+        for where, smi in smiles.items():
+            mol = Chem.MolFromSmiles(smi)
+            self.assertIsNotNone(mol, where)
+            for b in mol.GetBonds():
+                if b.GetBondType() != Chem.BondType.DATIVE:
+                    continue
+                d = b.GetBeginAtom()
+                o_of_co = d.GetSymbol() == "O" and any(x.GetBondType() == Chem.BondType.TRIPLE for x in d.GetBonds())
+                n_sat = d.GetTotalNumHs() + sum(1 for x in d.GetBonds() if x.GetBondType() != Chem.BondType.DATIVE)
+                sp3_c = d.GetSymbol() == "C" and not d.GetIsAromatic() and n_sat >= 4
+                if o_of_co or sp3_c:
+                    bad.append(where)
+        self.assertEqual(bad, [])
+
+    def test_34_ensemble_start_geometry_bond_lengths(self):
+        """Shared MACE/ORB start geometries keep single/dative sigma M-L bonds within 15 % of the R_cov sum.
+
+        ETKDG without UFF parameters left the CCTBA carbonyls at Co-C 2.55-2.78 A (1.38 x); the hapto
+        embed of Cu(hfac)(vtms) left one hfac O at 2.66 A (1.35 x). M=O stays short. Pi-donor atoms
+        (``hapto_groups``) and bridging atoms are not single bonds to one metal and are not checked.
+        """
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        from ase.data import covalent_radii
+        from rdkit import Chem
+        from element_physics import hapto_groups, is_coordination_center_atom
+        from run_umlip_ensemble_198 import shared_start_geometry
+
+        def off_bonds(mol_h, pos):
+            out = []
+            for a in mol_h.GetAtoms():
+                if not is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum()):
+                    continue
+                pi_atoms = {i for g in hapto_groups(mol_h, a.GetIdx()) for i in g}
+                for b in a.GetBonds():
+                    nb = b.GetOtherAtom(a)
+                    if nb.GetAtomicNum() == 1 or b.GetBondType() not in (Chem.BondType.SINGLE, Chem.BondType.DATIVE):
+                        continue
+                    if nb.GetIdx() in pi_atoms:
+                        continue
+                    if any(x.GetIdx() != a.GetIdx() and is_coordination_center_atom(x.GetSymbol(), x.GetAtomicNum())
+                           for x in nb.GetNeighbors()):
+                        continue  # bridging / cluster atom
+                    r = float(covalent_radii[a.GetAtomicNum()] + covalent_radii[nb.GetAtomicNum()])
+                    ratio = float(np.linalg.norm(pos[a.GetIdx()] - pos[nb.GetIdx()])) / r
+                    if abs(ratio - 1.0) > 0.15:
+                        out.append(f"{a.GetSymbol()}-{nb.GetSymbol()}{nb.GetIdx()} {ratio:.2f}")
+            return out
+
+        cctba = "CC(C)(C)C12[CH]3[Co]1([C-]#[O+])([C-]#[O+])([C-]#[O+])[Co]23([C-]#[O+])([C-]#[O+])[C-]#[O+]"
+        mol_h, pos = shared_start_geometry(cctba)[:2]
+        self.assertEqual(off_bonds(mol_h, pos), [])
+        vtms = "C[Si](C)(C)[CH]1=[CH2]->[Cu]<-12[O]C(=CC(=[O]->2)C(F)(F)F)C(F)(F)F"
+        mol_h, pos = shared_start_geometry(vtms)[:2]
+        self.assertEqual(off_bonds(mol_h, pos), [])
+        # Ni(PF3)4 / Pt(PF3)4: ETKDG pointed an F at the metal, so the rigid shift of that PF3 put F-F at 1.53 A
+        from element_physics import BONDI_VDW_RADII
+        dist_topo = Chem.GetDistanceMatrix
+        for smi in (g["smiles"] for g in json.load(open(mlip.derived_path("ensemble_geoms_198.json"), encoding="utf-8"))["records"]
+                    if g["id"] in ("EXP_45", "EXP_46")):
+            mol_h, pos = shared_start_geometry(smi)[:2]
+            self.assertEqual(off_bonds(mol_h, pos), [])
+            topo = dist_topo(mol_h)
+            syms = [a.GetSymbol() for a in mol_h.GetAtoms()]
+            worst = min(float(np.linalg.norm(pos[i] - pos[j])) / (BONDI_VDW_RADII[syms[i]] + BONDI_VDW_RADII[syms[j]])
+                        for i in range(len(syms)) for j in range(i + 1, len(syms)) if topo[i][j] >= 3)
+            self.assertGreaterEqual(worst, 0.6, smi)
+        mol_h, pos = shared_start_geometry("O=[Mo](=O)(Cl)Cl")[:2]
+        mo = next(a.GetIdx() for a in mol_h.GetAtoms() if a.GetSymbol() == "Mo")
+        d_mo_o = min(float(np.linalg.norm(pos[mo] - pos[a.GetIdx()])) for a in mol_h.GetAtoms() if a.GetSymbol() == "O")
+        self.assertLess(d_mo_o, 0.9 * float(covalent_radii[42] + covalent_radii[8]))  # double bond kept short
+
+        with open(mlip.derived_path("ensemble_geoms_198.json"), "r", encoding="utf-8") as fh:
+            geoms = json.load(fh)["records"]
+        bad = {}
+        for rec in geoms:
+            mol_h = Chem.AddHs(Chem.MolFromSmiles(rec["smiles"]))
+            off = off_bonds(mol_h, np.asarray(rec["pos"]))
+            if off:
+                bad[rec["id"]] = off
+        self.assertEqual(bad, {})
 
 if __name__ == "__main__":
     unittest.main()

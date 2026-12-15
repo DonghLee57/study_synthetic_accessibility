@@ -2,9 +2,9 @@
  "metadata": {
   "description": "SevenNet-Omni (MatPES-PBE) re-evaluation of dative-bond (eta3-eta6) pi-ligand SMILES; overrides eta1-era values",
   "migration_plan": "docs/HAPTICITY_MIGRATION.md",
-  "total": 40,
+  "total": 41,
   "failed": 0,
-  "elapsed_s": 320.9
+  "elapsed_s": 466.1
  },
  "records": [
   {
@@ -1009,6 +1009,31 @@
    "dimer_tier": "Tier1_1pose_void_aligned",
    "dimer_best_pose": "void_az0",
    "elapsed_s": 27.1,
+   "secondary_ids": []
+  },
+  {
+   "id": "EXP_21",
+   "name": "Cu(hfac)(vtms)",
+   "element": "Cu",
+   "center_atom": "Cu",
+   "smiles": "C[Si](C)(C)[CH]1=[CH2]->[Cu]<-12[O]C(=CC(=[O]->2)C(F)(F)F)C(F)(F)F",
+   "formula": "C10H13CuF6O2Si",
+   "ok": true,
+   "is_fallback": false,
+   "fallback_fields": [],
+   "br_sascore": 9.06,
+   "track1_ligand_sa": 2.9,
+   "bde_min_kcal_mol": 34.0,
+   "e_coh_ev_per_atom": 4.524,
+   "vbur_percent": 52.66,
+   "vbur_d2_percent": 60.8,
+   "void_cone_deg": 60.33,
+   "delta_e_dimer_kcal_mol": -4.95,
+   "td_s_dimer_373_kcal_mol": 28.0,
+   "delta_g_dimer_373_kcal_mol": 23.05,
+   "dimer_tier": "Tier2_4pose_void_bridge",
+   "dimer_best_pose": "void_az0",
+   "elapsed_s": 36.8,
    "secondary_ids": []
   }
  ]

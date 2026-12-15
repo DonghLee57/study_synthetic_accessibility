@@ -159,4 +159,14 @@
 
 - Diagnosis: one CO had left Ir during the monomer relaxation (Ir-C 4.3 A), so BDE_min was CO loss from Ir(CO)2(C3tBu3)...CO. The embed started it at Ir-C 2.5 A with a tBu H 1.69 A from its carbon (max force 9 eV/A). omni has a bound piano stool (4 starts all -> Ir-C 1.92 x3, 24.4 kcal/mol lower). Fix and new values: README 2026-12-16.
 - Reruns (GPU, 1 worker, peak 1.2 GB): hd `--ids` 4 records 83 s; cache `--mode caches --ids` 80 s (same values as hd); tiered dimer 4 records 46 s. Downstream CPU analyses, rxn check, figures, HTML regenerated; rxn check differed by 0.02 kcal/mol (run-to-run), file restored.
-- Detached-ligand scan of the stored omni ensemble geometries (295, eta1 SMILES for non-dative records): 1.3 x R_cov exceeded for PREC_MET_05 CCTBA (a Co-C(alkyne) at 1.38) and EXP_21 Cu(hfac)(vtms) (one hfac O at 1.35); not investigated.
+- `ensemble_geoms_198` holds ETKDG start geometries (MACE/ORB single points), not relaxed ones. M-donor > 1.3 x R_cov there: CCTBA (CO at Co-C 2.55-2.78 A; ETKDG only, no UFF params) and EXP_21. omni relaxation of both keeps every donor bonded (<= 1.04 x).
+- Wrong-arrow SMILES (4) and the ensemble start geometries: fixed, README 2026-12-16 (later).
+
+## 2026-12-16 — wrong-arrow SMILES fixed; ensemble start geometries rebuilt
+
+- Re-check before fixing (RDKit): W(CO)6 donors = O1 + 5 C; EXP_21 donor = C5 with 3 H bonded to Si and Cu; EXT-ALD-052 donor = C6 with 3 H, P not bonded to Ag. Corrected strings keep the formula; EXP_21 gives one eta2 group.
+- GPU reruns (1 worker, cap 0.6, peak about 1.9 GB total): patent sevenn 3 records (EXP_17 fallback was recomputed too and restored: unrelated); backfill EXT-ALD-052 42 s; hd EXP_21 49 s; caches 43 s; tiered 3 records; dimer v2 16 records 680 s + reference pass 123 s, then EXP_45/46 again after the clash fix (108 s). rxn check differed by 0.02 kcal/mol (run-to-run), file restored.
+- CPU: MACE/ORB single points 16 records (`--ids`), dimer v2 MACE/ORB single points 16 records, omni aggregate, downstream analyses, figures, HTML, dataset tiers (0 stale mentions).
+- EXP_21 embed: seed 42 starts with hfac O at 2.66 A; seed 43 at 1.75 A. Fully relaxed (fmax 0.02): seed 42 -184.639 eV, seed 43 -184.403 eV. The 100-step feature relaxation from seed 43 ended unconverged (fmax 0.38, BDE 29.5 vs 34.0).
+- Not fixed: Ni(PF3)4 and Pt(PF3)4 ETKDG starts are near square planar (P-M-P 165/171 deg) instead of tetrahedral; Ni(PF3)4 MACE-OMol BDE_min -20.2 and dimer v2 -33.0 kcal/mol stay. 89 records of `ensemble_geoms_198` carry the pre-tiered `sevenn_0.de_dimer`; the aggregate replaces it with dimer v2, so it is unused. The report said 17 low-BDE precursors where the data had 15 (now 10).
+- `pytest tests`: 70 passed, 2 failed (test_05, test_09, environment-only).

@@ -40,6 +40,8 @@ def _init_worker() -> None:
     torch.set_num_threads(2)
     from BRSAScore import SAScorer
 
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.3)  # 2 GPU workers, 0.6 / 2 each (CLAUDE.md)
     _WORKER_CALC = mlip.make_calculator()
     _WORKER_BR = SAScorer()
 
@@ -134,11 +136,14 @@ def main() -> None:
     tasks: List[Tuple[str, str, str, str]] = []
     ref_path = mlip.data_path("features_db_backfill_74.json", "7net-0")
     if mlip.ACTIVE != "7net-0" and os.path.exists(ref_path):
-        # index.html already carries the 7net-0 backfill, so recompute exactly that molecule set
+        # index.html already carries the 7net-0 backfill, so recompute exactly that molecule set,
+        # with the SMILES the DB explorer holds now (corrected SMILES included)
         with open(ref_path, "r", encoding="utf-8") as fh:
             ref = json.load(fh)
+        cur_smi = {str(r["id"]): (r.get("smiles") or "").strip() for r in recs}
         for r in ref["records"] + ref.get("failed", []):
-            tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), str(r["smiles"])))
+            smi = cur_smi.get(str(r["id"])) or str(r["smiles"])
+            tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), smi))
         recs = []
     for r in recs:
         if r.get("db_type") in ("reaction", "reagent", "negative"):

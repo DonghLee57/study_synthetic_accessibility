@@ -67,7 +67,7 @@ EXPANSION_SPECS: List[tuple] = [
     ),
     (
         "Mo(CO)6",
-        "[C-]#[O+]->[Mo](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+        "[O+]#[C-]->[Mo](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
         "Group 6 (Mo/W)",
         "Zero-valent Carbonyl",
         "Low-T Mo / MoN / MoS2 ALD & PEALD",
@@ -97,7 +97,7 @@ EXPANSION_SPECS: List[tuple] = [
     ),
     (
         "W(CO)6",
-        "[C-]#[O+]->[W](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+        "[O+]#[C-]->[W](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
         "Group 6 (Mo/W)",
         "Zero-valent Carbonyl",
         "Low-T W / WN / WCx ALD",
@@ -250,7 +250,7 @@ EXPANSION_SPECS: List[tuple] = [
     ),
     (
         "Cu(hfac)(vtms)",
-        "C=C[Si](C)(C)C->[Cu]1OC(=CC(=O1)C(F)(F)F)C(F)(F)F",
+        "C[Si](C)(C)[CH]1=[CH2]->[Cu]<-12[O]C(=CC(=[O]->2)C(F)(F)F)C(F)(F)F",
         "Interconnect/Noble (Co/Ni/Cu/Pt)",
         "Beta-diketonate Pi-Adduct",
         "Cu seed CVD / selective inhibitor CVD",
