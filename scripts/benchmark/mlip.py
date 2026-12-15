@@ -37,8 +37,12 @@ MODELS: Dict[str, Dict[str, Any]] = {
     "sevennet-nano-5.5": {"label": "SevenNet-nano-5.5", "calc": {"model": "sevennet-nano-5.5", "enable_flash": True}},
 }
 
-# MLIP whose results the analyses and the report use
-DEFAULT = "7net-omni_matpes_pbe"  # physics model (CLAUDE.md); 7net-0 results are archived
+# MLIP whose results the analyses and the report use. The report stays on 7net-0 until the 7net-omni
+# dimer v2 search (run_dimer_ensemble_v2.py) exists; compute new 7net-omni results with
+# PRECURSOR_MLIP=7net-omni_matpes_pbe, which also writes them under database/mlip/7net-omni_matpes_pbe/.
+DEFAULT = "7net-0"
+# The resolved-path NEB benchmark (stages 1-3) exists only for 7net-omni, so the NEB section reads it.
+NEB_TAG = "7net-omni_matpes_pbe"
 ACTIVE = os.environ.get("PRECURSOR_MLIP", DEFAULT)
 if ACTIVE not in MODELS:
     raise ValueError(f"PRECURSOR_MLIP={ACTIVE!r} is not a tag in mlip.MODELS: {sorted(MODELS)}")
