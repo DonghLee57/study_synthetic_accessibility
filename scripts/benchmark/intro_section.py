@@ -153,7 +153,7 @@ def build_intro_html() -> str:
             <p style="margin:4px 0 0 0; line-height:1.65;">
               ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백)·<code>SevenNet-Omni</code> 이완 구조 위에서 $\\mathrm{BDE}_{\\min} &lt; 25$, $\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$,
               $\\%V_{\\mathrm{bur}} &gt; 83.5\\%$를 uMLIP 앙상블 4개 모델 중 3개 이상 합의 시 경고로 표시합니다($E_{\\mathrm{coh}}$ 제외).
-              프리커서 32/227, 대조군 3/40에 걸립니다. 저 BDE 15건 중 14건은 카보닐·PF<sub>3</sub> 착물처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ru(DMPD)<sub>2</sub> 1건은 MACE-OMol·ORB-v3-omol만 음수 BDE를 내는(SevenNet-Omni 66.6 kcal/mol) 모델 간 불일치라 DFT 확인 대상입니다. 이합체 18건 중 15건은 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻하고, 전이금속 착물 3건(Ag(fod)(PEt<sub>3</sub>), Rh(acac)<sub>3</sub>, Rh(PF<sub>3</sub>)<sub>4</sub>H)은 DFT 확인 대상입니다(Ag(fod)(PEt<sub>3</sub>)는 저 BDE와 이합체 모두). 대조군 3건은 모두 수산화물입니다.
+              프리커서 31/227, 대조군 3/40에 걸립니다. 저 BDE 14건 중 13건은 카보닐·PF<sub>3</sub> 착물처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ru(DMPD)<sub>2</sub> 1건은 MACE-OMol·ORB-v3-omol만 음수 BDE를 내는(SevenNet-Omni 66.6 kcal/mol) 모델 간 불일치라 DFT 확인 대상입니다. 이합체 18건 중 15건은 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻하고, 전이금속 착물 3건(Ag(fod)(PEt<sub>3</sub>), Rh(acac)<sub>3</sub>, Rh(PF<sub>3</sub>)<sub>4</sub>H)은 DFT 확인 대상입니다(Ag(fod)(PEt<sub>3</sub>)는 저 BDE와 이합체 모두). 대조군 3건은 모두 수산화물입니다.
               따라서 판별기가 아니라 열 예산·공정 창을 점검할 대상을 표시하는 장치입니다.
             </p>
           </div>

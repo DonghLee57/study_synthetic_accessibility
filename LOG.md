@@ -160,3 +160,12 @@
 - Diagnosis: one CO had left Ir during the monomer relaxation (Ir-C 4.3 A), so BDE_min was CO loss from Ir(CO)2(C3tBu3)...CO. The embed started it at Ir-C 2.5 A with a tBu H 1.69 A from its carbon (max force 9 eV/A). omni has a bound piano stool (4 starts all -> Ir-C 1.92 x3, 24.4 kcal/mol lower). Fix and new values: README 2026-12-16.
 - Reruns (GPU, 1 worker, peak 1.2 GB): hd `--ids` 4 records 83 s; cache `--mode caches --ids` 80 s (same values as hd); tiered dimer 4 records 46 s. Downstream CPU analyses, rxn check, figures, HTML regenerated; rxn check differed by 0.02 kcal/mol (run-to-run), file restored.
 - Detached-ligand scan of the stored omni ensemble geometries (295, eta1 SMILES for non-dative records): 1.3 x R_cov exceeded for PREC_MET_05 CCTBA (a Co-C(alkyne) at 1.38) and EXP_21 Cu(hfac)(vtms) (one hfac O at 1.35); not investigated.
+
+## 2026-12-16 — PR #3 merged; ensemble inputs of the 4 re-embedded piano stools recomputed
+
+- PR #3 merged into main on top of 4d888cb (only the generated HTML conflicted; regenerated).
+- `export-geoms` re-run: positions change only for EXT-ALD-100/141/146/163; also refreshes `v_min` (14 records) and the v1 `de_dimer` metadata (93, overridden by dimer v2).
+- MACE/ORB monomer single points for the 4 (CPU, rebuilt `.venv_mace` mace-torch 0.3.17 / `.venv_orb` orb-models 0.5.5; both reproduce stored values on a check of 8 records). EXT-ALD-141 BDE_min MACE-OMol / MACE-MP-0 / ORB-v3 -40.1 / -39.9 / -40.8 -> 14.1 / 9.0 / 5.7 kcal/mol.
+- Omni dimer v2 for the 4 (CPU, 4 workers, 2454 s, EXT-ALD-141 the longest) + reference pass: dE 100 -2.42 -> -2.35, 141 -1.03 -> +0.10, 146 -1.66 -> -2.20, 163 -2.12 -> -2.19 kcal/mol; MACE/ORB dimer single points re-run on the new dimers.
+- `--mode aggregate`: only the 4 records change. Confidence High/Medium/Low 37/171/87 unchanged (141 Low -> Medium, 146 Medium -> Low). EXT-ALD-163 RuCp(CO)2Et low-BDE votes 3/4 -> 0/4 (median BDE 13.2 -> 35.5): precursor flags 32 -> 31/227, low_bde 15 -> 14; negative single-model BDEs 25 (15 molecules) -> 22 (14). Report text, intro and Fig 3/4 updated; the stale "17" low-BDE count in the presentation tab set to 14.
+
