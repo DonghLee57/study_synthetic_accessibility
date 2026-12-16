@@ -183,4 +183,5 @@
 - rxn check: DIPAS left `newly_rescued_precursors` (monomer now converged: fmax 0.22 -> 0.03, %V_bur 41.2 -> 39.7, Delta E_dimer -6.8 -> -0.4); kept. TEMAH synthesis Delta E moved 0.03 kcal/mol.
 - Report text updated: flags (27/227, controls 4/40, low BDE 12, dimer 16), filter-2 split 198/21, outlier audit (NiCp2 MACE-MP-0 -53.6, negative single-model BDE 5 in 4 molecules), CpZr walkthrough (now Low: MACE-MP-0 31.2), tier counts 137/72, Tier 2 non-az0 53/72 (26 mu2 slips), dimer v2 reference corrections 40 and pose counts 209/71/13.
 - MACE-MP-0 out of every evaluation (README, same day): re-aggregate only (no new single points); grades 42/179/74 -> 109/164/22, flags 27/227 -> 37/227, controls 4/40 -> 6/40, filter-2 split 198/21 -> 188/31; ligand redistribution not regenerated (Cp enumeration bug, README).
+- 2026-12-17: Cp redistribution fix (README) recomputed, 2 GPU workers (peak 1.7 GB): `--mode sevenn` 15 species 286 s (6 unconverged -> `refine` all converged), `hapto` 50 variants about 3 min, `permodel-relax` SevenNet 40 starts < 2 min, MACE-OMol 3 CPU workers about 75 min, ORB 3 CPU workers 498 s; `aggregate` 27 applicable / 25 usable / 18 consensus.
 

@@ -54,6 +54,26 @@ def _skeleton_key(frag: Chem.Mol, att: List[Tuple[int, Chem.BondType]]) -> str:
     return f"{skel}|M{''.join(map(str, orders))}"
 
 
+def _eta1_depiction(frag: Chem.Mol, att: List[Tuple[int, Chem.BondType]]) -> Optional[Tuple[Chem.Mol, List[Tuple[int, Chem.BondType]]]]:
+    """Hapto pi anion drawn with dative bonds only (eta5 Cp/pyrrolyl, pentadienyl; one atom at -1) -> the
+    eta1 depiction the redistribution pipeline uses (Kekule form, that atom neutral and sigma-bonded to M).
+    Such a ligand is L2X (Cp, pyrrolyl) or LX/L2X (pentadienyl) in the covalent bond classification; its one
+    X unit puts it in the same charge group as NMe2, OR, Me. The eta1 SMILES only seeds the 3D start: the
+    hapticity is found in 3D (run_ligand_redistribution --mode hapto / permodel-relax; e.g. TiCp4 ends
+    eta5x2/eta1x2)."""
+    neg = [a.GetIdx() for a in frag.GetAtoms() if a.GetFormalCharge() == -1]
+    if len(att) < 2 or len(neg) != 1 or any(a.GetFormalCharge() not in (0, -1) for a in frag.GetAtoms()):
+        return None
+    rw = Chem.RWMol(frag)
+    rw.UpdatePropertyCache(strict=False)
+    try:
+        Chem.Kekulize(rw, clearAromaticFlags=True)
+    except Exception:  # noqa: BLE001
+        return None
+    rw.GetAtomWithIdx(neg[0]).SetFormalCharge(0)
+    return rw.GetMol(), [(neg[0], Chem.BondType.SINGLE)]
+
+
 def _piece(mol: Chem.Mol, atom_ids: Tuple[int, ...], attach: Dict[int, List[Chem.BondType]]) -> Dict[str, Any]:
     """Extract one ligand piece with its metal-attachment atoms and bond types."""
     idx_map = {old: new for new, old in enumerate(atom_ids)}
@@ -67,6 +87,11 @@ def _piece(mol: Chem.Mol, atom_ids: Tuple[int, ...], attach: Dict[int, List[Chem
             rw.AddBond(idx_map[i], idx_map[j], b.GetBondType())
     frag = rw.GetMol()
     att = [(idx_map[old], bt) for old, bts in attach.items() if old in idx_map for bt in bts]
+    if att and all(bt == Chem.BondType.DATIVE for _, bt in att):
+        eta1 = _eta1_depiction(frag, att)
+        if eta1 is not None:  # L2X pi ligand counted by its X unit: same key, charge and species SMILES as its eta1 drawing
+            frag, att = eta1
+            attach = {old: [Chem.BondType.SINGLE] for old in atom_ids if idx_map[old] == att[0][0]}
     key = _skeleton_key(frag, att)
     charge_units = 0
     dative = True

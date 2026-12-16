@@ -1806,7 +1806,10 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertNotIn("MACE-MP-0", ens["metadata"]["models"])
         self.assertEqual(len(ens["metadata"]["models"]), 3)
         self.assertEqual([k for k, r in ens["records"].items() if "MACE-MP-0" in r["per_model_metrics"]], [])
-        # ligand redistribution: no MACE-MP-0 runs (its derived file is regenerated once the Cp enumeration is fixed, README)
+        with open(mlip.derived_path("ligand_redistribution.json"), "r", encoding="utf-8") as fh:
+            redist = json.load(fh)["records"]
+        self.assertEqual([r["id"] for r in redist if "MACE-MP-0" in (r.get("de_redist_kcal_mol") or {})], [])
+        self.assertEqual(sum(1 for r in redist if r.get("applicable")), 27)  # eta5 dative Cp counted as L2X (X unit)
         bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
         if bench_dir not in sys.path:
             sys.path.insert(0, bench_dir)

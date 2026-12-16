@@ -19,7 +19,7 @@ import mlip
 
 RDLogger.DisableLog("rdApp.*")
 
-MODEL_ORDER = (mlip.label(), "MACE-OMol", "MACE-MP-0", "ORB-v3-omol")
+MODEL_ORDER = (mlip.label(), "MACE-OMol", "ORB-v3-omol")
 STABLE_KCAL = 3.0  # units: kcal/mol; |dG_est| below this is treated as within uMLIP uncertainty
 
 REASON_KO = {
@@ -95,7 +95,7 @@ def _row(r: Dict[str, Any]) -> str:
     mix = r.get("stat_mix_kcal_298")
     dg = None if med is None else med + mix
     rule = r.get("usability_rule") or ("valid_models_ge3" if r.get("usable_for_scoring") else None)
-    rule_ko = {"valid_models_ge3": "4모델", "omol_pair": "OMol 쌍"}.get(rule, "&ndash;")
+    rule_ko = {"valid_models_ge3": "3모델", "omol_pair": "OMol 쌍"}.get(rule, "&ndash;")
     bg = " style='background:#eff6ff;'" if rule == "omol_pair" else ""
     spread = r.get("de_redist_spread_kcal_mol")
     spread_s = "&ndash;" if spread is None else f"{spread:.1f}"
@@ -160,16 +160,16 @@ def build_redistribution_technical_html(result_path: str) -> str:
                 <li>단위는 이종 Precursor 1 mol당 kcal/mol이며, <strong>음수일수록 재분배가 유리</strong>합니다.</li>
                 <li>같은 전하의 X형 리간드만 교환하고, L형(배위 결합, CO, cod 같은 고리 폴리올레핀)은 구경꾼으로 둡니다.</li>
                 <li>혼합 엔트로피 $-RT\\ln\\!\\big(N!/\\prod n_i!\\big)$ (298 K)를 더해 $\\Delta G_{{\\text{{est}}}}$를 추정합니다.</li>
-                <li>주족·일반 Precursor: 형태 3개를 SevenNet-Omni로 이완(미수렴 시 LBFGS+FIRE 연장)하고, 그 구조에서 MACE-OMol·MACE-MP-0·ORB-v3-omol 단일점을 계산합니다.</li>
-                <li>Cp Precursor: SMILES가 η¹로 그려지므로 η⁵/η¹ 조합 변이체를 만들고, <strong>네 모델이 각자 구조를 이완</strong>해 자기 최소 구조의 에너지를 씁니다.</li>
+                <li>주족·일반 Precursor: 형태 3개를 SevenNet-Omni로 이완(미수렴 시 LBFGS+FIRE 연장)하고, 그 구조에서 MACE-OMol·ORB-v3-omol 단일점을 계산합니다.</li>
+                <li>Cp Precursor: 종 SMILES를 η¹로 그리므로(DB의 η⁵ 배위결합 Cp는 L<sub>2</sub>X 리간드의 X 하나로 세어 같은 전하 그룹에 넣음) η⁵/η¹ 조합 변이체를 만들고, <strong>세 모델이 각자 구조를 이완</strong>해 자기 최소 구조의 에너지를 씁니다.</li>
               </ul>
             </div>
 
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #0d9488; border-radius:8px; padding:11px 14px; font-size:0.82rem; color:#334155; line-height:1.62;">
               <div style="font-weight:800; color:#0f766e; margin-bottom:5px;">사용 가능 판정 규칙과 요약</div>
               <ul style="margin:0; padding-left:18px;">
-                <li><strong>4모델 규칙:</strong> 모든 화학종이 수렴하고, 고리 hapticity가 유효(η⁵ 또는 η¹)한 모델이 3개 이상.</li>
-                <li><strong>OMol 쌍 규칙 (π Precursor):</strong> MPtrj 결정 데이터로 학습한 SevenNet-0·MACE-MP-0는 자기 최소 구조에서도 Cp 고리를 η²·η³로 미끄러뜨립니다. 그래서 MACE-OMol과 ORB-v3-omol이 모두 유효하고 차이가 6 kcal/mol 이하이면 사용합니다. 두 모델은 ZrCp<sub>4</sub>·HfCp<sub>4</sub> (η⁵)<sub>3</sub>(η¹), TiCp<sub>4</sub> (η⁵)<sub>2</sub>(η¹)<sub>2</sub>의 실험 구조를 재현합니다.</li>
+                <li><strong>3모델 규칙:</strong> 모든 화학종이 수렴하고, 세 모델 모두 고리 hapticity가 유효(η⁵ 또는 η¹).</li>
+                <li><strong>OMol 쌍 규칙 (π Precursor):</strong> SevenNet 모델은 자기 최소 구조에서도 Cp 고리를 η²·η³로 미끄러뜨리는 경우가 있습니다(SevenNet-0의 Ru·Pt 착물, SevenNet-Omni의 Zr(MeCp)<sub>4</sub>). 그래서 MACE-OMol과 ORB-v3-omol이 모두 유효하고 차이가 6 kcal/mol 이하이면 사용합니다. 두 모델은 ZrCp<sub>4</sub>·HfCp<sub>4</sub> (η⁵)<sub>3</sub>(η¹), TiCp<sub>4</sub> (η⁵)<sub>2</sub>(η¹)<sub>2</sub>의 실험 구조를 재현합니다.</li>
                 <li>사용 가능 <strong>{len(usable)}종</strong> (OMol 쌍 규칙 {n_omol}종 포함), 유효 모델 부호 일치 <strong>{n_cons}종</strong>, 유효 모델 모두 음수 <strong>{n_allneg}종</strong>, 모델 간 편차 중앙값 <strong>{med_spread:.1f} kcal/mol</strong>.</li>
                 <li><strong>사용법:</strong> 판정(Pass/Reject)에는 넣지 않고 경고 플래그로만 씁니다. 실측 순도·재분배 데이터와의 상관을 확인하기 전까지 기각 사유로 쓰지 않습니다.</li>
               </ul>
@@ -185,7 +185,6 @@ def build_redistribution_technical_html(result_path: str) -> str:
                   <th>동종 생성물 (계수 &times; 화학식)</th>
                   <th style="text-align:center;">{MODEL_ORDER[0]}</th>
                   <th style="text-align:center;">MACE-OMol</th>
-                  <th style="text-align:center;">MACE-MP-0</th>
                   <th style="text-align:center;">ORB-v3-omol</th>
                   <th style="text-align:center;">중앙값 $\\Delta E$</th>
                   <th style="text-align:center;">편차</th>

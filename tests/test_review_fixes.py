@@ -194,3 +194,61 @@ def test_phase2_bde_placeholder_is_flagged():
     assert out["bde_mode"] == "default_unreactive"
     assert "bde_min" in out["fallback_fields"]
     assert out["is_fallback"] is True
+
+
+# 9. eta5 dative Cp/pyrrolyl/pentadienyl (DB SMILES since 9e92f44) are anionic X ligands for redistribution
+def test_redistribution_eta5_dative_pi_ligand_is_x_type():
+    from rdkit import Chem
+    from hapticity import cp_ligands
+    from ligand_redistribution import enumerate_redistribution
+
+    def species(rx):
+        return [rx["heteroleptic_smiles"]] + [p["smiles"] for p in rx["products"]]
+
+    cases = [  # (eta5 dative DB SMILES, eta1 depiction of the same complex, Cp-type rings per species)
+        ("C[N](C)[Ti+]1234(<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45)([N](C)C)[N](C)C",
+         "CN(C)[Ti](N(C)C)(N(C)C)C1C=CC=C1", [1, 4, 0]),
+        ("CC[c]12->[Ru+2]3456789(<-[cH]%10[cH]->3[cH]->4[n-]->5[cH]->6%10)<-[cH]([cH]->7[cH-]->81)[cH]->92",
+         "CCC1=CC(C=C1)[Ru]n1cccc1", [2, 2, 2]),
+    ]
+    for dative, eta1, n_rings in cases:
+        a, b = enumerate_redistribution(dative), enumerate_redistribution(eta1)
+        assert a["applicable"] and b["applicable"], (a, b)
+        assert (a["charge_group"], a["n_total"]) == (b["charge_group"], b["n_total"])
+        assert sorted((p["ligand"], p["n"]) for p in a["products"]) == sorted((p["ligand"], p["n"]) for p in b["products"])
+        for smi in species(a):
+            mol = Chem.MolFromSmiles(smi)
+            assert mol is not None and not any(x.GetBondType() == Chem.BondType.DATIVE for x in mol.GetBonds()), smi
+        found = sorted(len(cp_ligands(Chem.MolFromSmiles(x), element_physics.find_central_atom_intrinsic(Chem.MolFromSmiles(x))[0]))
+                       for x in species(a))
+        assert found == sorted(n_rings), (found, species(a))
+    # acyclic pentadienyl (DMPD) becomes eta1 too and keeps its acyclic flag, so it stays out of the pi re-relaxation
+    dmpd = enumerate_redistribution(
+        "CC[c]12->[Ru+2]3456789(<-[CH2]=[C]->3(C)[CH]->4=[C]->5(C)[CH2-]->6)<-[cH]([cH]->7[cH-]->81)[cH]->92")
+    assert dmpd["applicable"] and dmpd["n_total"] == 2
+    assert "acyclic_pi_ligand_eta1" in run_ligand_redistribution._depiction_flags(dmpd["heteroleptic_smiles"])
+
+
+# 10. permodel-prep adds starts for new pi species only; stored starts keep the geometry their results came from
+def test_permodel_prep_keeps_existing_starts(tmp_path, monkeypatch):
+    import json
+    from rdkit import Chem
+    from rdkit.Chem import AllChem
+
+    old_smi = "CC1=CC=C[CH]1[Pt]([CH3])([CH3])[CH3]"
+    new_smi = "C[N](C)[Ti]([CH]1C=CC=C1)([N](C)C)[N](C)C"
+    mol = Chem.AddHs(Chem.MolFromSmiles(new_smi))
+    assert AllChem.EmbedMolecule(mol, randomSeed=42) == 0
+    src = tmp_path / "species.json"
+    src.write_text(json.dumps({"species": [{"smiles": new_smi, "ok": True, "e_sevenn_ev": -1.0,
+                                            "pos": mol.GetConformer().GetPositions().tolist()}]}))
+    starts = tmp_path / "starts.json"
+    kept = {"smiles": old_smi, "starts": [{"eta5_ligands": [], "marker": "stored"}]}
+    starts.write_text(json.dumps({"reactions": ["OLD"], "species": [kept]}))
+    monkeypatch.setattr(run_ligand_redistribution, "PERMODEL_STARTS", str(starts))
+    monkeypatch.setattr(run_ligand_redistribution, "_pi_reactions", lambda: [
+        {"id": "NEW", "heteroleptic_smiles": new_smi, "products": [{"smiles": old_smi}]}])
+    run_ligand_redistribution.run_permodel_prep(str(src))  # old_smi is not in the eta1 source
+    out = {x["smiles"]: x for x in json.loads(starts.read_text())["species"]}
+    assert out[old_smi] == kept
+    assert [st["eta5_ligands"] for st in out[new_smi]["starts"]] == [[], [0]]
