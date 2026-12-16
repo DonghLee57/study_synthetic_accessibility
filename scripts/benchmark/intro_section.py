@@ -153,7 +153,7 @@ def build_intro_html() -> str:
             <p style="margin:4px 0 0 0; line-height:1.65;">
               ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백)·<code>SevenNet-Omni</code> 이완 구조 위에서 $\\mathrm{BDE}_{\\min} &lt; 25$, $\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$,
               $\\%V_{\\mathrm{bur}} &gt; 83.5\\%$를 uMLIP 앙상블 4개 모델 중 3개 이상 합의 시 경고로 표시합니다($E_{\\mathrm{coh}}$ 제외).
-              프리커서 27/227, 대조군 3/40에 걸립니다. 저 BDE 10건 중 8건은 카보닐·PF<sub>3</sub>·올레핀 착물처럼 의도적으로 열 해리성 리간드를 쓴 사례, In(triaz)<sub>3</sub> 1건은 4개 모델 모두 7~19 kcal/mol을 주는 사례이고, Ru(DMPD)<sub>2</sub> 1건은 MACE-OMol·ORB-v3-omol만 음수 BDE를 내는(SevenNet-Omni 66.6 kcal/mol) 모델 간 불일치라 DFT 확인 대상입니다. 이합체 17건 중 15건은 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻하고, 전이금속 착물 2건(Rh(acac)<sub>3</sub>, Rh(PF<sub>3</sub>)<sub>4</sub>H)은 DFT 확인 대상입니다. 대조군 3건은 모두 수산화물입니다.
+              프리커서 27/227, 대조군 4/40에 걸립니다. 저 BDE 12건 중 5건은 InMe<sub>3</sub>·THF, GaMe<sub>3</sub>·아민처럼 4개 모델 모두 공여체 해리에 6~19 kcal/mol을 주는 In/Ga 알킬 루이스 산·염기 부가물(실제로 약한 배위 결합), 4건은 PF<sub>3</sub> 착물(Ir/Rh(PF<sub>3</sub>)<sub>4</sub>H, Pt(PF<sub>3</sub>)<sub>4</sub>)과 In(triaz)<sub>3</sub>처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ir(acac)<sub>3</sub>·Rh(acac)<sub>3</sub>(acac 라디칼 해리, SevenNet-Omni 13.9·7.6 kcal/mol; 열린 껍질 조각의 스핀을 모르는 MLIP 값)와 Ir(CO)<sub>3</sub>(tBu<sub>3</sub>Cyp)(모델 간 -14.5~25.1 kcal/mol) 3건은 DFT 확인 대상입니다. 이합체 16건 중 15건은 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻하고, 전이금속 착물 1건(Rh(acac)<sub>3</sub>)은 DFT 확인 대상입니다. 대조군 4건은 수산화물 3건과 실라사이클로뷰타다이엔(저 BDE)입니다.
               따라서 판별기가 아니라 열 예산·공정 창을 점검할 대상을 표시하는 장치입니다.
             </p>
           </div>
