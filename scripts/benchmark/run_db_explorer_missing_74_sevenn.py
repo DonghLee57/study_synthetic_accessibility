@@ -58,7 +58,7 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
         compute_stat_mech_tdelta_s_dimer,
         find_central_atom_intrinsic,
     )
-    from run_phase2_sevenn_features import compute_precursor_physical_features
+    from run_phase2_sevenn_features import compute_precursor_physical_features, relax_provenance_fields
     from tmc_sa_scorer import compute_ligand_sa
 
     mol_nh = Chem.MolFromSmiles(smi)
@@ -121,6 +121,7 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
         "dimer_tier": str(p_data.get("dimer_tier", "")),
         "dimer_best_pose": str(p_data.get("dimer_best_pose", "")),
         "elapsed_s": round(time.time() - t0, 1),
+        **relax_provenance_fields(p_data),
     }
 
 
@@ -152,6 +153,10 @@ def main() -> None:
         if r.get("bde_min") is None and smi:
             tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), smi))
 
+    from run_phase2_sevenn_features import relax_is_current
+
+    # a checkpoint line is reused only if it was relaxed from the current start geometry and settings of its SMILES
+    task_smiles = {t[0]: t[3] for t in tasks}
     results_by_id: Dict[str, Dict[str, Any]] = {}
     if os.path.exists(CKPT_PATH):
         with open(CKPT_PATH, "r", encoding="utf-8") as cf:
@@ -161,7 +166,8 @@ def main() -> None:
                     continue
                 try:
                     obj = json.loads(line)
-                    if obj.get("ok"):
+                    if (obj.get("ok") and obj.get("relax_smiles") == task_smiles.get(str(obj["id"]))
+                            and relax_is_current(obj)):
                         results_by_id[str(obj["id"])] = obj
                 except Exception:
                     pass

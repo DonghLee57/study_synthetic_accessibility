@@ -136,7 +136,7 @@ def patch_feature_caches(ids: Optional[List[str]] = None) -> None:
 
     from hapticity_meta import dative_smiles_by_id
     from run_patent_expansion_sevenn import design2_formation_fields
-    from run_phase2_sevenn_features import compute_precursor_physical_features
+    from run_phase2_sevenn_features import compute_precursor_physical_features, relax_is_current, relax_provenance_fields
 
     if torch.cuda.is_available():
         torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
@@ -150,7 +150,7 @@ def patch_feature_caches(ids: Optional[List[str]] = None) -> None:
             data = json.load(fh)
         for rec in data["features"]:
             smi = dative.get(rec["id"])
-            if smi is None or (rec["id"] not in ids if ids else rec.get("geometry_smiles") == smi):
+            if smi is None or (rec["id"] not in ids if ids else rec.get("geometry_smiles") == smi and relax_is_current(rec)):
                 continue
             p = compute_precursor_physical_features(smi, calc, frag_cache=frag_cache, return_coords=True)
             old = (rec["bde_min_kcal_mol"], rec["e_coh_ev_per_atom"], rec["vbur_percent"])
@@ -173,6 +173,7 @@ def patch_feature_caches(ids: Optional[List[str]] = None) -> None:
                 "delta_e_complex_kcal_mol": float(p["delta_e_complex_kcal_mol"]),  # units: kcal/mol
                 "radius_of_gyration_ang": float(p["rg"]),  # units: A
                 "mol_volume_ang3": float(p["vol_mol"]),  # units: A^3
+                **relax_provenance_fields(p),
             })
             if "is_monomer_volatile" in rec:
                 rec["is_monomer_volatile"] = bool((60.0 <= p["vbur_percent"] <= 82.0) and (p["delta_e_dimer_kcal_mol"] >= -5.0))

@@ -372,6 +372,108 @@ def set_sigma_bond_lengths(mol_h: Chem.Mol, center: int, core: List[int], core_p
     return pos
 
 
+# Elements that are not metals: a monodentate ligand branch made only of these is a terminal ligand.
+_NONMETAL_Z = frozenset({1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 32, 33, 34, 35, 36, 51, 52, 53, 54})
+
+
+def d_electron_count(mol_h: Chem.Mol, center: int) -> Optional[int]:
+    """d-electron count of a d-block ``center``: group number minus the formal oxidation state, which is the
+    formal charge plus the bond orders of the non-dative (X-type) bonds. ``None`` outside the d-block.
+    Ni(PF3)4 -> Ni(0) d10; Cl2Pt(PMe3)2 -> Pt(II) d8."""
+    z = mol_h.GetAtomWithIdx(center).GetAtomicNum()
+    if 21 <= z <= 30:
+        group = z - 18
+    elif 39 <= z <= 48:
+        group = z - 36
+    elif z == 57 or 72 <= z <= 80:
+        group = 3 if z == 57 else z - 68
+    else:
+        return None
+    atom = mol_h.GetAtomWithIdx(center)
+    ox = atom.GetFormalCharge() + sum(int(round(b.GetBondTypeAsDouble())) for b in atom.GetBonds()
+                                      if b.GetBondType() != Chem.BondType.DATIVE)
+    return group - ox
+
+
+def _fit_polyhedron(dirs: np.ndarray, ideal: np.ndarray) -> Tuple[np.ndarray, Tuple[int, ...]]:
+    """Proper rotation R and assignment p (ligand k -> vertex p[k]) that best map ``ideal`` onto the unit
+    vectors ``dirs`` (least squares, every permutation tried: CN <= 6)."""
+    best = (np.inf, np.eye(3), tuple(range(len(dirs))))
+    for perm in itertools.permutations(range(len(ideal)), len(dirs)):
+        v = ideal[list(perm)]
+        u_, _, vt = np.linalg.svd(v.T @ dirs)
+        d = np.sign(np.linalg.det(vt.T @ u_.T)) or 1.0
+        rot = vt.T @ np.diag([1.0, 1.0, d]) @ u_.T
+        res = float(np.sum((v @ rot.T - dirs) ** 2))
+        if res < best[0] - 1e-9:
+            best = (res, rot, perm)
+    return best[1], best[2]
+
+
+def regularize_monodentate_centers(mol_h: Chem.Mol, pos: np.ndarray) -> np.ndarray:
+    """Turn the ligands of each monodentate dative metal center onto the ideal polyhedron.
+
+    RDKit leaves a metal with dative bonds UNSPECIFIED, and the distance bounds then allow any L-M-L angle
+    of ~70-180 deg: ETKDG gave Ni(PF3)4 and Pt(PF3)4 near square planar (P-M-P 165/171 deg), and 20 seeds
+    never gave a tetrahedron. For a coordination center with a dative bond, no pi group, 2-6 neighbors,
+    only terminal ligands (no chelate ring, no metal in the ligand) and no covalent bond except to a one-atom
+    ligand (H, halide, oxo), each ligand is turned rigidly about the center onto the vertex of the ideal
+    polyhedron (CN4: square planar for d8, else tetrahedral) found by a least-squares fit and turned about
+    its donor so that the centroid of the donor's substituents lies on the M-L axis, away from the metal
+    (the ETKDG tilt left two F of the PF3 in AuCl(PF3) 2.9 A from Au, and the relaxation bound F to Au and
+    dropped PF3); then ``set_sigma_bond_lengths`` puts each M-L at the R_cov sum. A covalent bond to a larger ligand is excluded
+    because SMILES often draws a chelate kappa1 (Ru(CO)2(mhdk)2, Ag(fod)(PEt3)): its graph CN is not the real
+    one. Returns new positions (A).
+    """
+    from element_physics import hapto_groups, is_coordination_center_atom
+    from tmc_sa_scorer import _ideal_coordination_unit_vectors
+
+    pos = np.asarray(pos, dtype=float).copy()
+    every = list(range(mol_h.GetNumAtoms()))
+    for atom in mol_h.GetAtoms():
+        c = atom.GetIdx()
+        if not is_coordination_center_atom(atom.GetSymbol(), atom.GetAtomicNum()):
+            continue
+        if not any(b.GetBondType() == Chem.BondType.DATIVE for b in atom.GetBonds()) or hapto_groups(mol_h, c):
+            continue
+        if any(b.GetBondType() != Chem.BondType.DATIVE and b.GetOtherAtom(atom).GetDegree() > 1 for b in atom.GetBonds()):
+            continue  # covalent bond to a polyatomic ligand: possibly a kappa1-drawn chelate
+        nbs = [nb.GetIdx() for nb in atom.GetNeighbors()]
+        if not 2 <= len(nbs) <= 6:
+            continue
+        branches = []
+        for x in nbs:
+            branch, stack = {x}, [x]
+            while stack:
+                for y in mol_h.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                    j = y.GetIdx()
+                    if j != c and j not in branch:
+                        branch.add(j)
+                        stack.append(j)
+            branches.append(sorted(branch))
+        if any(set(nbs) & set(br) - {x} for x, br in zip(nbs, branches)):
+            continue  # chelate or bridge
+        if any(mol_h.GetAtomWithIdx(j).GetAtomicNum() not in _NONMETAL_Z for br in branches for j in br):
+            continue  # cluster or metal-containing ligand
+        dirs = np.array([(pos[x] - pos[c]) / max(1e-9, float(np.linalg.norm(pos[x] - pos[c]))) for x in nbs])
+        square = len(nbs) == 4 and d_electron_count(mol_h, c) == 8
+        ideal = _ideal_coordination_unit_vectors(len(nbs), atom.GetAtomicNum(), square_planar=square)
+        rot, perm = _fit_polyhedron(dirs, ideal)
+        for k, br in enumerate(branches):
+            turn = _rotation(dirs[k], rot @ ideal[perm[k]])
+            pos[br] = (pos[br] - pos[c]) @ turn.T + pos[c]
+            x = nbs[k]
+            subs = [y.GetIdx() for y in mol_h.GetAtomWithIdx(x).GetNeighbors() if y.GetIdx() != c]
+            if subs:  # point the donor's substituents away from the metal (lone pair at M, M-C-O linear)
+                lp = pos[subs].mean(axis=0) - pos[x]
+                if np.linalg.norm(lp) > 1e-6:
+                    out = pos[x] - pos[c]
+                    turn = _rotation(lp / np.linalg.norm(lp), out / np.linalg.norm(out))
+                    pos[br] = (pos[br] - pos[x]) @ turn.T + pos[x]
+        pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
+    return pos
+
+
 def sigma_donor_clearance(mol_h: Chem.Mol, center: int, pos: np.ndarray, pi_atoms: set) -> float:
     """Smallest d / (Bondi vdW sum) between a sigma donor and any atom not bonded to it (center excluded)."""
     from element_physics import BONDI_VDW_RADII

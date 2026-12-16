@@ -220,7 +220,7 @@ _SIMPLE_INORGANIC_LIGANDS = frozenset({
 _SQUARE_PLANAR_D8_Z = frozenset({45, 46, 77, 78, 79})  # Rh, Pd, Ir, Pt, Au
 
 
-def _ideal_coordination_unit_vectors(cn: int, center_z: int) -> np.ndarray:
+def _ideal_coordination_unit_vectors(cn: int, center_z: int, square_planar: Optional[bool] = None) -> np.ndarray:
     """Return ideal unit direction vectors for coordination number ``cn``.
 
     Physics/Algorithm:
@@ -228,6 +228,8 @@ def _ideal_coordination_unit_vectors(cn: int, center_z: int) -> np.ndarray:
         linear (CN=2), trigonal planar (CN=3), square planar (CN=4, d8) or
         tetrahedral (CN=4), trigonal bipyramidal (CN=5), octahedral (CN=6),
         and deterministic Fibonacci-sphere vectors (CN>=7).
+        ``square_planar`` chooses the CN=4 shape; ``None`` decides by element
+        (``_SQUARE_PLANAR_D8_Z``, which ignores the oxidation state).
 
     Returns:
         Array of shape ``(cn, 3)`` with unit-norm vectors (dimensionless).
@@ -240,7 +242,7 @@ def _ideal_coordination_unit_vectors(cn: int, center_z: int) -> np.ndarray:
         ang = [0.0, 2.0 * math.pi / 3.0, 4.0 * math.pi / 3.0]
         return np.array([[math.cos(a), math.sin(a), 0.0] for a in ang], dtype=float)
     if cn == 4:
-        if center_z in _SQUARE_PLANAR_D8_Z:
+        if (center_z in _SQUARE_PLANAR_D8_Z) if square_planar is None else square_planar:
             return np.array(
                 [[1.0, 0.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, -1.0, 0.0]],
                 dtype=float,

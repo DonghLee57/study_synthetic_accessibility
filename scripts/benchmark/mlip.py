@@ -65,6 +65,29 @@ def derived_path(name: str, tag: Optional[str] = None) -> str:
     return os.path.join(data_dir(tag), "derived", name)
 
 
+def geometry_hash(obj: Any) -> str:
+    """16-hex SHA-1 of a geometry payload (dicts and lists of symbols, positions, ...), every float rounded to
+    4 decimals, so a structure hashes the same whichever process or file wrote it. A SevenNet feature record
+    stores the hash of its start geometry, and a MACE/ORB BDE the hash of the SevenNet geometry it was taken
+    on, so a result computed from another structure is recognised as stale."""
+    import hashlib
+
+    def norm(o: Any) -> Any:
+        if hasattr(o, "tolist"):  # numpy array or scalar
+            o = o.tolist()
+        if isinstance(o, float):
+            r = round(o, 4)
+            return 0.0 if r == 0 else r  # -0.0 -> 0.0
+        if isinstance(o, dict):
+            return {str(k): norm(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [norm(v) for v in o]
+        return o
+
+    text = json.dumps(norm(obj), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+
+
 def make_calculator(tag: Optional[str] = None, device: Optional[str] = None):
     """SevenNet ASE calculator for ``tag``. Flash kernels need CUDA, so they are dropped on CPU."""
     import torch

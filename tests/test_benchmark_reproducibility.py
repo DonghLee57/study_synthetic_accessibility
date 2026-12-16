@@ -555,10 +555,11 @@ class TestBenchmarkReproducibility(unittest.TestCase):
 
         self.assertIn("is_homoleptic_tm_sp3", data["new_descriptors_added"])
         gate = data["physics_coord_gate_eval"]
-        # Per-MLIP reference (README 4.1 MLIP switch): omni lets 2/10 negatives through the gate.
+        # Per-MLIP reference (README 4.1 MLIP switch): omni lets 2/10 negatives through the gate. omni prec
+        # 23 -> 24 with the 300-step monomer cap (README 2026-12-16 BDE v2): DIPAS converged, Delta E_dimer -6.8 -> -0.4.
         ref = {
             "7net-0": {"prec": 22, "neg": 0, "tnr": 1.0},
-            "7net-omni_matpes_pbe": {"prec": 23, "neg": 2, "tnr": 0.8},
+            "7net-omni_matpes_pbe": {"prec": 24, "neg": 2, "tnr": 0.8},
         }[mlip.ACTIVE]
         self.assertEqual(gate["cohort_55"]["precursor_27"]["with_coord_gate_pass"], ref["prec"])
         self.assertEqual(gate["cohort_55"]["inhibitor_18"]["with_coord_gate_pass"], 16)
@@ -1441,11 +1442,11 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         if bench_dir not in sys.path:
             sys.path.insert(0, bench_dir)
         from hapticity_meta import dative_smiles_by_id
-        from run_tiered_dimer_reeval import _embed_molecule_3d
+        from run_phase2_sevenn_features import relax_start_geometry
 
-        # Tiered dimer embedding: the 5 Zr-C(Cp) distances are equal (face-on eta^5)
-        mol = _embed_molecule_3d("C[N](C)[Zr+]1234(<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45)([N](C)C)[N](C)C")
-        pos = mol.GetConformer().GetPositions()
+        # Tiered dimer start (run_tiered_dimer_reeval uses relax_start_geometry): the 5 Zr-C(Cp) distances
+        # are equal (face-on eta^5)
+        mol, pos = relax_start_geometry("C[N](C)[Zr+]1234(<-[cH]5[cH]->1[cH]->2[cH-]->3[cH]->45)([N](C)C)[N](C)C")
         zr = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "Zr")
         d_cp = [float(np.linalg.norm(pos[a.GetIdx()] - pos[zr])) for a in mol.GetAtoms() if a.GetSymbol() == "C" and a.IsInRing()]
         self.assertEqual(len(d_cp), 5)
@@ -1612,6 +1613,190 @@ class TestBenchmarkReproducibility(unittest.TestCase):
             if off:
                 bad[rec["id"]] = off
         self.assertEqual(bad, {})
+
+    def test_35_monodentate_dative_center_start_polyhedron(self):
+        """Relax and ensemble starts of monodentate dative complexes sit on the ideal polyhedron.
+
+        RDKit leaves a dative-only metal UNSPECIFIED with L-M-L bounds of ~70-180 deg, so ETKDG gave
+        Ni(PF3)4 / Pt(PF3)4 near square planar (P-M-P 165/171 deg; 20 seeds never tetrahedral).
+        CN4 is square planar only for d8 (oxidation state from the non-dative bonds); Ni(0)/Pt(0) are d10.
+        """
+        from run_phase2_sevenn_features import relax_start_geometry
+        from run_umlip_ensemble_198 import shared_start_geometry
+
+        def angles(mol_h, pos, sym):
+            c = next(a.GetIdx() for a in mol_h.GetAtoms() if a.GetSymbol() == sym)
+            nb = [a.GetIdx() for a in mol_h.GetAtomWithIdx(c).GetNeighbors()]
+            u = [(pos[i] - pos[c]) / np.linalg.norm(pos[i] - pos[c]) for i in nb]
+            return sorted(math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(u[i], u[j]))))))
+                          for i in range(len(u)) for j in range(i + 1, len(u)))
+
+        cases = {
+            "F[P](F)(F)->[Ni](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F": ("Ni", [109.47] * 6),
+            "F[P](F)(F)->[Pt](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F": ("Pt", [109.47] * 6),
+            "Cl[Pt](Cl)(<-P(C)(C)C)<-P(C)(C)C": ("Pt", [90.0] * 4 + [180.0] * 2),  # Pt(II) d8
+            "[O+]#[C-]->[Fe](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]": ("Fe", [90.0] * 6 + [120.0] * 3 + [180.0]),
+            "[O+]#[C-]->[Mo](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]": ("Mo", [90.0] * 12 + [180.0] * 3),
+        }
+        for smi, (sym, ideal) in cases.items():
+            for name, start in (("relax", relax_start_geometry), ("ensemble", shared_start_geometry)):
+                mol_h, pos = start(smi)[:2]
+                got = angles(mol_h, np.asarray(pos), sym)
+                self.assertTrue(all(abs(g - i) <= 10.0 for g, i in zip(got, ideal)), f"{name} {smi}: {[round(g) for g in got]}")
+
+    def test_36_geometry_hash(self):
+        """``mlip.geometry_hash`` depends on symbols and positions at 1e-4 A, not on float noise below it."""
+        geom = {"symbols": ["Si", "H"], "pos": [[0.0, 0.0, 0.0], [1.48, 0.0, 0.0]]}
+        h = mlip.geometry_hash(geom)
+        self.assertEqual(h, mlip.geometry_hash({"symbols": ["Si", "H"], "pos": [[0.0, 0.0, 1e-7], [1.48, 0.0, 0.0]]}))
+        self.assertNotEqual(h, mlip.geometry_hash({"symbols": ["Si", "H"], "pos": [[0.0, 0.0, 0.0], [1.481, 0.0, 0.0]]}))
+        self.assertNotEqual(h, mlip.geometry_hash({"symbols": ["Ge", "H"], "pos": [[0.0, 0.0, 0.0], [1.48, 0.0, 0.0]]}))
+
+    def test_37_bde_v2_from_sevenn_relaxed_geometries(self):
+        """MACE/ORB BDE v2: E(f1) + E(f2) - E(mono) per fragment cut, E(stretched) - E(mono) per ring cut,
+        on the SevenNet-relaxed geometries; BDE_min is the minimum over the same cuts SevenNet used."""
+        from run_umlip_ensemble_198 import bde_from_relaxed_geoms
+
+        def geom(syms):
+            return {"symbols": syms, "pos": [[float(k), 0.0, 0.0] for k in range(len(syms))]}
+
+        energy = {"Si": -10.0, "H": -1.0, "N": -5.0}  # fake additive model: eV per atom, -2 eV for the intact molecule
+
+        def sp(syms, pos):
+            return sum(energy[s] for s in syms) - (2.0 if len(syms) == 4 else 0.0)
+
+        rel = {"mono": geom(["Si", "H", "H", "N"]),
+               "cuts": [{"mode": "fragment_dissociation", "frags": [geom(["Si", "H", "H"]), geom(["N"])]},
+                        {"mode": "constrained_ring_stretch", "stretched": geom(["Si", "H", "N", "H"])}]}
+        out = bde_from_relaxed_geoms(rel, sp)
+        self.assertAlmostEqual(out["cut_bdes"][0], 2.0 * 23.0605, places=3)
+        self.assertAlmostEqual(out["cut_bdes"][1], 0.0, places=6)  # stretched 4-atom geometry: same fake energy
+        self.assertAlmostEqual(out["bde_min"], 0.0, places=6)
+        self.assertIsNone(bde_from_relaxed_geoms({"mono": geom(["Si"]), "cuts": []}, sp)["bde_min"])
+
+    def test_38_aggregate_uses_bde_v2_only_on_matching_geometry(self):
+        """The aggregate takes a MACE/ORB BDE v2 only when its SevenNet geometry hash is the current one; a
+        tag whose caches carry no relaxed geometries keeps the v1 start-geometry single point."""
+        from run_umlip_ensemble_198 import overlay_bde_v2
+
+        v1 = {"MACE-OMol": {"bde_min": 50.0, "e_coh": 4.0, "de_dimer": -1.0}}
+        v2 = {"geom_hash": "abc", "models": {"MACE-OMol": {"bde_min": 30.0, "e_coh": 4.2}}}
+        mm = copy.deepcopy(v1)
+        self.assertEqual(overlay_bde_v2(mm, v2, "abc"), "v2_sevenn_relaxed")
+        self.assertEqual(mm["MACE-OMol"], {"bde_min": 30.0, "e_coh": 4.2, "de_dimer": -1.0})
+        mm = copy.deepcopy(v1)
+        self.assertEqual(overlay_bde_v2(mm, v2, "other"), "stale")
+        self.assertIsNone(mm["MACE-OMol"]["bde_min"])
+        mm = copy.deepcopy(v1)
+        self.assertEqual(overlay_bde_v2(mm, None, "abc"), "stale")
+        self.assertIsNone(mm["MACE-OMol"]["bde_min"])
+        mm = copy.deepcopy(v1)
+        self.assertEqual(overlay_bde_v2(mm, v2, None), "v1_start_sp")
+        self.assertEqual(mm, v1)
+        # SevenNet found no BDE cut (fallback default, e.g. AsH3): no model has a BDE on its geometry
+        no_cut = {"geom_hash": "abc", "models": {"MACE-OMol": {"bde_min": None, "cut_bdes": [], "e_coh": 4.2}}}
+        mm = copy.deepcopy(v1)
+        self.assertEqual(overlay_bde_v2(mm, no_cut, "abc"), "no_cut")
+        self.assertEqual(mm["MACE-OMol"], {"bde_min": None, "e_coh": 4.2, "de_dimer": -1.0})
+
+    def test_39_relax_provenance_of_active_caches(self):
+        """Every SevenNet feature record of the active tag names the start geometry and relax settings it came
+        from, and both match what the current code would use; the ensemble has no stale MACE/ORB BDE."""
+        from run_phase2_sevenn_features import relax_protocol, relax_start_geometry, start_geometry_hash
+
+        files = ["features_phase2_55.json", "features_expanded_elements_75.json", "features_expanded_neg_30.json",
+                 "features_patent_expansion_49.json", "features_db_backfill_74.json",
+                 "zenodo_external_validation.json", "hapto_dative_sevenn.json"]
+
+        def walk(o):
+            if isinstance(o, dict):
+                if "bde_min_kcal_mol" in o and "id" in o and o.get("ok", True):
+                    yield o
+                for v in o.values():
+                    yield from walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    yield from walk(v)
+
+        hashes, bad = {}, []
+        for name in files:
+            with open(mlip.data_path(name), "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            if name.startswith("zenodo"):
+                data = data["curated_12_sevenn_expansion"]  # thermal_correlation_matched copies cache values
+            for rec in walk(data):
+                tag = f"{name}:{rec['id']}"
+                if rec.get("relax_protocol") != relax_protocol():
+                    bad.append(f"{tag} protocol {rec.get('relax_protocol')}")
+                    continue
+                smi = rec["relax_smiles"]
+                if smi not in hashes:
+                    mol_h, pos = relax_start_geometry(smi)
+                    hashes[smi] = start_geometry_hash([a.GetSymbol() for a in mol_h.GetAtoms()], pos)
+                if rec.get("start_hash") != hashes[smi]:
+                    bad.append(f"{tag} start_hash")
+                if not rec.get("relaxed_geoms", {}).get("mono"):
+                    bad.append(f"{tag} no relaxed geometry")
+        self.assertEqual(bad, [])
+        with open(mlip.derived_path("umlip_ensemble_198.json"), "r", encoding="utf-8") as fh:
+            meta = json.load(fh)["metadata"]
+        self.assertEqual(meta["bde_protocol_counts"].get("stale", 0), 0)
+        self.assertEqual(meta["bde_protocol_counts"].get("v1_start_sp", 0), 0)
+        # export-relaxed reads SevenNet values from the downstream outputs (unified 160, patent candidates): run
+        # after them, its BDE_min equals the cache value of every record (dative pi records: hapto_dative_sevenn)
+        by_id = {}
+        for name in files:
+            with open(mlip.data_path(name), "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            if name.startswith("zenodo"):
+                data = data["curated_12_sevenn_expansion"]
+            for rec in walk(data):
+                by_id.setdefault(str(rec["id"]), {})[name] = rec["bde_min_kcal_mol"]
+        with open(mlip.derived_path("ensemble_relaxed_198.json"), "r", encoding="utf-8") as fh:
+            relaxed = json.load(fh)["records"]
+        off = []
+        for rid, rec in relaxed.items():
+            vals = by_id.get(rid, {})
+            want = vals.get("hapto_dative_sevenn.json", next(iter(vals.values()), None))
+            got = rec["sevenn_0"]["bde_min"]
+            if want is not None and (got is None or abs(got - want) > 0.02):
+                off.append(f"{rid}: {got} vs {want}")
+        self.assertEqual(off, [])
+
+    def test_40_regularized_donor_points_away_from_metal(self):
+        """After the polyhedron fit each donor's substituents point away from the metal (M-C-O linear,
+        PF3 F3 centroid on the M-P axis).
+
+        The rigid turn kept the ETKDG tilt of the PF3 in AuCl(PF3): two F 2.85/2.90 A from Au, and the
+        7net-omni relaxation bound F to Au and dropped PF3 (Au-P 3.63 A, BDE_min 43.9 -> 4.8 kcal/mol).
+        """
+        from run_phase2_sevenn_features import relax_start_geometry
+        from run_umlip_ensemble_198 import shared_start_geometry
+
+        smiles = (
+            "F[P](F)(F)->[Au]Cl",
+            "F[P](F)(F)->[Ni](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+            "[H][Ir](<-P(F)(F)F)(<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
+            "Cl[Pt](Cl)(<-P(C)(C)C)<-P(C)(C)C",
+            "[O+]#[C-]->[Mo](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+        )
+        for smi in smiles:
+            for name, start in (("relax", relax_start_geometry), ("ensemble", shared_start_geometry)):
+                mol_h, pos = start(smi)[:2]
+                pos = np.asarray(pos)
+                for b in mol_h.GetBonds():
+                    if b.GetBondType() != Chem.BondType.DATIVE:
+                        continue
+                    x, m = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+                    subs = [y.GetIdx() for y in mol_h.GetAtomWithIdx(x).GetNeighbors() if y.GetIdx() != m]
+                    if not subs:
+                        continue
+                    out = pos[x] - pos[m]
+                    lp = pos[subs].mean(axis=0) - pos[x]
+                    cos = float(np.dot(out, lp) / np.linalg.norm(out) / np.linalg.norm(lp))
+                    self.assertGreaterEqual(cos, math.cos(math.radians(10.0)),
+                                            f"{name} {smi}: donor {x} tilted {math.degrees(math.acos(min(1.0, cos))):.0f} deg")
+
 
 if __name__ == "__main__":
     unittest.main()
