@@ -305,6 +305,62 @@ def _best_ligand_conformer(lig: Chem.Mol, donors: List[int], seed: int) -> np.nd
     return best
 
 
+SIGMA_BOND_TOL = 0.15  # |d(M-X) / (R_cov(M) + R_cov(X)) - 1| above which a sigma donor is moved to the R_cov sum
+SIGMA_CLASH_VDW = 0.60  # a sigma donor closer than this x Bondi vdW sum to another ligand's atom is a clash
+N_EMBED_SEEDS = 10  # core embeddings tried (seed, seed+1, ...) until the sigma donors are clear
+
+
+def _set_sigma_bond_lengths(mol_h: Chem.Mol, center: int, core: List[int], core_pos: np.ndarray) -> np.ndarray:
+    """Move each single-donor sigma ligand rigidly along its M-X direction to the R_cov sum.
+
+    UFF on the placeholder core leaves carbonyls at Ir-C 2.5 A (1.2 x R_cov); the stretched CO then
+    leaves the metal during relaxation. ``core_pos`` is relative to the center (A), in ``core`` order.
+    """
+    pos = core_pos.copy()
+    at = {old: k for k, old in enumerate(core)}
+    rm = float(covalent_radii[mol_h.GetAtomWithIdx(center).GetAtomicNum()])
+    for nb in mol_h.GetAtomWithIdx(center).GetNeighbors():
+        x = nb.GetIdx()
+        if x not in at or nb.GetAtomicNum() == 1:
+            continue
+        branch, stack = {x}, [x]
+        while stack:
+            for y in mol_h.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                j = y.GetIdx()
+                if j != center and j not in branch:
+                    branch.add(j)
+                    stack.append(j)
+        if sum(mol_h.GetBondBetweenAtoms(center, j) is not None for j in branch) > 1:
+            continue  # chelate: a rigid shift would stretch its other donor
+        r = rm + float(covalent_radii[nb.GetAtomicNum()])  # units: A
+        d = float(np.linalg.norm(pos[at[x]]))
+        if abs(d / r - 1.0) > SIGMA_BOND_TOL:
+            shift = (r - d) * pos[at[x]] / d
+            for j in branch:
+                pos[at[j]] += shift
+    return pos
+
+
+def sigma_donor_clearance(mol_h: Chem.Mol, center: int, pos: np.ndarray, pi_atoms: set) -> float:
+    """Smallest d / (Bondi vdW sum) between a sigma donor and any atom not bonded to it (center excluded)."""
+    from element_physics import BONDI_VDW_RADII
+
+    def vdw(i: int) -> float:
+        sym = mol_h.GetAtomWithIdx(i).GetSymbol()
+        return BONDI_VDW_RADII.get(sym, float(covalent_radii[atomic_numbers[sym]]) + 0.70)
+
+    best = 9.9
+    for nb in mol_h.GetAtomWithIdx(center).GetNeighbors():
+        x = nb.GetIdx()
+        if x in pi_atoms or nb.GetAtomicNum() == 1:
+            continue
+        own = {x, center} | {y.GetIdx() for y in nb.GetNeighbors()}
+        for j in range(mol_h.GetNumAtoms()):
+            if j not in own:
+                best = min(best, float(np.linalg.norm(pos[j] - pos[x])) / (vdw(x) + vdw(j)))
+    return best
+
+
 def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.ndarray]:
     """3D coordinates for a complex whose pi-ligands are written with dative bonds (``->``).
 
@@ -315,6 +371,9 @@ def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.
     face-on: donor centroid on the direction at ``d = sqrt(r^2 - rho^2)`` from the metal, where
     ``r = R_cov(M) + R_cov(C)`` and ``rho`` is the mean donor-centroid radius, ring normal along
     the direction (bulk away from the metal), rotated about it to maximize the closest contact.
+    Sigma donors off their covalent distance are moved to it (``_set_sigma_bond_lengths``); if a sigma
+    donor still clashes with another ligand (``sigma_donor_clearance`` < SIGMA_CLASH_VDW), the core is
+    re-embedded with the next seed, up to N_EMBED_SEEDS, keeping the clearest geometry.
     Returns positions in ``mol_h`` atom order (A), or ``None`` if the complex has no pi-ligand.
     """
     from element_physics import hapto_groups  # local import: element_physics imports this module lazily
@@ -323,12 +382,31 @@ def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.
     if not groups:
         return None
     frags = _pi_fragments(mol_h, center, groups)
+    pi_atoms = {i for g in groups for i in g}
+    best, best_clear = None, -1.0
+    for k in range(N_EMBED_SEEDS):
+        pos = _place_hapto(mol_h, center, groups, frags, seed + k)
+        if pos is None:
+            if k == 0:
+                return None
+            continue
+        clear = sigma_donor_clearance(mol_h, center, pos, pi_atoms)
+        if clear >= SIGMA_CLASH_VDW:
+            return pos
+        if clear > best_clear:
+            best, best_clear = pos, clear
+    return best
+
+
+def _place_hapto(mol_h: Chem.Mol, center: int, groups: List[List[int]], frags: List[List[int]], seed: int) -> Optional[np.ndarray]:
+    """One embedding of ``embed_hapto_3d``: metal core from ``seed``, then each pi-ligand face-on."""
     lig_atoms = {i for f in frags for i in f}
     core = [i for i in range(mol_h.GetNumAtoms()) if i not in lig_atoms]
     got = _core_directions(mol_h, center, frags, seed)
     if got is None:
         return None
     core_pos, dirs = got
+    core_pos = _set_sigma_bond_lengths(mol_h, center, core, core_pos)
     pos = np.zeros((mol_h.GetNumAtoms(), 3))
     pos[core] = core_pos
     placed = list(core)

@@ -1125,8 +1125,8 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
         _step4_unified_row("NEG-004", f"비중첩 이합체 이완 및 과밀 다중-아릴 판정 기준(%V<sub>bur</sub> {_u_by_id['NEG-004']['vbur_percent']:.1f}%, overcrowded_poly_aryl_tm) TN 차단"),
         _step4_unified_row("NEG-019", f"주기율표 물성 중심(R<sub>eff</sub>={_u_by_id['NEG-019']['r_eff_ang']:.2f}&Aring;, &chi;<sub>eff</sub>={_u_by_id['NEG-019']['chi_eff']:.2f}, N<sub>ve</sub>={_u_by_id['NEG-019']['n_ve']:.0f}e<sup>-</sup>) 및 과밀 트리아릴 판정 기준로 TN 차단"),
         _step4_unified_row("NEG-036", "비활성 무작용기 알케인(Adamantane, inert_alkane) 판정 기준 TN 차단"),
-        _step4_unified_row("NEG-039", f"SevenNet-0 저결합 안정성(BDE {_u_by_id['NEG-039']['bde_min_kcal_mol']:.2f} kcal/mol, e<sub>coh</sub> {_u_by_id['NEG-039']['e_coh_ev_per_atom']:.2f} eV) 및 Si-Si 연쇄 하이드라이드 불균등화 판정 기준 TN 차단"),
-        _step4_unified_row("NEG-040", f"SevenNet-0 저결합 해리(BDE {_u_by_id['NEG-040']['bde_min_kcal_mol']:.2f} kcal/mol) 및 &pi;-공액 주족 하이드라이드(&theta;<sub>void</sub> {_u_by_id['NEG-040']['void_cone_deg']:.1f}&deg;) 판정 기준 TN 차단"),
+        _step4_unified_row("NEG-039", f"SevenNet-Omni 저결합 안정성(BDE {_u_by_id['NEG-039']['bde_min_kcal_mol']:.2f} kcal/mol, e<sub>coh</sub> {_u_by_id['NEG-039']['e_coh_ev_per_atom']:.2f} eV) 및 Si-Si 연쇄 하이드라이드 불균등화 판정 기준 TN 차단"),
+        _step4_unified_row("NEG-040", f"SevenNet-Omni 저결합 해리(BDE {_u_by_id['NEG-040']['bde_min_kcal_mol']:.2f} kcal/mol) 및 &pi;-공액 주족 하이드라이드(&theta;<sub>void</sub> {_u_by_id['NEG-040']['void_cone_deg']:.1f}&deg;) 판정 기준 TN 차단"),
     ])
 
     _mech_labels = [
@@ -1395,7 +1395,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                           <th>Molecule (ID)</th>
                           <th>Classification</th>
                           <th style="text-align:center;">%V<sub>bur</sub> (R<sub>probe</sub>, V<sub>min</sub><sup>univ</sup>)</th>
-                          <th style="text-align:center;">SevenNet-0 BDE<sub>min</sub></th>
+                          <th style="text-align:center;">SevenNet-Omni BDE<sub>min</sub></th>
                           <th style="text-align:center;">Topology (&pi; / Chelate)</th>
                           <th>Latest Verdict &amp; Diagnostic Note</th>
                         </tr>
@@ -1406,7 +1406,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                     </table>
                   </div>
                   <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; padding:11px 14px; font-size:0.81rem; color:#581c87; line-height:1.55; margin-bottom:12px;">
-                    <strong>Item 2 (SevenNet-0 화학양론적 합성 반응 에너지 &Delta;E<sub>syn</sub> 검증):</strong>
+                    <strong>Item 2 (SevenNet-Omni 화학양론적 합성 반응 에너지 &Delta;E<sub>syn</sub> 검증):</strong>
                     알코올 분해(<code>SYN_TEOS</code>: <strong>{_rxn_teos:.2f} kcal/mol</strong>)는 기체상에서도 발열성 정합을 보이며, 염 복분해 경로는 암염 결정 <code>LiCl(s)</code> 격자 기준을 적용할 때 실제 합성 구동력이 정확히 재현됩니다(<code>SYN_TDMAT</code> {_rxn_tdmat_g:+.2f} &rarr; <strong>{_rxn_tdmat_s:.2f} kcal/mol</strong>, <code>SYN_TEMAH</code> {_rxn_temah_g:+.2f} &rarr; <strong>{_rxn_temah_s:.2f} kcal/mol</strong>). 단, 염 복분해 경로의 <code>LiCl(s)</code> 격자 상쇄로 인해 비화학양론적 85종 단분자 스크리닝의 Descriptor 4로는 표준원소 화학퍼텐셜 기반 $\Delta E_f^{{\text{{std}}}}/v_M$이 압도적 변별력을 보입니다.
                   </div>
 
@@ -1472,11 +1472,11 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                         <tr>
                           <td><strong>상태-의존 입체 차폐 및 개방 원추각</strong><br><code>%V<sub>bur</sub> (R<sub>probe</sub>)</code>, <code>%V<sub>bur</sub><sup>D2</sup></code>, <code>&theta;<sub>max</sub><sup>void</sup></code></td>
                           <td>공유반지름 정규화 구($R_{{\text{{cov}}}}+1.85\,\text{{\AA}}$)와 상태-의존 유효 반지름 $R_{{\text{{eff}}}}(M\mid\text{{env}})$ 위에서, 말단 $\text{{M--H}}$ 소거($w_{{MH}}=0$) 및 Pauling 극성 가중치($w_j = \text{{clip}}(1.0 + 0.20(\chi_P(j)-2.55), 0.75, 1.25)$)를 적용한 $\%V_{{\text{{bur}}}}^{{\text{{D2}}}}$ 및 200방향 Fibonacci $S^2$ 최대 개방 원추각 $\theta_{{\max}}^{{\text{{void}}}}$을 동시 산출함.</td>
-                          <td>공유반지름 차이를 통해 4주기 Si Precursor(<code>DIPAS</code> 48.7%)과 대형 전이금속 Precursor를 동일 법칙 하에 정규화하며, <code>DIPAS</code>(D2 29.7%)와 <code>Cp2GaH</code>($\text{{BDE}}=23.05\,\text{{kcal/mol}}$, $\theta_{{\max}}^{{\text{{void}}}}=61.4^\circ$) 간 하이드라이드 허위 차폐 착시를 물리적으로 분리함.</td>
+                          <td>공유반지름 차이를 통해 4주기 Si Precursor(<code>DIPAS</code> 48.7%)과 대형 전이금속 Precursor를 동일 법칙 하에 정규화하며, <code>DIPAS</code>(D2 29.8%)와 <code>Cp2GaH</code>(D2 52.8%, $\text{{BDE}}=52.1\,\text{{kcal/mol}}$, $\theta_{{\max}}^{{\text{{void}}}}=91.4^\circ$) 간 하이드라이드 허위 차폐 착시를 물리적으로 분리함.</td>
                         </tr>
                         <tr>
                           <td><strong>표준 배위 결합 생성에너지</strong><br><code>&Delta;E<sub>f</sub><sup>std</sup>/v<sub>M</sub></code> &amp; <code>&Delta;G<sub>dimer</sub>(373 K)</code></td>
-                          <td><code>SevenNet-0</code> 28원소 표준 화학퍼텐셜 대비 결합당 생성에너지($\Delta E_f^{{\text{{std}}}}/v_M$) 및 Sackur-Tetrode/강체회전자 병진·회전 엔트로피 보정 이합체 자유에너지($\Delta G_{{\text{{dimer}}}}$).</td>
+                          <td><code>SevenNet-Omni</code> 28원소 표준 화학퍼텐셜 대비 결합당 생성에너지($\Delta E_f^{{\text{{std}}}}/v_M$) 및 Sackur-Tetrode/강체회전자 병진·회전 엔트로피 보정 이합체 자유에너지($\Delta G_{{\text{{dimer}}}}$).</td>
                           <td><strong>{_d4_89['n_total']}종 MLIP AUROC {_d4_89['delta_e_form_per_bond']['auroc']:.3f}</strong>({_d4_85['n_total']}종 {_d4_85['delta_e_form_per_bond']['auroc']:.3f}): 정상군({_d4_89['delta_e_form_per_bond']['pos_mean']:.1f})과 대조군({_d4_89['delta_e_form_per_bond']['neg_mean']:.1f} kcal/mol/bond)을 BDE·%V<sub>bur</sub>와 직교하게 분리하여 M&ndash;L 결합의 열역학적 실효 안정성을 판별함.</td>
                         </tr>
                         <tr>
@@ -1582,8 +1582,8 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                       통합 160종 데이터셋의 무작위 <code>CV-5</code>에서는 지도학습(<code>LogisticRegression</code> Bal.Acc <strong>{_u_ml['LogisticRegression']['cv5_balanced_acc']:.3f}</strong>, <code>SVC_RBF</code> <strong>{_u_ml['SVC_RBF']['cv5_balanced_acc']:.3f}</strong>)이 높은 내삽 성능을 보이지만, 학습에 포함되지 않은 신규 실패 메커니즘 1종을 통째로 제외하는 <strong>LOFMO 외삽</strong>에서는 지도학습이 <code>0.000~0.024</code>로 급락합니다. 양성(Positive) 물리 다양체만 학습하는 <strong><code>OneClassSVM_RBF</code>({_u_lofmo['OneClassSVM_RBF']['mean_unseen_tnr']:.3f})</strong>만이 진정한 LOFMO 조건에서 미지 실패군을 상당 부분 차단합니다. 물리·배위 판정 기준의 <code>{_u_sum['negative_all_tn']}</code> TNR은 규칙 작성 시 6개 메커니즘을 모두 참고한 <strong>in-sample</strong> 값이며, 연속 SAPIENS 점수 단독 TNR은 <code>{_u_audit['score_only_tn']}/{_u_audit['n_neg']}</code>에 그칩니다. 규칙의 실제 일반화 성능은 규칙 작성에 쓰이지 않은 새 음성대조군(예: 실험적으로 휘발·열안정성 실패가 보고된 실제 금속 Precursor)으로 별도 검증해야 합니다. 외삽 일반화를 더욱 강화하기 위한 후속 연구 축은 다음과 같습니다:
                     </p>
                     <ul style="font-size:0.81rem; color:#064e3b; margin:0; padding-left:18px; line-height:1.6;">
-                      <li><strong>스핀·전하 인지 MLIP / DFT 결합</strong>: <code>SevenNet-0</code>(MPtrj 무기 결정 학습)은 중성 <code>CO</code>·$\pi$-아렌 리간드 해리에서 음의 BDE(<code>Ir(CO)3(tBu3Cyp) -8.8</code>, <code>Ru(IMBCH) -15.1 kcal/mol</code>)를 산출할 수 있으므로, 분자 스핀·전하를 학습한 <code>MACE-OMol</code> 또는 <code>g-xTB</code>/$\omega\text{{B97M-V}}$로 전자구조 정밀도를 보강합니다.</li>
-                      <li><strong>4종 이종 uMLIP 앙상블 기반 로버스트 지표 및 불확실성 정량화(UQ)</strong>: 백금족(<code>Ir</code>·<code>Rh</code>·<code>Ru</code>) 할라이드·카보닐 Precursor 등 외삽 영역의 단일 모델 과신을 방지하기 위해, <code>SevenNet-0</code>·<code>MACE-OMol</code>·<code>MACE-MP-0</code>·<code>ORB-v3-omol</code> 4종 단일점 물리량의 중앙값($\widehat{{\mathrm{{BDE}}}}_{{\min}}$, $\widehat{{\Delta E}}_{{\text{{dimer}}}}$)으로 대표 점수 $\widehat{{\mathrm{{SAPIENS}}}}$와 보수적 구간 $[\mathrm{{SAPIENS}}_{{\min}},\, \mathrm{{SAPIENS}}_{{\max}}]$을 산출하고, 판정 합의 수($N_{{\mathrm{{agree}}}}$)와 점수 폭($\Delta\mathrm{{SAPIENS}}$) 기준 3등급 신뢰도(<code>High</code>: $4/4$ 만장일치 &amp; $\Delta\mathrm{{SAPIENS}} \le 0.30$, <code>Med</code>: $3/4$ 다수결 또는 $\Delta\mathrm{{SAPIENS}} &gt; 0.30$, <code>Low</code>: $2/4$ 판정 분열 시 <em>정밀 DFT 검증 권장</em>)를 부여합니다(209종 전수 반영 완료).</li>
+                      <li><strong>스핀·전하 인지 MLIP / DFT 결합</strong>: uMLIP 고정 구조 단일점은 시작 구조의 결함에 민감해 중성 <code>CO</code> 해리에서 음의 BDE를 낼 수 있습니다(<code>Ir(CO)3(tBu3Cyp)</code>: CO 하나가 Ir–C 2.5 Å로 늘어나고 tBu H와 1.7 Å로 겹친 시작 구조에서 <code>MACE-OMol</code> -40.1, <code>MACE-MP-0</code> -39.9, <code>ORB-v3-omol</code> -40.8 kcal/mol; CO 3개가 결합한 구조로 이완한 <code>SevenNet-Omni</code>는 24.6 kcal/mol). 따라서 CO·$\pi$-리간드 해리 BDE는 이완 구조에서 <code>g-xTB</code>/$\omega\text{{B97M-V}}$로 확인합니다.</li>
+                      <li><strong>4종 이종 uMLIP 앙상블 기반 로버스트 지표 및 불확실성 정량화(UQ)</strong>: 백금족(<code>Ir</code>·<code>Rh</code>·<code>Ru</code>) 할라이드·카보닐 Precursor 등 외삽 영역의 단일 모델 과신을 방지하기 위해, <code>SevenNet-Omni</code>·<code>MACE-OMol</code>·<code>MACE-MP-0</code>·<code>ORB-v3-omol</code> 4종 단일점 물리량의 중앙값($\widehat{{\mathrm{{BDE}}}}_{{\min}}$, $\widehat{{\Delta E}}_{{\text{{dimer}}}}$)으로 대표 점수 $\widehat{{\mathrm{{SAPIENS}}}}$와 보수적 구간 $[\mathrm{{SAPIENS}}_{{\min}},\, \mathrm{{SAPIENS}}_{{\max}}]$을 산출하고, 판정 합의 수($N_{{\mathrm{{agree}}}}$)와 점수 폭($\Delta\mathrm{{SAPIENS}}$) 기준 3등급 신뢰도(<code>High</code>: $4/4$ 만장일치 &amp; $\Delta\mathrm{{SAPIENS}} \le 0.30$, <code>Med</code>: $3/4$ 다수결 또는 $\Delta\mathrm{{SAPIENS}} &gt; 0.30$, <code>Low</code>: $2/4$ 판정 분열 시 <em>정밀 DFT 검증 권장</em>)를 부여합니다(209종 전수 반영 완료).</li>
                       <li><strong>점수식 직접 결합형 $\Delta E_f^{{\text{{std}}}}/v_M$·$\Delta G_{{\text{{dimer}}}}$·$P_{{\text{{vap}}}}$ 보정</strong>: 전체 160종 전수 MLIP 이완을 통해 정량 검증된 $\Delta E_f^{{\text{{std}}}}/v_M$ 및 $\Delta G_{{\text{{dimer}}}}(373\,\text{{K}})$을 향후 연속 스코어 <code>SAPIENS</code> 페널티 및 증기압($P_{{\text{{vap}}}}$) 항에 정규 결합합니다.</li>
                       <li><strong>외삽 표준 프로토콜 상시화</strong>: 무작위 CV-5가 아닌 <strong>Leave-One-Element-Out (LOEO)</strong> 및 <strong>LOFMO</strong>를 정규 외삽 검증 프로토콜로 유지합니다.</li>
                     </ul>
@@ -1622,7 +1622,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
             <div class="card" style="margin-bottom:0;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
                 <h3 class="card-title" style="margin-bottom:0;">SAPIENS 4대 물리 Descriptor 수학적 정의 및 연속 페널티 경계</h3>
-                <span class="badge badge-prec" style="font-size:0.82rem;">SevenNet-0 LBFGS + uMLIP Ensemble</span>
+                <span class="badge badge-prec" style="font-size:0.82rem;">SevenNet-Omni LBFGS + uMLIP Ensemble</span>
               </div>
               <div style="overflow-x:auto;">
                 <table class="report-table" style="font-size:0.85rem;">

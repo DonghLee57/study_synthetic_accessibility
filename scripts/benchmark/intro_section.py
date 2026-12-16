@@ -151,9 +151,9 @@ def build_intro_html() -> str:
           <div style="border-left:3px solid #0d9488; padding-left:12px;">
             <strong style="color:#0f172a;">필터 ③ uMLIP 물리 리스크 플래그 — 판정 불변 진단</strong>
             <p style="margin:4px 0 0 0; line-height:1.65;">
-              ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백)·<code>SevenNet-0</code> 이완 구조 위에서 $\\mathrm{BDE}_{\\min} &lt; 25$, $\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$,
+              ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백)·<code>SevenNet-Omni</code> 이완 구조 위에서 $\\mathrm{BDE}_{\\min} &lt; 25$, $\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$,
               $\\%V_{\\mathrm{bur}} &gt; 83.5\\%$를 uMLIP 앙상블 4개 모델 중 3개 이상 합의 시 경고로 표시합니다($E_{\\mathrm{coh}}$ 제외).
-              프리커서 33/227, 대조군 5/40에 걸립니다. 저 BDE 16건 중 15건은 카보닐·PF<sub>3</sub> 착물처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ru(DMPD)<sub>2</sub> 1건은 SevenNet-0의 고리 미끄러짐이 의심되는 DFT 확인 대상입니다. 이합체 17건은 AlCl<sub>3</sub>·DMAH·LiN(SiMe<sub>3</sub>)<sub>2</sub>처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻합니다. 대조군 5건은 모두 수산화물입니다.
+              프리커서 32/227, 대조군 3/40에 걸립니다. 저 BDE 15건 중 14건은 카보닐·PF<sub>3</sub> 착물처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ru(DMPD)<sub>2</sub> 1건은 MACE-OMol·ORB-v3-omol만 음수 BDE를 내는(SevenNet-Omni 66.6 kcal/mol) 모델 간 불일치라 DFT 확인 대상입니다. 이합체 18건 중 15건은 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻하고, 전이금속 착물 3건(Ag(fod)(PEt<sub>3</sub>), Rh(acac)<sub>3</sub>, Rh(PF<sub>3</sub>)<sub>4</sub>H)은 DFT 확인 대상입니다(Ag(fod)(PEt<sub>3</sub>)는 저 BDE와 이합체 모두). 대조군 3건은 모두 수산화물입니다.
               따라서 판별기가 아니라 열 예산·공정 창을 점검할 대상을 표시하는 장치입니다.
             </p>
           </div>
@@ -187,7 +187,7 @@ def build_intro_html() -> str:
           </div>
           <p style="margin:0 0 8px 0; font-size:0.83rem; color:#1e293b; line-height:1.65;">
             단일 포텐셜의 외삽 편차 및 발산 이상값(<code>|BDE| &gt; 300</code>, <code>|&Delta;E<sub>dimer</sub>| &gt; 250 kcal/mol</code>)을 제어하기 위해,
-            단일 이완 구조($\\mathbf{R}^*$) 위에서 <strong>4종 이종 uMLIP</strong>(<code>SevenNet-0</code> · <code>MACE-OMol</code> · <code>MACE-MP-0</code> · <code>ORB-v3-omol</code>)의
+            단일 이완 구조($\\mathbf{R}^*$) 위에서 <strong>4종 이종 uMLIP</strong>(<code>SevenNet-Omni</code> · <code>MACE-OMol</code> · <code>MACE-MP-0</code> · <code>ORB-v3-omol</code>)의
             단일점 물리량을 교차 평가하는 로버스트 앙상블 지표(<code>compute_ensemble_sapis_metrics()</code>)를 적용합니다.
           </p>
           <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:8px; font-size:0.86rem; overflow-x:auto;">

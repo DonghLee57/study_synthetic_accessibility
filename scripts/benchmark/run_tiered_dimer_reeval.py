@@ -12,6 +12,7 @@ Physics/Algorithm:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -30,6 +31,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import mlip  # noqa: E402
+from hapticity_meta import dative_smiles_by_id  # noqa: E402
 
 CACHE_FILES = [
     mlip.data_path("features_phase2_55.json"),
@@ -43,10 +45,13 @@ CKPT_PATH = mlip.data_path("_tiered_dimer_ckpt.jsonl")
 _WORKER_CALC = None
 
 
-def _init_worker() -> None:
-    """Initialize one SevenNet-0 CPU calculator per worker process."""
+def _init_worker(workers: int = 1) -> None:
+    """Initialize one MLIP calculator per worker process."""
     global _WORKER_CALC
     torch.set_num_threads(2)
+    if torch.cuda.is_available():
+        # A full GPU spills to host memory on Windows (CLAUDE.md): cap every worker at 0.6/N
+        torch.cuda.set_per_process_memory_fraction(0.6 / workers)
 
     _WORKER_CALC = mlip.make_calculator()
 
@@ -60,6 +65,19 @@ def _embed_molecule_3d(smi: str) -> Chem.Mol | None:
     if mol is None:
         return None
     mol = Chem.AddHs(mol)
+
+    # Dative pi-ligands (eta3-eta6): face-on placement, as in compute_precursor_physical_features
+    from element_physics import hapto_groups
+    c_pi = find_central_atom_intrinsic(mol)[0]
+    if hapto_groups(mol, c_pi):
+        from hapticity import embed_hapto_3d
+        hapto_pos = embed_hapto_3d(mol, c_pi)
+        if hapto_pos is not None:
+            conf0 = Chem.Conformer(mol.GetNumAtoms())
+            for i, xyz in enumerate(hapto_pos):
+                conf0.SetAtomPosition(i, (float(xyz[0]), float(xyz[1]), float(xyz[2])))
+            mol.AddConformer(conf0, assignId=True)
+            return mol
 
     res = -1
     try:
@@ -93,10 +111,10 @@ def _embed_molecule_3d(smi: str) -> Chem.Mol | None:
     return mol
 
 
-def _eval_one_molecule(task: Tuple[str, str, str, float]) -> Dict[str, Any]:
+def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]:
     """Worker routine: relax monomer, compute v_void + %V_bur^D2, run Tier 1/2 dimer."""
     global _WORKER_CALC
-    mol_id, name, smi, old_de = task
+    mol_id, name, smi, old_de, coord_smi = task
     t0 = time.time()
 
     from element_physics import (
@@ -120,11 +138,13 @@ def _eval_one_molecule(task: Tuple[str, str, str, float]) -> Dict[str, Any]:
             "error": "invalid_smiles",
             "elapsed_s": round(time.time() - t0, 2),
         }
-    c_idx_nh, _c_sym_nh, _c_z_nh = find_central_atom_intrinsic(mol_no_h)
-    pi_h = compute_refined_pi_hapticity(mol_no_h, c_idx_nh)
-    cstate = compute_coordination_state(mol_no_h, c_idx_nh, pi_hapticity=pi_h)
+    # The geometry and the probe radius (and so the tier) need the pi-ligands, which only the dative SMILES carries
+    mol_coord = Chem.MolFromSmiles(coord_smi)
+    c_idx_nh, _c_sym_nh, _c_z_nh = find_central_atom_intrinsic(mol_coord)
+    pi_h = compute_refined_pi_hapticity(mol_coord, c_idx_nh)
+    cstate = compute_coordination_state(mol_coord, c_idx_nh, pi_hapticity=pi_h)
 
-    mol = _embed_molecule_3d(smi)
+    mol = _embed_molecule_3d(coord_smi)
     if mol is None:
         return {
             "id": mol_id,
@@ -213,10 +233,11 @@ def _eval_one_molecule(task: Tuple[str, str, str, float]) -> Dict[str, Any]:
     }
 
 
-def main() -> None:
+def main(workers: int) -> None:
     t_start = time.time()
     caches: List[Tuple[str, Dict[str, Any]]] = []
-    tasks: List[Tuple[str, str, str, float]] = []
+    tasks: List[Tuple[str, str, str, float, str]] = []
+    dative_smiles = dative_smiles_by_id()
 
     for path in CACHE_FILES:
         with open(path, "r", encoding="utf-8") as fh:
@@ -228,6 +249,7 @@ def main() -> None:
                 str(rec.get("name", rec["id"])),
                 str(rec["smiles"]),
                 float(rec.get("delta_e_dimer_kcal_mol", 0.0)),
+                dative_smiles.get(str(rec["id"]), str(rec["smiles"])),
             ))
 
     # Load any existing checkpointed results
@@ -248,13 +270,13 @@ def main() -> None:
     pending = [t for t in tasks if t[0] not in results_by_id]
     print(
         f"Re-evaluating {len(pending)}/{len(tasks)} molecules with Void-Vector-Aligned "
-        f"Tiered Dimer Protocol (6 workers, {len(results_by_id)} cached)...",
+        f"Tiered Dimer Protocol ({workers} workers, {len(results_by_id)} cached)...",
         flush=True,
     )
     done_cnt = len(results_by_id)
 
     if pending:
-        with ProcessPoolExecutor(max_workers=6, initializer=_init_worker) as pool:
+        with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(workers,)) as pool:
             futs = {pool.submit(_eval_one_molecule, t): t for t in pending}
             with open(CKPT_PATH, "a", encoding="utf-8") as ckpt_fh:
                 for fut in as_completed(futs):
@@ -357,4 +379,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    # one calculator per worker: on a small GPU (6 GB) six omni workers overflow into host memory
+    ap.add_argument("--workers", type=int, default=6)
+    main(ap.parse_args().workers)

@@ -33,6 +33,24 @@ def load_hapticity_annotations(path: str = ANNOTATION_PATH) -> Dict[str, Dict[st
         return json.load(fh).get("records", {})
 
 
+def dative_smiles_by_id() -> Dict[str, str]:
+    """``{id: dative SMILES}`` (secondary ids included) of the records run_hapto_dative_sevenn.py evaluated.
+
+    The feature caches and Phase-1 inputs keep the eta1 SMILES; pipelines that derive coordination
+    descriptors from SMILES look the dative form up here so pi-ligands are counted.
+    """
+    import mlip
+
+    path = mlip.data_path("hapto_dative_sevenn.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        recs = [r for r in json.load(fh).get("records", []) if r.get("ok")]
+    out = {s: r["smiles"] for r in recs for s in r.get("secondary_ids") or []}
+    out.update({r["id"]: r["smiles"] for r in recs})
+    return out
+
+
 def format_hapticity(entry: Dict[str, Any]) -> str:
     """Compact label, e.g. ``η⁵-EtCp ×2 · η⁴-COD`` (``μ-`` prefix for bridging ligands)."""
     parts = []

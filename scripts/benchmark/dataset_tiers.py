@@ -23,7 +23,7 @@ import mlip
 ENSEMBLE_PATH = mlip.derived_path("umlip_ensemble_198.json")
 PATENT_PATH = mlip.derived_path("patent_lit_expansion_candidates.json")
 ZENODO_PATH = mlip.data_path("zenodo_external_validation.json")
-TIERED_DIMER_PATH = mlip.data_path("tiered_dimer_reeval_summary.json", "7net-0")  # run with 7net-0 only
+TIERED_DIMER_PATH = mlip.data_path("tiered_dimer_reeval_summary.json")
 
 # Population numbers that no longer describe any current tier, with what replaced them.
 # Checked against the rendered report by check_report().

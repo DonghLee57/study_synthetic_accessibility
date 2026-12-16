@@ -40,6 +40,7 @@ from element_physics import (
     compute_intrinsic_topology,
     universal_vbur_lower_bound,
 )
+from hapticity_meta import dative_smiles_by_id
 from ml_evaluation import (
     compute_latent_projections,
     evaluate_cv5_and_lofmo,
@@ -164,15 +165,20 @@ def main() -> None:
     records: List[Dict[str, Any]] = []
     mech_stats: Dict[str, Dict[str, int]] = defaultdict(lambda: {"total": 0, "sascore_rejected": 0, "syba_rejected": 0, "unified_rejected": 0})
 
+    dative_smiles = dative_smiles_by_id()
     for entry in entries:
         mid, smi = entry["id"], entry["smiles"]
         mol = Chem.MolFromSmiles(smi)
         assert mol is not None, f"Invalid SMILES: {smi}"
         formula = rdMolDescriptors.CalcMolFormula(mol)
 
-        desc = compute_chemical_coord_descriptors(smi)
-        topo = compute_intrinsic_topology(smi)
-        geom = compute_design12_geometry_metrics(smi)
+        # Coordination descriptors read pi-ligands from the dative SMILES; the eta1 string stays for the
+        # Phase-1 baseline scorers (SAScore, SYBA, BR-SAScore), as in docs/HAPTICITY_MIGRATION.md.
+        coord_smi = dative_smiles.get(mid, smi)
+        coord_mol = Chem.MolFromSmiles(coord_smi)
+        desc = compute_chemical_coord_descriptors(coord_smi)
+        topo = compute_intrinsic_topology(coord_smi)
+        geom = compute_design12_geometry_metrics(coord_smi)
         center_sym = str(geom["center_sym"])
         r_cov_ang = float(geom["r_cov_ang"])
         r_probe_ang = float(geom["r_probe_ang"])
@@ -191,7 +197,7 @@ def main() -> None:
             lig_sa = compute_ligand_sa(smi, sa_val, br_val, br_scorer=br_scorer)
 
         base_sa = _track1_base_sa(phys_rec, lig_sa, entry["target_type"], is_coord_center)
-        gate = evaluate_coord_chem_gate(smi, base_sa, desc, topo, include_design2=True)
+        gate = evaluate_coord_chem_gate(coord_smi, base_sa, desc, topo, include_design2=True)
         v_min = universal_vbur_lower_bound(int(topo["pi_hapticity_index"]))
 
         if phys_rec is not None:
@@ -205,7 +211,7 @@ def main() -> None:
             epot_val: Optional[float] = float(phys_rec["e_pot_ev"])
             dcomp_legacy_val: Optional[float] = float(phys_rec["delta_e_complex_kcal_mol"])
             vbur_source = f"{mlip.label()}-LBFGS+Design2State"
-            syms_mol = geom.get("syms") or [a.GetSymbol() for a in Chem.AddHs(mol).GetAtoms()]
+            syms_mol = geom.get("syms") or [a.GetSymbol() for a in Chem.AddHs(coord_mol).GetAtoms()]
             form_metrics = compute_formation_energy_metrics(epot_val, syms_mol, int(geom["center_degree"]))
             de_form_atom: Optional[float] = float(form_metrics["delta_e_form_ev_per_atom"])
             de_form_bond: Optional[float] = float(form_metrics["delta_e_form_per_bond_kcal_mol"])
@@ -220,7 +226,7 @@ def main() -> None:
         if phys_rec is not None and "ligand_sa" in phys_rec:
             tmc_sa = compute_tmc_sa_score(base_sa, vbur_val, v_min, is_coord_center, bde_val=bde_val, ecoh_val=ecoh_val, ddim_val=ddim_val)
         else:
-            center_h = mol.GetAtomWithIdx(int(topo["center_idx"])).GetTotalNumHs()
+            center_h = coord_mol.GetAtomWithIdx(int(topo["center_idx"])).GetTotalNumHs()
             tmc_sa = compute_tmc_sa_score(
                 lig_sa, vbur_val, v_min, is_coord_center, bde_val=bde_val,
                 is_d_block=bool(topo["is_d_block"]), ve_deficit=float(geom.get("ve_deficit", 0.0)),

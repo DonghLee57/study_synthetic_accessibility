@@ -132,3 +132,31 @@
 - Omni side: SMILES-only upstream edits copied into the omni copies (patent candidates 10 fields, ligand redistribution 4 + 4). `run_hapto_dative_sevenn.py` with omni: 40/40 ok, 235 s (6 workers). `export-geoms` + splice of the 40 dative records (positions identical to the 7net-0 export, max diff 0.0000 A, so upstream's MACE/ORB points apply); `--mode aggregate`: only the 40 records change; confidence High/Medium/Low 35/180/80 -> 37/171/87; low-BDE flags 17 -> 15; no dimer flags (v1 dimer, README 2026-12-15).
 - NEB explorer payload: frames as columns and positions as integer 0.01 A deltas, 157 KB -> 66 KB; JS rebuilds `images` (checked in the browser: 8 reactions, 3D view and bond table render, no console errors). Report 3.983 MB (test measure).
 - `pytest tests`: 65 passed, 2 failed (test_05, test_09, environment-only).
+
+## 2026-12-15 — omni dimer v2 committed; upstream main (after PR #1) merged into dev_sw
+
+- Uncommitted omni run committed (35505ba): Delta E_dimer v2 with 7net-omni, 292/295 with a value (LiN(SiMe3)2, [Cu(sBuAMD)]2, W(CO)6: every pose rejected by `_valid`; the commit message says 295/295) and MACE/ORB single points on those 292; tiered dimer re-evaluation 209/209, tier1/tier2 121/88.
+- Merge of origin/main (90bac9e): only the two generated HTML files conflicted; regenerated with `generate_html.py`. Upstream set `mlip.DEFAULT = "7net-0"` until the omni dimer v2 exists (README 2026-12-15), so the report is 7net-0; it equals upstream's except RDKit depiction coordinates in two drawings. Whether to switch DEFAULT back to omni now that its dimer v2 exists is open.
+- `pytest tests`: 65 passed, 2 failed (test_05, test_09, environment-only, as before).
+
+## 2026-12-15 — report back on 7net-omni; dative-SMILES descriptor regression fixed
+
+- `mlip.DEFAULT` = `7net-omni_matpes_pbe` (README decision); hard-coded report text rewritten to omni data (flags 32/227, 3/40; dimer v2 summary; outlier audit; CpZr walkthrough text; ZEN table; Zenodo r/rho) and 35 current-pipeline `SevenNet-0` labels -> `SevenNet-Omni`.
+- Regression found: the omni rerun of the unified 160 analysis (35505ba) read eta1 SMILES with the dative-group pi count, so 28 records lost pi (CpZr cn_eff 6 -> 4, n_ve 12 -> 8, V_min 39 -> 44); test_18 (OCSVM TNR 0.841 < 0.85) and test_22 (2D AUROC < full) failed. Also `n_ve` undercounted charge-separated dative SMILES by 1 e per Cp^- (fixed, test_30).
+- Fix: dative SMILES from `hapto_dative_sevenn.json` for descriptors (unified) and probe radius (tiered). Tiered dimer rerun for the 28 affected records (GPU, 1 worker, 0.6 cap, 405 s, peak about 1.5 GB total): only Y(MeCp)3 changed tier (55.0 -> 54.5 %, Tier 1 -> 2), tier1/tier2 121/88 -> 120/89; dE_dimer within 0.7 kcal/mol. Then reran model tuning, unified 160, neg-control search, latent projection, patent expansion, rxn check. Remaining pi differences vs 0fc6c5e are the intended migration ones (14 records).
+- Patent expansion rerun had restored the patent tags upstream removed in 6590efb; the script spec now carries the scrubbed values (0 mismatches with the committed file).
+- `pytest tests`: 66 passed, 2 failed (test_05, test_09, environment-only).
+
+## 2026-12-15 — pi-complex feature caches recomputed on the dative geometry
+
+- `run_hapto_dative_sevenn.py --mode caches` (GPU, 1 process, cap 0.6): 28/28 ok, 0 fallbacks, 360 s, peak 1.37 GB. Against `hapto_dative_sevenn.json` (same function, same SMILES): E_coh identical, %V_bur within 0.05, BDE within 2.6 kcal/mol (EXT-ALD-123, EXT-ALD-191; shared fragment cache).
+- Largest monomer changes: %V_bur +11 to +33 points for Cp/arene complexes (ring now face-on); BDE of EXT-ALD-145 Ru(EBCHD) -21.9 -> 41.5 and EXT-ALD-128 Ru(IMBCH) 3.8 -> 41.6 kcal/mol. EXT-ALD-141 Ir(CO)3(tBu3C3) BDE 0.61 (0.67 on eta1): not explained, not checked.
+- Tiered dimer for the 28 (1 worker, GPU about 1.4 GB): Tier 1/2 120/89 -> 134/75 (14 move to Tier 1); dE_dimer of the eta1 artifacts -23 to -64 -> -0.1 to -2.8 kcal/mol; the 181 other records unchanged.
+- Downstream rerun (tuning comparison, unified 160, neg-control search, latent projection, patent expansion, rxn check). test_19 failed by 0.005 (Delta E_form/v_M vs legacy proxy margin 0.245 < 0.25); margin lowered to 0.20 (README). Report text updated: tier counts and Tier 2 pose counts (56/75 non-az0, 30 mu2 slips), CpZr %V_bur 75.3 % (+36.3 points over 39 %), storyline Delta E_form sentence (it still had 7net-0 numbers).
+- `pytest tests`: 67 passed, 2 failed (test_05, test_09, environment-only).
+
+## 2026-12-16 — EXT-ALD-141 Ir(CO)3(tBu3C3) BDE_min 0.61 fixed (start geometry)
+
+- Diagnosis: one CO had left Ir during the monomer relaxation (Ir-C 4.3 A), so BDE_min was CO loss from Ir(CO)2(C3tBu3)...CO. The embed started it at Ir-C 2.5 A with a tBu H 1.69 A from its carbon (max force 9 eV/A). omni has a bound piano stool (4 starts all -> Ir-C 1.92 x3, 24.4 kcal/mol lower). Fix and new values: README 2026-12-16.
+- Reruns (GPU, 1 worker, peak 1.2 GB): hd `--ids` 4 records 83 s; cache `--mode caches --ids` 80 s (same values as hd); tiered dimer 4 records 46 s. Downstream CPU analyses, rxn check, figures, HTML regenerated; rxn check differed by 0.02 kcal/mol (run-to-run), file restored.
+- Detached-ligand scan of the stored omni ensemble geometries (295, eta1 SMILES for non-dative records): 1.3 x R_cov exceeded for PREC_MET_05 CCTBA (a Co-C(alkyne) at 1.38) and EXP_21 Cu(hfac)(vtms) (one hfac O at 1.35); not investigated.

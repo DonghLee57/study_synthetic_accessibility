@@ -503,7 +503,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         mw_val = round(Descriptors.MolWt(m_obj), 2) if m_obj else None
         elem = _norm_elem(exp_rec.get("center_atom", "-"))
         diag_note = exp_rec.get("boundary_flag") or (
-            f"All SevenNet-0 & SAPIENS physical/chemical gates passed (BDE={exp_rec.get('bde_min_kcal_mol')} kcal/mol, TMC={exp_rec.get('tmc_sa_7net')})"
+            f"All SevenNet-Omni & SAPIENS physical/chemical gates passed (BDE={exp_rec.get('bde_min_kcal_mol')} kcal/mol, TMC={exp_rec.get('tmc_sa_7net')})"
             if exp_rec.get("pass_7net")
             else ("All ETKDG SAPIENS physical & chemical gates passed" if exp_rec.get("unified_pass") else "")
         )
@@ -522,8 +522,8 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                 target["alt_db_types"].append("patent_expansion")
             if "Patent/Lit Backfilled" not in target["role_badges"]:
                 target["role_badges"].append("Patent/Lit Backfilled")
-            if has_7n and "SevenNet-0 3D" not in target["role_badges"]:
-                target["role_badges"].append("SevenNet-0 3D")
+            if has_7n and "SevenNet-Omni 3D" not in target["role_badges"]:
+                target["role_badges"].append("SevenNet-Omni 3D")
             if eid not in target["secondary_ids"]:
                 target["secondary_ids"].append(eid)
             if exp_rec["name"] not in target["aliases"] and exp_rec["name"] != target["name"]:
@@ -571,7 +571,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         has_pat_num = bool(re.search(r"\b(?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}", ref_txt))
         badges = ["Net-New Expansion"]
         if has_7n:
-            badges.append("SevenNet-0 3D")
+            badges.append("SevenNet-Omni 3D")
         _register_db_rec({
             "id": eid,
             "db_type": "patent_expansion",
@@ -657,7 +657,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                         break
             if existing_target is not None:
                 zen_id_alias[str(existing_target["id"])] = zid
-                for b in ("Zenodo 2026 Thermal", "SevenNet-0 3D", "uMLIP Ensemble"):
+                for b in ("Zenodo 2026 Thermal", "SevenNet-Omni 3D", "uMLIP Ensemble"):
                     if b not in existing_target.setdefault("role_badges", []):
                         existing_target["role_badges"].append(b)
                 if not existing_target.get("smiles") and smi:
@@ -684,7 +684,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
                 "db_label": "Zenodo 2026 Precursor",
                 "is_expanded_master": False,
                 "alt_db_types": [],
-                "role_badges": ["Zenodo 2026 Thermal", "SevenNet-0 3D", "uMLIP Ensemble"],
+                "role_badges": ["Zenodo 2026 Thermal", "SevenNet-Omni 3D", "uMLIP Ensemble"],
                 "name": zrec["name"],
                 "chemical_name": zrec.get("role", "ALD Precursor (Zenodo 2026)"),
                 "formula": zrec.get("formula", "-"),
@@ -730,7 +730,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             b7 = bf74_by_id.get(str(rec["id"]))
             if b7 is None:
                 continue
-            for badge in ("SevenNet-0 3D", "uMLIP Ensemble"):
+            for badge in ("SevenNet-Omni 3D", "uMLIP Ensemble"):
                 if badge not in rec.setdefault("role_badges", []):
                     rec["role_badges"].append(badge)
             rec["br_sascore"] = b7.get("br_sascore") if rec.get("br_sascore") is None else rec["br_sascore"]
@@ -744,7 +744,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
             rec["tmc_sa_phys"] = b7.get("track1_ligand_sa") if rec.get("tmc_sa_phys") is None else rec["tmc_sa_phys"]
             rec["phase2_pass"] = bool(b7.get("track1_ligand_sa", 10.0) <= 4.0)
             if not rec.get("diag_note"):
-                rec["diag_note"] = f"SevenNet-0 3D + uMLIP Backfill | {b7.get('dimer_tier', '')} ({b7.get('dimer_best_pose', '')})"
+                rec["diag_note"] = f"SevenNet-Omni 3D + uMLIP Backfill | {b7.get('dimer_tier', '')} ({b7.get('dimer_best_pose', '')})"
 
     _THD = "O/C(=C/C(=O)C(C)(C)C)C(C)(C)C"
     _ACAC = "O/C(C)=C\\C(C)=O"

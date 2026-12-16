@@ -442,9 +442,8 @@ def run_aggregate() -> None:
     orb_model_name = orb_raw.get("model_name", "ORB-v3-omol")
     orb_res = orb_raw.get("records", {})
 
-    # Delta E_dimer v2 (bridge-aware SevenNet-0 dimer + single points of the other models on it) replaces
-    # the v1 non-interacting dimer for every model when available (run_dimer_ensemble_v2.py).
-    # Built on SevenNet-0 dimers (run_dimer_ensemble_v2.py), so it exists only under the 7net-0 tag.
+    # Delta E_dimer v2 (bridge-aware dimer of the active SevenNet model + single points of the other models
+    # on it) replaces the v1 non-interacting dimer for every model when available (run_dimer_ensemble_v2.py).
     dimer_v2_path = mlip.derived_path("ensemble_dimer_v2.json")
     dimer_v2 = json.load(open(dimer_v2_path, "r", encoding="utf-8"))["records"] if os.path.exists(dimer_v2_path) else None
 

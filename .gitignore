@@ -34,3 +34,4 @@ database/external/atomiclimits_raw.json
 
 # per-MLIP run checkpoints
 database/mlip/*/_*ckpt.jsonl
+database/mlip/*/derived/_*ckpt.jsonl
