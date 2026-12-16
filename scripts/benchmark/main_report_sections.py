@@ -1161,7 +1161,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     _d4_loocv_89 = _u_d4["loocv_89_marginal_contribution"]
     _neg_fp_label = ", ".join(_u_sum["negative_fp_ids"]) if _u_sum["negative_fp_ids"] else "0건 (40/40 전수 차단)"
 
-    phase2_step4_summary_joined = f"""
+    phase2_step4_summary_joined = rf"""
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px;">
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #10b981; border-radius:6px; padding:16px;">
                     <div style="font-size:0.8rem; font-weight:700; color:#64748b;">전체 Precursor TPR (102종, SAPIENS)</div>
@@ -1593,7 +1593,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
     phase1_phase2_tuning_joined = f"""
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:0.84rem; color:#14532d; line-height:1.6;">
               <strong>통합 물리-배위 평가 프레임워크(<code>SAPIENS</code>: Synthetic Accessibility of Precursors and Inhibitors Extended to Novel Species) 최종 검증 요약:</strong>
-              공유반지름 정규화 프로브 구($R_{{\text{{probe}}}}(Z_M) = R_{{\text{{cov}}}} + 1.85\,\text{{Å}}$), 상태-의존 유효 반지름 $R_{{\text{{eff}}}}(M\mid\text{{env}})$, 극성·하이드라이드 가중 $\%V_{{\text{{bur}}}}^{{\text{{D2}}}}$, 개방 원추각 $\theta_{{\max}}^{{\text{{void}}}}$, 직교 표준 생성에너지($\Delta E_f^{{\text{{std}}}}/v_M$, {_d4_89['n_total']}종 AUROC <code>{_d4_89['delta_e_form_per_bond']['auroc']:.3f}</code>) 및 주족 연쇄/&pi;-공액 하이드라이드 판정 기준을 결합하여, <strong>160종 통합 벤치마크에서 프리커서 {_u_sum['precursors_all_tp']} ({_u_sum['precursors_all_tpr_pct']:.1f}%), 합성 불가 대조군 TNR {_u_sum['negative_all_tn']} ({_u_sum['negative_all_tnr_pct']:.1f}%)</strong>을 달성하였습니다.
+              공유반지름 정규화 프로브 구($R_{{\\text{{probe}}}}(Z_M) = R_{{\\text{{cov}}}} + 1.85\\,\\text{{Å}}$), 상태-의존 유효 반지름 $R_{{\\text{{eff}}}}(M\\mid\\text{{env}})$, 극성·하이드라이드 가중 $\\%V_{{\\text{{bur}}}}^{{\\text{{D2}}}}$, 개방 원추각 $\\theta_{{\\max}}^{{\\text{{void}}}}$, 직교 표준 생성에너지($\\Delta E_f^{{\\text{{std}}}}/v_M$, {_d4_89['n_total']}종 AUROC <code>{_d4_89['delta_e_form_per_bond']['auroc']:.3f}</code>) 및 주족 연쇄/&pi;-공액 하이드라이드 판정 기준을 결합하여, <strong>160종 통합 벤치마크에서 프리커서 {_u_sum['precursors_all_tp']} ({_u_sum['precursors_all_tpr_pct']:.1f}%), 합성 불가 대조군 TNR {_u_sum['negative_all_tn']} ({_u_sum['negative_all_tnr_pct']:.1f}%)</strong>을 달성하였습니다.
             </div>
 
             <div class="hero-stats" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-bottom:20px;">
@@ -1656,7 +1656,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                     <tr>
                       <td><strong>Descriptor 4: 표준 배위결합당 생성에너지 ($\\Delta E_f^{{\\text{{std}}}}/v_M$)</strong></td>
                       <td>$$\\Delta E_f^{{\\text{{std}}}}/v_M = \\frac{{E_{{\\text{{pot}}}} - \\sum_Z n_Z \\mu_Z^{{\\text{{std}}}}}}{{\\deg(M)}} \\times 23.0605$$</td>
-                      <td>직교 열역학 지표($r_{{\text{{BDE}}}}={_d4_89['delta_e_form_per_bond']['corr_bde_vbur_ddim'][0]:+.2f}$)로 <strong>{_d4_89['n_total']}종 AUROC {_d4_89['delta_e_form_per_bond']['auroc']:.3f}</strong> 확보</td>
+                      <td>직교 열역학 지표($r_{{\\text{{BDE}}}}={_d4_89['delta_e_form_per_bond']['corr_bde_vbur_ddim'][0]:+.2f}$)로 <strong>{_d4_89['n_total']}종 AUROC {_d4_89['delta_e_form_per_bond']['auroc']:.3f}</strong> 확보</td>
                       <td>정상군 평균 <strong>{_d4_89['delta_e_form_per_bond']['pos_mean']:.1f}</strong> vs 대조군 <strong>{_d4_89['delta_e_form_per_bond']['neg_mean']:.1f} kcal/mol/bond</strong></td>
                     </tr>
                   </tbody>

@@ -1296,22 +1296,22 @@
         "SevenNet-Omni (MatPES-PBE)": {
           "bde_min": 27.88,
           "e_coh": 5.305,
-          "de_dimer": -2.239
+          "de_dimer": -1.454
         },
         "MACE-OMol": {
-          "bde_min": -3.964,
-          "e_coh": 5.7741,
-          "de_dimer": 1.597
+          "bde_min": 8.749,
+          "e_coh": 5.8442,
+          "de_dimer": -0.807
         },
         "MACE-MP-0": {
-          "bde_min": 3.86,
-          "e_coh": 4.429,
-          "de_dimer": -1.067
+          "bde_min": 13.465,
+          "e_coh": 4.5003,
+          "de_dimer": 0.056
         },
         "ORB-v3-omol": {
-          "bde_min": 0.141,
-          "e_coh": 6.2358,
-          "de_dimer": -5.79
+          "bde_min": 11.243,
+          "e_coh": 6.2864,
+          "de_dimer": -2.789
         }
       },
       "n_models": 4,
@@ -1329,11 +1329,11 @@
         "MACE-MP-0": 1.99,
         "ORB-v3-omol": 1.99
       },
-      "bde_min_median_kcal_mol": 2.0,
-      "e_coh_median_ev_atom": 5.5396,
-      "de_dimer_median_kcal_mol": -1.653,
-      "sigma_bde_kcal_mol": 12.38,
-      "iqr_bde_kcal_mol": 10.75,
+      "bde_min_median_kcal_mol": 12.354,
+      "e_coh_median_ev_atom": 5.5746,
+      "de_dimer_median_kcal_mol": -1.131,
+      "sigma_bde_kcal_mol": 7.433,
+      "iqr_bde_kcal_mol": 6.449,
       "phys_risk_flags": [
         "low_bde_thermal_risk"
       ],
@@ -8642,24 +8642,24 @@
       "source_set": "patent_38",
       "per_model_metrics": {
         "SevenNet-Omni (MatPES-PBE)": {
-          "bde_min": 5.93,
-          "e_coh": 6.191,
-          "de_dimer": -3.232
+          "bde_min": 35.23,
+          "e_coh": 6.289,
+          "de_dimer": -5.002
         },
         "MACE-OMol": {
-          "bde_min": 10.584,
-          "e_coh": 7.9329,
-          "de_dimer": 0.607
+          "bde_min": 39.095,
+          "e_coh": 8.028,
+          "de_dimer": -2.195
         },
         "MACE-MP-0": {
-          "bde_min": -12.987,
-          "e_coh": 5.2656,
-          "de_dimer": -1.08
+          "bde_min": 20.204,
+          "e_coh": 5.3763,
+          "de_dimer": -0.554
         },
         "ORB-v3-omol": {
-          "bde_min": 5.934,
-          "e_coh": 8.4762,
-          "de_dimer": -1.059
+          "bde_min": 31.962,
+          "e_coh": 8.5631,
+          "de_dimer": 1.543
         }
       },
       "n_models": 4,
@@ -8677,15 +8677,13 @@
         "MACE-MP-0": 1.0,
         "ORB-v3-omol": 1.0
       },
-      "bde_min_median_kcal_mol": 5.932,
-      "e_coh_median_ev_atom": 7.0619,
-      "de_dimer_median_kcal_mol": -1.07,
-      "sigma_bde_kcal_mol": 9.065,
-      "iqr_bde_kcal_mol": 5.896,
-      "phys_risk_flags": [
-        "low_bde_thermal_risk"
-      ],
-      "bde_flag_votes": "4/4",
+      "bde_min_median_kcal_mol": 33.596,
+      "e_coh_median_ev_atom": 7.1585,
+      "de_dimer_median_kcal_mol": -1.374,
+      "sigma_bde_kcal_mol": 7.06,
+      "iqr_bde_kcal_mol": 7.174,
+      "phys_risk_flags": [],
+      "bde_flag_votes": "1/4",
       "dimer_flag_votes": "0/4",
       "filtered_outliers": [],
       "confidence_grade": "Medium",
@@ -8803,29 +8801,29 @@
       "source_set": "patent_38",
       "per_model_metrics": {
         "SevenNet-Omni (MatPES-PBE)": {
-          "bde_min": 9.5,
-          "e_coh": 6.305,
-          "de_dimer": null
+          "bde_min": 41.14,
+          "e_coh": 6.41,
+          "de_dimer": -5.75
         },
         "MACE-OMol": {
-          "bde_min": -3.097,
-          "e_coh": 7.7811,
-          "de_dimer": null
+          "bde_min": 12.622,
+          "e_coh": 7.9892,
+          "de_dimer": -2.965
         },
         "MACE-MP-0": {
-          "bde_min": -21.478,
-          "e_coh": 5.147,
-          "de_dimer": null
+          "bde_min": 5.665,
+          "e_coh": 5.3167,
+          "de_dimer": 0.836
         },
         "ORB-v3-omol": {
-          "bde_min": 0.923,
-          "e_coh": 8.2213,
-          "de_dimer": null
+          "bde_min": 13.703,
+          "e_coh": 8.3908,
+          "de_dimer": 0.909
         }
       },
       "n_models": 4,
       "n_valid_bde_models": 4,
-      "n_valid_dimer_models": 0,
+      "n_valid_dimer_models": 4,
       "sapis_median": 1.0,
       "sapis_min": 1.0,
       "sapis_max": 1.0,
@@ -8838,16 +8836,16 @@
         "MACE-MP-0": 1.0,
         "ORB-v3-omol": 1.0
       },
-      "bde_min_median_kcal_mol": -1.087,
-      "e_coh_median_ev_atom": 7.0431,
-      "de_dimer_median_kcal_mol": null,
-      "sigma_bde_kcal_mol": 11.313,
-      "iqr_bde_kcal_mol": 10.759,
+      "bde_min_median_kcal_mol": 13.162,
+      "e_coh_median_ev_atom": 7.1996,
+      "de_dimer_median_kcal_mol": -1.065,
+      "sigma_bde_kcal_mol": 13.552,
+      "iqr_bde_kcal_mol": 9.679,
       "phys_risk_flags": [
         "low_bde_thermal_risk"
       ],
-      "bde_flag_votes": "4/4",
-      "dimer_flag_votes": "0/0",
+      "bde_flag_votes": "3/4",
+      "dimer_flag_votes": "0/4",
       "filtered_outliers": [],
       "confidence_grade": "Medium",
       "dft_verification_flag": false
@@ -9600,24 +9598,24 @@
       "source_set": "patent_38",
       "per_model_metrics": {
         "SevenNet-Omni (MatPES-PBE)": {
-          "bde_min": 11.5,
-          "e_coh": 4.494,
-          "de_dimer": -3.854
+          "bde_min": 29.04,
+          "e_coh": 4.517,
+          "de_dimer": -4.013
         },
         "MACE-OMol": {
-          "bde_min": -9.661,
-          "e_coh": 4.8986,
-          "de_dimer": -5.922
+          "bde_min": 2.612,
+          "e_coh": 4.9211,
+          "de_dimer": -5.919
         },
         "MACE-MP-0": {
-          "bde_min": -7.714,
-          "e_coh": 3.7662,
-          "de_dimer": -7.458
+          "bde_min": 8.335,
+          "e_coh": 3.8574,
+          "de_dimer": -5.585
         },
         "ORB-v3-omol": {
-          "bde_min": -7.184,
-          "e_coh": 5.1608,
-          "de_dimer": -7.724
+          "bde_min": 4.234,
+          "e_coh": 5.1795,
+          "de_dimer": -7.901
         }
       },
       "n_models": 4,
@@ -9635,15 +9633,15 @@
         "MACE-MP-0": 2.898,
         "ORB-v3-omol": 2.898
       },
-      "bde_min_median_kcal_mol": -7.449,
-      "e_coh_median_ev_atom": 4.6963,
-      "de_dimer_median_kcal_mol": -6.69,
-      "sigma_bde_kcal_mol": 8.574,
-      "iqr_bde_kcal_mol": 5.688,
+      "bde_min_median_kcal_mol": 6.285,
+      "e_coh_median_ev_atom": 4.7191,
+      "de_dimer_median_kcal_mol": -5.752,
+      "sigma_bde_kcal_mol": 10.591,
+      "iqr_bde_kcal_mol": 9.683,
       "phys_risk_flags": [
         "low_bde_thermal_risk"
       ],
-      "bde_flag_votes": "4/4",
+      "bde_flag_votes": "3/4",
       "dimer_flag_votes": "0/4",
       "filtered_outliers": [],
       "confidence_grade": "Medium",
@@ -12109,27 +12107,27 @@
         "SevenNet-Omni (MatPES-PBE)": {
           "bde_min": 75.12,
           "e_coh": 4.116,
-          "de_dimer": null
+          "de_dimer": -19.657
         },
         "MACE-OMol": {
           "bde_min": null,
           "e_coh": 4.4096,
-          "de_dimer": null
+          "de_dimer": -25.457
         },
         "MACE-MP-0": {
           "bde_min": null,
           "e_coh": 3.7458,
-          "de_dimer": null
+          "de_dimer": -16.991
         },
         "ORB-v3-omol": {
           "bde_min": null,
           "e_coh": 4.6568,
-          "de_dimer": null
+          "de_dimer": -26.628
         }
       },
       "n_models": 4,
       "n_valid_bde_models": 1,
-      "n_valid_dimer_models": 0,
+      "n_valid_dimer_models": 4,
       "sapis_median": 1.0,
       "sapis_min": 1.0,
       "sapis_max": 1.0,
@@ -12144,12 +12142,12 @@
       },
       "bde_min_median_kcal_mol": 75.12,
       "e_coh_median_ev_atom": 4.2628,
-      "de_dimer_median_kcal_mol": null,
+      "de_dimer_median_kcal_mol": -22.557,
       "sigma_bde_kcal_mol": 0.0,
       "iqr_bde_kcal_mol": 0.0,
       "phys_risk_flags": [],
       "bde_flag_votes": "0/1",
-      "dimer_flag_votes": "0/0",
+      "dimer_flag_votes": "2/4",
       "filtered_outliers": [],
       "confidence_grade": "Medium",
       "dft_verification_flag": false
@@ -13657,27 +13655,27 @@
         "SevenNet-Omni (MatPES-PBE)": {
           "bde_min": 65.84,
           "e_coh": 4.349,
-          "de_dimer": null
+          "de_dimer": -27.16
         },
         "MACE-OMol": {
           "bde_min": null,
           "e_coh": 4.6314,
-          "de_dimer": null
+          "de_dimer": 2.104
         },
         "MACE-MP-0": {
           "bde_min": null,
           "e_coh": 3.9359,
-          "de_dimer": null
+          "de_dimer": -21.483
         },
         "ORB-v3-omol": {
           "bde_min": null,
           "e_coh": 4.9571,
-          "de_dimer": null
+          "de_dimer": -5.283
         }
       },
       "n_models": 4,
       "n_valid_bde_models": 1,
-      "n_valid_dimer_models": 0,
+      "n_valid_dimer_models": 4,
       "sapis_median": 3.72,
       "sapis_min": 3.72,
       "sapis_max": 3.72,
@@ -13692,12 +13690,12 @@
       },
       "bde_min_median_kcal_mol": 65.84,
       "e_coh_median_ev_atom": 4.4902,
-      "de_dimer_median_kcal_mol": null,
+      "de_dimer_median_kcal_mol": -13.383,
       "sigma_bde_kcal_mol": 0.0,
       "iqr_bde_kcal_mol": 0.0,
       "phys_risk_flags": [],
       "bde_flag_votes": "0/1",
-      "dimer_flag_votes": "0/0",
+      "dimer_flag_votes": "1/4",
       "filtered_outliers": [],
       "confidence_grade": "Medium",
       "dft_verification_flag": false

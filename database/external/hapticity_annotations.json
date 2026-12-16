@@ -55,6 +55,7 @@
     "EXP_12": {"name": "CpHf(NMe2)3 (HyALD)", "ligands": [{"ligand": "Cp", "eta": 5, "count": 1}]},
     "EXP_13": {"name": "MeCpHf(NMe2)3", "ligands": [{"ligand": "MeCp", "eta": 5, "count": 1}]},
     "EXP_16": {"name": "CpCo(CO)2", "ligands": [{"ligand": "Cp", "eta": 5, "count": 1}]},
+    "EXP_21": {"name": "Cu(hfac)(vtms)", "ligands": [{"ligand": "vtms (H2C=CHSiMe3)", "eta": 2, "count": 1}], "note": "Cu(I)-alkene eta2; SMILES binds Cu to the terminal vinyl carbon because the dative electron count over-counts an eta2 alkene (19e)", "smiles_form": "sigma"},
     "BB_29": {"name": "Lithium cyclopentadienide", "ligands": [{"ligand": "Cp", "eta": 5, "count": 1}], "note": "solid is a polymeric mu-eta5:eta5 chain; SMILES kept sigma because the record is a BR-SAScore building block", "smiles_form": "sigma"},
     "NEG-010": {"name": "Cp2AlH", "ligands": [{"ligand": "Cp", "eta": 1, "count": 2}], "note": "main-group Al: sigma-bound, fluxional (eta1 to eta2 exchange); hypothetical negative control", "smiles_form": "sigma"},
     "NEG-040": {"name": "Cp2GaH", "ligands": [{"ligand": "Cp", "eta": 1, "count": 2}], "note": "main-group Ga: sigma-bound, fluxional; hypothetical negative control", "smiles_form": "sigma"}

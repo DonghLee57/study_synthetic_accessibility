@@ -241,14 +241,14 @@
   },
   "PREC_MET_05": {
     "MACE-OMol": {
-      "bde_min": -3.964,
-      "e_coh": 5.7741,
-      "de_dimer": 2.162
+      "bde_min": 8.749,
+      "e_coh": 5.8442,
+      "de_dimer": 1.441
     },
     "MACE-MP-0": {
-      "bde_min": 3.86,
-      "e_coh": 4.429,
-      "de_dimer": -0.103
+      "bde_min": 13.465,
+      "e_coh": 4.5003,
+      "de_dimer": 0.205
     }
   },
   "PREC_MET_06": {
@@ -1669,14 +1669,14 @@
   },
   "EXP_03": {
     "MACE-OMol": {
-      "bde_min": 10.584,
-      "e_coh": 7.9329,
-      "de_dimer": 1.982
+      "bde_min": 39.095,
+      "e_coh": 8.028,
+      "de_dimer": 0.991
     },
     "MACE-MP-0": {
-      "bde_min": -12.987,
-      "e_coh": 5.2656,
-      "de_dimer": 0.861
+      "bde_min": 20.204,
+      "e_coh": 5.3763,
+      "de_dimer": 0.186
     }
   },
   "EXP_04": {
@@ -1705,14 +1705,14 @@
   },
   "EXP_06": {
     "MACE-OMol": {
-      "bde_min": -3.097,
-      "e_coh": 7.7811,
-      "de_dimer": 2.342
+      "bde_min": 12.622,
+      "e_coh": 7.9892,
+      "de_dimer": 1.261
     },
     "MACE-MP-0": {
-      "bde_min": -21.478,
-      "e_coh": 5.147,
-      "de_dimer": 0.043
+      "bde_min": 5.665,
+      "e_coh": 5.3167,
+      "de_dimer": -0.028
     }
   },
   "EXP_07": {
@@ -1849,14 +1849,14 @@
   },
   "EXP_21": {
     "MACE-OMol": {
-      "bde_min": -9.661,
-      "e_coh": 4.8986,
-      "de_dimer": 0.0
+      "bde_min": 2.612,
+      "e_coh": 4.9211,
+      "de_dimer": 0.721
     },
     "MACE-MP-0": {
-      "bde_min": -7.714,
-      "e_coh": 3.7662,
-      "de_dimer": -0.621
+      "bde_min": 8.335,
+      "e_coh": 3.8574,
+      "de_dimer": -0.52
     }
   },
   "EXP_23": {

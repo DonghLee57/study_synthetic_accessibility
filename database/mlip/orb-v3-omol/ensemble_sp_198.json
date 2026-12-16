@@ -171,9 +171,9 @@
     },
     "PREC_MET_05": {
       "ORB-v3-omol": {
-        "bde_min": 0.141,
-        "e_coh": 6.2358,
-        "de_dimer": 0.721
+        "bde_min": 11.243,
+        "e_coh": 6.2864,
+        "de_dimer": 0.36
       }
     },
     "PREC_MET_06": {
@@ -1137,8 +1137,8 @@
     },
     "EXP_03": {
       "ORB-v3-omol": {
-        "bde_min": 5.934,
-        "e_coh": 8.4762,
+        "bde_min": 31.962,
+        "e_coh": 8.5631,
         "de_dimer": 0.09
       }
     },
@@ -1158,9 +1158,9 @@
     },
     "EXP_06": {
       "ORB-v3-omol": {
-        "bde_min": 0.923,
-        "e_coh": 8.2213,
-        "de_dimer": 0.27
+        "bde_min": 13.703,
+        "e_coh": 8.3908,
+        "de_dimer": -0.27
       }
     },
     "EXP_07": {
@@ -1263,9 +1263,9 @@
     },
     "EXP_21": {
       "ORB-v3-omol": {
-        "bde_min": -7.184,
-        "e_coh": 5.1608,
-        "de_dimer": -0.36
+        "bde_min": 4.234,
+        "e_coh": 5.1795,
+        "de_dimer": 0.0
       }
     },
     "EXP_22": {

@@ -15,6 +15,10 @@ Protocol (per molecule):
   3. Screen every pose (LBFGS 40 steps), refine the 2 lowest (<= 300 steps, fmax 0.03).
   4. Reject collapsed (d_min < 0.65 A), exploded (|dE| > 250 kcal/mol) or reactive dimers
      (an intra-monomer bond stretched > 1.5x).
+     Fallback: when both refined poses fail only that bond check, it is repeated with the bonds that also
+     exist in the SMILES-embedded start geometry. A contact that appears only while the lone monomer relaxes
+     (Li...CH3 in LiN(SiMe3)2, Cu...H in Cu(amidinate)) is released when the partner's donor binds, which is
+     the dimer we want, not a reaction. Records with a passing pose are unaffected.
   Delta E_dimer = E(dimer) - 2 E(monomer)  # units: kcal/mol
 """
 
@@ -200,14 +204,23 @@ def search_dimer(syms: List[str], pos0: np.ndarray, c: int, calc: Any) -> Dict[s
             screened.append((de, name, p1))
     screened.sort(key=lambda x: x[0])
     best: Optional[Tuple[float, str, np.ndarray, int, float]] = None
+    refined = []
     for _, name, p in screened[:2]:
         r2 = relax(syms2, p, calc, steps=300, fmax=0.03)
         if r2 is None:
             continue
         e, p2, ns, fm = r2
         de = (e - 2.0 * e_m) * EV_TO_KCAL
+        refined.append((de, name, p2, ns, fm))
         if _valid(syms2, p2, mono_bonds, n, de) and (best is None or de < best[0]):
             best = (de, name, p2, ns, fm)
+    guard_bonds = None
+    if best is None and refined:
+        start_pairs = {(i, j) for i, j, _ in _bonds(syms, np.asarray(pos0, dtype=float))}
+        guard_bonds = [b for b in mono_bonds if (b[0], b[1]) in start_pairs]
+        for cand in refined:
+            if _valid(syms2, cand[2], guard_bonds, n, cand[0]) and (best is None or cand[0] < best[0]):
+                best = cand
     out: Dict[str, Any] = {
         "e_mono_ev": e_m, "mono_fmax": round(fm_m, 4), "mono_pos": np.round(pos_m, 4).tolist(),
         "n_poses": len(screened),
@@ -217,6 +230,8 @@ def search_dimer(syms: List[str], pos0: np.ndarray, c: int, calc: Any) -> Dict[s
     else:
         out.update({"de_dimer": round(best[0], 3), "best_pose": best[1], "dimer_pos": np.round(best[2], 4).tolist(),
                     "dimer_steps": best[3], "dimer_fmax": round(best[4], 4)})
+        if guard_bonds is not None:
+            out.update({"bond_guard": "start_graph", "guard_bonds": [[i, j, round(d, 4)] for i, j, d in guard_bonds]})
     return out
 
 
@@ -238,7 +253,10 @@ def refine_reference(syms: List[str], res: Dict[str, Any], calc: Any) -> Dict[st
     p_d = np.asarray(res["dimer_pos"], dtype=float)
     e_m = float(res["e_mono_ev"])
     e_d = e_m * 2.0 + float(res["de_dimer"]) / EV_TO_KCAL
-    mono_bonds = _bonds(syms, np.asarray(res["mono_pos"], dtype=float))
+    if res.get("guard_bonds") is not None:
+        mono_bonds = [(int(i), int(j), float(d)) for i, j, d in res["guard_bonds"]]
+    else:
+        mono_bonds = _bonds(syms, np.asarray(res["mono_pos"], dtype=float))
     if (res.get("dimer_fmax") or 0.0) > 0.05:
         r = relax(syms2, p_d, calc, steps=300, fmax=0.03)
         if r is not None and _valid(syms2, r[1], mono_bonds, n, (r[0] - 2.0 * e_m) * EV_TO_KCAL) and r[0] <= e_d:

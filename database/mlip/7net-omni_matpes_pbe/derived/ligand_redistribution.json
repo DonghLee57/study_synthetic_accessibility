@@ -1011,7 +1011,7 @@
    "id": "EXT-ALD-141",
    "name": "Ir(CO)3(tBu3Cyp)",
    "source_set": "unified_160",
-   "smiles": "[C-]#[O+]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
+   "smiles": "[O+]#[C-]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
    "applicable": false,
    "reason": "homoleptic",
    "center": "Ir"
@@ -1951,7 +1951,7 @@
    "id": "EXP_03",
    "name": "Mo(CO)6",
    "source_set": "patent_38",
-   "smiles": "[C-]#[O+]->[Mo](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "smiles": "[O+]#[C-]->[Mo](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
    "applicable": false,
    "reason": "homoleptic",
    "center": "Mo"
@@ -1978,7 +1978,7 @@
    "id": "EXP_06",
    "name": "W(CO)6",
    "source_set": "patent_38",
-   "smiles": "[C-]#[O+]->[W](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
+   "smiles": "[O+]#[C-]->[W](<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]",
    "applicable": false,
    "reason": "homoleptic",
    "center": "W"

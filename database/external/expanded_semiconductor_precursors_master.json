@@ -8795,7 +8795,7 @@
     "formula": "C4F4O4P2Rh2S4",
     "center_element": "Rh",
     "category": "Carbonyl Dithiophosphate Dimer (Low-Carbon)",
-    "smiles": "[C-]#[O+]->[Rh+0]1(<-[C-]#[O+])S[P](F)(F)=S->[Rh+0](<-[C-]#[O+])(<-[C-]#[O+])S[P](F)(F)=S->1",
+    "smiles": "[O+]#[C-]->[Rh+0]1(<-[C-]#[O+])S[P](F)(F)=S->[Rh+0](<-[C-]#[O+])(<-[C-]#[O+])S[P](F)(F)=S->1",
     "cas_number": null,
     "molecular_weight": 584.06,
     "vapor_pressure": null,

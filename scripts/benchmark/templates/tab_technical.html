@@ -1060,7 +1060,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
           <div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0284c7; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.82rem; color:#334155; line-height:1.62;">
             <strong>데이터 정합성 및 열역학&ndash;동역학 진단:</strong>
             (1) <code>ALD_precursor_cleaned_.csv</code>(566건) 자동 감사 결과 이온성 단절 염(<code>210건</code>), 분자식&ndash;SMILES 불일치(<code>149건</code>, 예: <code>4-chloro-3,5-dimethylphenol</code>에 <code>C#C[Si](C)(C)C</code> 매핑), $T_{\text{onset}} &gt; T_{\text{decomp}}$ 역전(<code>92건</code>), SDS 인화점·자연발화 혼입(<code>TMA 25&deg;C</code>, <code>TEOS 40&deg;C</code>)이 발견되어 RDKit 정합성 필터링이 필수적임을 확인하였습니다.
-            (2) 매칭 29종에서 $\text{BDE}_{\min}$과 $T_{\text{decomp}}$의 상관이 완만한 이유($r=0.354$)는 동족계열 <code>TDMAT(140&deg;C) &lt; TDMAZ(250&deg;C) &lt; TDMAH(275&deg;C)</code>처럼 $\text{BDE}_{\min}$이 유사(<code>70~80 kcal/mol</code>)하더라도 중심 금속별 &beta;-수소 제거 동역학 장벽($E_a$)이 분해 온도를 지배하기 때문이며, 이는 NEB $E_a$ 확장 방향을 정량적으로 뒷받침합니다.
+            (2) 매칭 29종에서 $\text{BDE}_{\min}$과 $T_{\text{decomp}}$의 상관이 완만한 이유($r=0.261$; $T_{\text{decomp}} \ge 80\,^\circ$C 23종에서는 $r=0.354$)는 동족계열 <code>TDMAT(140&deg;C) &lt; TDMAZ(250&deg;C) &lt; TDMAH(275&deg;C)</code>처럼 $\text{BDE}_{\min}$이 유사(<code>70~80 kcal/mol</code>)하더라도 중심 금속별 &beta;-수소 제거 동역학 장벽($E_a$)이 분해 온도를 지배하기 때문이며, 이는 NEB $E_a$ 확장 방향을 정량적으로 뒷받침합니다.
           </div>
 
           <!-- 12 Curated Flagship Non-Si Precursors SevenNet-Omni 3D + uMLIP Ensemble Expansion Table -->

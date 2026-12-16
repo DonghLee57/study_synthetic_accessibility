@@ -2,12 +2,12 @@
   "total_molecules": 209,
   "succeeded": 209,
   "failed": 0,
-  "tier1_count": 134,
-  "tier2_count": 75,
+  "tier1_count": 135,
+  "tier2_count": 74,
   "tier2_vbur_d2_cutoff_percent": 55.0,
   "best_pose_distribution": {
-    "void_az0": 153,
-    "void_az90": 11,
+    "void_az0": 154,
+    "void_az90": 10,
     "void_az180": 15,
     "mu2_bridge_slip": 30
   },

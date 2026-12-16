@@ -1563,7 +1563,7 @@
     {
       "id": "EXT-ALD-141",
       "name": "Ir(CO)3(tBu3Cyp)",
-      "smiles": "[C-]#[O+]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
+      "smiles": "[O+]#[C-]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
       "formula": "C18H27IrO3",
       "center_atom": "Ir",
       "center_element_expected": "Ir",
