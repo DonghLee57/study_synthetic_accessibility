@@ -182,5 +182,5 @@
 - First aggregate used stale SevenNet values: `export-relaxed` ran before the unified 160 / patent outputs were regenerated (DIPAS 76.85 vs cache 82.97). Re-exported after downstream; test_39 now compares all 295 with the caches. MACE/ORB v2 needed no recompute (geometry hash unchanged).
 - rxn check: DIPAS left `newly_rescued_precursors` (monomer now converged: fmax 0.22 -> 0.03, %V_bur 41.2 -> 39.7, Delta E_dimer -6.8 -> -0.4); kept. TEMAH synthesis Delta E moved 0.03 kcal/mol.
 - Report text updated: flags (27/227, controls 4/40, low BDE 12, dimer 16), filter-2 split 198/21, outlier audit (NiCp2 MACE-MP-0 -53.6, negative single-model BDE 5 in 4 molecules), CpZr walkthrough (now Low: MACE-MP-0 31.2), tier counts 137/72, Tier 2 non-az0 53/72 (26 mu2 slips), dimer v2 reference corrections 40 and pose counts 209/71/13.
-- sigma_BDE without MACE-MP-0 (README, same day): re-aggregate only (no new single points); grades 42/179/74 -> 109/164/22, flags unchanged; report text on the criterion, CpZr (Medium) and Ir(CpEt)(cod) (sigma 17.7) updated.
+- MACE-MP-0 out of every evaluation (README, same day): re-aggregate only (no new single points); grades 42/179/74 -> 109/164/22, flags 27/227 -> 37/227, controls 4/40 -> 6/40, filter-2 split 198/21 -> 188/31; ligand redistribution not regenerated (Cp enumeration bug, README).
 

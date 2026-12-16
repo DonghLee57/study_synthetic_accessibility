@@ -1343,27 +1343,6 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(res_split["confidence_grade"], "Low (DFT Flag)")
         self.assertTrue(res_split["dft_verification_flag"])
 
-        # Case 4: only MACE-MP-0 (MPtrj crystals; disagrees with every other model by > 15 kcal/mol in 139-205/293
-        # records, README 2026-12-16) is off. sigma_BDE leaves it out; the median and the flag votes keep it.
-        res_mp = scorer_mod.compute_ensemble_sapis_metrics(
-            base_sa=1.0,
-            vbur_val=55.0,
-            v_min=44.0,
-            is_coord_center=True,
-            is_d_block=True,
-            model_metrics={
-                "SevenNet-Omni (MatPES-PBE)": {"bde_min": 86.0, "e_coh": 4.2, "de_dimer": -0.5},
-                "MACE-OMol": {"bde_min": 87.0, "e_coh": 4.3, "de_dimer": -0.4},
-                "MACE-MP-0": {"bde_min": 20.0, "e_coh": 4.2, "de_dimer": -0.5},
-                "ORB-v3-omol": {"bde_min": 88.0, "e_coh": 4.3, "de_dimer": -0.4},
-            },
-        )
-        self.assertEqual(res_mp["sigma_bde_models"], ["SevenNet-Omni (MatPES-PBE)", "MACE-OMol", "ORB-v3-omol"])
-        self.assertAlmostEqual(res_mp["sigma_bde_kcal_mol"], 0.816, places=3)
-        self.assertEqual(res_mp["confidence_grade"], "High")
-        self.assertAlmostEqual(res_mp["bde_min_median_kcal_mol"], 86.5, places=3)  # 4 models
-        self.assertEqual(res_mp["bde_flag_votes"], "1/4")
-
     def test_28_thermal_decomposition_db_integrity(self):
         """Verify experimental T_dec database schema, conditions, molecular mechanisms, and DB linkage."""
         tdec_path = os.path.join(PROJECT_ROOT, "database", "external", "thermal_decomposition_db.json")
@@ -1817,6 +1796,26 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                     cos = float(np.dot(out, lp) / np.linalg.norm(out) / np.linalg.norm(lp))
                     self.assertGreaterEqual(cos, math.cos(math.radians(10.0)),
                                             f"{name} {smi}: donor {x} tilted {math.degrees(math.acos(min(1.0, cos))):.0f} deg")
+
+
+    def test_41_mace_mp0_left_out_of_every_evaluation(self):
+        """MACE-MP-0 (MPtrj crystals) is in no ensemble or redistribution evaluation: on the same SevenNet
+        geometry it differed from every other model by > 15 kcal/mol in 139-205 of 293 records (README 2026-12-16)."""
+        with open(mlip.derived_path("umlip_ensemble_198.json"), "r", encoding="utf-8") as fh:
+            ens = json.load(fh)
+        self.assertNotIn("MACE-MP-0", ens["metadata"]["models"])
+        self.assertEqual(len(ens["metadata"]["models"]), 3)
+        self.assertEqual([k for k, r in ens["records"].items() if "MACE-MP-0" in r["per_model_metrics"]], [])
+        # ligand redistribution: no MACE-MP-0 runs (its derived file is regenerated once the Cp enumeration is fixed, README)
+        bench_dir = os.path.join(PROJECT_ROOT, "scripts", "benchmark")
+        if bench_dir not in sys.path:
+            sys.path.insert(0, bench_dir)
+        import run_ligand_redistribution
+        self.assertNotIn("MACE-MP-0", run_ligand_redistribution.PERMODEL_OUT)
+        for name in ("run_umlip_ensemble_198.py", "run_dimer_ensemble_v2.py", "run_ligand_redistribution.py",
+                     "run_refinement_and_rxn_check.py"):
+            with open(os.path.join(bench_dir, name), "r", encoding="utf-8") as fh:
+                self.assertNotIn("mace_mp(", fh.read(), name)
 
 
 if __name__ == "__main__":

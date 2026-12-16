@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""4-uMLIP Ensemble Single-Point Physical Evaluator for 198 Semiconductor Molecules.
+"""3-uMLIP Ensemble Single-Point Physical Evaluator for 198 Semiconductor Molecules.
 
 Evaluates the 198 benchmark & patent-expansion molecules (160 unified benchmark +
-38 patent/literature expansion) across four heterogeneous uMLIPs:
+38 patent/literature expansion) across three heterogeneous uMLIPs:
   1. active SevenNet model (``mlip.ACTIVE``; precomputed LBFGS-relaxed features in database/mlip/<tag>)
   2. ``MACE-OMol`` (OMol25 molecular/organometallic equivariant GNN, via ``.venv_mace``)
-  3. ``MACE-MP-0`` (MPtrj universal equivariant GNN, via ``.venv_mace``)
-  4. ``ORB-v3`` (non-equivariant fast GNN, via ``.venv_orb``)
+  3. ``ORB-v3`` (non-equivariant fast GNN, via ``.venv_orb``)
+MACE-MP-0 (MPtrj crystals) is not evaluated since 2026-12-16: on the same SevenNet geometry it differed from
+every other model by > 15 kcal/mol in 139-205 of 293 records. Its older values stay in the MACE files, unread.
 
 Every model is evaluated on the active SevenNet geometries (since 2026-12-16):
   - BDE_min, E_coh (BDE v2): single points on the SevenNet-relaxed monomer and BDE-cut geometries that the
@@ -414,14 +415,13 @@ def _eval_single_point_metrics(
 
 
 def _load_mace() -> List[Tuple[str, Any, bool]]:
-    """(name, calculator, set_spin_charge) of MACE-OMol and MACE-MP-0 (float32, CPU; .venv_mace)."""
-    from mace.calculators import mace_mp, mace_omol
+    """(name, calculator, set_spin_charge) of MACE-OMol (float32, CPU; .venv_mace)."""
+    from mace.calculators import mace_omol
 
     t0 = time.time()
     calc_omol = mace_omol(model="extra_large", device="cpu", default_dtype="float32")
-    calc_mp = mace_mp(model="small", device="cpu", default_dtype="float32")
-    print(f"Loaded MACE-OMol + MACE-MP-0 (float32) in {time.time() - t0:.1f}s")
-    return [("MACE-OMol", calc_omol, True), ("MACE-MP-0", calc_mp, False)]
+    print(f"Loaded MACE-OMol (float32) in {time.time() - t0:.1f}s")
+    return [("MACE-OMol", calc_omol, True)]
 
 
 def _load_orb() -> List[Tuple[str, Any, bool]]:
@@ -447,15 +447,14 @@ def _load_orb() -> List[Tuple[str, Any, bool]]:
 
 
 def run_eval_mace(only_changed: bool = False, ids: Optional[List[str]] = None) -> None:
-    """Evaluate MACE-OMol and MACE-MP-0 on all 198 shared geometries (run inside .venv_mace)."""
+    """Evaluate MACE-OMol on all 198 shared geometries (run inside .venv_mace)."""
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
         geoms = json.load(fh)["records"]
 
     t0 = time.time()
-    (_, calc_omol, _), (_, calc_mp, _) = _load_mace()
+    [(_, calc_omol, _)] = _load_mace()
 
     cache_omol: Dict[str, float] = {}
-    cache_mp: Dict[str, float] = {}
     results: Dict[str, Dict[str, Any]] = {}
     if os.path.exists(MACE_OUT_PATH):
         try:
@@ -478,12 +477,6 @@ def run_eval_mace(only_changed: bool = False, ids: Optional[List[str]] = None) -
                 entry["MACE-OMol"] = _eval_single_point_metrics(rec, calc_omol, cache_omol, set_spin_charge=True)
             except Exception as exc:
                 entry["MACE-OMol_err"] = str(exc)
-        if "MACE-MP-0" not in entry:
-            entry.pop("MACE-MP-0_err", None)
-            try:
-                entry["MACE-MP-0"] = _eval_single_point_metrics(rec, calc_mp, cache_mp, set_spin_charge=False)
-            except Exception as exc:
-                entry["MACE-MP-0_err"] = str(exc)
         results[rid] = entry
         if idx % 20 == 0 or idx == len(geoms):
             with open(MACE_OUT_PATH, "w", encoding="utf-8") as fh:
@@ -676,7 +669,7 @@ def overlay_bde_v2(model_metrics: Dict[str, Dict[str, Optional[float]]], v2_entr
 
 
 def run_aggregate() -> None:
-    """Aggregate the active SevenNet model + MACE-OMol + MACE-MP-0 + ORB-v3 into database/mlip/<tag>/derived/umlip_ensemble_198.json."""
+    """Aggregate the active SevenNet model + MACE-OMol + ORB-v3 into database/mlip/<tag>/derived/umlip_ensemble_198.json."""
     from tmc_sa_scorer import compute_ensemble_sapis_metrics
 
     with open(GEOMS_PATH, "r", encoding="utf-8") as fh:
@@ -713,8 +706,6 @@ def run_aggregate() -> None:
         m_entry = mace_res.get(rid, {})
         if "MACE-OMol" in m_entry:
             model_metrics["MACE-OMol"] = m_entry["MACE-OMol"]
-        if "MACE-MP-0" in m_entry:
-            model_metrics["MACE-MP-0"] = m_entry["MACE-MP-0"]
         o_entry = orb_res.get(rid, {})
         if orb_model_name in o_entry:
             model_metrics[orb_model_name] = o_entry[orb_model_name]
@@ -758,7 +749,7 @@ def run_aggregate() -> None:
 
     payload = {
         "metadata": {
-            "models": [mlip.label(), "MACE-OMol", "MACE-MP-0", orb_model_name],
+            "models": [mlip.label(), "MACE-OMol", orb_model_name],
             "n_molecules": len(out_records),
             "confidence_summary": grade_counts,
             "bde_protocol_counts": protocol_counts,
@@ -769,13 +760,13 @@ def run_aggregate() -> None:
     os.makedirs(os.path.dirname(FINAL_OUT_PATH), exist_ok=True)
     with open(FINAL_OUT_PATH, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=2, ensure_ascii=False)
-    print(f"Saved 4-uMLIP ensemble results ({len(out_records)} molecules) to {FINAL_OUT_PATH}")
+    print(f"Saved 3-uMLIP ensemble results ({len(out_records)} molecules) to {FINAL_OUT_PATH}")
     print("Confidence distribution:", grade_counts)
     print("BDE protocol:", protocol_counts, ("stale: " + " ".join(stale_ids)) if stale_ids else "")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="4-uMLIP Ensemble Runner for 198 Semiconductor Molecules")
+    parser = argparse.ArgumentParser(description="3-uMLIP Ensemble Runner for 198 Semiconductor Molecules")
     parser.add_argument("--mode", choices=["export-geoms", "eval-mace", "eval-orb", "export-relaxed",
                                            "eval-bde-mace", "eval-bde-orb", "aggregate"], required=True)
     parser.add_argument("--force", action="store_true", help="eval-bde-*: recompute records whose geometry is unchanged")

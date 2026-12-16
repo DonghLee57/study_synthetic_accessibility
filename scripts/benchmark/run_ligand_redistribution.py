@@ -4,8 +4,9 @@ Every species (heteroleptic + homoleptic analogues) goes through one identical p
   1. 3 RDKit ETKDGv3 conformers (seeds 42/7/2026; coordination-template fallback),
   2. SevenNet-0 LBFGS relaxation (fmax 0.04 eV/A, <=150 steps, FIRE safeguard);
      unconverged species continued from the stored geometry (--mode refine: LBFGS 800 + FIRE 600),
-  3. lowest-energy conformer kept; MACE-OMol / MACE-MP-0 / ORB-v3-omol single points
-     on that SevenNet-0 geometry (same convention as the 4-uMLIP SAPIS ensemble).
+  3. lowest-energy conformer kept; MACE-OMol / ORB-v3-omol single points
+     on that SevenNet-0 geometry (same convention as the 3-uMLIP SAPIS ensemble; MACE-MP-0 is
+     not evaluated since 2026-12-16, its older values stay in the MACE files, unread).
 
 Modes (run from repo root):
   python scripts/benchmark/run_ligand_redistribution.py --mode sevenn          # main env
@@ -48,7 +49,6 @@ SEVENN_MODEL = mlip.label()  # display name of the active SevenNet model in per-
 PERMODEL_OUT = {
     SEVENN_MODEL: mlip.data_path("ligand_redistribution_permodel.json"),
     "MACE-OMol": mlip.data_path("ligand_redistribution_permodel_mace_omol.json", "mace"),
-    "MACE-MP-0": mlip.data_path("ligand_redistribution_permodel_mace_mp.json", "mace"),
     "ORB-v3-omol": mlip.data_path("ligand_redistribution_permodel.json", "orb-v3-omol"),
 }
 EV_TO_KCAL = 23.0605
@@ -360,9 +360,6 @@ def _pm_make_calc(model: str):
     if model == "MACE-OMol":
         from mace.calculators import mace_omol
         return mace_omol(model="extra_large", device="cpu", default_dtype="float64"), True
-    if model == "MACE-MP-0":
-        from mace.calculators import mace_mp
-        return mace_mp(model="small", device="cpu", default_dtype="float64"), False
     from orb_models.forcefield import pretrained
     from orb_models.forcefield.calculator import ORBCalculator
     orbff = pretrained.orb_v3_conservative_omol(device="cpu", precision="float32-high", compile=False)
@@ -493,11 +490,10 @@ def _single_points(calcs: Dict[str, Any], omol: Dict[str, bool], out_path: str) 
 
 
 def run_eval_mace() -> None:
-    from mace.calculators import mace_mp, mace_omol
+    from mace.calculators import mace_omol
 
-    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float64"),
-             "MACE-MP-0": mace_mp(model="small", device="cpu", default_dtype="float64")}
-    _single_points(calcs, {"MACE-OMol": True, "MACE-MP-0": False}, MACE_OUT)
+    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float64")}
+    _single_points(calcs, {"MACE-OMol": True}, MACE_OUT)
 
 
 def run_eval_orb() -> None:
@@ -524,7 +520,7 @@ def run_aggregate() -> None:
             with open(path, "r", encoding="utf-8") as fh:
                 for smi, row in json.load(fh).items():
                     energies.setdefault(smi, {}).update(row)
-    models = [SEVENN_MODEL, "MACE-OMol", "MACE-MP-0", "ORB-v3-omol"]
+    models = [SEVENN_MODEL, "MACE-OMol", "ORB-v3-omol"]
     out = []
     # re-enumerate so classification fixes (e.g. cod as L-type) apply without re-relaxing
     for r in _reactions():
@@ -580,9 +576,9 @@ def _apply_permodel(out: List[Dict[str, Any]], models: List[str]) -> None:
 
     A model counts for a reaction only if every Cp-type ring in every species ends eta5 or eta1
     (no eta0 detachment, no eta2-4 slippage) at that model's minimum. Median, spread and sign
-    consensus use the valid models. The reaction is usable when >= 3 models are valid, or (OMol-pair
-    rule) when both OMol-trained models are valid and differ by <= OMOL_PAIR_MAX_GAP_KCAL. The pair
-    rule exists because the MPtrj-trained models (SevenNet-0, MACE-MP-0) slip Cp rings even at their
+    consensus use the valid models. The reaction is usable when >= 3 models (all three) are valid, or
+    (OMol-pair rule) when both OMol-trained models are valid and differ by <= OMOL_PAIR_MAX_GAP_KCAL. The
+    pair rule exists because the MPtrj-trained models (SevenNet-0, MACE-MP-0) slip Cp rings even at their
     own minima, while both OMol models reproduce known metallocene hapticities (e.g. TiCp4 eta5x2/eta1x2).
     """
     pm: Dict[str, Dict[str, Any]] = {}

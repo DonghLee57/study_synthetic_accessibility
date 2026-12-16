@@ -152,8 +152,8 @@ def build_intro_html() -> str:
             <strong style="color:#0f172a;">필터 ③ uMLIP 물리 리스크 플래그 — 판정 불변 진단</strong>
             <p style="margin:4px 0 0 0; line-height:1.65;">
               ETKDGv3(실패 시 4d/5d 배위 템플릿 폴백)·<code>SevenNet-Omni</code> 이완 구조 위에서 $\\mathrm{BDE}_{\\min} &lt; 25$, $\\Delta E_{\\mathrm{dimer}} &lt; -25\\,\\text{kcal/mol}$,
-              $\\%V_{\\mathrm{bur}} &gt; 83.5\\%$를 uMLIP 앙상블 4개 모델 중 3개 이상 합의 시 경고로 표시합니다($E_{\\mathrm{coh}}$ 제외).
-              프리커서 27/227, 대조군 4/40에 걸립니다. 저 BDE 12건 중 5건은 InMe<sub>3</sub>·THF, GaMe<sub>3</sub>·아민처럼 4개 모델 모두 공여체 해리에 6~19 kcal/mol을 주는 In/Ga 알킬 루이스 산·염기 부가물(실제로 약한 배위 결합), 4건은 PF<sub>3</sub> 착물(Ir/Rh(PF<sub>3</sub>)<sub>4</sub>H, Pt(PF<sub>3</sub>)<sub>4</sub>)과 In(triaz)<sub>3</sub>처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ir(acac)<sub>3</sub>·Rh(acac)<sub>3</sub>(acac 라디칼 해리, SevenNet-Omni 13.9·7.6 kcal/mol; 열린 껍질 조각의 스핀을 모르는 MLIP 값)와 Ir(CO)<sub>3</sub>(tBu<sub>3</sub>Cyp)(모델 간 -14.5~25.1 kcal/mol) 3건은 DFT 확인 대상입니다. 이합체 16건 중 15건은 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 주족·알칼리(토)금속 프리커서이므로 비휘발성이 아니라 회합 경향을 뜻하고, 전이금속 착물 1건(Rh(acac)<sub>3</sub>)은 DFT 확인 대상입니다. 대조군 4건은 수산화물 3건과 실라사이클로뷰타다이엔(저 BDE)입니다.
+              $\\%V_{\\mathrm{bur}} &gt; 83.5\\%$를 uMLIP 앙상블 3개 모델 중 2개 이상 합의 시 경고로 표시합니다($E_{\\mathrm{coh}}$ 제외).
+              프리커서 37/227, 대조군 6/40에 걸립니다. 저 BDE 15건 중 5건은 InMe<sub>3</sub>·THF, GaMe<sub>3</sub>·아민처럼 3개 모델 모두 공여체 해리에 6~19 kcal/mol을 주는 In/Ga 알킬 루이스 산·염기 부가물(실제로 약한 배위 결합), 4건은 PF<sub>3</sub> 착물(Ir/Rh(PF<sub>3</sub>)<sub>4</sub>H, Pt(PF<sub>3</sub>)<sub>4</sub>)과 In(triaz)<sub>3</sub>처럼 의도적으로 열 해리성 리간드를 쓴 사례이고, Ru 카보닐 2건(Ru(DMBD)(CO)<sub>3</sub>, Ru(CO)<sub>2</sub>(mhdk)<sub>2</sub>; 11~27 kcal/mol)과 In(thd)<sub>3</sub>(18~29 kcal/mol)는 두 모델만 25 kcal/mol 미만인 경계 사례이며, Ir(acac)<sub>3</sub>·Rh(acac)<sub>3</sub>(acac 라디칼 해리, SevenNet-Omni 13.9·7.6 kcal/mol; 열린 껍질 조각의 스핀을 모르는 MLIP 값)와 Ir(CO)<sub>3</sub>(tBu<sub>3</sub>Cyp)(모델 간 9.7~25.1 kcal/mol) 3건은 DFT 확인 대상입니다. 이합체 23건 중 22건은 할로겐·알콕사이드·아마이드·β-다이케토네이트로 가교할 수 있는 주족·알칼리(토)금속 프리커서와 Ta 할라이드(TaCl<sub>5</sub>, TaF<sub>5</sub>)이고 AlCl<sub>3</sub>·DMAH·알칼리 <i>tert</i>-부톡사이드처럼 회합한 채로 기화되는 프리커서를 포함하므로 비휘발성이 아니라 회합 경향을 뜻하고, 전이금속 착물 1건(Rh(acac)<sub>3</sub>)은 DFT 확인 대상입니다. 대조군 6건은 수산화물 4건과 실라사이클로뷰타다이엔·CoEt<sub>4</sub>(저 BDE)입니다.
               따라서 판별기가 아니라 열 예산·공정 창을 점검할 대상을 표시하는 장치입니다.
             </p>
           </div>
@@ -187,12 +187,12 @@ def build_intro_html() -> str:
           </div>
           <p style="margin:0 0 8px 0; font-size:0.83rem; color:#1e293b; line-height:1.65;">
             단일 포텐셜의 외삽 편차 및 발산 이상값(<code>|BDE| &gt; 300</code>, <code>|&Delta;E<sub>dimer</sub>| &gt; 250 kcal/mol</code>)을 제어하기 위해,
-            단일 이완 구조($\\mathbf{R}^*$) 위에서 <strong>4종 이종 uMLIP</strong>(<code>SevenNet-Omni</code> · <code>MACE-OMol</code> · <code>MACE-MP-0</code> · <code>ORB-v3-omol</code>)의
+            단일 이완 구조($\\mathbf{R}^*$) 위에서 <strong>3종 이종 uMLIP</strong>(<code>SevenNet-Omni</code> · <code>MACE-OMol</code> · <code>ORB-v3-omol</code>)의
             단일점 물리량을 교차 평가하는 로버스트 앙상블 지표(<code>compute_ensemble_sapis_metrics()</code>)를 적용합니다.
-            신뢰 등급의 $\\sigma_{\\mathrm{BDE}}$에서는 <code>MACE-MP-0</code>을 뺍니다. 결정 데이터(MPtrj)로 학습한 이 모델은 같은 구조에서 다른 세 모델과 15 kcal/mol 넘게 다른 경우가 293건 중 139~205건이고, <code>MACE-OMol</code>과 <code>ORB-v3-omol</code>은 서로 10건입니다. 중앙값과 경고 합의에는 4개 모델을 모두 씁니다.
+            <code>MACE-MP-0</code>은 쓰지 않습니다. 결정 데이터(MPtrj)로 학습한 이 모델은 같은 구조에서 다른 세 모델과 15 kcal/mol 넘게 다른 경우가 293건 중 139~205건이었고, <code>MACE-OMol</code>과 <code>ORB-v3-omol</code>은 서로 10건이었습니다.
           </p>
           <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:8px; font-size:0.86rem; overflow-x:auto;">
-            $$\\widehat{\\mathrm{BDE}}_{\\min} = \\operatorname{median}_{m \\in \\mathcal{V}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad \\sigma_{\\mathrm{BDE}} = \\operatorname{std}_{m \\in \\mathcal{V} \\setminus \\{\\text{MACE-MP-0}\\}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad N_{\\mathrm{flag}} = \\sum_{m \\in \\mathcal{V}} \\mathbb{I}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)} &lt; 25\\big)$$
+            $$\\widehat{\\mathrm{BDE}}_{\\min} = \\operatorname{median}_{m \\in \\mathcal{V}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad \\sigma_{\\mathrm{BDE}} = \\operatorname{std}_{m \\in \\mathcal{V}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad N_{\\mathrm{flag}} = \\sum_{m \\in \\mathcal{V}} \\mathbb{I}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)} &lt; 25\\big)$$
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.78rem;">
             <span style="background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:3px 9px; border-radius:999px; font-weight:700;">Confidence: High ($\\sigma_{\\mathrm{BDE}} \\le 5\\,\\text{kcal/mol}$)</span>

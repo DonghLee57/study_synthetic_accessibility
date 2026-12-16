@@ -561,7 +561,6 @@ def compute_ensemble_sapis_metrics(
     sigma_med_kcal: float = 15.0,
     bde_flag_threshold_kcal: float = 25.0,
     dimer_flag_threshold_kcal: float = -25.0,
-    sigma_exclude: Tuple[str, ...] = ("MACE-MP-0",),
 ) -> Dict[str, Any]:
     """Aggregate multi-uMLIP physical metrics into consensus risk flags and UQ grade (e_coh excluded).
 
@@ -577,13 +576,8 @@ def compute_ensemble_sapis_metrics(
              - ``steric_overcrowded_risk``: %V_bur > 83.5%
         4. Epistemic uncertainty grading from filtered ``sigma_bde`` (# units: kcal/mol):
              - ``High`` (<= 5.0), ``Medium`` (5.0-15.0), ``Low (DFT Flag)`` (> 15.0).
-           ``sigma_bde`` leaves out the ``sigma_exclude`` models (default MACE-MP-0: trained on MPtrj crystals,
-           it differs from every other model by > 15 kcal/mol in 139-205 of 293 records on the same geometry,
-           while MACE-OMol and ORB-v3-omol differ in 10); the median and the flag votes keep every model.
     """
     bdes: List[float] = []
-    sigma_bdes: List[float] = []
-    sigma_models: List[str] = []
     ecohs: List[float] = []
     ddims: List[float] = []
     per_model_sapis: Dict[str, float] = {}
@@ -597,9 +591,6 @@ def compute_ensemble_sapis_metrics(
             bf = float(b_v)
             if -50.0 <= bf <= 300.0:
                 bdes.append(bf)
-                if m_name not in sigma_exclude:
-                    sigma_bdes.append(bf)
-                    sigma_models.append(m_name)
             else:
                 filtered_outliers.append(f"{m_name}:bde={bf:.1f}")
         if e_v is not None:
@@ -636,11 +627,12 @@ def compute_ensemble_sapis_metrics(
     sapis_spread = round(sapis_max - sapis_min, 3)
     sigma_sapis = round(float(np.std(scores_list)), 3) if len(scores_list) >= 2 else 0.0
 
-    sigma_bde = float(np.std(sigma_bdes)) if len(sigma_bdes) >= 2 else 0.0  # units: kcal/mol
     if len(bdes) >= 2:
+        sigma_bde = float(np.std(bdes))  # units: kcal/mol
         q75, q25 = np.percentile(bdes, [75, 25])
         iqr_bde = float(q75 - q25)  # units: kcal/mol
     else:
+        sigma_bde = 0.0
         iqr_bde = 0.0
 
     # Consensus physical risk flags (>= 3/4 valid models; if fewer than 4 valid models, >= max(2, len-1))
@@ -662,10 +654,10 @@ def compute_ensemble_sapis_metrics(
     n_agree = max(n_pass, n_m - n_pass)
 
     # Physical epistemic UQ grading based on filtered BDE inter-model std (kcal/mol)
-    if len(sigma_bdes) >= 2 and sigma_bde <= sigma_high_kcal:
+    if len(bdes) >= 2 and sigma_bde <= sigma_high_kcal:
         conf_grade = "High"
         dft_flag = False
-    elif len(sigma_bdes) >= 2 and sigma_bde > sigma_med_kcal:
+    elif len(bdes) >= 2 and sigma_bde > sigma_med_kcal:
         conf_grade = "Low (DFT Flag)"
         dft_flag = True
     else:
@@ -687,7 +679,6 @@ def compute_ensemble_sapis_metrics(
         "e_coh_median_ev_atom": round(ecoh_med, 4) if ecoh_med is not None else None,
         "de_dimer_median_kcal_mol": round(ddim_med, 3) if ddim_med is not None else None,
         "sigma_bde_kcal_mol": round(sigma_bde, 3),
-        "sigma_bde_models": sigma_models,
         "iqr_bde_kcal_mol": round(iqr_bde, 3),
         "phys_risk_flags": phys_risk_flags,
         "bde_flag_votes": f"{n_low_bde}/{len(bdes)}",

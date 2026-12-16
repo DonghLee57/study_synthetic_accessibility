@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Delta E_dimer v2 for all ensemble molecules (see ``dimer_search_v2.py`` for the protocol).
 
-The active SevenNet model (mlip.ACTIVE) runs the bridge-aware dimer search; MACE-OMol, MACE-MP-0 and
+The active SevenNet model (mlip.ACTIVE) runs the bridge-aware dimer search; MACE-OMol and
 ORB-v3-omol are then evaluated on the same SevenNet dimer geometry as interaction energy (dimer minus its
 two frozen halves) plus the SevenNet deformation energy, so every model sees a bound dimer (the v1
 ensemble placed the two monomers ~3 A apart, non-interacting).
@@ -209,11 +209,10 @@ def _eval_models(calcs: Dict[str, Any], spin: Dict[str, bool], ids: Optional[Lis
 
 
 def run_eval_mace(ids: Optional[List[str]] = None) -> None:
-    from mace.calculators import mace_mp, mace_omol
+    from mace.calculators import mace_omol
 
-    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float32"),
-             "MACE-MP-0": mace_mp(model="small", device="cpu", default_dtype="float32")}
-    _eval_models(calcs, {"MACE-OMol": True, "MACE-MP-0": False}, ids)
+    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float32")}
+    _eval_models(calcs, {"MACE-OMol": True}, ids)
 
 
 def run_eval_orb(ids: Optional[List[str]] = None) -> None:

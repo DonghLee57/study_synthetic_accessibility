@@ -6,7 +6,7 @@ Refinement (Items 1 & 4) + Synthesis Reaction Energy Consistency Check (Item 2)
 2. Item 4: Topological pi_hapticity_index and chelate_ring_count descriptors to
    eliminate false flags on eta-diene/Cp organometallics (Ru(IMBCH), Ru(EBCHD)).
 3. Item 2: Evaluate actual stoichiometric synthesis reaction energies (Delta E_syn)
-   using SevenNet-0 vs MACE-MP0 across SiCl4 alcoholysis and Ti/Hf salt metathesis.
+   with SevenNet across SiCl4 alcoholysis and Ti/Hf salt metathesis.
 
 Outputs:
   - database/benchmark_refinement_and_rxn_check.json
@@ -197,16 +197,9 @@ def _licl_rocksalt_energy_per_fu(calc: Any) -> float:
 
 
 def check_item2_reaction_energies() -> Dict[str, Any]:
-    """Item 2: Compare SevenNet-0 vs MACE-MP0 on balanced synthesis reactions."""
+    """Item 2: SevenNet reaction energies on balanced synthesis reactions (MACE-MP-0 left out since 2026-12-16)."""
 
     calcs: Dict[str, Any] = {mlip.label(): mlip.make_calculator()}
-    mace_status = "unavailable"
-    try:
-        from mace.calculators import mace_mp
-        calcs["MACE-MP0"] = mace_mp(model="small", dispersion=False, default_dtype="float32", device="cpu")
-        mace_status = "MACE-MP0 (small) loaded"
-    except Exception as e:
-        mace_status = f"MACE-MP0 load failed: {e}"
 
     reactions = [
         {
@@ -230,7 +223,7 @@ def check_item2_reaction_energies() -> Dict[str, Any]:
     ]
 
     unique_smis = sorted({s for rxn in reactions for side in (rxn["reactants"], rxn["products"]) for s, _ in side})
-    rxn_results: Dict[str, Any] = {"mace_status": mace_status, "reactions": []}
+    rxn_results: Dict[str, Any] = {"reactions": []}
 
     energies: Dict[str, Dict[str, float]] = {cname: {} for cname in calcs}
     licl_solid_e: Dict[str, float] = {}
