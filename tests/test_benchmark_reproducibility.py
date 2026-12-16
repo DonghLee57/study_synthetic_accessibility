@@ -1343,6 +1343,27 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(res_split["confidence_grade"], "Low (DFT Flag)")
         self.assertTrue(res_split["dft_verification_flag"])
 
+        # Case 4: only MACE-MP-0 (MPtrj crystals; disagrees with every other model by > 15 kcal/mol in 139-205/293
+        # records, README 2026-12-16) is off. sigma_BDE leaves it out; the median and the flag votes keep it.
+        res_mp = scorer_mod.compute_ensemble_sapis_metrics(
+            base_sa=1.0,
+            vbur_val=55.0,
+            v_min=44.0,
+            is_coord_center=True,
+            is_d_block=True,
+            model_metrics={
+                "SevenNet-Omni (MatPES-PBE)": {"bde_min": 86.0, "e_coh": 4.2, "de_dimer": -0.5},
+                "MACE-OMol": {"bde_min": 87.0, "e_coh": 4.3, "de_dimer": -0.4},
+                "MACE-MP-0": {"bde_min": 20.0, "e_coh": 4.2, "de_dimer": -0.5},
+                "ORB-v3-omol": {"bde_min": 88.0, "e_coh": 4.3, "de_dimer": -0.4},
+            },
+        )
+        self.assertEqual(res_mp["sigma_bde_models"], ["SevenNet-Omni (MatPES-PBE)", "MACE-OMol", "ORB-v3-omol"])
+        self.assertAlmostEqual(res_mp["sigma_bde_kcal_mol"], 0.816, places=3)
+        self.assertEqual(res_mp["confidence_grade"], "High")
+        self.assertAlmostEqual(res_mp["bde_min_median_kcal_mol"], 86.5, places=3)  # 4 models
+        self.assertEqual(res_mp["bde_flag_votes"], "1/4")
+
     def test_28_thermal_decomposition_db_integrity(self):
         """Verify experimental T_dec database schema, conditions, molecular mechanisms, and DB linkage."""
         tdec_path = os.path.join(PROJECT_ROOT, "database", "external", "thermal_decomposition_db.json")

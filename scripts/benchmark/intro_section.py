@@ -189,12 +189,13 @@ def build_intro_html() -> str:
             단일 포텐셜의 외삽 편차 및 발산 이상값(<code>|BDE| &gt; 300</code>, <code>|&Delta;E<sub>dimer</sub>| &gt; 250 kcal/mol</code>)을 제어하기 위해,
             단일 이완 구조($\\mathbf{R}^*$) 위에서 <strong>4종 이종 uMLIP</strong>(<code>SevenNet-Omni</code> · <code>MACE-OMol</code> · <code>MACE-MP-0</code> · <code>ORB-v3-omol</code>)의
             단일점 물리량을 교차 평가하는 로버스트 앙상블 지표(<code>compute_ensemble_sapis_metrics()</code>)를 적용합니다.
+            신뢰 등급의 $\\sigma_{\\mathrm{BDE}}$에서는 <code>MACE-MP-0</code>을 뺍니다. 결정 데이터(MPtrj)로 학습한 이 모델은 같은 구조에서 다른 세 모델과 15 kcal/mol 넘게 다른 경우가 293건 중 139~205건이고, <code>MACE-OMol</code>과 <code>ORB-v3-omol</code>은 서로 10건입니다. 중앙값과 경고 합의에는 4개 모델을 모두 씁니다.
           </p>
           <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:8px; font-size:0.86rem; overflow-x:auto;">
-            $$\\widehat{\\mathrm{BDE}}_{\\min} = \\operatorname{median}_{m \\in \\mathcal{V}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad \\sigma_{\\mathrm{BDE}} = \\operatorname{std}_{m \\in \\mathcal{V}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad N_{\\mathrm{flag}} = \\sum_{m \\in \\mathcal{V}} \\mathbb{I}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)} &lt; 25\\big)$$
+            $$\\widehat{\\mathrm{BDE}}_{\\min} = \\operatorname{median}_{m \\in \\mathcal{V}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad \\sigma_{\\mathrm{BDE}} = \\operatorname{std}_{m \\in \\mathcal{V} \\setminus \\{\\text{MACE-MP-0}\\}}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)}\\big), \\qquad N_{\\mathrm{flag}} = \\sum_{m \\in \\mathcal{V}} \\mathbb{I}\\!\\big(\\mathrm{BDE}_{\\min}^{(m)} &lt; 25\\big)$$
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.78rem;">
-            <span style="background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:3px 9px; border-radius:999px; font-weight:700;">Confidence: High ($|\\mathcal{V}| \\ge 3$ &amp; $\\sigma_{\\mathrm{BDE}} \\le 5\\,\\text{kcal/mol}$)</span>
+            <span style="background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:3px 9px; border-radius:999px; font-weight:700;">Confidence: High ($\\sigma_{\\mathrm{BDE}} \\le 5\\,\\text{kcal/mol}$)</span>
             <span style="background:#fef3c7; color:#b45309; border:1px solid #fde68a; padding:3px 9px; border-radius:999px; font-weight:700;">Confidence: Med ($5 &lt; \\sigma_{\\mathrm{BDE}} \\le 15\\,\\text{kcal/mol}$)</span>
             <span style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; padding:3px 9px; border-radius:999px; font-weight:700;">Confidence: Low ($\\sigma_{\\mathrm{BDE}} &gt; 15\\,\\text{kcal/mol}$ &middot; DFT 검증 권장)</span>
           </div>
