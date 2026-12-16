@@ -180,3 +180,8 @@
 - `--mode aggregate`: 6 records change. Precursor flags 31 -> 30/227, low_bde 14 -> 13, Track-1-pass split 189/30 -> 190/29, negative single-model BDEs 22 (14 molecules) -> 15 (10). Confidence 37/171/87 unchanged.
 - Report: `\text`/`\theta`/`\omega` in two non-raw f-strings had become tabs (94); CpZr walkthrough figure moved to the omni numbers; Zenodo sentence quotes r = 0.261 for the 29 matches (0.354 is the >= 80 C subset); `PRECURSOR_MLIP=7net-0` builds print a warning and a banner (the prose quotes omni numbers).
 - 7net-0 archive (`database/mlip/7net-0/`) keeps the old SMILES and geometries for EXP_03/06/21 and EXT-ALD-141.
+
+## 2026-12-17 — expanded negative-control validation regenerated
+
+- `run_expanded_neg_control_validation.py` re-run (the stored output dated from 2026-11-13, before later gate-code changes; two runs give identical output). The current gate reads NEG-019 CrPh3 as three Cr-C sigma bonds (`metal_c_sigma_frac` 0 -> 1) and rejects it as `overcrowded_poly_aryl_tm`: gate 39/40 -> 40/40 (nonvolatile_poly_aryl 5/6 -> 6/6), gate LOFMO TNR 0.972 -> 1.000. That descriptor change also shifts the ML cohort: CV-5 balanced accuracy SVC 0.929 -> 0.950, LR 0.925 -> 0.938, RF 0.858 -> 0.871, OneClassSVM 0.779 -> 0.746; OneClassSVM LOFMO unseen TNR 0.865 -> 0.794 (unstable_homoleptic_tm_alkyl 1.0 -> 0.571).
+- Used by the DB explorer (negative-control gate verdicts) and test_17 only; the report's CV/LOFMO tables read `benchmark_unified_latest_160.json`. test_17: gate 40/40 / 100.0; the OneClassSVM bound 0.80 becomes >= 0.75 and > SVC + 0.5 (the claim it guards: positive-only novelty detection extrapolates far better than SVC 0.16 / LR 0.02).
