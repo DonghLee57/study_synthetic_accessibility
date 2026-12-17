@@ -13,9 +13,9 @@
     "syba_rejected": "4/40",
     "syba_tnr_pct": 10.0,
     "syba_fpr_pct": 90.0,
-    "coord_chem_gate_rejected": "39/40",
-    "coord_chem_gate_tnr_pct": 97.5,
-    "coord_chem_gate_fpr_pct": 2.5
+    "coord_chem_gate_rejected": "40/40",
+    "coord_chem_gate_tnr_pct": 100.0,
+    "coord_chem_gate_fpr_pct": 0.0
   },
   "by_failure_mechanism": {
     "unstable_homoleptic_tm_alkyl": {
@@ -31,10 +31,10 @@
       "total": 6,
       "sascore_rejected": 0,
       "syba_rejected": 0,
-      "gate_rejected": 5,
+      "gate_rejected": 6,
       "sascore_tnr_pct": 0.0,
       "syba_tnr_pct": 0.0,
-      "gate_tnr_pct": 83.3
+      "gate_tnr_pct": 100.0
     },
     "polyhydroxide_solgel_condensation": {
       "total": 7,
@@ -75,34 +75,34 @@
   },
   "ml_cv5_cohort_160": {
     "LogisticRegression": {
-      "cv5_roc_auc": 0.9667,
-      "cv5_balanced_acc": 0.925,
-      "cv5_tpr_sensitivity": 0.95,
+      "cv5_roc_auc": 0.9798,
+      "cv5_balanced_acc": 0.9375,
+      "cv5_tpr_sensitivity": 0.975,
       "cv5_tnr_specificity": 0.9
     },
     "SVC_RBF": {
-      "cv5_roc_auc": 0.9444,
-      "cv5_balanced_acc": 0.9292,
-      "cv5_tpr_sensitivity": 0.9833,
-      "cv5_tnr_specificity": 0.875
+      "cv5_roc_auc": 0.9517,
+      "cv5_balanced_acc": 0.95,
+      "cv5_tpr_sensitivity": 1.0,
+      "cv5_tnr_specificity": 0.9
     },
     "RandomForest": {
-      "cv5_roc_auc": 0.9815,
-      "cv5_balanced_acc": 0.8583,
+      "cv5_roc_auc": 0.9843,
+      "cv5_balanced_acc": 0.8708,
       "cv5_tpr_sensitivity": 0.9917,
-      "cv5_tnr_specificity": 0.725
+      "cv5_tnr_specificity": 0.75
     },
     "XGBoost_Weighted": {
-      "cv5_roc_auc": 0.9367,
-      "cv5_balanced_acc": 0.825,
-      "cv5_tpr_sensitivity": 0.9,
+      "cv5_roc_auc": 0.9358,
+      "cv5_balanced_acc": 0.8333,
+      "cv5_tpr_sensitivity": 0.9167,
       "cv5_tnr_specificity": 0.75
     },
     "OneClassSVM_RBF": {
-      "cv5_roc_auc": 0.8698,
-      "cv5_balanced_acc": 0.7792,
-      "cv5_tpr_sensitivity": 0.7083,
-      "cv5_tnr_specificity": 0.85
+      "cv5_roc_auc": 0.8423,
+      "cv5_balanced_acc": 0.7458,
+      "cv5_tpr_sensitivity": 0.6917,
+      "cv5_tnr_specificity": 0.8
     }
   },
   "lofmo_extrapolation": {
@@ -129,22 +129,22 @@
       }
     },
     "OneClassSVM_RBF": {
-      "mean_unseen_tnr": 0.8651,
+      "mean_unseen_tnr": 0.7936,
       "per_unseen_mechanism_tnr": {
         "corrosive_carboxylic_acid": 0.8571,
         "inert_nonfunctional_alkane": 1.0,
         "nonvolatile_poly_aryl": 1.0,
         "polyhydroxide_solgel_condensation": 1.0,
         "strained_or_pyrophoric_hydride_halide": 0.3333,
-        "unstable_homoleptic_tm_alkyl": 1.0
+        "unstable_homoleptic_tm_alkyl": 0.5714
       }
     },
     "Coord_Chem_Gate": {
-      "mean_unseen_tnr": 0.9722,
+      "mean_unseen_tnr": 1.0,
       "per_unseen_mechanism_tnr": {
         "corrosive_carboxylic_acid": 1.0,
         "inert_nonfunctional_alkane": 1.0,
-        "nonvolatile_poly_aryl": 0.833,
+        "nonvolatile_poly_aryl": 1.0,
         "polyhydroxide_solgel_condensation": 1.0,
         "strained_or_pyrophoric_hydride_halide": 1.0,
         "unstable_homoleptic_tm_alkyl": 1.0
@@ -575,8 +575,10 @@
       "origin": "expanded_proposal5",
       "sascore": 2.853,
       "syba": 15.647,
-      "gate_rejected": false,
-      "gate_reasons": [],
+      "gate_rejected": true,
+      "gate_reasons": [
+        "overcrowded_poly_aryl_tm"
+      ],
       "descriptors": {
         "mw": 283.314,
         "logp": 2.5811,
@@ -587,9 +589,9 @@
         "heavy_atoms": 19.0,
         "aromatic_rings": 3.0,
         "ring_count": 3.0,
-        "metal_c_sigma_frac": 0.0,
+        "metal_c_sigma_frac": 1.0,
         "metal_hetero_frac": 0.0,
-        "is_homoleptic_mc": 0.0,
+        "is_homoleptic_mc": 1.0,
         "is_homoleptic_tm_sp3": 0.0,
         "beta_h_alkyl_count": 0.0,
         "metal_oh_count": 0.0,

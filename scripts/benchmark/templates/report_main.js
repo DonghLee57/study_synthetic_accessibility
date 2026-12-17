@@ -62,13 +62,11 @@
       { panel: 'panel-matrix', btn: 'btn-panel-matrix', closed: '16개 모델 비교 테이블 보기', open: '비교 테이블 닫기 (숨김)' },
       
       { panel: 'panel-bottleneck', btn: 'btn-panel-bottleneck', closed: '3대 병목 및 해결책 테이블 보기', open: '병목 비교 테이블 닫기 (숨김)' },
-      { panel: 'panel-vasp', btn: 'btn-panel-vasp', closed: 'VASP 자동화 프레임워크 테이블 보기 (10건)', open: 'VASP 프레임워크 테이블 닫기 (숨김)' },
       { panel: 'panel-precdb', btn: 'btn-panel-precdb', closed: '상용 프리커서 DB 테이블 보기 (27종)', open: '상용 프리커서 DB 닫기 (숨김)' },
       { panel: 'panel-bbdb', btn: 'btn-panel-bbdb', closed: '출발물질·시약 DB 테이블 보기 (29종)', open: '출발물질·시약 DB 닫기 (숨김)' },
       { panel: 'panel-rxndb', btn: 'btn-panel-rxndb', closed: '공인 합성 반응 DB 테이블 보기 (12종)', open: '합성 반응 DB 닫기 (숨김)' },
       { panel: 'panel-expdb', btn: 'btn-panel-expdb', closed: '확장 프리커서 DB 테이블 보기 (205종)', open: '확장 프리커서 DB 닫기 (숨김)' },
-      { panel: 'panel-inhibdb', btn: 'btn-panel-inhibdb', closed: 'AS-ALD 억제제 DB 테이블 보기 (18종)', open: 'AS-ALD 억제제 DB 닫기 (숨김)' },
-      { panel: 'panel-inversedb', btn: 'btn-panel-inversedb', closed: '물성 지표 & 연산 매핑 테이블 보기 (7종)', open: '매핑 테이블 닫기 (숨김)' }
+      { panel: 'panel-inhibdb', btn: 'btn-panel-inhibdb', closed: 'AS-ALD 억제제 DB 테이블 보기 (18종)', open: 'AS-ALD 억제제 DB 닫기 (숨김)' }
     ];
 
     function toggleAllTables() {

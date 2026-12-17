@@ -51,6 +51,20 @@ def label(tag: Optional[str] = None) -> str:
     return MODELS[tag or ACTIVE]["label"]
 
 
+def prose_mismatch_banner() -> str:
+    """Report banner (and a console warning) when ACTIVE is not DEFAULT: the report prose quotes DEFAULT numbers,
+    while tables, figures and the explorer follow ACTIVE. Empty string for a DEFAULT build."""
+    if ACTIVE == DEFAULT:
+        return ""
+    print(f"[warn] PRECURSOR_MLIP={ACTIVE}: report prose quotes {DEFAULT} numbers; a banner marks the mismatch.")
+    return (
+        '<div style="position:sticky; top:0; z-index:9999; background:#fef3c7; color:#92400e; '
+        'border-bottom:2px solid #f59e0b; padding:8px 16px; font-size:0.85rem; font-weight:600;">'
+        f"이 보고서는 PRECURSOR_MLIP={ACTIVE} 데이터로 생성되었습니다. 표·그림·탐색기는 {label()} 값이지만, "
+        f"본문에 직접 쓴 수치는 기본 모델 {label(DEFAULT)} 기준이라 서로 맞지 않을 수 있습니다.</div>"
+    )
+
+
 def data_dir(tag: Optional[str] = None) -> str:
     return os.path.join(MLIP_ROOT, tag or ACTIVE)
 

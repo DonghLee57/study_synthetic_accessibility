@@ -217,7 +217,7 @@ class TestSevenNetDecompNebBenchmark(unittest.TestCase):
             self.assertNotIn("\\x08", chunk)
         self.assertIn("T_{\\text{decomp}}", tech_html)
         self.assertIn('G{"자동 품질 판정 기준', tech_html)
-        self.assertIn('id="neb-explorer-storyline"', story_html)
+        self.assertNotIn('neb-explorer-widget', story_html)  # one explorer, in the technical tab
         self.assertIn('id="neb-explorer-technical"', tech_html)
         self.assertIn("All-8 Resolved-Path Energy Landscapes", tech_html)
         cpzr = ctx["by_id"]["CpZr_NMe2_betaH_elim"]

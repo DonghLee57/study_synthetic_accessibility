@@ -460,6 +460,94 @@ def universal_vbur_lower_bound(pi_hapticity: int) -> float:
     return round(44.0 - 5.0 * min(2, max(0, int(pi_hapticity))), 1)
 
 
+ETKDG_DETACHED_RATIO = 1.3  # M-donor / (R_cov(M) + R_cov(X)) above which an embedded donor counts as detached
+ETKDG_N_SEEDS = 10  # ETKDG seeds tried (42, 43, ...) while a donor is detached
+
+
+def _etkdg_uff_positions(mol_h: Chem.Mol, seed: int) -> Optional[np.ndarray]:
+    """One ETKDGv3 (random-coordinate fallback) + UFF embedding of ``mol_h`` in place; positions (A) or None."""
+    params = AllChem.ETKDGv3()
+    params.randomSeed = seed
+    params.useRandomCoords = True
+    try:
+        cid = AllChem.EmbedMolecule(mol_h, params)
+    except Exception:
+        cid = -1
+    if cid < 0:
+        try:
+            cid = AllChem.EmbedMolecule(mol_h, useRandomCoords=True, randomSeed=seed)
+        except Exception:
+            cid = -1
+    if cid < 0:
+        return None
+    if AllChem.UFFHasAllMoleculeParams(mol_h):
+        try:
+            AllChem.UFFOptimizeMolecule(mol_h, maxIters=120)
+        except Exception:
+            pass
+    conf = mol_h.GetConformer()
+    return np.array(
+        [[conf.GetAtomPosition(i).x, conf.GetAtomPosition(i).y, conf.GetAtomPosition(i).z] for i in range(mol_h.GetNumAtoms())],
+        dtype=float,
+    )  # units: A
+
+
+_NONMETAL_Z = {1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 33, 34, 35, 36, 52, 53, 54}
+
+
+def _embed_metals(mol_h: Chem.Mol, c_idx: int) -> List[int]:
+    """The center and every metal bonded to it (both Co of a Co2(CO)6 cluster)."""
+    return [c_idx] + [nb.GetIdx() for nb in mol_h.GetAtomWithIdx(c_idx).GetNeighbors() if nb.GetAtomicNum() not in _NONMETAL_Z]
+
+
+def _max_donor_stretch(mol_h: Chem.Mol, c_idx: int, pos: np.ndarray) -> float:
+    """Largest d(M-X) / (R_cov(M) + R_cov(X)) over the non-H, non-metal donors of the center and of the
+    metals bonded to it (ASE covalent radii)."""
+    from ase.data import covalent_radii
+
+    worst = 0.0
+    for m in _embed_metals(mol_h, c_idx):
+        r_m = float(covalent_radii[mol_h.GetAtomWithIdx(m).GetAtomicNum()])
+        for nb in mol_h.GetAtomWithIdx(m).GetNeighbors():
+            if nb.GetAtomicNum() in _NONMETAL_Z and nb.GetAtomicNum() != 1:
+                d = float(np.linalg.norm(pos[nb.GetIdx()] - pos[m]))  # units: A
+                worst = max(worst, d / (r_m + float(covalent_radii[nb.GetAtomicNum()])))
+    return worst
+
+
+def _pull_in_sigma_donors(mol_h: Chem.Mol, c_idx: int, pos: np.ndarray) -> np.ndarray:
+    """Move each single-donor ligand (one bond to any metal, e.g. CO) whose donor is beyond
+    ETKDG_DETACHED_RATIO x R_cov sum rigidly along M-X to the R_cov sum; chelates are left alone."""
+    from ase.data import covalent_radii
+
+    metals = set(_embed_metals(mol_h, c_idx))
+    pos = pos.copy()
+    for m in metals:
+        r_m = float(covalent_radii[mol_h.GetAtomWithIdx(m).GetAtomicNum()])
+        for nb in mol_h.GetAtomWithIdx(m).GetNeighbors():
+            x = nb.GetIdx()
+            if x in metals or nb.GetAtomicNum() == 1:
+                continue
+            branch, stack = {x}, [x]
+            while stack:
+                for y in mol_h.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                    j = y.GetIdx()
+                    if j not in metals and j not in branch:
+                        branch.add(j)
+                        stack.append(j)
+            n_metal_bonds = sum(1 for j in branch for y in mol_h.GetAtomWithIdx(j).GetNeighbors() if y.GetIdx() in metals)
+            if n_metal_bonds != 1:
+                continue  # chelate or bridging ligand: a rigid shift would stretch its other donor
+            v = pos[x] - pos[m]
+            d = float(np.linalg.norm(v))  # units: A
+            r = r_m + float(covalent_radii[nb.GetAtomicNum()])  # units: A
+            if d > ETKDG_DETACHED_RATIO * r:
+                shift = (r - d) * v / d
+                for j in branch:
+                    pos[j] += shift
+    return pos
+
+
 def embed_etkdg_3d(smiles: str) -> Optional[Tuple[Chem.Mol, np.ndarray, List[str], int, str, int]]:
     """Generate deterministic ETKDGv3 + UFF 3D atomic coordinates and intrinsic center atom."""
     mol = Chem.MolFromSmiles(smiles)
@@ -479,30 +567,27 @@ def embed_etkdg_3d(smiles: str) -> Optional[Tuple[Chem.Mol, np.ndarray, List[str
             mol_h.RemoveAllConformers()
             mol_h.AddConformer(conf, assignId=True)
             return mol_h, np.asarray(hpos, dtype=float), [a.GetSymbol() for a in mol_h.GetAtoms()], c_idx, c_sym, c_z
-    params = AllChem.ETKDGv3()
-    params.randomSeed = 42
-    params.useRandomCoords = True
-    try:
-        cid = AllChem.EmbedMolecule(mol_h, params)
-    except Exception:
-        cid = -1
-    if cid < 0:
-        try:
-            cid = AllChem.EmbedMolecule(mol_h, useRandomCoords=True, randomSeed=42)
-        except Exception:
-            cid = -1
-    if cid < 0:
-        return None
-    if AllChem.UFFHasAllMoleculeParams(mol_h):
-        try:
-            AllChem.UFFOptimizeMolecule(mol_h, maxIters=120)
-        except Exception:
-            pass
+    # Seed 42 first; the next seeds only when it leaves a metal donor detached (> ETKDG_DETACHED_RATIO x R_cov
+    # sum, e.g. a Cu(hfac) O at 1.35), keeping the least stretched embedding; a single-donor ligand still
+    # detached after the last seed (a CCTBA CO at 1.36) is pulled in to the R_cov sum.
+    best_pos, best_ratio = None, float("inf")
+    for seed in range(42, 42 + ETKDG_N_SEEDS):
+        pos = _etkdg_uff_positions(mol_h, seed)
+        if pos is None:
+            if seed == 42:
+                return None
+            continue
+        ratio = _max_donor_stretch(mol_h, c_idx, pos)
+        if ratio < best_ratio:
+            best_pos, best_ratio = pos, ratio
+        if ratio <= ETKDG_DETACHED_RATIO:
+            break
+    pos = best_pos
+    if best_ratio > ETKDG_DETACHED_RATIO:
+        pos = _pull_in_sigma_donors(mol_h, c_idx, pos)
     conf = mol_h.GetConformer()
-    pos = np.array(
-        [[conf.GetAtomPosition(i).x, conf.GetAtomPosition(i).y, conf.GetAtomPosition(i).z] for i in range(mol_h.GetNumAtoms())],
-        dtype=float,
-    )  # units: A
+    for i, xyz in enumerate(pos):
+        conf.SetAtomPosition(i, (float(xyz[0]), float(xyz[1]), float(xyz[2])))
     syms = [a.GetSymbol() for a in mol_h.GetAtoms()]
     return mol_h, pos, syms, c_idx, c_sym, c_z
 

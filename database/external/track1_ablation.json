@@ -336,10 +336,10 @@
    "lig_br": 7.02,
    "lig_min": 2.9,
    "sa_gt4_fragments": [
-    "C=C",
     "C",
     "C",
-    "C"
+    "C",
+    "C=C"
    ],
    "tiny_fragment_artifact": true
   },

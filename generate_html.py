@@ -183,6 +183,7 @@ def build_full_report_html() -> str:
     }
     for token, content in section_replacements.items():
         html_doc = html_doc.replace(token, content)
+    html_doc = html_doc.replace("<body>", "<body>\n" + mlip.prose_mismatch_banner(), 1)
 
     return re.sub(r"\n{2,}", "\n", re.sub(r"\n[ \t]+", "\n", re.sub(r"<!--[\s\S]*?-->", "", compress_html_report(html_doc))))
 

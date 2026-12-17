@@ -250,7 +250,7 @@ EXPANSION_SPECS: List[tuple] = [
     ),
     (
         "Cu(hfac)(vtms)",
-        "C[Si](C)(C)[CH]1=[CH2]->[Cu]<-12[O]C(=CC(=[O]->2)C(F)(F)F)C(F)(F)F",
+        "C[Si](C)(C)C=C->[Cu]1OC(=CC(=O1)C(F)(F)F)C(F)(F)F",  # Cu on the vinyl C (vtms binds through C=C), not on a SiMe3 methyl
         "Interconnect/Noble (Co/Ni/Cu/Pt)",
         "Beta-diketonate Pi-Adduct",
         "Cu seed CVD / selective inhibitor CVD",

@@ -1135,7 +1135,7 @@
         "id": "EXT-ALD-141",
         "name": "Ir(CO)3(tBu3Cyp)",
         "center_element": "Ir",
-        "smiles": "[C-]#[O+]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
+        "smiles": "[O+]#[C-]->[Ir](<-[C-]#[O+])(<-[C-]#[O+])C1=C(C(C)(C)C)C1(C(C)(C)C)C(C)(C)C",
         "sascore": 5.56,
         "syba": 1.32,
         "scscore": 2.63,

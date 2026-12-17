@@ -8516,37 +8516,6 @@
     ]
   },
   {
-    "id": "EXT-ALD-208",
-    "name": "Rh(NO)(PF3)3",
-    "chemical_name": "Nitrosyltris(trifluorophosphine)rhodium(0)",
-    "formula": "F9NOP3Rh",
-    "center_element": "Rh",
-    "category": "Nitrosyl Fluorophosphine (Carbon-Free)",
-    "smiles": "O=[N]->[Rh](<-P(F)(F)F)(<-P(F)(F)F)<-P(F)(F)F",
-    "cas_number": null,
-    "molecular_weight": 396.82,
-    "vapor_pressure": null,
-    "thermal_decomposition_temp_c": null,
-    "commercial_vendors": [],
-    "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
-    "property_source": "Nixon & Swain Dalton Trans. 1972; Nixon Adv. Inorg. Chem. 1985",
-    "identifier_status": "verified: literature DOI & RDKit SMILES validated",
-    "atomiclimits_name": null,
-    "atomiclimits_aliases": [],
-    "atomiclimits_process_count": 0,
-    "atomiclimits_materials": [
-      "Rh"
-    ],
-    "atomiclimits_co_reactants": [
-      "H2"
-    ],
-    "atomiclimits_unique_doi_count": 2,
-    "sample_dois": [
-      "10.1039/DT9720001044",
-      "10.1016/S0898-8838(08)60249-4"
-    ]
-  },
-  {
     "id": "EXT-ALD-209",
     "name": "Ir(NO)(PF3)3",
     "chemical_name": "Nitrosyltris(trifluorophosphine)iridium(0)",
@@ -8712,7 +8681,7 @@
     "thermal_decomposition_temp_c": null,
     "commercial_vendors": [],
     "origin": "Literature/Patent Carbon-Free Ir/Rh Expansion (2026-12-15)",
-    "property_source": "Tebbe & Muetterties Inorg. Chem. 1970",
+    "property_source": "Tebbe & Muetterties, Inorg. Chem. 1970, 9(3), 629-637 (rec. 1969)",
     "identifier_status": "verified: literature DOI & RDKit SMILES validated",
     "atomiclimits_name": null,
     "atomiclimits_aliases": [],
@@ -8726,7 +8695,8 @@
     "atomiclimits_unique_doi_count": 1,
     "sample_dois": [
       "10.1021/ic50085a040"
-    ]
+    ],
+    "usage_note": "C/O-free tris-chelate Rh(III) difluorodithiophosphate reported by Tebbe & Muetterties (1970); note S/P residue risk."
   },
   {
     "id": "EXT-ALD-215",
@@ -8817,5 +8787,36 @@
     ],
     "atomiclimits_unique_doi_count": 0,
     "sample_dois": []
+  },
+  {
+    "id": "EXT-ALD-218",
+    "name": "[Rh(CO)2(S2PF2)]2",
+    "chemical_name": "Tetracarbonyl-mu-bis(difluorodithiophosphato)-dirhodium(I)",
+    "formula": "C4F4O4P2Rh2S4",
+    "center_element": "Rh",
+    "category": "Carbonyl Dithiophosphate Dimer (Low-Carbon)",
+    "smiles": "[O+]#[C-]->[Rh+0]1(<-[C-]#[O+])S[P](F)(F)=S->[Rh+0](<-[C-]#[O+])(<-[C-]#[O+])S[P](F)(F)=S->1",
+    "cas_number": null,
+    "molecular_weight": 584.06,
+    "vapor_pressure": null,
+    "thermal_decomposition_temp_c": null,
+    "commercial_vendors": [],
+    "origin": "Literature/Patent Rh Dithiophosphate Expansion (2026-12-16)",
+    "property_source": "Hartman & Lustig, Inorg. Chem. 1968, 7(12), 2669-2670",
+    "usage_note": "Bridging mu-S2PF2 Rh(I) carbonyl dimer; volatile precursor analog studied in classic Rh coordination/vapor chemistry.",
+    "identifier_status": "verified: Crossref DOI & RDKit SMILES validated",
+    "atomiclimits_name": null,
+    "atomiclimits_aliases": [],
+    "atomiclimits_process_count": 0,
+    "atomiclimits_materials": [
+      "Rh"
+    ],
+    "atomiclimits_co_reactants": [
+      "H2"
+    ],
+    "atomiclimits_unique_doi_count": 1,
+    "sample_dois": [
+      "10.1021/ic50070a051"
+    ]
   }
 ]

@@ -144,35 +144,10 @@ L 148.451199 130.236769
 " clip-path="url(#pf3f4b4e9bc)" style="fill: none; stroke: #334155; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="text_2">
-    <!-- ETKDGv3 $\rightarrow$ SevenNet-0 LBFGS -->
+    <!-- ETKDGv3 $\rightarrow$ SevenNet-Omni LBFGS -->
     <g style="fill: #0f766e" transform="translate(35.726222 316.412452)">
      <text>
-      <tspan x="0" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">E</tspan>
-      <tspan x="8.492996" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">T</tspan>
-      <tspan x="17.342239" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">K</tspan>
-      <tspan x="26.262741" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">D</tspan>
-      <tspan x="36.536987" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">G</tspan>
-      <tspan x="46.654495" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">v</tspan>
-      <tspan x="54.207001" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">3</tspan>
-      <tspan x="62.514755" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e"> </tspan>
-      <tspan x="69.052994" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">→</tspan>
-      <tspan x="85.110245" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e"> </tspan>
-      <tspan x="88.872238" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">S</tspan>
-      <tspan x="97.308243" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">e</tspan>
-      <tspan x="105.273987" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">v</tspan>
-      <tspan x="112.826492" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">e</tspan>
-      <tspan x="120.792236" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">n</tspan>
-      <tspan x="129.228241" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">N</tspan>
-      <tspan x="139.345749" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">e</tspan>
-      <tspan x="147.311493" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">t</tspan>
-      <tspan x="152.398743" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">-</tspan>
-      <tspan x="160.706497" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">0</tspan>
-      <tspan x="169.014252" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e"> </tspan>
-      <tspan x="172.776245" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">L</tspan>
-      <tspan x="180.314499" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">B</tspan>
-      <tspan x="189.249252" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">F</tspan>
-      <tspan x="197.143753" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">G</tspan>
-      <tspan x="207.261261" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">S</tspan>
+      <tspan x="-13.000000" y="-0.640625" style="font-weight: 700; font-size: 14.2px; font-family: 'Hancom Gothic'; fill: #0f766e">ETKDGv3 → SevenNet-Omni LBFGS</tspan>
      </text>
     </g>
    </g>
@@ -613,7 +588,7 @@ L 424.834268 114.782671
 " clip-path="url(#p0562b47aba)" style="fill: none; stroke: #334155; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; text-anchor: middle; fill: #0f766e" x="417.340074" y="316.561515" transform="rotate(-0 417.340074 316.561515)">SevenNet-0: 70.0 kcal/mol</text>
+    <text style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; text-anchor: middle; fill: #0f766e" x="417.340074" y="316.561515" transform="rotate(-0 417.340074 316.561515)">SevenNet-Omni: 80.1 kcal/mol</text>
    </g>
    <g id="text_14">
     <!-- 안전 기준 ($\geq 45$) 여유 통과 -->
@@ -1048,16 +1023,16 @@ L 699.843019 132.74384
 " clip-path="url(#p18b9b44d8d)" style="fill: none; stroke: #334155; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="text_22">
-    <!-- $\mathbf{\%V_{bur}^{D2} = 64.5\%}$ (적정) -->
+    <!-- $\mathbf{\%V_{bur}^{D2} = 75.3\%}$ (적정) -->
     <g style="fill: #0369a1" transform="translate(620.493926 317.84264)">
      <text>
       <tspan x="0" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">%</tspan>
       <tspan x="13.156998" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">V</tspan>
       <tspan x="42.059037" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">=</tspan>
-      <tspan x="53.531937" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">6</tspan>
-      <tspan x="62.13118" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">4</tspan>
+      <tspan x="53.531937" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">7</tspan>
+      <tspan x="62.13118" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">5</tspan>
       <tspan x="70.730424" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">.</tspan>
-      <tspan x="75.111161" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">5</tspan>
+      <tspan x="75.111161" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">3</tspan>
       <tspan x="83.710404" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">%</tspan>
       <tspan x="96.867402" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1"> </tspan>
       <tspan x="100.761399" y="-0.626562" style="font-weight: 700; font-size: 14.8px; font-family: 'Hancom Gothic'; fill: #0369a1">(</tspan>
@@ -1073,7 +1048,7 @@ L 699.843019 132.74384
     </g>
    </g>
    <g id="text_23">
-    <!-- 하한 ($39.0\%$) 대비 마진 $+25.5\%\mathrm{p}$ -->
+    <!-- 하한 ($39.0\%$) 대비 마진 $+36.3\%\mathrm{p}$ -->
     <g style="fill: #1e293b" transform="translate(596.624926 348.2805)">
      <text>
       <tspan x="0" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">하</tspan>
@@ -1094,10 +1069,10 @@ L 699.843019 132.74384
       <tspan x="120.665955" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">진</tspan>
       <tspan x="132.781952" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
       <tspan x="136.213943" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">+</tspan>
-      <tspan x="143.792938" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">2</tspan>
-      <tspan x="151.371933" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">5</tspan>
+      <tspan x="143.792938" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">3</tspan>
+      <tspan x="151.371933" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">6</tspan>
       <tspan x="158.950928" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">.</tspan>
-      <tspan x="162.81192" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">5</tspan>
+      <tspan x="162.81192" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">3</tspan>
       <tspan x="170.390915" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">%</tspan>
       <tspan x="181.986923" y="-0.828125" style="font-size: 13px; font-family: 'Hancom Gothic'; fill: #1e293b">p</tspan>
      </text>
@@ -1287,7 +1262,7 @@ z
     <text style="font-weight: 700; font-size: 8px; font-family: 'Hancom Gothic'; text-anchor: middle; fill: #ffffff" x="680.514475" y="206.644502" transform="rotate(-0 680.514475 206.644502)">N</text>
    </g>
    <g id="text_29">
-    <!-- $R_{\mathrm{probe}} = 3.52\;\mathrm{\AA}\;\;|\;\;\theta_{\mathrm{void}} = 42.4^\circ$ -->
+    <!-- $R_{\mathrm{probe}} = 3.52\;\mathrm{\AA}\;\;|\;\;\theta_{\mathrm{void}} = 36.8^\circ$ -->
     <g style="fill: #0369a1" transform="translate(605.779926 274.4748)">
      <text>
       <tspan x="0" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">R</tspan>
@@ -1299,10 +1274,10 @@ z
       <tspan x="89.44716" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">|</tspan>
       <tspan x="101.910345" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">θ</tspan>
       <tspan x="128.979972" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">=</tspan>
-      <tspan x="138.799995" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">4</tspan>
-      <tspan x="146.160362" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">2</tspan>
+      <tspan x="138.799995" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">3</tspan>
+      <tspan x="146.160362" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">6</tspan>
       <tspan x="153.520728" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">.</tspan>
-      <tspan x="157.270347" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">4</tspan>
+      <tspan x="157.270347" y="-0.5" style="font-weight: 700; font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #0369a1">8</tspan>
       <tspan x="7.8191" y="1.520312" style="font-size: 8.82px; font-family: 'Hancom Gothic'; fill: #0369a1">p</tspan>
       <tspan x="13.015544" y="1.520312" style="font-size: 8.82px; font-family: 'Hancom Gothic'; fill: #0369a1">r</tspan>
       <tspan x="16.400305" y="1.520312" style="font-size: 8.82px; font-family: 'Hancom Gothic'; fill: #0369a1">o</tspan>
@@ -1578,7 +1553,7 @@ L 1015.453236 96.322328
     </g>
    </g>
    <g id="text_32">
-    <!-- 4종 중앙값: BDE $47.9$ · SAPIENS $3.99$ -->
+    <!-- 4종 중앙값: BDE $69.4$ · SAPIENS $3.31$ -->
     <g style="fill: #1e293b" transform="translate(860.684778 348.096797)">
      <text>
       <tspan x="0" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">4</tspan>
@@ -1593,10 +1568,10 @@ L 1015.453236 96.322328
       <tspan x="72.757828" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">D</tspan>
       <tspan x="81.860458" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">E</tspan>
       <tspan x="89.384964" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
-      <tspan x="92.717957" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">4</tspan>
-      <tspan x="100.078323" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">7</tspan>
+      <tspan x="92.717957" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">6</tspan>
+      <tspan x="100.078323" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">9</tspan>
       <tspan x="107.43869" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">.</tspan>
-      <tspan x="111.188309" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">9</tspan>
+      <tspan x="111.188309" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">4</tspan>
       <tspan x="118.548676" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
       <tspan x="121.881668" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">·</tspan>
       <tspan x="127.512421" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
@@ -1610,38 +1585,16 @@ L 1015.453236 96.322328
       <tspan x="180.928787" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
       <tspan x="184.26178" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">3</tspan>
       <tspan x="191.622147" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">.</tspan>
-      <tspan x="195.371765" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">9</tspan>
-      <tspan x="202.732132" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">9</tspan>
+      <tspan x="195.371765" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">3</tspan>
+      <tspan x="202.732132" y="-0.875" style="font-size: 12.6px; font-family: 'Hancom Gothic'; fill: #1e293b">1</tspan>
      </text>
     </g>
    </g>
    <g id="text_33">
-    <!-- 편차 ($\sigma = 12.1$) 감지 시 DFT 연계 -->
+    <!-- 편차 ($\sigma = 3.8$) 감지 시 DFT 연계 -->
     <g style="fill: #1e293b" transform="translate(874.955778 377.87998)">
      <text>
-      <tspan x="0" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">편</tspan>
-      <tspan x="11.882996" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">차</tspan>
-      <tspan x="23.765991" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
-      <tspan x="27.131989" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">(</tspan>
-      <tspan x="32.818481" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">σ</tspan>
-      <tspan x="41.690231" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">=</tspan>
-      <tspan x="51.607483" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">1</tspan>
-      <tspan x="59.040726" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">2</tspan>
-      <tspan x="66.473969" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">.</tspan>
-      <tspan x="70.260712" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">1</tspan>
-      <tspan x="77.693954" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">)</tspan>
-      <tspan x="83.380447" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
-      <tspan x="86.746445" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">감</tspan>
-      <tspan x="98.62944" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">지</tspan>
-      <tspan x="110.512436" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
-      <tspan x="113.878433" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">시</tspan>
-      <tspan x="125.761429" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
-      <tspan x="129.127426" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">D</tspan>
-      <tspan x="138.320175" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">F</tspan>
-      <tspan x="145.383667" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">T</tspan>
-      <tspan x="153.301407" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b"> </tspan>
-      <tspan x="156.667404" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">연</tspan>
-      <tspan x="168.5504" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">계</tspan>
+      <tspan x="0.000000" y="-0.828125" style="font-size: 12.8px; font-family: 'Hancom Gothic'; fill: #1e293b">편차 (σ=3.8) 작음 · 신뢰 High</tspan>
      </text>
     </g>
    </g>
@@ -1909,10 +1862,10 @@ L 976.701825 112.04504
    </g>
    <g id="patch_16">
     <path d="M 926.085733 202.94901 
-L 1031.056748 202.94901 
-Q 1033.135382 202.94901 1033.135382 199.81917 
-L 1033.135382 188.86473 
-Q 1033.135382 185.73489 1031.056748 185.73489 
+L 1029.341912 202.94901 
+Q 1031.420546 202.94901 1031.420546 199.81917 
+L 1031.420546 188.86473 
+Q 1031.420546 185.73489 1029.341912 185.73489 
 L 926.085733 185.73489 
 Q 924.007099 185.73489 924.007099 188.86473 
 L 924.007099 199.81917 
@@ -1922,10 +1875,10 @@ z
    </g>
    <g id="patch_17">
     <path d="M 926.085733 228.37896 
-L 1006.269038 228.37896 
-Q 1008.347672 228.37896 1008.347672 225.24912 
-L 1008.347672 214.29468 
-Q 1008.347672 211.16484 1006.269038 211.16484 
+L 1043.215963 228.37896 
+Q 1045.294597 228.37896 1045.294597 225.24912 
+L 1045.294597 214.29468 
+Q 1045.294597 211.16484 1043.215963 211.16484 
 L 926.085733 211.16484 
 Q 924.007099 211.16484 924.007099 214.29468 
 L 924.007099 225.24912 
@@ -1935,10 +1888,10 @@ z
    </g>
    <g id="patch_18">
     <path d="M 926.085733 253.80891 
-L 986.937742 253.80891 
-Q 989.016376 253.80891 989.016376 250.67907 
-L 989.016376 239.72463 
-Q 989.016376 236.59479 986.937742 236.59479 
+L 1028.561493 253.80891 
+Q 1030.640127 253.80891 1030.640127 250.67907 
+L 1030.640127 239.72463 
+Q 1030.640127 236.59479 1028.561493 236.59479 
 L 926.085733 236.59479 
 Q 924.007099 236.59479 924.007099 239.72463 
 L 924.007099 250.67907 
@@ -1948,10 +1901,10 @@ z
    </g>
    <g id="patch_19">
     <path d="M 926.085733 279.23886 
-L 983.975689 279.23886 
-Q 986.054323 279.23886 986.054323 276.10902 
-L 986.054323 265.15458 
-Q 986.054323 262.02474 983.975689 262.02474 
+L 1030.743949 279.23886 
+Q 1032.822583 279.23886 1032.822583 276.10902 
+L 1032.822583 265.15458 
+Q 1032.822583 262.02474 1030.743949 262.02474 
 L 926.085733 262.02474 
 Q 924.007099 262.02474 924.007099 265.15458 
 L 924.007099 276.10902 
@@ -1973,16 +1926,16 @@ Q 882.929778 166.45456 885.249778 166.45456
 z
 " style="fill: #ffffff; stroke: #bbf7d0; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
-    <!-- $\Delta E_{\mathrm{dim}} = -1.93\;|\;\Delta G_{373\mathrm{K}} = +25.0$ -->
+    <!-- $\Delta E_{\mathrm{dim}} = -0.99\;|\;\Delta G_{373\mathrm{K}} = +25.9$ -->
     <g style="fill: #0f766e" transform="translate(885.249778 160.839435)">
      <text>
       <tspan x="0" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">Δ</tspan>
       <tspan x="7.59111" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">E</tspan>
       <tspan x="31.233221" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">=</tspan>
-      <tspan x="48.238531" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">1</tspan>
+      <tspan x="48.238531" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">0</tspan>
       <tspan x="55.01589" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">.</tspan>
       <tspan x="58.468511" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">9</tspan>
-      <tspan x="65.24587" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">3</tspan>
+      <tspan x="65.24587" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">9</tspan>
       <tspan x="75.168854" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">|</tspan>
       <tspan x="83.499217" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">Δ</tspan>
       <tspan x="91.090327" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">G</tspan>
@@ -1991,7 +1944,7 @@ z
       <tspan x="137.174732" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">2</tspan>
       <tspan x="143.952091" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">5</tspan>
       <tspan x="150.72945" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">.</tspan>
-      <tspan x="154.182071" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">0</tspan>
+      <tspan x="154.182071" y="-0.546875" style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; fill: #0f766e">9</tspan>
       <tspan x="14.62842" y="1.31875" style="font-size: 8.12px; font-family: 'Hancom Gothic'; fill: #0f766e">d</tspan>
       <tspan x="19.413267" y="1.31875" style="font-size: 8.12px; font-family: 'Hancom Gothic'; fill: #0f766e">i</tspan>
       <tspan x="21.398808" y="1.31875" style="font-size: 8.12px; font-family: 'Hancom Gothic'; fill: #0f766e">m</tspan>
@@ -2004,28 +1957,28 @@ z
     </g>
    </g>
    <g id="text_35">
-    <text style="font-weight: 700; font-size: 11.4px; font-family: 'Hancom Gothic'; text-anchor: end; fill: #334155" x="918.810514" y="197.174138" transform="rotate(-0 918.810514 197.174138)">7net-0</text>
+    <text style="font-weight: 700; font-size: 11.4px; font-family: 'Hancom Gothic'; text-anchor: end; fill: #334155" x="918.810514" y="197.174138" transform="rotate(-0 918.810514 197.174138)">7net-omni</text>
    </g>
    <g id="text_36">
-    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="1038.331966" y="197.223825" transform="rotate(-0 1038.331966 197.223825)">70.0</text>
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="1036.617130" y="197.223825" transform="rotate(-0 1036.617130 197.223825)">68.9</text>
    </g>
    <g id="text_37">
     <text style="font-weight: 700; font-size: 11.4px; font-family: 'Hancom Gothic'; text-anchor: end; fill: #334155" x="918.810514" y="222.604088" transform="rotate(-0 918.810514 222.604088)">MACE-MP</text>
    </g>
    <g id="text_38">
-    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="1013.544257" y="222.653775" transform="rotate(-0 1013.544257 222.653775)">54.1</text>
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="1050.491182" y="222.653775" transform="rotate(-0 1050.491182 222.653775)">77.8</text>
    </g>
    <g id="text_39">
     <text style="font-weight: 700; font-size: 11.4px; font-family: 'Hancom Gothic'; text-anchor: end; fill: #334155" x="918.810514" y="248.034037" transform="rotate(-0 918.810514 248.034037)">MACE-OM</text>
    </g>
    <g id="text_40">
-    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="994.212961" y="248.083725" transform="rotate(-0 994.212961 248.083725)">41.7</text>
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="1035.836712" y="248.083725" transform="rotate(-0 1035.836712 248.083725)">68.4</text>
    </g>
    <g id="text_41">
     <text style="font-weight: 700; font-size: 11.4px; font-family: 'Hancom Gothic'; text-anchor: end; fill: #334155" x="918.810514" y="273.463988" transform="rotate(-0 918.810514 273.463988)">ORB-v3</text>
    </g>
    <g id="text_42">
-    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="991.250907" y="273.513675" transform="rotate(-0 991.250907 273.513675)">39.8</text>
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'Hancom Gothic'; text-anchor: start; fill: #1e293b" x="1038.019167" y="273.513675" transform="rotate(-0 1038.019167 273.513675)">69.8</text>
    </g>
   </g>
  </g>
