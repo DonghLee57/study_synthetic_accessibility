@@ -2154,7 +2154,7 @@
    "id": "EXP_21",
    "name": "Cu(hfac)(vtms)",
    "source_set": "patent_38",
-   "smiles": "C[Si](C)(C)[CH]1=[CH2]->[Cu]<-12[O]C(=CC(=[O]->2)C(F)(F)F)C(F)(F)F",
+   "smiles": "C[Si](C)(C)C=C->[Cu]1OC(=CC(=O1)C(F)(F)F)C(F)(F)F",
    "applicable": false,
    "reason": "homoleptic",
    "center": "Cu"

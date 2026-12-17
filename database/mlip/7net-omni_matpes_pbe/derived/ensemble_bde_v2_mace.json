@@ -1,7 +1,6 @@
 {
  "models": [
-  "MACE-OMol",
-  "MACE-MP-0"
+  "MACE-OMol"
  ],
  "records": {
   "PREC_SI_01": {
@@ -3827,24 +3826,15 @@
    "errors": {}
   },
   "EXP_21": {
-   "geom_hash": "f8cdd22bd35e7602",
+   "geom_hash": "ea8f268c7c13ad00",
    "models": {
     "MACE-OMol": {
-     "bde_min": 35.402,
-     "e_coh": 5.0956,
+     "bde_min": 35.424,
+     "e_coh": 5.0951,
      "cut_bdes": [
-      35.402,
-      93.157,
-      104.335
-     ]
-    },
-    "MACE-MP-0": {
-     "bde_min": 42.887,
-     "e_coh": 3.9798,
-     "cut_bdes": [
-      42.887,
-      83.636,
-      67.001
+      94.959,
+      104.065,
+      35.424
      ]
     }
    },

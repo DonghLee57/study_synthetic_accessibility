@@ -1467,7 +1467,7 @@ class TestBenchmarkReproducibility(unittest.TestCase):
                 if rec["id"] in dative:
                     n_hit += 1
                     self.assertEqual(rec.get("geometry_smiles"), dative[rec["id"]], f"{name} {rec['id']}")
-        self.assertEqual(n_hit, 29)  # 28 + EXP_21 Cu(hfac)(vtms), eta2 vinyl since 2026-12-16
+        self.assertEqual(n_hit, 28)  # EXP_21 Cu(hfac)(vtms) is sigma-bound since the 2026-12-17 merge (eta2 dative counts 19e)
 
     def test_32_dative_embed_sigma_donors_and_detached_check(self):
         """Sigma donors of a dative piano stool start bonded and clear of the pi-ligand; a lost ligand is flagged."""
@@ -1590,6 +1590,10 @@ class TestBenchmarkReproducibility(unittest.TestCase):
         self.assertEqual(off_bonds(mol_h, pos), [])
         vtms = "C[Si](C)(C)[CH]1=[CH2]->[Cu]<-12[O]C(=CC(=[O]->2)C(F)(F)F)C(F)(F)F"
         mol_h, pos = shared_start_geometry(vtms)[:2]
+        self.assertEqual(off_bonds(mol_h, pos), [])
+        # sigma form (DB since 2026-12-17): ETKDG seed 45 stops at Cu-O(hfac) 1.25 x, a chelate donor that
+        # set_sigma_bond_lengths cannot move
+        mol_h, pos = shared_start_geometry("C[Si](C)(C)C=C->[Cu]1OC(=CC(=O1)C(F)(F)F)C(F)(F)F")[:2]
         self.assertEqual(off_bonds(mol_h, pos), [])
         # Ni(PF3)4 / Pt(PF3)4: ETKDG pointed an F at the metal, so the rigid shift of that PF3 put F-F at 1.53 A
         from element_physics import BONDI_VDW_RADII

@@ -2455,15 +2455,15 @@
    "errors": {}
   },
   "EXP_21": {
-   "geom_hash": "f8cdd22bd35e7602",
+   "geom_hash": "ea8f268c7c13ad00",
    "models": {
     "ORB-v3-omol": {
-     "bde_min": 34.14,
-     "e_coh": 5.3518,
+     "bde_min": 33.96,
+     "e_coh": 5.3513,
      "cut_bdes": [
-      34.14,
-      92.487,
-      102.804
+      92.318,
+      102.129,
+      33.96
      ]
     }
    },

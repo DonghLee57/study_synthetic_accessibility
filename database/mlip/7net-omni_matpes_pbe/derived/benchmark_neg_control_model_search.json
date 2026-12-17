@@ -301,87 +301,87 @@
       },
       "MLP_NeuralNet": {
         "cv5_roc_auc": 0.641,
-        "cv5_balanced_acc": 0.6,
+        "cv5_balanced_acc": 0.55,
         "cv5_tpr_sensitivity": 1.0,
-        "cv5_tnr_specificity": 0.2
+        "cv5_tnr_specificity": 0.1
       },
       "RandomForest": {
-        "cv5_roc_auc": 0.712,
+        "cv5_roc_auc": 0.72,
         "cv5_balanced_acc": 0.5,
         "cv5_tpr_sensitivity": 1.0,
         "cv5_tnr_specificity": 0.0
       },
       "ExtraTrees": {
-        "cv5_roc_auc": 0.671,
+        "cv5_roc_auc": 0.667,
         "cv5_balanced_acc": 0.596,
         "cv5_tpr_sensitivity": 0.992,
         "cv5_tnr_specificity": 0.2
       },
       "GradientBoosting": {
-        "cv5_roc_auc": 0.593,
+        "cv5_roc_auc": 0.592,
         "cv5_balanced_acc": 0.5,
         "cv5_tpr_sensitivity": 1.0,
         "cv5_tnr_specificity": 0.0
       },
       "XGBoost_Weighted": {
         "cv5_roc_auc": 0.736,
-        "cv5_balanced_acc": 0.608,
-        "cv5_tpr_sensitivity": 0.817,
+        "cv5_balanced_acc": 0.613,
+        "cv5_tpr_sensitivity": 0.825,
         "cv5_tnr_specificity": 0.4
       },
       "IsolationForest_OneClass": {
-        "cv5_roc_auc": 0.688,
+        "cv5_roc_auc": 0.684,
         "cv5_balanced_acc": 0.521,
         "cv5_tpr_sensitivity": 0.842,
         "cv5_tnr_specificity": 0.2
       },
       "OneClassSVM_RBF": {
-        "cv5_roc_auc": 0.797,
-        "cv5_balanced_acc": 0.742,
-        "cv5_tpr_sensitivity": 0.683,
+        "cv5_roc_auc": 0.795,
+        "cv5_balanced_acc": 0.738,
+        "cv5_tpr_sensitivity": 0.675,
         "cv5_tnr_specificity": 0.8
       }
     },
     "rf_top10_features": [
       [
         "mw",
-        0.1739
+        0.1779
       ],
       [
         "scscore",
-        0.096
+        0.0948
       ],
       [
         "sascore",
-        0.0761
+        0.0759
       ],
       [
         "br_sascore",
-        0.0746
+        0.0751
       ],
       [
         "heavy_atoms",
-        0.0739
+        0.0746
       ],
       [
         "metal_hetero_frac",
-        0.0702
+        0.0691
       ],
       [
         "logp",
-        0.0646
+        0.062
       ],
       [
         "rascore",
-        0.0547
-      ],
-      [
-        "syba",
-        0.0478
+        0.0557
       ],
       [
         "tpsa",
-        0.0461
+        0.0455
+      ],
+      [
+        "syba",
+        0.0451
       ]
     ]
   },

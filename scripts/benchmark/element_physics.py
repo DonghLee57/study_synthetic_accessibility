@@ -548,8 +548,11 @@ def _pull_in_sigma_donors(mol_h: Chem.Mol, c_idx: int, pos: np.ndarray) -> np.nd
     return pos
 
 
-def embed_etkdg_3d(smiles: str) -> Optional[Tuple[Chem.Mol, np.ndarray, List[str], int, str, int]]:
-    """Generate deterministic ETKDGv3 + UFF 3D atomic coordinates and intrinsic center atom."""
+def embed_etkdg_3d(smiles: str, detached_ratio: float = ETKDG_DETACHED_RATIO) -> Optional[Tuple[Chem.Mol, np.ndarray, List[str], int, str, int]]:
+    """Generate deterministic ETKDGv3 + UFF 3D atomic coordinates and intrinsic center atom.
+
+    ``detached_ratio`` is where the seed search stops; ``shared_start_geometry`` asks for 1.15 when the
+    default leaves a chelate donor off, which no rigid shift can fix."""
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         return None
@@ -580,7 +583,7 @@ def embed_etkdg_3d(smiles: str) -> Optional[Tuple[Chem.Mol, np.ndarray, List[str
         ratio = _max_donor_stretch(mol_h, c_idx, pos)
         if ratio < best_ratio:
             best_pos, best_ratio = pos, ratio
-        if ratio <= ETKDG_DETACHED_RATIO:
+        if ratio <= detached_ratio:
             break
     pos = best_pos
     if best_ratio > ETKDG_DETACHED_RATIO:

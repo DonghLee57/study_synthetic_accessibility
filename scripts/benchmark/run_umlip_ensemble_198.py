@@ -111,7 +111,9 @@ def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str]
     chelating donor off its covalent distance.
 
     ETKDG without UFF parameters left the CCTBA carbonyls at Co-C 2.55-2.78 A and Ir/Rh/Ru-PF3 at
-    0.76 x R_cov; the hapto embed left a Cu(hfac)(vtms) hfac O at 2.66 A. Monodentate dative centers
+    0.76 x R_cov; the hapto embed left a Cu(hfac)(vtms) hfac O at 2.66 A. If a chelate donor is still more
+    than 15 % off after an ETKDG embedding, ETKDG seeds are tried until every donor is within 1.15 x and the
+    smaller deviation is kept (sigma Cu(hfac)(vtms): Cu-O 1.25 x). Monodentate dative centers
     are put on the ideal polyhedron first (``hapticity.regularize_monodentate_centers``). The v1 MACE/ORB
     single points and the dimer v2 search start from this geometry.
     Returns ``(mol_h, pos [A], symbols, center, center symbol, center Z)`` or ``None``.
@@ -119,7 +121,8 @@ def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str]
     from rdkit import Chem
 
     from element_physics import embed_etkdg_3d, find_central_atom_intrinsic, hapto_groups, is_coordination_center_atom
-    from hapticity import embed_hapto_3d, regularize_monodentate_centers, set_sigma_bond_lengths
+    from hapticity import (SIGMA_BOND_TOL, embed_hapto_3d, regularize_monodentate_centers, set_sigma_bond_lengths,
+                           sigma_bond_deviation)
     from tmc_sa_scorer import build_coordination_template_3d
 
     mol = Chem.MolFromSmiles(smi)
@@ -139,14 +142,34 @@ def shared_start_geometry(smi: str) -> Optional[Tuple[Any, np.ndarray, List[str]
         emb = build_coordination_template_3d(mol, c_idx)
     if emb is None:
         return None
-    mol_h, pos, syms, c_idx_h, c_sym, c_z = emb
-    pos = regularize_monodentate_centers(mol_h, np.asarray(pos, dtype=float))
-    every = list(range(mol_h.GetNumAtoms()))
-    for a in mol_h.GetAtoms():
-        if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum()):
-            c = a.GetIdx()
-            pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
-    return mol_h, pos, syms, c_idx_h, c_sym, c_z
+
+    def finish(emb):
+        mol_h, pos, syms, c_idx_h, c_sym, c_z = emb
+        pos = regularize_monodentate_centers(mol_h, np.asarray(pos, dtype=float))
+        every = list(range(mol_h.GetNumAtoms()))
+        for a in mol_h.GetAtoms():
+            if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum()):
+                c = a.GetIdx()
+                pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
+        return mol_h, pos, syms, c_idx_h, c_sym, c_z
+
+    def deviation(out) -> float:
+        mol_h, pos = out[:2]
+        return max([sigma_bond_deviation(mol_h, a.GetIdx(), pos, {i for g in hapto_groups(mol_h, a.GetIdx()) for i in g})
+                    for a in mol_h.GetAtoms() if is_coordination_center_atom(a.GetSymbol(), a.GetAtomicNum())] or [0.0])
+
+    out = finish(emb)
+    if hpos is None and deviation(out) > SIGMA_BOND_TOL:
+        # a chelate donor left off (Cu(hfac)(vtms): ETKDG seed 45 stops at Cu-O 1.25 x): seeds until within the tolerance
+        try:
+            emb2 = embed_etkdg_3d(smi, detached_ratio=1.0 + SIGMA_BOND_TOL)
+        except Exception:
+            emb2 = None
+        if emb2 is not None:
+            out2 = finish(emb2)
+            if deviation(out2) < deviation(out):
+                out = out2
+    return out
 
 
 def _combined_records() -> List[Dict[str, Any]]:
