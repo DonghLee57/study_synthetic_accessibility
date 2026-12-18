@@ -220,3 +220,24 @@
 - Not redone: CpZr walkthrough SVG (main hand-edited it to its own 4-model v1 numbers: SevenNet-Omni 68.9, sigma 3.8 High; dev_sw data: 68.5 / 86.6 / 87.3, median 86.6, sigma 8.7 Medium); no generator.
 - test_34 then failed: stored EXP_21 start Cu-O11 1.25 x (ETKDG seeds 42-51: 1.37, 1.32, 1.34, 1.25 (kept, <= 1.3), 1.09, ...). A global 1.15 stop would move 6 starts (EXT-ALD-052/114/161, EXP_21/45/46); the chelate-only retry moves EXP_21 alone. EXP_21 re-exported, dimer v2 + ref (-8.19 -> -5.02), MACE/ORB dimer points, aggregate: flags unchanged.
 - `pytest tests`: 79 passed, 3 failed (test_05, test_09 environment; test_19 margin, pending).
+
+## 2026-12-18 — literature-reported failed precursors (candidate list, not wired in)
+
+- Why: on the stored omni data the pro-ligand BR/SA stage passes 220/227 precursors and 40/40 negative controls (`track1_ablation.json`), and the uMLIP risk flags hit 40/237 precursors vs 6/40 controls, so the coord gate does all the separation, on the 40 controls it was built from. A literature-backed negative set is needed to test any replacement.
+- `database/external/literature_failed_precursors_candidates.json`: 104 candidates (52 negative, 52 conditional; stages evaporation 69, storage 12, deposition 12, reactivity 6, isolation 5; 31 metals). No SMILES drawn, nothing reads the file yet.
+  - LITNEG-001..022: search excerpts only (ChemRxiv PDF 403, PMC CAPTCHA via fetch, Europe PMC 503, thesis > 10 MB).
+  - LITNEG-023..104: open-access full texts (PMC, MDPI, IOP) read in the built-in browser, keyword sentences extracted by script; 73 records have `verified_fulltext=true`. Main sources: Ag review (Molecules 2024, 29, 5705), Ir/Pt review (Coatings 2021, 11, 78), Cu review (ECS JSS 2015), W TGA (RSC Adv 2024), Au dtc (Organometallics 2025), Ge/Ce/Sr/Co/Tm/ruthenocene/M(tfac)2(TMEDA)/NHC series papers, alkali and InN reviews.
+  - Not readable: RSC, AIP and ChemRxiv (Cloudflare bot check), so the Barry Au sigma table (46 compounds) is still unread.
+- 14 candidates are positives in the master DB (TEMAZ, TEMAH, TDMAZ, TDMAT, TTIP, InCp, Sr(thd)2, La(thd)3, La(iPrCp)3, Mg(thd)2, Er(thd)3, FeCp2, Ir(acac)3, Ni(acac)2); 10 more are close analogues of positives, e.g. (MeCp)2ZrMe2 (catastrophic decomposition) vs ZMA. Reported failures are mostly conditional.
+- 14 records carry `matched_positives_same_paper` (same lab, same TGA protocol: e.g. Ge(acac)(mpa) 47 % residue vs Ge(tmhd)Cl 0 %, [Ag(tBuNHC)(acac)] vs [Cu(tBuNHC)(acac)], Ce(thd)3(MOMA) vs Ce(thd)3(MEDA)): the cleanest test set for a physics filter.
+- Bias: 39 of 104 records are Ag/Cu/Au.
+- The repository's Zenodo thermal set has T_onset/T_decomp but no volatility temperature or failure label (sources are CAS numbers), so it gives no negatives by itself.
+
+## 2026-12-18 — current filter on the same-paper matched series
+
+- `database/external/literature_matched_series_eval.json`: 13 series, 78 compounds (37 work, 27 fail, 14 cond), each failure with the working analogues from the same paper; SMILES in the Phase-1 convention (kappa1 chelates, monomers); the 11 Cp compounds computed on eta5 dative geometry (eta1 gave Delta E_dimer -57 kcal/mol for (C5H4COMe)2Ru). Scripts were scratch-only.
+- Track 1 (pro-ligand min(BR, SA) <= 4) passes 78/78. Coord gate rejects 2/27 failures (both ruthenocene carboxylic acids, `carboxylic_acid`; their methyl esters work) and 0/37 working compounds.
+- SevenNet-Omni single model, project thresholds (BDE_min < 25, Delta E_dimer < -25 kcal/mol; not the 3-model consensus, simple dimer not v2): flags 3/27 failures ([Tm(tfaa)3(H2O)2], [Ag(NHC)(acac)] low BDE; [Au(Et2dtc)] dimer), 1/37 working ([Cu(tBu2N3)] dimer -26.8), 3/14 cond. Gate + flags: 5/27 failures caught, 1/37 working rejected.
+- Within-series pair concordance (fail ranked worse than work, 90 pairs): lig_min 0.47, BDE_min 0.58, Delta E_dimer 0.44. Spearman of TGA residue vs BDE_min rho = -0.42 (n = 45, p = 0.004, pooled; NHC series -0.57, Ge -0.25, Ce/Yb guanidinates 0.03).
+- Misses follow the mechanism: Ce(thd)3 adducts that lose the neutral ligand (fail BDE_min 73 = working MEDA adduct), Co(dmamp)(beta-diketonate) dimers (failures have higher BDE_min than the working tmhd analogues), Na/K-HMDS vs LiHMDS, ester-containing anions (Cu maac/dmm 28/24 % residue vs acac 3.6 %). Homolytic BDE_min and a monomer dimer energy do not encode adduct loss, oligomer structure or ligand-internal decomposition.
+- Added to PR #4 (dev_sw) with `verification_status: NEEDS FURTHER VERIFICATION` in both files' metadata: 31/104 candidates are excerpt-only, labels and SMILES are one reader's work with no second check, physics is single-model; neither file is read by a pipeline.
