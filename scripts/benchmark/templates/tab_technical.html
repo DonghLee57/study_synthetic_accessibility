@@ -1120,7 +1120,7 @@ score, contrib = scorer.calculateScore("CC(C)N(C(C)C)[SiH3]") # DIPAS</div>
               <div style="font-weight:800; color:#0f766e; margin-bottom:5px;">v3 리팩토링: 판정(Pass/Reject) vs. 3D 물리 리스크 플래그 분리</div>
               <ul style="margin:0; padding-left:18px;">
                 <li><strong>1차 합성 적격 판정 (Pass/Reject):</strong> 프로리간드 <code>Track 1 (SA &le; 4.0)</code> + 화학·배위 게이트(<code>Zn/Cd</code> $d^{10}$ 폐각·<code>Cp</code>·<code>Si2H6</code> 오탐 수정)로 일괄 판정 &rarr; <strong>160종 프리커서 97/102 (95.1%) &middot; 인히비터 13/18 (72.2%) &middot; 대조군 40/40 (100.0%)</strong>, <strong>49종 확장셋 프리커서 39/39 (100.0%) &middot; 인히비터 10/10 (100.0%)</strong>.</li>
-                <li><strong>2차 3D uMLIP 리스크 플래그 (Soft Flag):</strong> <code>e_coh</code> 제외 + <code>MACE-MP-0</code> 발산 필터(<code>|BDE| &le; 300</code>, <code>|&Delta;E| &le; 250</code>, 이상치 2건 차단) 후 <strong>4종 중 3종 이상 합의</strong> 시 경고 부여(<code>BDE &lt; 25 kcal/mol</code>: 17종, <code>&Delta;E<sub>dim</sub> &lt; -25 kcal/mol</code> [$\Delta G_{373\text{K}}&lt;0$]).</li>
+                <li><strong>2차 3D uMLIP 리스크 플래그 (Soft Flag):</strong> <code>e_coh</code> 제외 + 발산 필터(<code>|BDE| &le; 300</code>, <code>|&Delta;E| &le; 250</code>) 후 <strong>3종(SevenNet-Omni &middot; MACE-OMol &middot; ORB-v3-omol) 중 2종 이상 합의</strong> 시 경고 부여(<code>BDE &lt; 25 kcal/mol</code>: 17종, <code>&Delta;E<sub>dim</sub> &lt; -25 kcal/mol</code> [$\Delta G_{373\text{K}}&lt;0$]).</li>
               </ul>
             </div>
           </div>

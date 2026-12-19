@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Delta E_dimer v2 for all ensemble molecules (see ``dimer_search_v2.py`` for the protocol).
 
-The active SevenNet model (mlip.ACTIVE) runs the bridge-aware dimer search; MACE-OMol, MACE-MP-0 and
+The active SevenNet model (mlip.ACTIVE) runs the bridge-aware dimer search; MACE-OMol and
 ORB-v3-omol are then evaluated on the same SevenNet dimer geometry as interaction energy (dimer minus its
 two frozen halves) plus the SevenNet deformation energy, so every model sees a bound dimer (the v1
 ensemble placed the two monomers ~3 A apart, non-interacting).
@@ -69,11 +69,13 @@ def _center_index(rec: Dict[str, Any]) -> int:
     return c
 
 
-def _init_sevenn() -> None:
+def _init_sevenn(workers: int = 1) -> None:
     global _CALC
     import torch
 
     torch.set_num_threads(2)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6 / workers)  # a full GPU spills to host memory on Windows (CLAUDE.md)
     _CALC = mlip.make_calculator()
 
 
@@ -114,7 +116,7 @@ def run_sevenn_ref(workers: int) -> None:
     todo.sort(key=lambda t: -len(t[0]))
     print(f"[{SEVENN} reference pass] {len(todo)} dimers ({workers} workers)", flush=True)
     t0 = time.time()
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_sevenn) as pool:
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_sevenn, initargs=(workers,)) as pool:
         futs = [pool.submit(_ref_one, t) for t in todo]
         for k, fut in enumerate(as_completed(futs), start=1):
             r = fut.result()
@@ -144,7 +146,7 @@ def run_sevenn(ids: Optional[List[str]], workers: int) -> None:
     pending.sort(key=lambda g: -len(g["syms"]))
     print(f"[{SEVENN} dimer v2] {len(pending)} pending / {len(geoms)} ({workers} workers)", flush=True)
     t0 = time.time()
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_sevenn) as pool, \
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_sevenn, initargs=(workers,)) as pool, \
             open(CKPT_PATH, "a", encoding="utf-8") as ck:
         futs = {pool.submit(_sevenn_one, g): g["id"] for g in pending}
         for k, fut in enumerate(as_completed(futs), start=1):
@@ -173,12 +175,14 @@ def _sp(calc: Any, syms: List[str], pos: List[List[float]], set_spin_charge: boo
     return float(at.get_potential_energy())
 
 
-def _eval_models(calcs: Dict[str, Any], spin: Dict[str, bool]) -> None:
+def _eval_models(calcs: Dict[str, Any], spin: Dict[str, bool], ids: Optional[List[str]] = None) -> None:
     data = _load_out()
     with open(GEOMS_PATH, encoding="utf-8") as fh:
         syms_by_id = {g["id"]: g["syms"] for g in json.load(fh)["records"]}
     t0 = time.time()
     for k, (rid, entry) in enumerate(data["records"].items(), start=1):
+        if ids and rid not in ids:
+            continue
         s7 = entry.get(SEVENN) or {}
         if not s7.get("ok") or s7.get("dimer_pos") is None:
             continue
@@ -204,22 +208,21 @@ def _eval_models(calcs: Dict[str, Any], spin: Dict[str, bool]) -> None:
     print(f"Saved {list(calcs)} dimer single points to {OUT_PATH}", flush=True)
 
 
-def run_eval_mace() -> None:
-    from mace.calculators import mace_mp, mace_omol
+def run_eval_mace(ids: Optional[List[str]] = None) -> None:
+    from mace.calculators import mace_omol
 
-    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float32"),
-             "MACE-MP-0": mace_mp(model="small", device="cpu", default_dtype="float32")}
-    _eval_models(calcs, {"MACE-OMol": True, "MACE-MP-0": False})
+    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float32")}
+    _eval_models(calcs, {"MACE-OMol": True}, ids)
 
 
-def run_eval_orb() -> None:
+def run_eval_orb(ids: Optional[List[str]] = None) -> None:
     from orb_models.forcefield import pretrained
     from orb_models.forcefield.calculator import ORBCalculator
 
     # same model as run_umlip_ensemble_198.run_eval_orb (ORB-v3-omol)
     loader = pretrained.orb_v3_conservative_omol if hasattr(pretrained, "orb_v3_conservative_omol") else pretrained.orb_v3_direct_omol
     orbff = loader(device="cpu", precision="float32-high", compile=False)
-    _eval_models({"ORB-v3-omol": ORBCalculator(orbff, device="cpu")}, {"ORB-v3-omol": True})
+    _eval_models({"ORB-v3-omol": ORBCalculator(orbff, device="cpu")}, {"ORB-v3-omol": True}, ids)
 
 
 def main() -> None:
@@ -233,9 +236,9 @@ def main() -> None:
     elif args.mode == "sevenn-ref":
         run_sevenn_ref(args.workers)
     elif args.mode == "eval-mace":
-        run_eval_mace()
+        run_eval_mace(args.ids)
     else:
-        run_eval_orb()
+        run_eval_orb(args.ids)
 
 
 if __name__ == "__main__":

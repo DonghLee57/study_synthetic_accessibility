@@ -120,8 +120,8 @@ GLOSSARY_ENTRIES: List[Tuple[str, str, str, str, str, str, str]] = [
         "반도체 공정·물리 지표",
         "uMLIP 앙상블",
         "Universal Machine-Learned Interatomic Potential Ensemble",
-        "같은 3D 구조에 범용 기계학습 원자간 퍼텐셜 4개 모델(SevenNet-Omni, MACE-OMol, MACE-MP-0, ORB-v3-omol)을 함께 적용해 물리 지표를 계산하는 방식입니다.",
-        "물리 값은 모델 간 중앙값(uMLIP 앙상블 중앙값)을 쓰고, 2차 물리 필터의 경고 플래그는 4개 모델 중 3개 이상이 합의할 때만 부여합니다. "
+        "같은 3D 구조에 범용 기계학습 원자간 퍼텐셜 3개 모델(SevenNet-Omni, MACE-OMol, ORB-v3-omol)을 함께 적용해 물리 지표를 계산하는 방식입니다.",
+        "물리 값은 모델 간 중앙값(uMLIP 앙상블 중앙값)을 쓰고, 2차 물리 필터의 경고 플래그는 3개 모델 중 2개 이상이 합의할 때만 부여합니다. "
         "리포트에서는 모델 개수를 이름 앞에 붙인 변형 표기 대신 'uMLIP 앙상블'로 통일하며(폐기 표기 목록은 docs/TERMINOLOGY_DICTIONARY.md), 3D 계산 대상 집합은 데이터셋 코드 U(295종)로 표기합니다.",
     ),
     (

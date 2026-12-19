@@ -370,6 +370,46 @@ def compute_dimerization_energy(
 
 DETACHED_DONOR_RATIO = 1.3  # M-donor distance / (R_cov(M) + R_cov(X)) above which the ligand counts as lost
 
+# Relaxation settings of the feature records, stored in each record as ``relax_protocol``. Until 2026-12-16 the
+# monomer cap was 100 steps and the fragment cap 45: 65/209 omni monomers stopped at the cap above fmax 0.04, and
+# Ga(thd)3 then lay 21.5 kcal/mol above its converged energy.
+MONO_RELAX = {"fmax": 0.04, "steps": 300}  # units: eV/A, LBFGS steps
+FRAG_RELAX = {"fmax": 0.04, "steps": 200}
+RING_STRETCH_RELAX = {"fmax": 0.05, "steps": 25}  # constrained stretch, not a minimum
+
+
+def relax_protocol() -> dict:
+    """Relaxation settings that, with the start geometry, determine a feature record."""
+    return {"optimizer": "LBFGS", "monomer": dict(MONO_RELAX), "fragment": dict(FRAG_RELAX),
+            "ring_stretch": dict(RING_STRETCH_RELAX)}
+
+
+def start_geometry_hash(symbols: list, positions: np.ndarray) -> str:
+    """``mlip.geometry_hash`` of the monomer start geometry (symbols, positions in A)."""
+    return mlip.geometry_hash({"symbols": list(symbols), "pos": np.asarray(positions, dtype=float).tolist()})
+
+
+def relax_provenance_fields(p_data: dict) -> dict:
+    """Fields a caller stores with each feature record: the SMILES and start-geometry hash the relaxation began
+    from, the relax settings, and the relaxed monomer / BDE-cut geometries with their energies (MACE/ORB BDE v2
+    single points are taken on these, run_umlip_ensemble_198.py)."""
+    return {k: p_data[k] for k in ("relax_smiles", "start_hash", "relax_protocol", "relaxed_geoms")}
+
+
+def relax_is_current(rec: dict) -> bool:
+    """True if a stored feature record was relaxed with the current settings from the start geometry the current
+    code builds for its ``relax_smiles``; records from before 2026-12-16 carry neither and are stale."""
+    if rec.get("relax_protocol") != relax_protocol() or not rec.get("relax_smiles"):
+        return False
+    start = relax_start_geometry(rec["relax_smiles"])
+    return start is not None and rec.get("start_hash") == start_geometry_hash(
+        [a.GetSymbol() for a in start[0].GetAtoms()], start[1])
+
+
+def _geom_entry(symbols: list, pos: np.ndarray, e_ev: float) -> dict:
+    return {"symbols": list(symbols), "pos": np.round(np.asarray(pos, dtype=float), 4).tolist(),
+            "e_ev": round(float(e_ev), 5)}  # units: A, eV
+
 
 def detached_donors(mol: Chem.Mol, pos: np.ndarray, center: int) -> list:
     """Donor atoms of ligands that left ``center``: every donor of the ligand (one per sigma ligand, the
@@ -394,17 +434,18 @@ def detached_donors(mol: Chem.Mol, pos: np.ndarray, center: int) -> list:
     return sorted(i for g in ligands if all(far(i) for i in g) for i in g)
 
 
-def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
-    """Evaluate SevenNet-0 BFGS/LBFGS relaxed conformer, fragment BDE, %V_bur, and dimer energy."""
-    from element_physics import find_central_atom_intrinsic, is_coordination_center_atom
+def relax_start_geometry(smi: str):
+    """Start geometry of the feature relaxation: dative pi-ligands face-on (``hapticity.embed_hapto_3d``), else
+    ETKDGv3 (seed 42) with fallbacks and the coordination template; monodentate dative centers are then put on
+    the ideal polyhedron (``hapticity.regularize_monodentate_centers``). Returns ``(mol with H, positions [A])``
+    or ``None`` for an unparsable SMILES."""
+    from element_physics import find_central_atom_intrinsic
+    from hapticity import regularize_monodentate_centers
 
-    if frag_cache is None:
-        frag_cache = {}
     mol_heavy = Chem.MolFromSmiles(smi)
     if not mol_heavy:
         return None
     mol = Chem.AddHs(mol_heavy)  # AddHs appends H atoms, so heavy-atom indices are unchanged
-    fallback_fields = []
 
     def _embed(*args, **kwargs) -> int:
         # RDKit >= 2026.09 raises on inconsistent bounds (e.g. dative Ru<-arene) instead of returning -1
@@ -448,8 +489,10 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
             mol = tpl[0]
 
     conf = mol.GetConformer()
+    positions = regularize_monodentate_centers(mol, conf.GetPositions())
+    for i in range(mol.GetNumAtoms()):
+        conf.SetAtomPosition(i, positions[i].tolist())
     symbols = [a.GetSymbol() for a in mol.GetAtoms()]
-    positions = conf.GetPositions()
     if len(symbols) == 2:
         znums = [a.GetAtomicNum() for a in mol.GetAtoms()]
         d_cov = float(covalent_radii[znums[0]] + covalent_radii[znums[1]])
@@ -457,14 +500,35 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         if d_init < 0.80 * d_cov or d_init > 1.35 * d_cov:
             positions = np.array([[0.0, 0.0, -0.5 * d_cov], [0.0, 0.0, 0.5 * d_cov]], dtype=float)
 
+    return mol, positions
+
+
+def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag_cache: dict = None, return_coords: bool = False):
+    """Evaluate SevenNet-0 BFGS/LBFGS relaxed conformer, fragment BDE, %V_bur, and dimer energy."""
+    from element_physics import find_central_atom_intrinsic, hapto_groups, is_coordination_center_atom
+
+    if frag_cache is None:
+        frag_cache = {}  # canonical fragment key -> (relaxed energy [eV], geometry entry)
+    start = relax_start_geometry(smi)
+    if start is None:
+        return None
+    mol, positions = start
+    mol_heavy = Chem.MolFromSmiles(smi)
+    fallback_fields = []
+    _c_pi = find_central_atom_intrinsic(mol)[0]
+    pi_groups = hapto_groups(mol, _c_pi)
+    conf = mol.GetConformer()
+    symbols = [a.GetSymbol() for a in mol.GetAtoms()]
+    start_hash = start_geometry_hash(symbols, positions)
+
     # 1. Relax monomer geometry with SevenNet-0 LBFGS
     try:
         e_eq, pos_rel, mono_steps, mono_fmax = relax_atoms_sevenn(
             symbols=symbols,
             positions=positions,
             calc=calc,
-            fmax=0.04,
-            steps=100,
+            fmax=MONO_RELAX["fmax"],
+            steps=MONO_RELAX["steps"],
             cell_len=50.0,
         )
         pos_aligned = align_principal_axes(pos_rel)
@@ -501,6 +565,7 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
     #    - Cyclic bonds: constrained FixAtoms ring stretch after exocyclic subtree displacement
     bdes = []
     bde_modes = []
+    cuts = []  # relaxed geometries behind each entry of bdes (MACE/ORB BDE v2 single points)
     pi_donors = {i for g in pi_groups for i in g}
     if not np.isnan(e_eq):
         ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=False))
@@ -525,17 +590,20 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
                 if fkey is not None and fkey in frag_cache:
                     e_frags.append(frag_cache[fkey])
                     continue
+                f_syms = [symbols[i] for i in f_idx]
                 try:
-                    ef, _, _, _ = relax_atoms_sevenn(symbols=[symbols[i] for i in f_idx], positions=pos_aligned[f_idx],
-                                                     calc=calc, fmax=0.04, steps=45, cell_len=45.0)
+                    ef, f_pos, _, _ = relax_atoms_sevenn(symbols=f_syms, positions=pos_aligned[f_idx],
+                                                         calc=calc, cell_len=45.0, **FRAG_RELAX)
                 except Exception:
                     break
+                entry = (ef, _geom_entry(f_syms, f_pos, ef))
                 if fkey is not None:
-                    frag_cache[fkey] = ef
-                e_frags.append(ef)
+                    frag_cache[fkey] = entry
+                e_frags.append(entry)
             if len(e_frags) == 2:
-                bdes.append(float((e_frags[0] + e_frags[1] - e_eq) * 23.0605))  # units: kcal/mol
+                bdes.append(float((e_frags[0][0] + e_frags[1][0] - e_eq) * 23.0605))  # units: kcal/mol
                 bde_modes.append("fragment_dissociation")
+                cuts.append({"mode": "fragment_dissociation", "frags": [e_frags[0][1], e_frags[1][1]]})
         for b in mol.GetBonds():
             a1, a2 = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
             sym1, sym2 = symbols[a1], symbols[a2]
@@ -564,25 +632,27 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
                     if fkey is not None and fkey in frag_cache:
                         e_frags.append(frag_cache[fkey])
                     else:
+                        f_syms = [symbols[i] for i in f_idx]
                         try:
-                            ef, _, _, _ = relax_atoms_sevenn(
-                                symbols=[symbols[i] for i in f_idx],
+                            ef, f_pos, _, _ = relax_atoms_sevenn(
+                                symbols=f_syms,
                                 positions=pos_aligned[f_idx],
                                 calc=calc,
-                                fmax=0.04,
-                                steps=45,
                                 cell_len=45.0,
+                                **FRAG_RELAX,
                             )
+                            entry = (ef, _geom_entry(f_syms, f_pos, ef))
                             if fkey is not None:
-                                frag_cache[fkey] = ef
-                            e_frags.append(ef)
+                                frag_cache[fkey] = entry
+                            e_frags.append(entry)
                         except Exception:
                             ok = False
                             break
                 if ok and len(e_frags) == 2:
-                    dE_kcal = (e_frags[0] + e_frags[1] - e_eq) * 23.0605  # units: kcal/mol
+                    dE_kcal = (e_frags[0][0] + e_frags[1][0] - e_eq) * 23.0605  # units: kcal/mol
                     bdes.append(float(dE_kcal))
                     bde_modes.append("fragment_dissociation")
+                    cuts.append({"mode": "fragment_dissociation", "frags": [e_frags[0][1], e_frags[1][1]]})
             else:
                 new_pos = pos_aligned.copy()
                 vec = new_pos[a2] - new_pos[a1]
@@ -608,18 +678,18 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
                 for m_idx in move_set:
                     new_pos[m_idx] += unit_v * 1.2
                 try:
-                    e_str, _, _, _ = relax_atoms_sevenn(
+                    e_str, str_pos, _, _ = relax_atoms_sevenn(
                         symbols=symbols,
                         positions=new_pos,
                         calc=calc,
-                        fmax=0.05,
-                        steps=25,
                         cell_len=50.0,
                         constraint=FixAtoms(indices=[a1, a2]),
+                        **RING_STRETCH_RELAX,
                     )
                     dE_kcal = (e_str - e_eq) * 23.0605  # units: kcal/mol
                     bdes.append(float(dE_kcal))
                     bde_modes.append("constrained_ring_stretch")
+                    cuts.append({"mode": "constrained_ring_stretch", "stretched": _geom_entry(symbols, str_pos, e_str)})
                 except Exception:
                     pass
     bde_min = float(min(bdes)) if bdes else 60.0
@@ -698,7 +768,14 @@ def compute_precursor_physical_features(smi: str, calc: SevenNetCalculator, frag
         "delta_e_dimer_kcal_mol": dE_dimer,
         "delta_e_complex_kcal_mol": e_complex_proxy,
         "rg": round(rg, 2),
-        "vol_mol": round(vol_mol, 1)
+        "vol_mol": round(vol_mol, 1),
+        "relax_smiles": smi,
+        "start_hash": start_hash,
+        "relax_protocol": relax_protocol(),
+        "relaxed_geoms": {
+            "mono": None if np.isnan(e_eq) else _geom_entry(symbols, pos_aligned, e_eq),
+            "cuts": cuts,
+        },
     }
     if return_coords:
         out["pos_aligned"] = pos_aligned
@@ -721,6 +798,8 @@ def run_recalculation():
     print(f"Loaded {len(molecules)} molecules from Phase 1 baseline (torch threads={torch.get_num_threads()}).")
 
     print(f"Initializing {mlip.label(tag)} calculator...")
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
     calc = mlip.make_calculator(tag)
 
     features_list = []
@@ -765,7 +844,8 @@ def run_recalculation():
             "radius_of_gyration_ang": p_data["rg"],
             "mol_volume_ang3": p_data["vol_mol"],
             "is_monomer_volatile": is_monomer_volatile,
-            "is_thermally_labile": is_thermally_labile
+            "is_thermally_labile": is_thermally_labile,
+            **relax_provenance_fields(p_data),
         }
         features_list.append(record)
         print(
@@ -786,7 +866,8 @@ def run_recalculation():
         "metadata": {
             "framework": f"{mlip.label(tag)} LBFGS Relaxed + Cavallo SambVca Sphere",
             "mlip": tag,
-            "relaxation_method": "ASE LBFGS (Monomer fmax=0.04 eV/A, <=100 steps; Dimer fmax=0.04 eV/A, <=35 steps)",
+            "relaxation_method": (f"ASE LBFGS (Monomer fmax={MONO_RELAX['fmax']} eV/A, <={MONO_RELAX['steps']} steps; "
+                                  f"fragments <={FRAG_RELAX['steps']} steps; Dimer fmax=0.04 eV/A, <=35 steps)"),
             "dimer_shift_rule": "z_shift = z_span + 2.8 A along thinnest principal axis (non-overlapping gap >= 2.8 A)",
             "bde_method": "Relaxed separated fragment dissociation E(ML_{n-1})+E(L)-E(ML_n) for acyclic bonds; FixAtoms exocyclic-shifted stretch for cyclic bonds",
             "pillars": [

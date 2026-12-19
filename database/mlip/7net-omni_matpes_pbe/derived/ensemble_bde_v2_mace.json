@@ -1,0 +1,6202 @@
+{
+ "models": [
+  "MACE-OMol"
+ ],
+ "records": {
+  "PREC_SI_01": {
+   "geom_hash": "e323b851cc5332c7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 89.517,
+     "e_coh": 4.4527,
+     "cut_bdes": [
+      89.517
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 87.442,
+     "e_coh": 3.7598,
+     "cut_bdes": [
+      87.442
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_SI_02": {
+   "geom_hash": "bc8d46f071efe9af",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 102.083,
+     "e_coh": 4.5713,
+     "cut_bdes": [
+      102.083
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 80.478,
+     "e_coh": 3.8662,
+     "cut_bdes": [
+      80.478
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_SI_03": {
+   "geom_hash": "754ef7b30a46d138",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 102.849,
+     "e_coh": 4.5205,
+     "cut_bdes": [
+      102.849
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 101.87,
+     "e_coh": 3.8326,
+     "cut_bdes": [
+      101.87
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_SI_04": {
+   "geom_hash": "e42ca30ad3d4b673",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 102.466,
+     "e_coh": 4.589,
+     "cut_bdes": [
+      102.466
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 107.907,
+     "e_coh": 3.8995,
+     "cut_bdes": [
+      107.907
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_SI_05": {
+   "geom_hash": "4313d75d11adf01c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 108.817,
+     "e_coh": 3.6409,
+     "cut_bdes": [
+      108.817
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 75.561,
+     "e_coh": 3.0631,
+     "cut_bdes": [
+      75.561
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_SI_06": {
+   "geom_hash": "2d9763c4047aa45f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 72.605,
+     "e_coh": 3.6329,
+     "cut_bdes": [
+      103.209,
+      72.605
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 51.175,
+     "e_coh": 2.8083,
+     "cut_bdes": [
+      72.175,
+      51.175
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_SI_07": {
+   "geom_hash": "517e0924d857c6bb",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 126.461,
+     "e_coh": 4.9765,
+     "cut_bdes": [
+      126.461
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 106.271,
+     "e_coh": 4.0796,
+     "cut_bdes": [
+      106.271
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_SI_08": {
+   "geom_hash": "4850c793605cdcad",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 86.795,
+     "e_coh": 4.5003,
+     "cut_bdes": [
+      89.022,
+      86.795
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 76.065,
+     "e_coh": 3.8026,
+     "cut_bdes": [
+      79.65,
+      76.065
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_HK_01": {
+   "geom_hash": "6a5a25f6e8c26b2e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 97.793,
+     "e_coh": 4.7624,
+     "cut_bdes": [
+      97.793
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 92.487,
+     "e_coh": 3.988,
+     "cut_bdes": [
+      92.487
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_HK_02": {
+   "geom_hash": "b2e16787afceeb89",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 95.575,
+     "e_coh": 4.7464,
+     "cut_bdes": [
+      95.575
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 97.1,
+     "e_coh": 3.9687,
+     "cut_bdes": [
+      97.1
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_HK_03": {
+   "geom_hash": "959fbf0f91bdc7f2",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 120.313,
+     "e_coh": 5.0473,
+     "cut_bdes": [
+      120.313
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 85.165,
+     "e_coh": 4.1513,
+     "cut_bdes": [
+      85.165
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_HK_04": {
+   "geom_hash": "34bcd07cb6650eed",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 96.667,
+     "e_coh": 4.7167,
+     "cut_bdes": [
+      96.667
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 90.711,
+     "e_coh": 3.9653,
+     "cut_bdes": [
+      90.711
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_HK_05": {
+   "geom_hash": "e1e62082488cc37d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 87.31,
+     "e_coh": 4.6845,
+     "cut_bdes": [
+      87.31
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 95.102,
+     "e_coh": 3.9371,
+     "cut_bdes": [
+      95.102
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_HK_06": {
+   "geom_hash": "37e0bb5aa327ce02",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 61.269,
+     "e_coh": 5.4981,
+     "cut_bdes": [
+      92.738,
+      106.773,
+      61.269
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 19.822,
+     "e_coh": 4.462,
+     "cut_bdes": [
+      19.822,
+      120.804,
+      51.86
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_HK_07": {
+   "geom_hash": "0e86ddfe042861b0",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 86.629,
+     "e_coh": 5.0277,
+     "cut_bdes": [
+      100.451,
+      86.629
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 31.157,
+     "e_coh": 4.1653,
+     "cut_bdes": [
+      31.157,
+      91.696
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_TI_01": {
+   "geom_hash": "c363486a0f31e337",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 75.487,
+     "e_coh": 4.5745,
+     "cut_bdes": [
+      75.487
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 95.632,
+     "e_coh": 3.918,
+     "cut_bdes": [
+      95.632
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_TI_02": {
+   "geom_hash": "f924b1550b48f8aa",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 93.008,
+     "e_coh": 4.9436,
+     "cut_bdes": [
+      93.008
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 83.569,
+     "e_coh": 4.1127,
+     "cut_bdes": [
+      83.569
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_TI_03": {
+   "geom_hash": "05a26d3ca2c6349a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 61.575,
+     "e_coh": 4.9107,
+     "cut_bdes": [
+      77.379,
+      61.575
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 21.916,
+     "e_coh": 4.1345,
+     "cut_bdes": [
+      21.916,
+      79.991
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_AL_01": {
+   "geom_hash": "aad87b79625e17c9",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 82.651,
+     "e_coh": 4.1922,
+     "cut_bdes": [
+      82.651
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 73.107,
+     "e_coh": 3.5507,
+     "cut_bdes": [
+      73.107
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_AL_02": {
+   "geom_hash": "4caf454924efb1ed",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 82.302,
+     "e_coh": 3.9628,
+     "cut_bdes": [
+      82.302
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 75.377,
+     "e_coh": 3.335,
+     "cut_bdes": [
+      75.377
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_MET_01": {
+   "geom_hash": "bee73b2345489369",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 79.676,
+     "e_coh": 4.806,
+     "cut_bdes": [
+      79.676,
+      147.101
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 90.751,
+     "e_coh": 4.0217,
+     "cut_bdes": [
+      90.751,
+      103.667
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_MET_02": {
+   "geom_hash": "6718053a65996e6e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 77.874,
+     "e_coh": 4.744,
+     "cut_bdes": [
+      77.874,
+      140.548
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 81.193,
+     "e_coh": 3.9605,
+     "cut_bdes": [
+      81.193,
+      92.341
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_MET_03": {
+   "geom_hash": "aea3f8e5a9111733",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 132.519,
+     "e_coh": 5.4543,
+     "cut_bdes": [
+      132.519
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 18.567,
+     "e_coh": 4.3923,
+     "cut_bdes": [
+      18.567
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_MET_04": {
+   "geom_hash": "e47d24f05854229c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 93.075,
+     "e_coh": 4.7713,
+     "cut_bdes": [
+      93.075
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 53.648,
+     "e_coh": 4.0376,
+     "cut_bdes": [
+      53.648
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_MET_05": {
+   "geom_hash": "aef4e3be350b4e32",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 34.259,
+     "e_coh": 6.0923,
+     "cut_bdes": [
+      63.417,
+      34.259,
+      74.767,
+      43.419
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 18.567,
+     "e_coh": 4.6962,
+     "cut_bdes": [
+      30.48,
+      25.755,
+      27.512,
+      18.567
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_MET_06": {
+   "geom_hash": "265805a29bba3b69",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 94.19,
+     "e_coh": 4.7758,
+     "cut_bdes": [
+      94.19,
+      156.537
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 82.156,
+     "e_coh": 4.0328,
+     "cut_bdes": [
+      82.156,
+      115.038
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "PREC_EUV_01": {
+   "geom_hash": "8a831eb1aaadd848",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 61.131,
+     "e_coh": 4.8053,
+     "cut_bdes": [
+      78.505,
+      61.131
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 7.007,
+     "e_coh": 3.9353,
+     "cut_bdes": [
+      51.325,
+      7.007
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-001": {
+   "geom_hash": "6e60b22c77fd89e6",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.673,
+     "e_coh": 4.5177,
+     "cut_bdes": [
+      98.48,
+      92.673
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 79.923,
+     "e_coh": 3.835,
+     "cut_bdes": [
+      97.428,
+      79.923
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-002": {
+   "geom_hash": "b3172acd4b988f6e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.367,
+     "e_coh": 4.4619,
+     "cut_bdes": [
+      91.367,
+      98.323
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 81.671,
+     "e_coh": 3.795,
+     "cut_bdes": [
+      81.671,
+      99.316
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-003": {
+   "geom_hash": "d0ff3ac5027ef3a6",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.763,
+     "e_coh": 4.5721,
+     "cut_bdes": [
+      100.608,
+      92.763
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 79.186,
+     "e_coh": 3.8754,
+     "cut_bdes": [
+      95.253,
+      79.186
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-004": {
+   "geom_hash": "b0c9e367548deaca",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.313,
+     "e_coh": 4.4847,
+     "cut_bdes": [
+      92.313,
+      115.731
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 79.594,
+     "e_coh": 3.8075,
+     "cut_bdes": [
+      79.594,
+      96.626
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-005": {
+   "geom_hash": "1c3f022c692ff97e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.268,
+     "e_coh": 4.315,
+     "cut_bdes": [
+      92.268,
+      115.618
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 83.08,
+     "e_coh": 3.6526,
+     "cut_bdes": [
+      83.08,
+      83.89
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-006": {
+   "geom_hash": "ca0c14d6de76f821",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 115.916,
+     "e_coh": 4.9508,
+     "cut_bdes": [
+      169.129,
+      115.916
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 72.992,
+     "e_coh": 4.064,
+     "cut_bdes": [
+      133.549,
+      72.992
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-007": {
+   "geom_hash": "fd68ffdbe7a517bd",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 93.464,
+     "e_coh": 4.657,
+     "cut_bdes": [
+      106.455,
+      93.464
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 63.649,
+     "e_coh": 3.9151,
+     "cut_bdes": [
+      97.603,
+      63.649
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-008": {
+   "geom_hash": "17af0a2c698dcc05",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 97.107,
+     "e_coh": 4.6797,
+     "cut_bdes": [
+      97.107,
+      110.146
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 64.819,
+     "e_coh": 3.9504,
+     "cut_bdes": [
+      64.819,
+      76.648
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-009": {
+   "geom_hash": "bb50b3f7f6e4e678",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 85.396,
+     "e_coh": 4.8994,
+     "cut_bdes": [
+      108.254,
+      85.396
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 64.232,
+     "e_coh": 3.4831,
+     "cut_bdes": [
+      72.244,
+      64.232
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-010": {
+   "geom_hash": "a688d4f5fb2f748d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.203,
+     "e_coh": 4.6623,
+     "cut_bdes": [
+      93.348,
+      92.203
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 71.247,
+     "e_coh": 3.9393,
+     "cut_bdes": [
+      87.616,
+      71.247
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-011": {
+   "geom_hash": "4db41c90797bac83",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.167,
+     "e_coh": 4.6063,
+     "cut_bdes": [
+      92.087,
+      91.167
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 68.808,
+     "e_coh": 3.8871,
+     "cut_bdes": [
+      87.816,
+      68.808
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-012": {
+   "geom_hash": "213c8a4ba7ddc91c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 76.011,
+     "e_coh": 4.24,
+     "cut_bdes": [
+      84.295,
+      76.011
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 65.876,
+     "e_coh": 3.5629,
+     "cut_bdes": [
+      87.643,
+      65.876
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-013": {
+   "geom_hash": "473ec77a7e60abab",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 39.185,
+     "e_coh": 6.1257,
+     "cut_bdes": [
+      86.725,
+      109.245,
+      39.185,
+      109.988,
+      111.88
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 13.744,
+     "e_coh": 4.9491,
+     "cut_bdes": [
+      51.167,
+      69.135,
+      13.744,
+      63.929,
+      65.419
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-014": {
+   "geom_hash": "ccb2fb141b6132dd",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 46.571,
+     "e_coh": 5.8952,
+     "cut_bdes": [
+      105.915,
+      114.987,
+      46.571,
+      109.065,
+      134.738
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 17.16,
+     "e_coh": 4.7981,
+     "cut_bdes": [
+      104.539,
+      113.929,
+      17.16,
+      63.378,
+      108.644
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-015": {
+   "geom_hash": "74159a4e3f36a10c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 100.834,
+     "e_coh": 5.6053,
+     "cut_bdes": [
+      121.946,
+      100.834
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 83.246,
+     "e_coh": 4.5454,
+     "cut_bdes": [
+      86.691,
+      83.246
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-016": {
+   "geom_hash": "254d1c4d36154150",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 77.762,
+     "e_coh": 5.5522,
+     "cut_bdes": [
+      113.422,
+      77.762,
+      129.535
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 43.194,
+     "e_coh": 4.5019,
+     "cut_bdes": [
+      93.878,
+      43.194,
+      84.671
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-017": {
+   "geom_hash": "31548745241de2e7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 97.016,
+     "e_coh": 4.8451,
+     "cut_bdes": [
+      97.016,
+      210.83,
+      125.69
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 54.835,
+     "e_coh": 4.0452,
+     "cut_bdes": [
+      54.835,
+      145.334,
+      91.632
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "INHIB-018": {
+   "geom_hash": "2edcccd3569d1aa5",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 78.111,
+     "e_coh": 5.3544,
+     "cut_bdes": [
+      85.647,
+      245.027,
+      78.111
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 46.982,
+     "e_coh": 4.2759,
+     "cut_bdes": [
+      76.061,
+      174.214,
+      46.982
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-030": {
+   "geom_hash": "48e3e5d55018a90a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 73.888,
+     "e_coh": 4.0286,
+     "cut_bdes": [
+      73.888
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 63.751,
+     "e_coh": 3.4525,
+     "cut_bdes": [
+      63.751
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-034": {
+   "geom_hash": "df208306a02c9a36",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.099,
+     "e_coh": 3.9742,
+     "cut_bdes": [
+      62.099
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 58.903,
+     "e_coh": 3.3758,
+     "cut_bdes": [
+      58.903
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-035": {
+   "geom_hash": "836eb036686fcb36",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 67.785,
+     "e_coh": 4.3143,
+     "cut_bdes": [
+      67.785
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 46.782,
+     "e_coh": 3.705,
+     "cut_bdes": [
+      46.782
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-040": {
+   "geom_hash": "68225cde025c80b0",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": null,
+     "e_coh": 2.6262,
+     "cut_bdes": []
+    },
+    "MACE-MP-0": {
+     "bde_min": null,
+     "e_coh": 2.1626,
+     "cut_bdes": []
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-053": {
+   "geom_hash": "44be7364d06249ba",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 59.915,
+     "e_coh": 4.3612,
+     "cut_bdes": [
+      61.93,
+      59.915
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 42.838,
+     "e_coh": 3.6986,
+     "cut_bdes": [
+      56.587,
+      42.838
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-074": {
+   "geom_hash": "a4874d7ea699c35f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 95.463,
+     "e_coh": 2.6956,
+     "cut_bdes": [
+      95.463
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 62.68,
+     "e_coh": 2.0014,
+     "cut_bdes": [
+      62.68
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-094": {
+   "geom_hash": "b1d1742dbec0371d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 54.859,
+     "e_coh": 4.2797,
+     "cut_bdes": [
+      54.859
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 42.737,
+     "e_coh": 3.6715,
+     "cut_bdes": [
+      42.737
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-100": {
+   "geom_hash": "2002ebe485596a22",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 17.65,
+     "e_coh": 5.8393,
+     "cut_bdes": [
+      41.403,
+      17.65
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 25.568,
+     "e_coh": 4.7157,
+     "cut_bdes": [
+      25.568,
+      28.753
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-109": {
+   "geom_hash": "eac4c65c80944100",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.833,
+     "e_coh": 2.5804,
+     "cut_bdes": [
+      84.833
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 55.883,
+     "e_coh": 1.6453,
+     "cut_bdes": [
+      55.883
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-114": {
+   "geom_hash": "31822a8d13d2c9d4",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 24.992,
+     "e_coh": 5.5451,
+     "cut_bdes": [
+      34.929,
+      24.992,
+      34.929
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 25.413,
+     "e_coh": 4.4722,
+     "cut_bdes": [
+      25.413,
+      51.371,
+      25.413
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-115": {
+   "geom_hash": "6885e32a15af1fcf",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 106.675,
+     "e_coh": 5.4948,
+     "cut_bdes": [
+      106.675
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 105.11,
+     "e_coh": 4.2937,
+     "cut_bdes": [
+      105.11
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-121": {
+   "geom_hash": "39b5529b8de94b8c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 38.374,
+     "e_coh": 4.4329,
+     "cut_bdes": [
+      76.473,
+      38.374
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 24.237,
+     "e_coh": 3.7665,
+     "cut_bdes": [
+      74.408,
+      24.237
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-122": {
+   "geom_hash": "26c74dd809a7b12e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 66.209,
+     "e_coh": 5.5215,
+     "cut_bdes": [
+      66.209,
+      66.209
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 53.91,
+     "e_coh": 4.4206,
+     "cut_bdes": [
+      53.91,
+      53.91
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-123": {
+   "geom_hash": "3e8dc99e79ac47b6",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 90.812,
+     "e_coh": 5.4262,
+     "cut_bdes": [
+      90.812
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 27.975,
+     "e_coh": 4.4148,
+     "cut_bdes": [
+      27.975
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-124": {
+   "geom_hash": "66d5748b4cad38ef",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.538,
+     "e_coh": 4.8141,
+     "cut_bdes": [
+      62.538
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 34.804,
+     "e_coh": 4.0441,
+     "cut_bdes": [
+      34.804
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-125": {
+   "geom_hash": "5499d60e926f6861",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.102,
+     "e_coh": 4.4468,
+     "cut_bdes": [
+      58.102,
+      85.824,
+      121.563,
+      95.868
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 42.351,
+     "e_coh": 3.7696,
+     "cut_bdes": [
+      42.351,
+      51.358,
+      84.919,
+      78.138
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-126": {
+   "geom_hash": "8c3f8de8020f669a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 114.627,
+     "e_coh": 5.3755,
+     "cut_bdes": [
+      117.026,
+      114.627
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 40.243,
+     "e_coh": 4.5141,
+     "cut_bdes": [
+      40.243,
+      55.463
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-127": {
+   "geom_hash": "3306022020935b8e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 6.936,
+     "e_coh": 5.4657,
+     "cut_bdes": [
+      6.936,
+      6.936
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 14.163,
+     "e_coh": 4.4183,
+     "cut_bdes": [
+      14.163,
+      14.163
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-128": {
+   "geom_hash": "0d9292b069c5d169",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 64.452,
+     "e_coh": 5.3214,
+     "cut_bdes": [
+      64.452,
+      78.257
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 30.142,
+     "e_coh": 4.3898,
+     "cut_bdes": [
+      30.142,
+      39.034
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-129": {
+   "geom_hash": "76485e3dabb06efb",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 55.574,
+     "e_coh": 4.4336,
+     "cut_bdes": [
+      55.574
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 65.704,
+     "e_coh": 3.7751,
+     "cut_bdes": [
+      65.704
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-130": {
+   "geom_hash": "c1d0a28cbc9eb518",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.73,
+     "e_coh": 5.5449,
+     "cut_bdes": [
+      83.73,
+      83.73
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 46.954,
+     "e_coh": 4.4465,
+     "cut_bdes": [
+      46.954,
+      46.954
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-131": {
+   "geom_hash": "f26a7c64f874f113",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 86.241,
+     "e_coh": 5.2069,
+     "cut_bdes": [
+      86.241
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 31.156,
+     "e_coh": 4.2935,
+     "cut_bdes": [
+      31.156
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-132": {
+   "geom_hash": "8778db1dcd663980",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": -22.745,
+     "e_coh": 5.4177,
+     "cut_bdes": [
+      -22.745,
+      -22.745
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 9.546,
+     "e_coh": 4.3988,
+     "cut_bdes": [
+      9.546,
+      9.546
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-133": {
+   "geom_hash": "b1e331559b1d7cab",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 38.374,
+     "e_coh": 4.4329,
+     "cut_bdes": [
+      76.473,
+      38.374
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 24.237,
+     "e_coh": 3.7665,
+     "cut_bdes": [
+      74.409,
+      24.237
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-134": {
+   "geom_hash": "87b90d1872a36133",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.147,
+     "e_coh": 4.2628,
+     "cut_bdes": [
+      58.147
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 16.447,
+     "e_coh": 3.5857,
+     "cut_bdes": [
+      16.447
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-135": {
+   "geom_hash": "51961c570dc57fa3",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 106.813,
+     "e_coh": 2.3159,
+     "cut_bdes": [
+      106.813
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 63.824,
+     "e_coh": 1.3838,
+     "cut_bdes": [
+      63.824
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-136": {
+   "geom_hash": "6287d01f95ad3b2c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 21.484,
+     "e_coh": 5.0774,
+     "cut_bdes": [
+      21.484
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 33.09,
+     "e_coh": 4.1949,
+     "cut_bdes": [
+      33.09
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-138": {
+   "geom_hash": "0fa7fa17728d202f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 114.165,
+     "e_coh": 2.4753,
+     "cut_bdes": [
+      114.165
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 48.635,
+     "e_coh": 1.0545,
+     "cut_bdes": [
+      48.635
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-139": {
+   "geom_hash": "9dbc508706fb3019",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 64.52,
+     "e_coh": 4.71,
+     "cut_bdes": [
+      65.252,
+      70.206,
+      64.52
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 41.247,
+     "e_coh": 3.8801,
+     "cut_bdes": [
+      47.934,
+      41.247,
+      61.936
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-140": {
+   "geom_hash": "92c19f24446be109",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 17.453,
+     "e_coh": 4.3562,
+     "cut_bdes": [
+      65.308,
+      17.453
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 11.777,
+     "e_coh": 3.7043,
+     "cut_bdes": [
+      51.929,
+      11.777
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-141": {
+   "geom_hash": "90ac0df7d2241719",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 23.95,
+     "e_coh": 5.321,
+     "cut_bdes": [
+      117.082,
+      23.95
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": -14.519,
+     "e_coh": 4.3696,
+     "cut_bdes": [
+      -14.519,
+      19.796
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-142": {
+   "geom_hash": "42ae9a4b5bf23005",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 110.45,
+     "e_coh": 5.2803,
+     "cut_bdes": [
+      110.45,
+      119.919
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 33.095,
+     "e_coh": 4.4497,
+     "cut_bdes": [
+      33.095,
+      75.014
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-143": {
+   "geom_hash": "5c42d4ccc582e3ae",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 114.74,
+     "e_coh": 5.438,
+     "cut_bdes": [
+      116.485,
+      114.74
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 41.355,
+     "e_coh": 4.5652,
+     "cut_bdes": [
+      41.355,
+      57.027
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-145": {
+   "geom_hash": "3669a275e2319082",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.516,
+     "e_coh": 5.3195,
+     "cut_bdes": [
+      74.586,
+      62.516
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 25.708,
+     "e_coh": 4.3883,
+     "cut_bdes": [
+      38.113,
+      25.708
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-146": {
+   "geom_hash": "c73d2e1c03d373ee",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 45.035,
+     "e_coh": 6.2614,
+     "cut_bdes": [
+      151.864,
+      45.035
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 47.301,
+     "e_coh": 4.9234,
+     "cut_bdes": [
+      50.136,
+      47.301
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-147": {
+   "geom_hash": "1913fcc10def634a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 80.126,
+     "e_coh": 5.0683,
+     "cut_bdes": [
+      80.126
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 41.215,
+     "e_coh": 4.2551,
+     "cut_bdes": [
+      41.215
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-148": {
+   "geom_hash": "7cd9b222298e945f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 77.553,
+     "e_coh": 4.4051,
+     "cut_bdes": [
+      77.553
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 82.072,
+     "e_coh": 3.7544,
+     "cut_bdes": [
+      82.072
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-149": {
+   "geom_hash": "61ee9ce3b597ae3e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 59.678,
+     "e_coh": 4.7572,
+     "cut_bdes": [
+      122.295,
+      59.678,
+      85.036
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 8.599,
+     "e_coh": 3.9827,
+     "cut_bdes": [
+      73.22,
+      13.518,
+      8.599
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-150": {
+   "geom_hash": "d4b214fed380a233",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 67.785,
+     "e_coh": 4.2006,
+     "cut_bdes": [
+      67.785,
+      106.813
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 45.974,
+     "e_coh": 3.5788,
+     "cut_bdes": [
+      45.974,
+      69.889
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-151": {
+   "geom_hash": "b0e1a0f2383a6ed0",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 65.567,
+     "e_coh": 1.8678,
+     "cut_bdes": [
+      65.567
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 46.823,
+     "e_coh": 1.2586,
+     "cut_bdes": [
+      46.823
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-153": {
+   "geom_hash": "7304d4f08d0c2525",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 70.871,
+     "e_coh": 4.8072,
+     "cut_bdes": [
+      70.871
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 33.693,
+     "e_coh": 4.0412,
+     "cut_bdes": [
+      33.693
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-154": {
+   "geom_hash": "dc103db20a19e10b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 56.289,
+     "e_coh": 4.1134,
+     "cut_bdes": [
+      56.289,
+      60.759
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 44.643,
+     "e_coh": 3.5129,
+     "cut_bdes": [
+      44.643,
+      57.623
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-155": {
+   "geom_hash": "b9f9d80f041a1a95",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 15.674,
+     "e_coh": 4.4564,
+     "cut_bdes": [
+      63.934,
+      15.674
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 11.305,
+     "e_coh": 3.7382,
+     "cut_bdes": [
+      44.601,
+      11.305
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-156": {
+   "geom_hash": "80efdb691498d9d1",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 13.433,
+     "e_coh": 4.4674,
+     "cut_bdes": [
+      65.376,
+      13.433
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 16.283,
+     "e_coh": 3.7243,
+     "cut_bdes": [
+      48.943,
+      16.283
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-157": {
+   "geom_hash": "62fa7833803509fe",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 122.723,
+     "e_coh": 5.6064,
+     "cut_bdes": [
+      132.97,
+      122.723
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 12.48,
+     "e_coh": 4.4279,
+     "cut_bdes": [
+      33.227,
+      12.48
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-158": {
+   "geom_hash": "a67fbb55255a7b03",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 123.759,
+     "e_coh": 5.7121,
+     "cut_bdes": [
+      132.193,
+      123.759
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 14.925,
+     "e_coh": 4.4798,
+     "cut_bdes": [
+      34.805,
+      14.925
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-159": {
+   "geom_hash": "dc638d4d03cc4965",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 75.949,
+     "e_coh": 5.0492,
+     "cut_bdes": [
+      75.949
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 71.837,
+     "e_coh": 4.2455,
+     "cut_bdes": [
+      71.837
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-161": {
+   "geom_hash": "5424fe9c1752d74c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 41.476,
+     "e_coh": 5.0138,
+     "cut_bdes": [
+      55.625,
+      41.476
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 23.488,
+     "e_coh": 4.186,
+     "cut_bdes": [
+      23.488,
+      48.063
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-162": {
+   "geom_hash": "e14880bb8aee15d4",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 32.114,
+     "e_coh": 5.1028,
+     "cut_bdes": [
+      32.114
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 27.483,
+     "e_coh": 4.2125,
+     "cut_bdes": [
+      27.483
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-163": {
+   "geom_hash": "2584a9af1415ad21",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 54.009,
+     "e_coh": 5.8161,
+     "cut_bdes": [
+      115.753,
+      54.009,
+      57.803
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 17.491,
+     "e_coh": 4.6658,
+     "cut_bdes": [
+      17.491,
+      38.135,
+      55.139
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-164": {
+   "geom_hash": "2b28447cc98ee324",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 135.132,
+     "e_coh": 5.819,
+     "cut_bdes": [
+      135.132
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 21.502,
+     "e_coh": 4.5743,
+     "cut_bdes": [
+      21.502
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-165": {
+   "geom_hash": "69294279c8dd926d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 69.362,
+     "e_coh": 4.5436,
+     "cut_bdes": [
+      82.739,
+      69.362
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 28.611,
+     "e_coh": 3.854,
+     "cut_bdes": [
+      59.969,
+      28.611
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-166": {
+   "geom_hash": "3e25211f76b5870b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 35.311,
+     "e_coh": 4.0997,
+     "cut_bdes": [
+      78.212,
+      35.311
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 41.573,
+     "e_coh": 3.5063,
+     "cut_bdes": [
+      63.958,
+      41.573
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-167": {
+   "geom_hash": "d829340b0d40ea5e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 61.39,
+     "e_coh": 3.9363,
+     "cut_bdes": [
+      61.39
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 47.693,
+     "e_coh": 3.3425,
+     "cut_bdes": [
+      47.693
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-168": {
+   "geom_hash": "7bc949a380f43c32",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 93.087,
+     "e_coh": 4.7632,
+     "cut_bdes": [
+      93.087
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 79.623,
+     "e_coh": 3.9478,
+     "cut_bdes": [
+      79.623
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-169": {
+   "geom_hash": "71253e6bcc3f9048",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 72.109,
+     "e_coh": 5.0961,
+     "cut_bdes": [
+      72.109
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 28.409,
+     "e_coh": 4.1983,
+     "cut_bdes": [
+      28.409
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-171": {
+   "geom_hash": "d5ff88c3521faa29",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 93.593,
+     "e_coh": 2.0293,
+     "cut_bdes": [
+      93.593
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 51.011,
+     "e_coh": 1.106,
+     "cut_bdes": [
+      51.011
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-172": {
+   "geom_hash": "c1a6940805b816c6",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.054,
+     "e_coh": 2.3252,
+     "cut_bdes": [
+      83.054
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 50.22,
+     "e_coh": 1.5777,
+     "cut_bdes": [
+      50.22
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-173": {
+   "geom_hash": "e86d8658b7dfa952",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 68.596,
+     "e_coh": 4.2516,
+     "cut_bdes": [
+      68.596,
+      73.978
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 44.382,
+     "e_coh": 3.6463,
+     "cut_bdes": [
+      44.382,
+      63.113
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-174": {
+   "geom_hash": "ecc0866b52f9d05b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 78.088,
+     "e_coh": 1.6931,
+     "cut_bdes": [
+      78.088
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 41.905,
+     "e_coh": 0.9086,
+     "cut_bdes": [
+      41.905
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-175": {
+   "geom_hash": "6836bc7997029bd3",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 72.717,
+     "e_coh": 4.5039,
+     "cut_bdes": [
+      72.717,
+      76.884
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 49.731,
+     "e_coh": 3.8051,
+     "cut_bdes": [
+      55.242,
+      49.731
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-176": {
+   "geom_hash": "03de470b86a2fc0f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 75.149,
+     "e_coh": 4.455,
+     "cut_bdes": [
+      75.149,
+      97.681
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 66.076,
+     "e_coh": 3.7269,
+     "cut_bdes": [
+      66.076,
+      67.046
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-177": {
+   "geom_hash": "30b331315846c73e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 76.501,
+     "e_coh": 4.017,
+     "cut_bdes": [
+      76.501,
+      95.874
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 62.311,
+     "e_coh": 3.4089,
+     "cut_bdes": [
+      62.311,
+      66.938
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-178": {
+   "geom_hash": "e3e04a6f3055f914",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 15.359,
+     "e_coh": 4.4741,
+     "cut_bdes": [
+      75.69,
+      15.359
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 9.928,
+     "e_coh": 3.7622,
+     "cut_bdes": [
+      55.426,
+      9.928
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-179": {
+   "geom_hash": "7ed47e7940791c2f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 15.359,
+     "e_coh": 4.4741,
+     "cut_bdes": [
+      75.69,
+      15.359
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 9.928,
+     "e_coh": 3.7622,
+     "cut_bdes": [
+      55.426,
+      9.928
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-181": {
+   "geom_hash": "198c64727c748f1b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 63.529,
+     "e_coh": 4.1837,
+     "cut_bdes": [
+      63.529,
+      65.021
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 64.378,
+     "e_coh": 3.5321,
+     "cut_bdes": [
+      64.378,
+      66.084
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-182": {
+   "geom_hash": "7cafce25acf4ef91",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 72.368,
+     "e_coh": 4.7238,
+     "cut_bdes": [
+      72.368,
+      72.717
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 55.882,
+     "e_coh": 3.936,
+     "cut_bdes": [
+      61.087,
+      55.882
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-183": {
+   "geom_hash": "4aefcb4737260cd1",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 77.356,
+     "e_coh": 4.7272,
+     "cut_bdes": [
+      77.356
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 53.614,
+     "e_coh": 3.9442,
+     "cut_bdes": [
+      53.614
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-184": {
+   "geom_hash": "5a0df8cd72373bab",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.358,
+     "e_coh": 3.8248,
+     "cut_bdes": [
+      62.358,
+      98.514
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 66.909,
+     "e_coh": 3.1946,
+     "cut_bdes": [
+      66.909,
+      67.498
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-186": {
+   "geom_hash": "1374ba6a8e759972",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 60.072,
+     "e_coh": 4.4795,
+     "cut_bdes": [
+      60.286,
+      60.072
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 47.301,
+     "e_coh": 3.7816,
+     "cut_bdes": [
+      57.72,
+      47.301
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-187": {
+   "geom_hash": "e9baf804d2f475ad",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 64.205,
+     "e_coh": 4.6506,
+     "cut_bdes": [
+      96.78,
+      64.205
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 51.812,
+     "e_coh": 3.9152,
+     "cut_bdes": [
+      60.854,
+      51.812
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-188": {
+   "geom_hash": "d6b7a720b008fdc7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.544,
+     "e_coh": 4.4624,
+     "cut_bdes": [
+      91.544,
+      118.861,
+      98.784
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 48.639,
+     "e_coh": 3.7334,
+     "cut_bdes": [
+      75.169,
+      92.434,
+      48.639
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-189": {
+   "geom_hash": "3e0d47d989f1a697",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 109.774,
+     "e_coh": 5.3231,
+     "cut_bdes": [
+      109.774,
+      119.469
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 34.056,
+     "e_coh": 4.4861,
+     "cut_bdes": [
+      34.056,
+      76.497
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-190": {
+   "geom_hash": "0bd5b1af36ccb7ea",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 131.607,
+     "e_coh": 5.52,
+     "cut_bdes": [
+      132.981,
+      131.607
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 19.998,
+     "e_coh": 4.4283,
+     "cut_bdes": [
+      20.958,
+      19.998
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-191": {
+   "geom_hash": "7c970384ea66a50d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 74.001,
+     "e_coh": 5.2163,
+     "cut_bdes": [
+      96.397,
+      74.001
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 8.259,
+     "e_coh": 4.2898,
+     "cut_bdes": [
+      8.259,
+      40.894
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-001": {
+   "geom_hash": "fa622ad6c2fcc49d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.062,
+     "e_coh": 4.4351,
+     "cut_bdes": [
+      58.062
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 48.62,
+     "e_coh": 3.8445,
+     "cut_bdes": [
+      48.62
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-002": {
+   "geom_hash": "11fe71b5cc3070ab",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 73.171,
+     "e_coh": 4.4679,
+     "cut_bdes": [
+      73.171
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 73.598,
+     "e_coh": 3.6826,
+     "cut_bdes": [
+      73.598
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-008": {
+   "geom_hash": "573705a24d1cac7c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 17.346,
+     "e_coh": 4.2591,
+     "cut_bdes": [
+      17.346
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 46.417,
+     "e_coh": 3.7088,
+     "cut_bdes": [
+      46.417
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-011": {
+   "geom_hash": "191aa175d1728cb7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 75.335,
+     "e_coh": 4.6526,
+     "cut_bdes": [
+      75.335
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 53.892,
+     "e_coh": 3.8926,
+     "cut_bdes": [
+      53.892
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-012": {
+   "geom_hash": "e0be8bf78f425f9e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.518,
+     "e_coh": 4.4091,
+     "cut_bdes": [
+      58.518
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 47.196,
+     "e_coh": 3.7773,
+     "cut_bdes": [
+      47.196
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-013": {
+   "geom_hash": "7939d830c34d2ec7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.631,
+     "e_coh": 4.539,
+     "cut_bdes": [
+      58.631
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 39.682,
+     "e_coh": 3.9015,
+     "cut_bdes": [
+      39.682
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-014": {
+   "geom_hash": "947de65a1da14cd5",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 57.347,
+     "e_coh": 4.1619,
+     "cut_bdes": [
+      57.347
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 72.446,
+     "e_coh": 3.6438,
+     "cut_bdes": [
+      72.446
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-004": {
+   "geom_hash": "4c405bcde34a9dda",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 63.675,
+     "e_coh": 6.094,
+     "cut_bdes": [
+      63.675
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 25.525,
+     "e_coh": 4.9467,
+     "cut_bdes": [
+      25.525
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-015": {
+   "geom_hash": "1e24c47aee0ca120",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 71.287,
+     "e_coh": 6.0297,
+     "cut_bdes": [
+      71.287
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 51.833,
+     "e_coh": 4.9515,
+     "cut_bdes": [
+      51.833
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-016": {
+   "geom_hash": "3a2862f1df973c21",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.709,
+     "e_coh": 6.122,
+     "cut_bdes": [
+      84.709
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 59.444,
+     "e_coh": 4.9728,
+     "cut_bdes": [
+      59.444
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-017": {
+   "geom_hash": "eaa682471800baca",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.33,
+     "e_coh": 6.1724,
+     "cut_bdes": [
+      91.33
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 57.75,
+     "e_coh": 4.9887,
+     "cut_bdes": [
+      57.75
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-018": {
+   "geom_hash": "2f6b261fb68b16d5",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.459,
+     "e_coh": 6.1068,
+     "cut_bdes": [
+      62.459
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 28.642,
+     "e_coh": 4.9856,
+     "cut_bdes": [
+      28.642
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-019": {
+   "geom_hash": "2ba49e5076be3702",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 70.386,
+     "e_coh": 5.964,
+     "cut_bdes": [
+      70.386
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 40.59,
+     "e_coh": 4.8319,
+     "cut_bdes": [
+      40.59
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-007": {
+   "geom_hash": "e1c55b77ebc28c63",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 102.72,
+     "e_coh": 5.6074,
+     "cut_bdes": [
+      102.72
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 102.237,
+     "e_coh": 4.3482,
+     "cut_bdes": [
+      102.237
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-020": {
+   "geom_hash": "ef327db1b9f75688",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 127.7,
+     "e_coh": 6.1499,
+     "cut_bdes": [
+      127.7
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 110.877,
+     "e_coh": 4.4785,
+     "cut_bdes": [
+      110.877
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-021": {
+   "geom_hash": "21527ca0f4c176b8",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 131.923,
+     "e_coh": 6.4003,
+     "cut_bdes": [
+      131.923
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 117.637,
+     "e_coh": 4.6202,
+     "cut_bdes": [
+      117.637
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-022": {
+   "geom_hash": "3dc653fb51a74d4a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 139.906,
+     "e_coh": 5.6541,
+     "cut_bdes": [
+      139.906
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 114.65,
+     "e_coh": 4.2529,
+     "cut_bdes": [
+      114.65
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-023": {
+   "geom_hash": "b1c309b8adddccaa",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 132.519,
+     "e_coh": 5.3903,
+     "cut_bdes": [
+      132.519
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 115.587,
+     "e_coh": 3.9943,
+     "cut_bdes": [
+      115.587
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-024": {
+   "geom_hash": "417722b89cdc8979",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 112.004,
+     "e_coh": 5.9547,
+     "cut_bdes": [
+      112.004
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 106.669,
+     "e_coh": 4.5098,
+     "cut_bdes": [
+      106.669
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-025": {
+   "geom_hash": "18cd473c5a03f269",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 88.65,
+     "e_coh": 5.2773,
+     "cut_bdes": [
+      88.65
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 72.721,
+     "e_coh": 3.644,
+     "cut_bdes": [
+      72.721
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-006": {
+   "geom_hash": "49a25e78aec411ab",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 59.295,
+     "e_coh": 4.9558,
+     "cut_bdes": [
+      78.01,
+      59.295
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 45.725,
+     "e_coh": 3.6418,
+     "cut_bdes": [
+      70.59,
+      45.725
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-026": {
+   "geom_hash": "4a2eb5b187f24f6f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.792,
+     "e_coh": 5.6633,
+     "cut_bdes": [
+      91.792,
+      120.679
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 75.098,
+     "e_coh": 3.9823,
+     "cut_bdes": [
+      75.098,
+      86.43
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-027": {
+   "geom_hash": "27bc671a20588e87",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 97.095,
+     "e_coh": 5.4376,
+     "cut_bdes": [
+      97.095,
+      237.809,
+      112.443
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 88.6,
+     "e_coh": 4.2383,
+     "cut_bdes": [
+      97.284,
+      176.438,
+      88.6
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-028": {
+   "geom_hash": "a20170d93c08ea19",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 113.31,
+     "e_coh": 5.7586,
+     "cut_bdes": [
+      240.866,
+      113.31
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 85.331,
+     "e_coh": 4.2712,
+     "cut_bdes": [
+      179.584,
+      85.331
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-029": {
+   "geom_hash": "75dfbce5c20af62e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 109.369,
+     "e_coh": 6.2323,
+     "cut_bdes": [
+      236.345,
+      114.413,
+      109.369
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 85.064,
+     "e_coh": 4.9482,
+     "cut_bdes": [
+      164.962,
+      85.064,
+      96.327
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-030": {
+   "geom_hash": "7a009ae41b2fa071",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 88.053,
+     "e_coh": 6.551,
+     "cut_bdes": [
+      237.359,
+      116.598,
+      88.053
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 82.275,
+     "e_coh": 4.7898,
+     "cut_bdes": [
+      178.801,
+      89.309,
+      82.275
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-031": {
+   "geom_hash": "b3bd707c54423093",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 80.667,
+     "e_coh": 5.1013,
+     "cut_bdes": [
+      80.667,
+      93.312
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 62.862,
+     "e_coh": 4.1562,
+     "cut_bdes": [
+      67.469,
+      62.862
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-005": {
+   "geom_hash": "3f4b11ad8d2663fc",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 90.784,
+     "e_coh": 4.6514,
+     "cut_bdes": [
+      91.84,
+      90.784
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 70.202,
+     "e_coh": 3.959,
+     "cut_bdes": [
+      87.356,
+      70.202
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-032": {
+   "geom_hash": "56634e3fd3973964",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.933,
+     "e_coh": 4.5718,
+     "cut_bdes": [
+      92.546,
+      91.933
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 70.25,
+     "e_coh": 3.9018,
+     "cut_bdes": [
+      88.509,
+      70.25
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-033": {
+   "geom_hash": "89f41db47aef58ff",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.448,
+     "e_coh": 4.6207,
+     "cut_bdes": [
+      92.422,
+      91.448
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 69.691,
+     "e_coh": 3.9366,
+     "cut_bdes": [
+      88.56,
+      69.691
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-034": {
+   "geom_hash": "f2199a482e772a88",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.201,
+     "e_coh": 4.6737,
+     "cut_bdes": [
+      91.994,
+      91.201
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 70.617,
+     "e_coh": 3.975,
+     "cut_bdes": [
+      87.32,
+      70.617
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-035": {
+   "geom_hash": "6d45003938196988",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 85.531,
+     "e_coh": 4.7707,
+     "cut_bdes": [
+      85.531
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 64.435,
+     "e_coh": 4.0527,
+     "cut_bdes": [
+      64.435
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-036": {
+   "geom_hash": "3ca3fa5b7b074c59",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 90.103,
+     "e_coh": 5.1282,
+     "cut_bdes": [
+      90.103
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 52.872,
+     "e_coh": 4.3096,
+     "cut_bdes": [
+      52.872
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-037": {
+   "geom_hash": "ddcf6677fbb931bb",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.144,
+     "e_coh": 4.6191,
+     "cut_bdes": [
+      83.336,
+      83.144
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 43.718,
+     "e_coh": 3.9331,
+     "cut_bdes": [
+      43.718,
+      64.364
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-003": {
+   "geom_hash": "2286f76de386610b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 16.935,
+     "e_coh": 4.7926,
+     "cut_bdes": [
+      16.935
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 6.849,
+     "e_coh": 3.8515,
+     "cut_bdes": [
+      6.849
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-009": {
+   "geom_hash": "9555e400bfcd51a7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 69.902,
+     "e_coh": 3.3121,
+     "cut_bdes": [
+      101.453,
+      69.902
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 65.195,
+     "e_coh": 2.7472,
+     "cut_bdes": [
+      87.417,
+      65.195
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-010": {
+   "geom_hash": "6f9f77e4609843f0",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 76.748,
+     "e_coh": 5.5122,
+     "cut_bdes": [
+      76.748
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 41.161,
+     "e_coh": 4.4977,
+     "cut_bdes": [
+      41.161
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-038": {
+   "geom_hash": "3bf1c0478d643f95",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.358,
+     "e_coh": 4.4708,
+     "cut_bdes": [
+      62.358
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 61.953,
+     "e_coh": 3.5867,
+     "cut_bdes": [
+      61.953
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-039": {
+   "geom_hash": "0a738ec6d72f9f3a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 70.623,
+     "e_coh": 3.4699,
+     "cut_bdes": [
+      102.579,
+      70.623
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 54.795,
+     "e_coh": 2.8184,
+     "cut_bdes": [
+      81.761,
+      54.795
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "NEG-040": {
+   "geom_hash": "84d7c4639e6a5d0e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 66.232,
+     "e_coh": 5.3992,
+     "cut_bdes": [
+      66.232
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": -3.271,
+     "e_coh": 4.4504,
+     "cut_bdes": [
+      -3.271
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_01": {
+   "geom_hash": "275a2531fb078571",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.814,
+     "e_coh": 5.7802,
+     "cut_bdes": [
+      209.389,
+      91.814
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 81.661,
+     "e_coh": 2.9899,
+     "cut_bdes": [
+      159.923,
+      81.661
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_02": {
+   "geom_hash": "d9c0ab7707cac00b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 86.004,
+     "e_coh": 2.873,
+     "cut_bdes": [
+      86.004
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 60.965,
+     "e_coh": 1.4563,
+     "cut_bdes": [
+      60.965
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_03": {
+   "geom_hash": "bcea9889640b27e7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 30.976,
+     "e_coh": 8.1714,
+     "cut_bdes": [
+      30.976
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 24.804,
+     "e_coh": 5.504,
+     "cut_bdes": [
+      24.804
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_04": {
+   "geom_hash": "ae4a9098b5e98f96",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.594,
+     "e_coh": 5.2894,
+     "cut_bdes": [
+      83.594,
+      186.283
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 52.241,
+     "e_coh": 4.2258,
+     "cut_bdes": [
+      52.241,
+      108.039
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_05": {
+   "geom_hash": "4db18bcee8255ffc",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 70.6,
+     "e_coh": 3.7191,
+     "cut_bdes": [
+      70.6
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 69.009,
+     "e_coh": 2.7008,
+     "cut_bdes": [
+      69.009
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_06": {
+   "geom_hash": "b21c3f50aea5e341",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 34.163,
+     "e_coh": 8.3035,
+     "cut_bdes": [
+      34.163
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 24.374,
+     "e_coh": 5.5557,
+     "cut_bdes": [
+      24.374
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_07": {
+   "geom_hash": "037afdb1d6c19493",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.569,
+     "e_coh": 4.9801,
+     "cut_bdes": [
+      92.569
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 49.343,
+     "e_coh": 4.0764,
+     "cut_bdes": [
+      49.343
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_08": {
+   "geom_hash": "fc984c7af24317a3",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.443,
+     "e_coh": 4.7273,
+     "cut_bdes": [
+      91.443,
+      153.035
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 78.03,
+     "e_coh": 3.9982,
+     "cut_bdes": [
+      78.03,
+      113.205
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_09": {
+   "geom_hash": "f7ad5e75c139b624",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 66.637,
+     "e_coh": 3.6277,
+     "cut_bdes": [
+      66.637
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 60.935,
+     "e_coh": 2.9062,
+     "cut_bdes": [
+      60.935
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_10": {
+   "geom_hash": "9fe4956f9e016c2c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 78.539,
+     "e_coh": 4.6496,
+     "cut_bdes": [
+      78.539
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 58.403,
+     "e_coh": 3.9576,
+     "cut_bdes": [
+      58.403
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_11": {
+   "geom_hash": "f77b8dd513f2adce",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.203,
+     "e_coh": 4.1675,
+     "cut_bdes": [
+      84.203
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 56.351,
+     "e_coh": 3.3196,
+     "cut_bdes": [
+      56.351
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_12": {
+   "geom_hash": "8a60c6d79869967f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 93.385,
+     "e_coh": 5.085,
+     "cut_bdes": [
+      105.326,
+      93.385
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 30.227,
+     "e_coh": 4.1975,
+     "cut_bdes": [
+      30.227,
+      90.459
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_13": {
+   "geom_hash": "bf7b2533f518ae21",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.597,
+     "e_coh": 5.066,
+     "cut_bdes": [
+      99.663,
+      92.597
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 33.12,
+     "e_coh": 4.1887,
+     "cut_bdes": [
+      33.12,
+      89.865
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_14": {
+   "geom_hash": "98db8a61b8cffdde",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 117.082,
+     "e_coh": 5.2378,
+     "cut_bdes": [
+      117.082
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 82.809,
+     "e_coh": 3.6552,
+     "cut_bdes": [
+      82.809
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_15": {
+   "geom_hash": "dbc2efcc4ddf5e04",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 82.311,
+     "e_coh": 3.7211,
+     "cut_bdes": [
+      82.311
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 81.896,
+     "e_coh": 3.1555,
+     "cut_bdes": [
+      81.896
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_16": {
+   "geom_hash": "50f66fcc4e10998e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 42.36,
+     "e_coh": 6.2053,
+     "cut_bdes": [
+      81.928,
+      42.36
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 21.441,
+     "e_coh": 4.894,
+     "cut_bdes": [
+      55.174,
+      21.441
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_17": {
+   "geom_hash": "8ceef94f28722414",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": null,
+     "e_coh": 4.8542,
+     "cut_bdes": []
+    },
+    "MACE-MP-0": {
+     "bde_min": null,
+     "e_coh": 4.1061,
+     "cut_bdes": []
+    }
+   },
+   "errors": {}
+  },
+  "EXP_18": {
+   "geom_hash": "a9908428fe14b70c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 59.43,
+     "e_coh": 4.7195,
+     "cut_bdes": [
+      59.43
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 71.0,
+     "e_coh": 3.9049,
+     "cut_bdes": [
+      71.0
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_19": {
+   "geom_hash": "f18bfa7a4a87044e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 53.868,
+     "e_coh": 4.8164,
+     "cut_bdes": [
+      53.868
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 58.939,
+     "e_coh": 4.0463,
+     "cut_bdes": [
+      58.939
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_20": {
+   "geom_hash": "2f2b019b583ceb41",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 54.746,
+     "e_coh": 4.6555,
+     "cut_bdes": [
+      54.746
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 69.296,
+     "e_coh": 3.9056,
+     "cut_bdes": [
+      69.296
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_21": {
+   "geom_hash": "ea8f268c7c13ad00",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 35.424,
+     "e_coh": 5.0951,
+     "cut_bdes": [
+      94.959,
+      104.065,
+      35.424
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_22": {
+   "geom_hash": "dde3b7bcf6f29fba",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 55.976,
+     "e_coh": 4.935,
+     "cut_bdes": [
+      83.73,
+      55.976
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 7.281,
+     "e_coh": 4.0581,
+     "cut_bdes": [
+      7.281,
+      44.692
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_23": {
+   "geom_hash": "5ca00415c442df1d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 88.144,
+     "e_coh": 4.8652,
+     "cut_bdes": [
+      88.144
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 28.354,
+     "e_coh": 4.1076,
+     "cut_bdes": [
+      28.354
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_24": {
+   "geom_hash": "846811318e9d1365",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 99.347,
+     "e_coh": 5.6038,
+     "cut_bdes": [
+      99.347,
+      99.347
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": -12.387,
+     "e_coh": 4.6118,
+     "cut_bdes": [
+      -12.387,
+      -12.387
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_25": {
+   "geom_hash": "9992905da17b131a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 66.879,
+     "e_coh": 4.3234,
+     "cut_bdes": [
+      66.879
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 42.889,
+     "e_coh": 3.5825,
+     "cut_bdes": [
+      42.889
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_26": {
+   "geom_hash": "538d8001cb3d560c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 79.507,
+     "e_coh": 4.5095,
+     "cut_bdes": [
+      79.507
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 77.318,
+     "e_coh": 3.8048,
+     "cut_bdes": [
+      77.318
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_27": {
+   "geom_hash": "d603a8570c296ec3",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 59.059,
+     "e_coh": 4.5168,
+     "cut_bdes": [
+      59.059
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 67.782,
+     "e_coh": 3.7568,
+     "cut_bdes": [
+      67.782
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_28": {
+   "geom_hash": "c5d7d77ffb31cc03",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 79.192,
+     "e_coh": 4.5881,
+     "cut_bdes": [
+      79.192
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 50.021,
+     "e_coh": 3.9014,
+     "cut_bdes": [
+      50.021
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_29": {
+   "geom_hash": "42b2152107f05c37",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.921,
+     "e_coh": 4.5367,
+     "cut_bdes": [
+      98.537,
+      91.921
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 80.026,
+     "e_coh": 3.8461,
+     "cut_bdes": [
+      87.517,
+      80.026
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_30": {
+   "geom_hash": "794bcfc6ef1024f1",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 96.223,
+     "e_coh": 4.8807,
+     "cut_bdes": [
+      119.874,
+      96.223
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 75.702,
+     "e_coh": 3.9031,
+     "cut_bdes": [
+      75.702,
+      77.792
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_31": {
+   "geom_hash": "80ae68174a0e3d21",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 91.538,
+     "e_coh": 4.8,
+     "cut_bdes": [
+      103.66,
+      91.538,
+      120.145,
+      94.961
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 74.223,
+     "e_coh": 3.8924,
+     "cut_bdes": [
+      87.955,
+      80.08,
+      74.223,
+      82.326
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_32": {
+   "geom_hash": "354c159fc3b4fdb8",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.608,
+     "e_coh": 4.4982,
+     "cut_bdes": [
+      84.608,
+      92.349,
+      116.068
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 40.293,
+     "e_coh": 3.8054,
+     "cut_bdes": [
+      40.293,
+      83.145,
+      86.249
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_33": {
+   "geom_hash": "9b345d5c97f6393a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 92.755,
+     "e_coh": 4.6144,
+     "cut_bdes": [
+      92.755,
+      136.111
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 82.032,
+     "e_coh": 3.8747,
+     "cut_bdes": [
+      82.032,
+      103.681
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_34": {
+   "geom_hash": "d0627d8146b88b25",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 99.82,
+     "e_coh": 5.9498,
+     "cut_bdes": [
+      205.425,
+      117.493,
+      99.82
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 71.754,
+     "e_coh": 4.7035,
+     "cut_bdes": [
+      143.025,
+      87.196,
+      71.754
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_35": {
+   "geom_hash": "b5670062df706dfb",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 94.128,
+     "e_coh": 5.1447,
+     "cut_bdes": [
+      94.128,
+      208.556,
+      121.772
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 84.605,
+     "e_coh": 4.0159,
+     "cut_bdes": [
+      84.605,
+      144.796,
+      90.931
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_36": {
+   "geom_hash": "59220850bd17e6ce",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 86.004,
+     "e_coh": 5.6136,
+     "cut_bdes": [
+      86.004,
+      115.973
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 51.784,
+     "e_coh": 3.9982,
+     "cut_bdes": [
+      51.784,
+      72.362
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_37": {
+   "geom_hash": "8b2456183b62a6e6",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 73.911,
+     "e_coh": 6.0142,
+     "cut_bdes": [
+      93.03,
+      127.869,
+      73.911
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 29.173,
+     "e_coh": 4.8339,
+     "cut_bdes": [
+      73.633,
+      73.308,
+      29.173
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_38": {
+   "geom_hash": "5115aab629290334",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 89.427,
+     "e_coh": 4.954,
+     "cut_bdes": [
+      124.756,
+      89.427
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 56.021,
+     "e_coh": 3.504,
+     "cut_bdes": [
+      73.513,
+      56.021
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_39": {
+   "geom_hash": "4a7d82d461b56d70",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.634,
+     "e_coh": 3.1198,
+     "cut_bdes": [
+      83.634
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 55.362,
+     "e_coh": 2.1257,
+     "cut_bdes": [
+      55.362
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_40": {
+   "geom_hash": "cc3183bd3d6ba89d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 78.1,
+     "e_coh": 4.2697,
+     "cut_bdes": [
+      78.1
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 42.994,
+     "e_coh": 3.1426,
+     "cut_bdes": [
+      42.994
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_41": {
+   "geom_hash": "134798a54e47caaf",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 27.204,
+     "e_coh": 4.4703,
+     "cut_bdes": [
+      27.204
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 17.542,
+     "e_coh": 3.1438,
+     "cut_bdes": [
+      17.542
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_42": {
+   "geom_hash": "5ca05feccc6792e7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.606,
+     "e_coh": 4.1285,
+     "cut_bdes": [
+      62.606
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 50.525,
+     "e_coh": 3.0533,
+     "cut_bdes": [
+      50.525
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_43": {
+   "geom_hash": "b20a4bd112c85dea",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 22.52,
+     "e_coh": 4.3493,
+     "cut_bdes": [
+      22.52
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 21.607,
+     "e_coh": 3.0901,
+     "cut_bdes": [
+      21.607
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_44": {
+   "geom_hash": "64c61f51af087af3",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 31.798,
+     "e_coh": 4.5902,
+     "cut_bdes": [
+      31.798
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 27.941,
+     "e_coh": 3.2052,
+     "cut_bdes": [
+      27.941
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_45": {
+   "geom_hash": "640fa63a931570ed",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 24.502,
+     "e_coh": 4.6379,
+     "cut_bdes": [
+      24.502
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 18.515,
+     "e_coh": 3.1154,
+     "cut_bdes": [
+      18.515
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_46": {
+   "geom_hash": "fe630e85cee5d427",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 27.835,
+     "e_coh": 4.4918,
+     "cut_bdes": [
+      27.835
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 20.485,
+     "e_coh": 2.9491,
+     "cut_bdes": [
+      20.485
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_47": {
+   "geom_hash": "06aead75d93b7dc0",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 52.472,
+     "e_coh": 3.7203,
+     "cut_bdes": [
+      52.472,
+      109.335
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 44.578,
+     "e_coh": 2.4449,
+     "cut_bdes": [
+      44.578,
+      72.002
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_48": {
+   "geom_hash": "a721bd23e9bc53e6",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 64.588,
+     "e_coh": 4.566,
+     "cut_bdes": [
+      64.588
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 10.09,
+     "e_coh": 2.9328,
+     "cut_bdes": [
+      10.09
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXP_49": {
+   "geom_hash": "af4e23bc8efceec4",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 40.266,
+     "e_coh": 4.6284,
+     "cut_bdes": [
+      40.266
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 16.157,
+     "e_coh": 2.9779,
+     "cut_bdes": [
+      16.157
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_01": {
+   "geom_hash": "af7bd6b3d2b3c7bf",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 98.368,
+     "e_coh": 4.7698,
+     "cut_bdes": [
+      98.368
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 85.48,
+     "e_coh": 3.9949,
+     "cut_bdes": [
+      85.48
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_02": {
+   "geom_hash": "a36972df4158ab2d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 78.618,
+     "e_coh": 4.9991,
+     "cut_bdes": [
+      78.618,
+      200.966
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 80.847,
+     "e_coh": 4.0053,
+     "cut_bdes": [
+      80.847,
+      132.726
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_03": {
+   "geom_hash": "309d8e54f1321e8d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 85.864,
+     "e_coh": 4.5952,
+     "cut_bdes": [
+      85.864
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 71.071,
+     "e_coh": 3.8187,
+     "cut_bdes": [
+      71.071
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_04": {
+   "geom_hash": "ec18612b3ac51c3d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 47.45,
+     "e_coh": 4.0667,
+     "cut_bdes": [
+      47.45
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 51.579,
+     "e_coh": 3.4151,
+     "cut_bdes": [
+      51.579
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_05": {
+   "geom_hash": "3f7712e2a2c08ad3",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 63.856,
+     "e_coh": 5.9514,
+     "cut_bdes": [
+      63.856
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 42.655,
+     "e_coh": 4.8535,
+     "cut_bdes": [
+      42.655
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_06": {
+   "geom_hash": "a5239e1284b8cafc",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 72.807,
+     "e_coh": 4.0587,
+     "cut_bdes": [
+      72.807
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 63.534,
+     "e_coh": 3.2482,
+     "cut_bdes": [
+      63.534
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_07": {
+   "geom_hash": "265d40f7406b79d9",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 97.54,
+     "e_coh": 4.8756,
+     "cut_bdes": [
+      97.54
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 91.12,
+     "e_coh": 3.8421,
+     "cut_bdes": [
+      91.12
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_08": {
+   "geom_hash": "5992b1f8ba5ffee5",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.392,
+     "e_coh": 3.0922,
+     "cut_bdes": [
+      83.392
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 61.93,
+     "e_coh": 2.2423,
+     "cut_bdes": [
+      61.93
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_09": {
+   "geom_hash": "c85bf1332382fd28",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 66.091,
+     "e_coh": 4.5106,
+     "cut_bdes": [
+      66.091
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 37.358,
+     "e_coh": 3.7562,
+     "cut_bdes": [
+      37.358
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_10": {
+   "geom_hash": "e1f66ac018b16b84",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 114.948,
+     "e_coh": 4.6252,
+     "cut_bdes": [
+      114.948
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 95.795,
+     "e_coh": 3.9785,
+     "cut_bdes": [
+      95.795
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_11": {
+   "geom_hash": "4454fde070aef20d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 69.379,
+     "e_coh": 4.4936,
+     "cut_bdes": [
+      69.379
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 65.734,
+     "e_coh": 3.8123,
+     "cut_bdes": [
+      65.734
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "ZEN_12": {
+   "geom_hash": "2b6515fbbee2a61b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 101.853,
+     "e_coh": 4.5326,
+     "cut_bdes": [
+      101.853
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 72.976,
+     "e_coh": 3.9142,
+     "cut_bdes": [
+      72.976
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-033": {
+   "geom_hash": "aa786d1d7bb79ae7",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 114.289,
+     "e_coh": 3.4763,
+     "cut_bdes": [
+      114.289
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 85.38,
+     "e_coh": 2.5272,
+     "cut_bdes": [
+      85.38
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-036": {
+   "geom_hash": "efff689d67a3b97c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 98.638,
+     "e_coh": 5.1519,
+     "cut_bdes": [
+      98.638
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 54.009,
+     "e_coh": 4.264,
+     "cut_bdes": [
+      54.009
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-037": {
+   "geom_hash": "d8e18cb7c245b69a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 109.008,
+     "e_coh": 5.0635,
+     "cut_bdes": [
+      109.008
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 101.934,
+     "e_coh": 4.1536,
+     "cut_bdes": [
+      101.934
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-038": {
+   "geom_hash": "2efabfebc642cb6f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 69.407,
+     "e_coh": 4.3646,
+     "cut_bdes": [
+      85.785,
+      69.407
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 40.624,
+     "e_coh": 3.6907,
+     "cut_bdes": [
+      82.242,
+      40.624
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-039": {
+   "geom_hash": "21784e1c2b2a4378",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 113.929,
+     "e_coh": 4.7884,
+     "cut_bdes": [
+      113.929
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 103.774,
+     "e_coh": 3.4268,
+     "cut_bdes": [
+      103.774
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-042": {
+   "geom_hash": "4e53fdd60e984635",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 28.961,
+     "e_coh": 5.1026,
+     "cut_bdes": [
+      28.961
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 39.592,
+     "e_coh": 4.1986,
+     "cut_bdes": [
+      39.592
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-044": {
+   "geom_hash": "9943cac3d1cf11a4",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 81.709,
+     "e_coh": 4.4361,
+     "cut_bdes": [
+      81.709,
+      119.582,
+      91.569
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 68.279,
+     "e_coh": 3.7636,
+     "cut_bdes": [
+      68.279,
+      104.803,
+      75.474
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-046": {
+   "geom_hash": "cf7843a96b4b41e4",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 122.644,
+     "e_coh": 5.813,
+     "cut_bdes": [
+      122.644
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 38.213,
+     "e_coh": 4.6732,
+     "cut_bdes": [
+      38.213
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-047": {
+   "geom_hash": "e49e0765aefac61a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.315,
+     "e_coh": 4.8176,
+     "cut_bdes": [
+      84.315
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 60.57,
+     "e_coh": 3.9524,
+     "cut_bdes": [
+      60.57
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-048": {
+   "geom_hash": "09808ece648c784a",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.248,
+     "e_coh": 5.114,
+     "cut_bdes": [
+      84.248
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 60.74,
+     "e_coh": 4.2217,
+     "cut_bdes": [
+      60.74
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-049": {
+   "geom_hash": "1af57e3d2a31a4d2",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 82.446,
+     "e_coh": 5.1241,
+     "cut_bdes": [
+      82.446
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 47.885,
+     "e_coh": 4.2176,
+     "cut_bdes": [
+      47.885
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-050": {
+   "geom_hash": "ab44ced9df7ff648",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 120.837,
+     "e_coh": 5.1802,
+     "cut_bdes": [
+      120.837
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 86.198,
+     "e_coh": 2.6469,
+     "cut_bdes": [
+      86.198
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-051": {
+   "geom_hash": "912a3d397322891b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 99.426,
+     "e_coh": 5.1559,
+     "cut_bdes": [
+      99.426
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 60.776,
+     "e_coh": 4.2615,
+     "cut_bdes": [
+      60.776
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-052": {
+   "geom_hash": "b349c98787ccc3f6",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 38.599,
+     "e_coh": 4.9121,
+     "cut_bdes": [
+      38.599,
+      93.638
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 31.726,
+     "e_coh": 3.9143,
+     "cut_bdes": [
+      31.726,
+      43.09
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-054": {
+   "geom_hash": "b76bc48eaef390b8",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 70.803,
+     "e_coh": 3.1823,
+     "cut_bdes": [
+      70.803
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 67.4,
+     "e_coh": 2.6346,
+     "cut_bdes": [
+      67.4
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-056": {
+   "geom_hash": "0e54f7dc408c8273",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 65.252,
+     "e_coh": 4.6924,
+     "cut_bdes": [
+      65.252
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 70.635,
+     "e_coh": 3.8511,
+     "cut_bdes": [
+      70.635
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-057": {
+   "geom_hash": "54b022ab085a41de",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 110.078,
+     "e_coh": 5.6435,
+     "cut_bdes": [
+      110.078
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 7.346,
+     "e_coh": 4.677,
+     "cut_bdes": [
+      7.346
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-059": {
+   "geom_hash": "01d607255f059a65",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 42.518,
+     "e_coh": 5.4405,
+     "cut_bdes": [
+      42.518
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 55.457,
+     "e_coh": 4.3004,
+     "cut_bdes": [
+      55.457
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-060": {
+   "geom_hash": "513d719940d98493",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 65.511,
+     "e_coh": 5.6856,
+     "cut_bdes": [
+      65.511
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": -53.626,
+     "e_coh": 4.4026,
+     "cut_bdes": [
+      -53.626
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-061": {
+   "geom_hash": "af1456441ea8dbef",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 65.376,
+     "e_coh": 5.1332,
+     "cut_bdes": [
+      65.376
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 36.474,
+     "e_coh": 4.2283,
+     "cut_bdes": [
+      36.474
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-062": {
+   "geom_hash": "80cb06029d21e879",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 47.585,
+     "e_coh": 5.3938,
+     "cut_bdes": [
+      47.585
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 51.149,
+     "e_coh": 4.3491,
+     "cut_bdes": [
+      51.149
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-063": {
+   "geom_hash": "7e51017c5c039627",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.327,
+     "e_coh": 4.5157,
+     "cut_bdes": [
+      58.327
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 60.798,
+     "e_coh": 3.7886,
+     "cut_bdes": [
+      60.798
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-064": {
+   "geom_hash": "4c31177c188c140b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 68.821,
+     "e_coh": 4.5181,
+     "cut_bdes": [
+      81.922,
+      68.821
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 34.97,
+     "e_coh": 3.8319,
+     "cut_bdes": [
+      64.215,
+      34.97
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-065": {
+   "geom_hash": "76f816d14058dbb1",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 104.516,
+     "e_coh": 5.1569,
+     "cut_bdes": [
+      104.516
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 57.087,
+     "e_coh": 4.2555,
+     "cut_bdes": [
+      57.087
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-068": {
+   "geom_hash": "02d07b52a7e3c310",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.811,
+     "e_coh": 4.4199,
+     "cut_bdes": [
+      89.385,
+      84.811
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 55.775,
+     "e_coh": 3.7343,
+     "cut_bdes": [
+      83.022,
+      55.775
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-069": {
+   "geom_hash": "fdd99a984604ae36",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 80.689,
+     "e_coh": 3.4391,
+     "cut_bdes": [
+      80.689
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 50.335,
+     "e_coh": 2.1457,
+     "cut_bdes": [
+      50.335
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-070": {
+   "geom_hash": "2ed24d843733e590",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 88.346,
+     "e_coh": 5.0614,
+     "cut_bdes": [
+      88.346
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 20.601,
+     "e_coh": 4.2395,
+     "cut_bdes": [
+      20.601
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-071": {
+   "geom_hash": "f3289369178d569b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 132.457,
+     "e_coh": 5.2498,
+     "cut_bdes": [
+      132.457
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 104.903,
+     "e_coh": 3.9275,
+     "cut_bdes": [
+      104.903
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-073": {
+   "geom_hash": "a58a34c5e64a1490",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 38.081,
+     "e_coh": 5.1023,
+     "cut_bdes": [
+      38.081
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 35.56,
+     "e_coh": 4.1965,
+     "cut_bdes": [
+      35.56
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-075": {
+   "geom_hash": "2181685a71293558",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 71.974,
+     "e_coh": 4.5682,
+     "cut_bdes": [
+      99.018,
+      119.604,
+      71.974
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 39.463,
+     "e_coh": 3.8126,
+     "cut_bdes": [
+      75.764,
+      85.683,
+      39.463
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-076": {
+   "geom_hash": "58921acc41ca961b",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 77.154,
+     "e_coh": 4.7362,
+     "cut_bdes": [
+      77.154
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 74.465,
+     "e_coh": 3.9084,
+     "cut_bdes": [
+      74.465
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-077": {
+   "geom_hash": "1993a39749bd1c65",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 93.819,
+     "e_coh": 5.1545,
+     "cut_bdes": [
+      93.819
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 54.631,
+     "e_coh": 4.257,
+     "cut_bdes": [
+      54.631
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-078": {
+   "geom_hash": "d023963a3f1df364",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 54.938,
+     "e_coh": 2.6395,
+     "cut_bdes": [
+      54.938
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 24.018,
+     "e_coh": 1.2941,
+     "cut_bdes": [
+      24.018
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-079": {
+   "geom_hash": "8ea76426a9366e47",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 89.833,
+     "e_coh": 5.0506,
+     "cut_bdes": [
+      89.833
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 93.475,
+     "e_coh": 4.1046,
+     "cut_bdes": [
+      93.475
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-080": {
+   "geom_hash": "767a0c79ac925f93",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 78.629,
+     "e_coh": 4.6101,
+     "cut_bdes": [
+      78.629
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 88.883,
+     "e_coh": 3.9014,
+     "cut_bdes": [
+      88.883
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-083": {
+   "geom_hash": "86995ca64a8360c0",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 79.676,
+     "e_coh": 4.7246,
+     "cut_bdes": [
+      79.676
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 74.856,
+     "e_coh": 3.9999,
+     "cut_bdes": [
+      74.856
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-084": {
+   "geom_hash": "a00666058f884098",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 65.353,
+     "e_coh": 5.0611,
+     "cut_bdes": [
+      65.353
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 39.077,
+     "e_coh": 4.1809,
+     "cut_bdes": [
+      39.077
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-086": {
+   "geom_hash": "700f178fe0b2c58f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 50.625,
+     "e_coh": 4.4936,
+     "cut_bdes": [
+      50.625
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 47.339,
+     "e_coh": 3.7496,
+     "cut_bdes": [
+      47.339
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-087": {
+   "geom_hash": "f5003497c641bd1f",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 37.361,
+     "e_coh": 4.7287,
+     "cut_bdes": [
+      37.361
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 43.298,
+     "e_coh": 3.9225,
+     "cut_bdes": [
+      43.298
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-088": {
+   "geom_hash": "59d120594e6beea9",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 56.683,
+     "e_coh": 4.8155,
+     "cut_bdes": [
+      56.683
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 52.408,
+     "e_coh": 4.0486,
+     "cut_bdes": [
+      52.408
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-089": {
+   "geom_hash": "0c0517f52e2fbe75",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 128.443,
+     "e_coh": 4.9555,
+     "cut_bdes": [
+      128.443,
+      137.947
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 91.754,
+     "e_coh": 4.0884,
+     "cut_bdes": [
+      91.754,
+      110.868
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-090": {
+   "geom_hash": "98f9d0d034703d23",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 153.041,
+     "e_coh": 5.7978,
+     "cut_bdes": [
+      153.041
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 114.896,
+     "e_coh": 4.1777,
+     "cut_bdes": [
+      114.896
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-091": {
+   "geom_hash": "4d1cb23c9aa835a8",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 38.895,
+     "e_coh": 4.0488,
+     "cut_bdes": [
+      38.895
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 75.221,
+     "e_coh": 3.5705,
+     "cut_bdes": [
+      75.221
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-092": {
+   "geom_hash": "d97dc18d5efaabe1",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 62.944,
+     "e_coh": 3.9233,
+     "cut_bdes": [
+      62.944
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 34.132,
+     "e_coh": 3.0757,
+     "cut_bdes": [
+      34.132
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-093": {
+   "geom_hash": "10a4484e05e4f30c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 40.446,
+     "e_coh": 5.6771,
+     "cut_bdes": [
+      40.446
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 46.409,
+     "e_coh": 4.0639,
+     "cut_bdes": [
+      46.409
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-095": {
+   "geom_hash": "f7fef1c1d5cb3fd8",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 95.598,
+     "e_coh": 4.8469,
+     "cut_bdes": [
+      95.598
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 44.463,
+     "e_coh": 4.0929,
+     "cut_bdes": [
+      44.463
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-096": {
+   "geom_hash": "c6ac4bf2ddf483ae",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 84.045,
+     "e_coh": 5.1079,
+     "cut_bdes": [
+      84.045
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 56.063,
+     "e_coh": 4.203,
+     "cut_bdes": [
+      56.063
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-097": {
+   "geom_hash": "0acf518b6f9dc344",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 74.744,
+     "e_coh": 4.782,
+     "cut_bdes": [
+      74.744
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 58.073,
+     "e_coh": 3.9305,
+     "cut_bdes": [
+      58.073
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-098": {
+   "geom_hash": "5ba8085718797307",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 46.819,
+     "e_coh": 5.1244,
+     "cut_bdes": [
+      46.819
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 20.166,
+     "e_coh": 4.1844,
+     "cut_bdes": [
+      20.166
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-099": {
+   "geom_hash": "dfd07f6076ab1a8e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 24.277,
+     "e_coh": 5.6837,
+     "cut_bdes": [
+      24.277
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 44.834,
+     "e_coh": 4.043,
+     "cut_bdes": [
+      44.834
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-101": {
+   "geom_hash": "3e20a93bbd180da0",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 55.923,
+     "e_coh": 4.3944,
+     "cut_bdes": [
+      55.923
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 66.008,
+     "e_coh": 3.7444,
+     "cut_bdes": [
+      66.008
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-102": {
+   "geom_hash": "a1f0183cdf7fb7e5",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.82,
+     "e_coh": 4.5523,
+     "cut_bdes": [
+      83.82,
+      85.306
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 49.331,
+     "e_coh": 3.8587,
+     "cut_bdes": [
+      62.284,
+      49.331
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-104": {
+   "geom_hash": "69679870b0309600",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 98.796,
+     "e_coh": 3.0358,
+     "cut_bdes": [
+      98.796
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 69.958,
+     "e_coh": 1.5787,
+     "cut_bdes": [
+      69.958
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-105": {
+   "geom_hash": "f991c80b5b7e7187",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 116.845,
+     "e_coh": 5.0082,
+     "cut_bdes": [
+      116.845
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 79.218,
+     "e_coh": 4.137,
+     "cut_bdes": [
+      79.218
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-106": {
+   "geom_hash": "f711814eb8aa9975",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 42.698,
+     "e_coh": 5.0631,
+     "cut_bdes": [
+      42.698
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 49.507,
+     "e_coh": 4.1951,
+     "cut_bdes": [
+      49.507
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-107": {
+   "geom_hash": "d967c13590b64734",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 55.737,
+     "e_coh": 5.1247,
+     "cut_bdes": [
+      55.737
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 58.253,
+     "e_coh": 4.2448,
+     "cut_bdes": [
+      58.253
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-108": {
+   "geom_hash": "0b5fbb347df55659",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 97.197,
+     "e_coh": 4.8618,
+     "cut_bdes": [
+      97.197
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 77.658,
+     "e_coh": 3.9579,
+     "cut_bdes": [
+      77.658
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-110": {
+   "geom_hash": "ce1a6e0e781c46de",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 105.552,
+     "e_coh": 5.3607,
+     "cut_bdes": [
+      105.552
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 18.614,
+     "e_coh": 4.4659,
+     "cut_bdes": [
+      18.614
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-111": {
+   "geom_hash": "fdc7f4619bfd247e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 83.212,
+     "e_coh": 5.349,
+     "cut_bdes": [
+      83.212
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 43.59,
+     "e_coh": 4.4087,
+     "cut_bdes": [
+      43.59
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-112": {
+   "geom_hash": "d8233d28380ce6bc",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 136.483,
+     "e_coh": 5.4225,
+     "cut_bdes": [
+      136.483
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 78.892,
+     "e_coh": 4.4933,
+     "cut_bdes": [
+      78.892
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-116": {
+   "geom_hash": "e1f19df9e290abe2",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 68.168,
+     "e_coh": 2.526,
+     "cut_bdes": [
+      68.168
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 57.076,
+     "e_coh": 2.0407,
+     "cut_bdes": [
+      57.076
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-117": {
+   "geom_hash": "c6621746ec130080",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 105.732,
+     "e_coh": 3.264,
+     "cut_bdes": [
+      105.732
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 91.581,
+     "e_coh": 2.7098,
+     "cut_bdes": [
+      91.581
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-118": {
+   "geom_hash": "4d79843c3cf71abe",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 104.561,
+     "e_coh": 3.4983,
+     "cut_bdes": [
+      104.561
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 79.902,
+     "e_coh": 2.718,
+     "cut_bdes": [
+      79.902
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-137": {
+   "geom_hash": "b9b9c24c1e15b93c",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 23.984,
+     "e_coh": 4.5766,
+     "cut_bdes": [
+      78.207,
+      23.984,
+      36.967
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 7.969,
+     "e_coh": 3.806,
+     "cut_bdes": [
+      76.152,
+      37.881,
+      7.969
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-152": {
+   "geom_hash": "8ac22ea1ae01df33",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 74.699,
+     "e_coh": 4.7766,
+     "cut_bdes": [
+      74.699
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 14.307,
+     "e_coh": 4.0102,
+     "cut_bdes": [
+      14.307
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-170": {
+   "geom_hash": "80fbb15c1c9343c3",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 39.602,
+     "e_coh": 4.6276,
+     "cut_bdes": [
+      109.279,
+      39.602,
+      77.188
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 20.481,
+     "e_coh": 3.8537,
+     "cut_bdes": [
+      80.976,
+      23.411,
+      20.481
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-180": {
+   "geom_hash": "d66d31cd88298211",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 68.112,
+     "e_coh": 4.5863,
+     "cut_bdes": [
+      68.112
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 34.382,
+     "e_coh": 3.8942,
+     "cut_bdes": [
+      34.382
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-185": {
+   "geom_hash": "99db809b333d0c5d",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.316,
+     "e_coh": 4.568,
+     "cut_bdes": [
+      62.4,
+      58.316
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 52.501,
+     "e_coh": 3.8239,
+     "cut_bdes": [
+      52.501,
+      53.277
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-192": {
+   "geom_hash": "09641dcf3e1977da",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 132.26,
+     "e_coh": 5.359,
+     "cut_bdes": [
+      132.26
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 19.163,
+     "e_coh": 4.3512,
+     "cut_bdes": [
+      19.163
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-196": {
+   "geom_hash": "37a58c58f6bc7f80",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 115.224,
+     "e_coh": 5.475,
+     "cut_bdes": [
+      115.224
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 27.378,
+     "e_coh": 4.3635,
+     "cut_bdes": [
+      27.378
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-200": {
+   "geom_hash": "a89b1075e604d62e",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 58.147,
+     "e_coh": 5.3043,
+     "cut_bdes": [
+      58.147
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 48.995,
+     "e_coh": 4.3331,
+     "cut_bdes": [
+      48.995
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-201": {
+   "geom_hash": "d4754dc6cc6333fc",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 27.902,
+     "e_coh": 5.1383,
+     "cut_bdes": [
+      53.71,
+      27.902
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 7.148,
+     "e_coh": 4.2676,
+     "cut_bdes": [
+      51.21,
+      7.148
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-204": {
+   "geom_hash": "88e14371f667b742",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 56.728,
+     "e_coh": 5.4493,
+     "cut_bdes": [
+      114.548,
+      57.032,
+      56.728
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 16.468,
+     "e_coh": 4.4352,
+     "cut_bdes": [
+      16.468,
+      35.945,
+      54.056
+     ]
+    }
+   },
+   "errors": {}
+  },
+  "EXT-ALD-205": {
+   "geom_hash": "0db5337f86802c51",
+   "models": {
+    "MACE-OMol": {
+     "bde_min": 132.024,
+     "e_coh": 5.3853,
+     "cut_bdes": [
+      132.024,
+      132.058
+     ]
+    },
+    "MACE-MP-0": {
+     "bde_min": 19.868,
+     "e_coh": 4.3442,
+     "cut_bdes": [
+      22.423,
+      19.868
+     ]
+    }
+   },
+   "errors": {}
+  }
+ }
+}

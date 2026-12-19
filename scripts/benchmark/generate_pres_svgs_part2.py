@@ -563,7 +563,7 @@ def build_sec04_fig03_svg() -> str:
   <text x="{x0 - 14}" y="{(y_top + y_mid)/2 - 8:.1f}" font-size="14.5" font-weight="800" fill="#065f46" text-anchor="end">리스크 없음</text>
   <text x="{x0 - 14}" y="{(y_top + y_mid)/2 + 12:.1f}" font-size="12.5" fill="#475569" text-anchor="end">(0 Flags)</text>
   <text x="{x0 - 14}" y="{(y_mid + y_bot)/2 - 8:.1f}" font-size="14.5" font-weight="800" fill="#92400e" text-anchor="end">물리 경고</text>
-  <text x="{x0 - 14}" y="{(y_mid + y_bot)/2 + 12:.1f}" font-size="12.5" fill="#475569" text-anchor="end">(3/4 합의)</text>
+  <text x="{x0 - 14}" y="{(y_mid + y_bot)/2 + 12:.1f}" font-size="12.5" fill="#475569" text-anchor="end">(2/3 합의)</text>
   <text x="{(x0 + x1)/2:.1f}" y="538" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="middle">1차 합성 필터: SAPIENS Score (오름차순 정렬: 1.0 &#8594; 9.0, 임계선 4.0)</text>
   <text x="{(gx0 + gx1)/2:.1f}" y="504" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">대조군 100% 차단</text>
   <text x="30" y="{(y_top + y_bot)/2:.1f}" font-size="16" font-weight="700" fill="#0f172a" transform="rotate(-90 30 {(y_top + y_bot)/2:.1f})" text-anchor="middle">2차 물리 필터 (리스크 플래그 판정)</text>
@@ -727,7 +727,7 @@ def build_sec04_fig04_svg() -> str:
     flag_label = _flag_breakdown([r for r in pos if r["kind"] == "flag"])
     gate = sx(ox, 4.0)
     panel_tl = (
-        frame(ox, oy, "① 1차 합성 필터 vs. 2차 물리 필터 판정", "2차 물리 필터 (3/4 합의 플래그)")
+        frame(ox, oy, "① 1차 합성 필터 vs. 2차 물리 필터 판정", "2차 물리 필터 (2/3 합의 플래그)")
         + f'<rect x="{ox}" y="{y_mid:.1f}" width="{gate - ox:.1f}" height="{oy + ph - y_mid:.1f}" fill="#fef3c7" fill-opacity="0.9"/>'
         + f'<line x1="{ox}" y1="{y_mid:.1f}" x2="{ox + pw}" y2="{y_mid:.1f}" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>'
         + f'<text x="{ox - 8}" y="{(oy + y_mid) / 2:.1f}" font-size="12.5" font-weight="800" fill="#065f46" text-anchor="end">리스크</text>'

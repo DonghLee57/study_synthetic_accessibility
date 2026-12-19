@@ -171,9 +171,9 @@
     },
     "PREC_MET_05": {
       "ORB-v3-omol": {
-        "bde_min": 11.243,
-        "e_coh": 6.2864,
-        "de_dimer": 0.36
+        "bde_min": -11.029,
+        "e_coh": 6.2489,
+        "de_dimer": 0.721
       }
     },
     "PREC_MET_06": {
@@ -381,9 +381,9 @@
     },
     "EXT-ALD-114": {
       "ORB-v3-omol": {
-        "bde_min": 7.071,
-        "e_coh": 5.7696,
-        "de_dimer": -0.36
+        "bde_min": 20.364,
+        "e_coh": 5.8026,
+        "de_dimer": -0.27
       }
     },
     "EXT-ALD-115": {
@@ -647,8 +647,8 @@
     },
     "EXT-ALD-161": {
       "ORB-v3-omol": {
-        "bde_min": 2.472,
-        "e_coh": 5.2424,
+        "bde_min": 0.591,
+        "e_coh": 5.2553,
         "de_dimer": 0.0
       }
     },
@@ -1158,9 +1158,9 @@
     },
     "EXP_06": {
       "ORB-v3-omol": {
-        "bde_min": 13.703,
-        "e_coh": 8.3908,
-        "de_dimer": -0.27
+        "bde_min": 21.85,
+        "e_coh": 8.3825,
+        "de_dimer": -0.45
       }
     },
     "EXP_07": {
@@ -1263,8 +1263,8 @@
     },
     "EXP_21": {
       "ORB-v3-omol": {
-        "bde_min": 4.234,
-        "e_coh": 5.1795,
+        "bde_min": 0.203,
+        "e_coh": 5.2472,
         "de_dimer": 0.0
       }
     },
@@ -1396,65 +1396,65 @@
     },
     "EXP_40": {
       "ORB-v3-omol": {
-        "bde_min": 23.241,
-        "e_coh": 3.3892,
-        "de_dimer": 1.441
+        "bde_min": 27.745,
+        "e_coh": 3.388,
+        "de_dimer": 1.081
       }
     },
     "EXP_41": {
       "ORB-v3-omol": {
-        "bde_min": 37.3,
-        "e_coh": 3.5466,
-        "de_dimer": 1.081
+        "bde_min": 57.478,
+        "e_coh": 3.7332,
+        "de_dimer": 1.441
       }
     },
     "EXP_42": {
       "ORB-v3-omol": {
-        "bde_min": 15.809,
-        "e_coh": 3.3522,
-        "de_dimer": 1.081
+        "bde_min": 23.196,
+        "e_coh": 3.3541,
+        "de_dimer": 0.721
       }
     },
     "EXP_43": {
       "ORB-v3-omol": {
-        "bde_min": 26.491,
-        "e_coh": 3.4807,
+        "bde_min": 39.102,
+        "e_coh": 3.6456,
         "de_dimer": 1.441
       }
     },
     "EXP_44": {
       "ORB-v3-omol": {
-        "bde_min": 13.287,
-        "e_coh": 3.8717,
-        "de_dimer": 0.721
+        "bde_min": 31.843,
+        "e_coh": 3.9476,
+        "de_dimer": 0.36
       }
     },
     "EXP_45": {
       "ORB-v3-omol": {
-        "bde_min": -15.944,
-        "e_coh": 3.6316,
-        "de_dimer": 2.162
+        "bde_min": 31.348,
+        "e_coh": 3.9074,
+        "de_dimer": 0.36
       }
     },
     "EXP_46": {
       "ORB-v3-omol": {
-        "bde_min": -15.359,
-        "e_coh": 3.8291,
-        "de_dimer": 1.802
+        "bde_min": 30.672,
+        "e_coh": 4.0561,
+        "de_dimer": 0.0
       }
     },
     "EXP_47": {
       "ORB-v3-omol": {
-        "bde_min": 68.979,
-        "e_coh": 3.1049,
-        "de_dimer": 0.0
+        "bde_min": 84.112,
+        "e_coh": 3.2227,
+        "de_dimer": 0.721
       }
     },
     "EXP_48": {
       "ORB-v3-omol": {
-        "bde_min": 26.484,
-        "e_coh": 3.9977,
-        "de_dimer": 2.162
+        "bde_min": 28.6,
+        "e_coh": 4.0163,
+        "de_dimer": 1.441
       }
     },
     "EXP_49": {
@@ -1641,9 +1641,9 @@
     },
     "EXT-ALD-052": {
       "ORB-v3-omol": {
-        "bde_min": 7.342,
-        "e_coh": 4.9594,
-        "de_dimer": -0.18
+        "bde_min": 43.576,
+        "e_coh": 5.1232,
+        "de_dimer": -0.54
       }
     },
     "EXT-ALD-054": {

@@ -24,7 +24,6 @@ import numpy as np
 import torch
 from ase.data import atomic_numbers, covalent_radii
 from rdkit import Chem
-from rdkit.Chem import AllChem
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
@@ -56,61 +55,6 @@ def _init_worker(workers: int = 1) -> None:
     _WORKER_CALC = mlip.make_calculator()
 
 
-def _embed_molecule_3d(smi: str) -> Chem.Mol | None:
-    """Deterministic 3D embedding matching run_phase2_sevenn_features.py with exception-safe fallback."""
-    from element_physics import find_central_atom_intrinsic
-    from tmc_sa_scorer import build_coordination_template_3d
-
-    mol = Chem.MolFromSmiles(smi)
-    if mol is None:
-        return None
-    mol = Chem.AddHs(mol)
-
-    # Dative pi-ligands (eta3-eta6): face-on placement, as in compute_precursor_physical_features
-    from element_physics import hapto_groups
-    c_pi = find_central_atom_intrinsic(mol)[0]
-    if hapto_groups(mol, c_pi):
-        from hapticity import embed_hapto_3d
-        hapto_pos = embed_hapto_3d(mol, c_pi)
-        if hapto_pos is not None:
-            conf0 = Chem.Conformer(mol.GetNumAtoms())
-            for i, xyz in enumerate(hapto_pos):
-                conf0.SetAtomPosition(i, (float(xyz[0]), float(xyz[1]), float(xyz[2])))
-            mol.AddConformer(conf0, assignId=True)
-            return mol
-
-    res = -1
-    try:
-        params = AllChem.ETKDGv3()
-        params.randomSeed = 42
-        res = AllChem.EmbedMolecule(mol, params)
-    except Exception:
-        res = -1
-    if res < 0:
-        try:
-            res = AllChem.EmbedMolecule(mol, useRandomCoords=True, randomSeed=42)
-        except Exception:
-            res = -1
-    if res < 0:
-        try:
-            params2 = AllChem.ETKDGv3()
-            params2.useRandomCoords = True
-            params2.ignoreSmoothingFailures = True
-            params2.enforceChirality = False
-            params2.randomSeed = 42
-            res = AllChem.EmbedMolecule(mol, params2)
-        except Exception:
-            res = -1
-    if res < 0:
-        c_idx = find_central_atom_intrinsic(mol)[0]
-        tpl = build_coordination_template_3d(mol, c_idx)
-        if tpl is not None:
-            mol = tpl[0]
-        else:
-            return None
-    return mol
-
-
 def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]:
     """Worker routine: relax monomer, compute v_void + %V_bur^D2, run Tier 1/2 dimer."""
     global _WORKER_CALC
@@ -125,9 +69,11 @@ def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]
         find_central_atom_intrinsic,
     )
     from run_phase2_sevenn_features import (
+        MONO_RELAX,
         align_principal_axes,
         compute_dimerization_energy,
         relax_atoms_sevenn,
+        relax_start_geometry,
     )
 
     mol_no_h = Chem.MolFromSmiles(smi)
@@ -144,8 +90,8 @@ def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]
     pi_h = compute_refined_pi_hapticity(mol_coord, c_idx_nh)
     cstate = compute_coordination_state(mol_coord, c_idx_nh, pi_hapticity=pi_h)
 
-    mol = _embed_molecule_3d(coord_smi)
-    if mol is None:
+    start = relax_start_geometry(coord_smi)  # same start geometry as the feature records
+    if start is None:
         return {
             "id": mol_id,
             "ok": False,
@@ -153,9 +99,8 @@ def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]
             "elapsed_s": round(time.time() - t0, 2),
         }
 
-    conf = mol.GetConformer()
+    mol, positions = start
     symbols = [a.GetSymbol() for a in mol.GetAtoms()]
-    positions = conf.GetPositions()
     if len(symbols) == 2:
         znums = [a.GetAtomicNum() for a in mol.GetAtoms()]
         d_cov = float(covalent_radii[znums[0]] + covalent_radii[znums[1]])
@@ -168,8 +113,8 @@ def _eval_one_molecule(task: Tuple[str, str, str, float, str]) -> Dict[str, Any]
             symbols=symbols,
             positions=positions,
             calc=_WORKER_CALC,
-            fmax=0.04,
-            steps=100,
+            fmax=MONO_RELAX["fmax"],
+            steps=MONO_RELAX["steps"],
             cell_len=50.0,
         )
         pos_aligned = align_principal_axes(rel_pos)

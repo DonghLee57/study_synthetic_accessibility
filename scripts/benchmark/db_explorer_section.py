@@ -769,7 +769,7 @@ def build_db_explorer_and_sankey(shared_ctx: Dict[str, Any]) -> Dict[str, str]:
         "Sr(thd)2": f"[Sr]({_THD}){_THD}",
         "WF6": "F[W](F)(F)(F)(F)F",
         "Y(thd)3": f"[Y]({_THD})({_THD}){_THD}",
-        "Ag(fod)(PEt3)": f"CCP(CC)CC->[Ag]{_FOD}",
+        "Ag(fod)(PEt3)": f"CCP(CC)(CC)->[Ag]{_FOD}",
         "Si2H6": "[SiH3][SiH3]",
         "Te(OEt)4": "CCO[Te](OCC)(OCC)OCC",
         "CoCp2": "[cH]12->[Co+2]3456789(<-[cH]1[cH]->3[cH-]->4[cH]->52)<-[cH]1[cH]->6[cH]->7[cH-]->8[cH]->91",

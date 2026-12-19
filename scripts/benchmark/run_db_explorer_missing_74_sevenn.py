@@ -40,6 +40,8 @@ def _init_worker() -> None:
     torch.set_num_threads(2)
     from BRSAScore import SAScorer
 
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.3)  # 2 GPU workers, 0.6 / 2 each (CLAUDE.md)
     _WORKER_CALC = mlip.make_calculator()
     _WORKER_BR = SAScorer()
 
@@ -56,7 +58,7 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
         compute_stat_mech_tdelta_s_dimer,
         find_central_atom_intrinsic,
     )
-    from run_phase2_sevenn_features import compute_precursor_physical_features
+    from run_phase2_sevenn_features import compute_precursor_physical_features, relax_provenance_fields
     from tmc_sa_scorer import compute_ligand_sa
 
     mol_nh = Chem.MolFromSmiles(smi)
@@ -119,6 +121,7 @@ def _eval_one(task: Tuple[str, str, str, str]) -> Dict[str, Any]:
         "dimer_tier": str(p_data.get("dimer_tier", "")),
         "dimer_best_pose": str(p_data.get("dimer_best_pose", "")),
         "elapsed_s": round(time.time() - t0, 1),
+        **relax_provenance_fields(p_data),
     }
 
 
@@ -134,11 +137,14 @@ def main() -> None:
     tasks: List[Tuple[str, str, str, str]] = []
     ref_path = mlip.data_path("features_db_backfill_74.json", "7net-0")
     if mlip.ACTIVE != "7net-0" and os.path.exists(ref_path):
-        # index.html already carries the 7net-0 backfill, so recompute exactly that molecule set
+        # index.html already carries the 7net-0 backfill, so recompute exactly that molecule set,
+        # with the SMILES the DB explorer holds now (corrected SMILES included)
         with open(ref_path, "r", encoding="utf-8") as fh:
             ref = json.load(fh)
+        cur_smi = {str(r["id"]): (r.get("smiles") or "").strip() for r in recs}
         for r in ref["records"] + ref.get("failed", []):
-            tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), str(r["smiles"])))
+            smi = cur_smi.get(str(r["id"])) or str(r["smiles"])
+            tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), smi))
         recs = []
     for r in recs:
         if r.get("db_type") in ("reaction", "reagent", "negative"):
@@ -147,6 +153,10 @@ def main() -> None:
         if r.get("bde_min") is None and smi:
             tasks.append((str(r["id"]), str(r["name"]), str(r.get("element", "")), smi))
 
+    from run_phase2_sevenn_features import relax_is_current
+
+    # a checkpoint line is reused only if it was relaxed from the current start geometry and settings of its SMILES
+    task_smiles = {t[0]: t[3] for t in tasks}
     results_by_id: Dict[str, Dict[str, Any]] = {}
     if os.path.exists(CKPT_PATH):
         with open(CKPT_PATH, "r", encoding="utf-8") as cf:
@@ -156,7 +166,8 @@ def main() -> None:
                     continue
                 try:
                     obj = json.loads(line)
-                    if obj.get("ok"):
+                    if (obj.get("ok") and obj.get("relax_smiles") == task_smiles.get(str(obj["id"]))
+                            and relax_is_current(obj)):
                         results_by_id[str(obj["id"])] = obj
                 except Exception:
                     pass

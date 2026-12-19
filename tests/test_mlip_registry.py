@@ -78,3 +78,28 @@ def test_active_refs_file_records_its_calculator():
     with open(mlip.data_path("element_refs.json", "7net-omni_matpes_pbe"), encoding="utf-8") as fh:
         d = json.load(fh)
     assert d["calculator"] == mlip.MODELS["7net-omni_matpes_pbe"]["calc"]
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="flash kernels need CUDA")
+def test_feature_record_carries_relax_provenance():
+    """compute_precursor_physical_features returns the start-geometry hash, the relax settings and the relaxed
+    monomer/fragment geometries with their energies; BDE_min follows from those energies (nano: plumbing only)."""
+    from run_phase2_sevenn_features import (compute_precursor_physical_features, relax_protocol,
+                                            relax_provenance_fields, relax_start_geometry, start_geometry_hash)
+
+    smi = "[O+]#[C-]->[Ni](<-[C-]#[O+])(<-[C-]#[O+])<-[C-]#[O+]"
+    p = compute_precursor_physical_features(smi, mlip.make_calculator(NANO), frag_cache={})
+    f = relax_provenance_fields(p)
+    mol_h, pos = relax_start_geometry(smi)
+    assert f["relax_smiles"] == smi
+    assert f["start_hash"] == start_geometry_hash([a.GetSymbol() for a in mol_h.GetAtoms()], pos)
+    assert f["relax_protocol"] == relax_protocol()
+    rel = f["relaxed_geoms"]
+    assert len(rel["mono"]["symbols"]) == 9 and len(rel["mono"]["pos"]) == 9
+    bdes = []
+    for cut in rel["cuts"]:
+        if cut["mode"] == "fragment_dissociation":
+            bdes.append((sum(g["e_ev"] for g in cut["frags"]) - rel["mono"]["e_ev"]) * 23.0605)
+        else:
+            bdes.append((cut["stretched"]["e_ev"] - rel["mono"]["e_ev"]) * 23.0605)
+    assert bdes and abs(min(bdes) - p["bde_min"]) < 0.01

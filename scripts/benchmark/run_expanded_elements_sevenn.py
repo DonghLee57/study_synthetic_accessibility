@@ -23,7 +23,8 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import mlip  # noqa: E402
 
-from run_phase2_sevenn_features import compute_precursor_physical_features  # noqa: E402
+from run_phase2_sevenn_features import (compute_precursor_physical_features, relax_is_current,  # noqa: E402
+                                        relax_provenance_fields)
 
 MASTER_PATH = os.path.join(PROJECT_ROOT, "database", "external", "expanded_semiconductor_precursors_master.json")
 BASE_SEVENN_PATH = mlip.data_path("features_phase2_55.json")
@@ -86,12 +87,14 @@ def run_expanded_calculation(num_threads: int = 6, resume: bool = True) -> None:
         with open(OUT_PATH, "r", encoding="utf-8") as f:
             prev = json.load(f)
         for rec in prev.get("features", []):
-            if rec.get("id") and not rec.get("is_fallback"):
+            if rec.get("id") and not rec.get("is_fallback") and relax_is_current(rec):
                 cached_by_id[rec["id"]] = rec
 
     targets = select_target_precursors(master_records, existing_ids)
     print(f"Selected {len(targets)} expanded precursors (cached={len(cached_by_id)}, to_compute={len(targets) - len(cached_by_id)}).", flush=True)
 
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
     calc = mlip.make_calculator()
     frag_cache: dict = {}
     results_by_id = dict(cached_by_id)
@@ -135,6 +138,7 @@ def run_expanded_calculation(num_threads: int = 6, resume: bool = True) -> None:
             "mol_volume_ang3": p_data["vol_mol"],  # units: A^3
             "is_monomer_volatile": is_monomer_volatile,
             "is_thermally_labile": is_thermally_labile,
+            **relax_provenance_fields(p_data),
         }
         results.append(rec)
         results_by_id[pid] = rec

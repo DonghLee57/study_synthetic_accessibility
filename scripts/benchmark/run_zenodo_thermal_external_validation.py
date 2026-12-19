@@ -67,7 +67,7 @@ def main() -> None:
         compute_stat_mech_tdelta_s_dimer,
         find_central_atom_intrinsic,
     )
-    from run_phase2_sevenn_features import compute_precursor_physical_features
+    from run_phase2_sevenn_features import compute_precursor_physical_features, relax_provenance_fields
     from tmc_sa_scorer import compute_ligand_sa
 
     br_scorer = SAScorer()
@@ -177,6 +177,8 @@ def main() -> None:
     # 4. Full SevenNet-0 3D Evaluation (LBFGS + BDE_min + %V_bur^D2 + Void-Aligned Tiered Dimer) on 12 Curated Flagship Precursors
     print(f"Running SevenNet-0 3D + Void-Aligned Tiered Dimer on {len(CURATED_12_NEW_PRECURSORS)} curated Zenodo precursors...", flush=True)
     torch.set_num_threads(4)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
     calc = mlip.make_calculator()
     frag_cache: Dict[Any, float] = {}
     curated_results: List[Dict[str, Any]] = []
@@ -218,6 +220,7 @@ def main() -> None:
             "dimer_tier": str(p_data.get("dimer_tier", "")),
             "dimer_best_pose": str(p_data.get("dimer_best_pose", "")),
             "elapsed_s": round(time.time() - t_mol, 1),
+            **relax_provenance_fields(p_data),
         }
         curated_results.append(rec)
         print(

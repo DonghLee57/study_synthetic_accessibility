@@ -1,0 +1,3593 @@
+{
+  "metadata": {
+    "verification_status": "SECOND PASS 2026-12-19, still NOT a validated benchmark set and not read by any pipeline. Every record was re-checked against the source text where it could be obtained; the verdict, a confidence, a one-line rationale and short verbatim quotes with the PDF page are in each record's `verification` block (human-readable: docs/literature/failed_precursors/EVIDENCE.md; sources: docs/literature/failed_precursors/references.bib and manifest.json; local PDFs are gitignored). Quotes are checked mechanically against the PDFs by scripts/data/verify_failed_precursor_evidence.py. Remaining limits: (1) one reader, no second curator; (2) 11 records stay unverified (paywalled or bot-blocked sources, or no source identified); (3) review statements were not traced to the primary papers they cite; (4) label_suggestion is the first-pass label and is kept for traceability: use verification.label_verified.",
+    "description": "Candidate list of compounds that the literature reports as unsuitable or failed CVD/ALD precursors, collected 2026-12-18 for a literature-backed negative / conditional set (to replace or test the hand-curated negative controls in database/expanded_negative_controls.json). NOT yet a benchmark input: no SMILES drawn, no pipeline reads this file.",
+    "collected": "2026-12-18",
+    "method": "LITNEG-001..022: web search excerpts, patents and review excerpts (full texts blocked: 403, CAPTCHA, 503, >10 MB). LITNEG-023 onward: open-access full texts (PMC, MDPI, IOP) read in the built-in browser; a script kept the sentences that mention decomposition, residue, non-volatility, instability or unsuitability, and each record paraphrases those sentences. RSC, AIP and ChemRxiv PDFs were behind a bot check and were not read. Records with verified_fulltext=false still rest on an excerpt and must be checked against the primary source before use.",
+    "fields": {
+      "failure_stage": "isolation (compound not obtained as written) | storage (changes at or near room temperature) | evaporation (decomposes, dissociates or oligomerizes in the source/bubbler, or needs a temperature too close to decomposition) | deposition (decomposes on the substrate in the ALD temperature range: CVD component, loss of saturation) | reactivity (does not react with the usual co-reactant)",
+      "label_suggestion": "negative: no practical deposition use reported in what was found | conditional: fails under one condition (temperature, co-reactant, storage) but is used under another; several are positives in the project DB",
+      "in_project_db": "id in expanded_semiconductor_precursors_master.json, if the compound is already there (as a positive)",
+      "evidence_level": "primary_fulltext (the paper's own measurement, full text read) | review_fulltext (a review or an introduction, read in full, citing another paper) | search_excerpt | review_excerpt | primary_abstract | patent | vendor | poster",
+      "relative_in_project_db": "a close analogue that is a positive in the project DB (same metal, one ligand changed)",
+      "matched_positives_same_paper": "compounds from the same paper, measured the same way, that did work: matched positive/negative pairs",
+      "verification": "second-pass check (2026-12-19). label_verified: negative (the source reports a failure or unsuitability and no use) | conditional (failure under one condition, use under another, in the source or as a positive in the project DB) | not_failure (the source reports the compound as working or promising: exclude from a negative set) | insufficient (only a relative weakness, an expectation or a generic class statement) | unverified (source not obtained or not identified). confidence: high (the paper's own measurement with an explicit verdict) | medium (a review or introduction statement, or own data without an explicit verdict) | low (an expectation, an ambiguous sentence, or a patent background assertion). evidence: [{bib_key, page, quote}], page = 1-based PDF page index (null for the XML source), quote = verbatim text for Ctrl+F (subscript digits and ligatures can be missing from a PDF text layer)",
+      "bib_key": "per source: key in docs/literature/failed_precursors/references.bib (absent when the source has no identifiable reference)"
+    },
+    "finding": "14 of the 104 candidates are positives in the project DB (InCp, TEMAZ, Sr(thd)2, La(thd)3, Mg(thd)2, FeCp2, Ir(acac)3, [Ni(acac)2]3, La(iPrCp)3, Ti(OiPr)4, Zr(NMe2)4, Hf(NEtMe)4, Ti(NMe2)4, Er(thd)3); 10 more are close analogues of positives, e.g. (MeCp)2ZrMe2 vs ZMA. Most literature failures are conditional (temperature window, co-reactant, storage), so a binary label loses information. Most failures happen at evaporation (decomposition overlapping sublimation, oligomers, adducts that lose their neutral ligand). 14 records come with a working analogue from the same paper (same lab, same TGA protocol); these matched pairs are the cleanest test of a physics filter. Coverage is biased to Ag/Cu/Au (39 records), because the Ag review and NHC papers were open access.",
+    "counts": {
+      "records": 104,
+      "labels": {
+        "negative": 52,
+        "conditional": 52
+      },
+      "failure_stage": {
+        "isolation": 5,
+        "evaporation": 69,
+        "storage": 12,
+        "reactivity": 6,
+        "deposition": 12
+      },
+      "verified_fulltext": 73,
+      "metals": 31,
+      "in_project_db": 14,
+      "relative_in_project_db": 10,
+      "with_matched_positives_same_paper": 14
+    },
+    "verified": "2026-12-19",
+    "label_verified_counts": {
+      "conditional": 24,
+      "insufficient": 8,
+      "negative": 47,
+      "not_failure": 14,
+      "unverified": 11
+    },
+    "label_transitions": {
+      "conditional -> conditional": 21,
+      "conditional -> insufficient": 6,
+      "conditional -> negative": 4,
+      "conditional -> not_failure": 14,
+      "conditional -> unverified": 7,
+      "negative -> conditional": 3,
+      "negative -> insufficient": 2,
+      "negative -> negative": 43,
+      "negative -> unverified": 4
+    }
+  },
+  "records": [
+    {
+      "id": "LITNEG-001",
+      "name": "Nb(NEt2)5 (pentakis(diethylamido)niobium)",
+      "metal": "Nb",
+      "failure_stage": "isolation",
+      "mechanism": "steric compression; LiNEt2 + NbCl5 gives the reduced Nb(NEt2)4; only Nb(NMe2)5 was isolated among the pentakis amides",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Bradley, Chisholm, J. Chem. Soc. A 1971 (tetrakis(dialkylamido)niobium(IV))",
+          "url": "https://pubs.rsc.org/en/Content/ArticleLanding/1971/J1/J19710001511",
+          "evidence_level": "primary_abstract",
+          "bib_key": "bradley1971NbDialkylamides",
+          "doi": "10.1039/j19710001511"
+        },
+        {
+          "citation": "Bradley, DTIC technical report AD0623088 (1965)",
+          "url": "https://apps.dtic.mil/sti/tr/pdf/AD0623088.pdf",
+          "evidence_level": "review_excerpt"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: the RSC paper is paywalled and the DTIC report (AD0623088) returned an HTML page, not the PDF.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-002",
+      "name": "Mo(NMe2)6",
+      "metal": "Mo",
+      "failure_stage": "isolation",
+      "mechanism": "unknown compound; metathesis gives Mo(NMe2)4 and the M-M triple-bonded Mo2(NMe2)6 instead (W(NMe2)6 does exist); steric crowding argued",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Thermochemistry of M(NMe2)n, J. Chem. Soc. Faraday Trans. 1, 1979, 75, 603 (Mo(NMe2)6 enthalpy only estimated)",
+          "url": "https://pubs.rsc.org/en/content/articlelanding/1979/f1/f19797500603",
+          "evidence_level": "primary_abstract",
+          "bib_key": "adedeji1979DimethylamidoEnthalpies",
+          "doi": "10.1039/f19797500603"
+        },
+        {
+          "citation": "Cotton, Murillo, Walton, Multiple Bonds Between Metal Atoms, ch. 6 (X3M-MX3 of Mo and W)",
+          "url": "https://studfile.net/preview/584011/",
+          "evidence_level": "review_excerpt"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: J. Chem. Soc. Faraday Trans. 1 (1979) is paywalled; the book excerpt is not a citable source.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-003",
+      "name": "Ta(NEt2)5 (PDEAT)",
+      "metal": "Ta",
+      "failure_stage": "evaporation",
+      "mechanism": "liquid, but decomposes on heating to the imido complex Ta(=NEt)(NEt2)3; called unsatisfactory as a CVD precursor for that reason",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "US 2006/0013943 A1 / US 7838073 (tantalum amide complexes)",
+          "url": "https://patents.justia.com/patent/20060013943",
+          "evidence_level": "patent",
+          "bib_key": "chen2006US20060013943"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "low",
+        "rationale": "Patent background assertion (ATMI): PDEAT decomposes to an imide on heating; the patent's own example adds that PDEAT cannot be vacuum-distilled. No deposition use is reported in this source.",
+        "evidence": [
+          {
+            "bib_key": "chen2006US20060013943",
+            "page": 6,
+            "quote": "readily decomposing to a tantalum imide Species"
+          },
+          {
+            "bib_key": "chen2006US20060013943",
+            "page": 6,
+            "quote": "unsatisfactory as a liquid Source reagent for TaN barrier layer formation"
+          },
+          {
+            "bib_key": "chen2006US20060013943",
+            "page": 13,
+            "quote": "PDEAT and pentaethylmethylaminotantalum (PEMAT) are unstable and cannot be purified by vacuum distillation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-004",
+      "name": "DMEAA (AlH3·NMe2Et)",
+      "metal": "Al",
+      "failure_stage": "storage",
+      "mechanism": "thermally unstable at room temperature: dissociates to free amine and alane and decomposes in the container (Al hydride, Al particles), also during vaporization; Al particles seen in the gas phase in CVD",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "used for Al CVD with excess amine in the source; MPA (N-methylpyrrolidine alane) reported more stable",
+      "sources": [
+        {
+          "citation": "US 7985450 (dialkyl amido dihydroaluminum vapor deposition)",
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7985450",
+          "evidence_level": "patent",
+          "bib_key": "shin2011US7985450"
+        },
+        {
+          "citation": "US 9255324 (aluminum precursor composition)",
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9255324",
+          "evidence_level": "patent",
+          "bib_key": "koh2016US9255324"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "The patent calls DMEAA a typical Al CVD precursor and also says it is thermally unstable at room temperature and decomposes in the storage container.",
+        "evidence": [
+          {
+            "bib_key": "shin2011US7985450",
+            "page": 2,
+            "quote": "has been a typical precursor compound for Al CVD"
+          },
+          {
+            "bib_key": "shin2011US7985450",
+            "page": 2,
+            "quote": "because DMEAA is thermally unstable at room temperature"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-005",
+      "name": "InCp (cyclopentadienylindium(I))",
+      "metal": "In",
+      "failure_stage": "storage",
+      "mechanism": "unstable in the liquid state at ambient temperature: sensitive to heat, light and air; InCp* decomposes slightly with donor solvents; also unusable for InN ALD: In(I) needs oxidation to In(III) and InN ALD has no oxidizing co-reactant (works for In2O3)",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-123",
+      "sources": [
+        {
+          "citation": "US 11859283 (heteroalkylcyclopentadienyl indium precursors), citing JP 2018-90855 A",
+          "url": "https://patents.google.com/patent/US11859283",
+          "evidence_level": "patent",
+          "bib_key": "bruneau2024US11859283"
+        },
+        {
+          "citation": "Cryst. Growth Des. 2023, doi:10.1021/acs.cgd.3c00775",
+          "doi": "10.1021/acs.cgd.3c00775",
+          "url": "https://doi.org/10.1021/acs.cgd.3c00775",
+          "evidence_level": "review_fulltext",
+          "bib_key": "pedersen2023InNALD"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review statement: InCp works for In2O3 ALD but cannot be used for InN ALD. The patent part of the record (InCp unstable in the liquid state, citing JP 2018-90855) was not found in the US 11859283 B2 text; that patent only says InCp* decomposes slightly with donor solvents.",
+        "evidence": [
+          {
+            "bib_key": "pedersen2023InNALD",
+            "page": 9,
+            "quote": "InCp can thus not be used in ALD of InN"
+          }
+        ],
+        "notes": "US 11859283 B2 PDF has no text layer; its Google Patents full text was searched instead."
+      }
+    },
+    {
+      "id": "LITNEG-006",
+      "name": "Co2(CO)8",
+      "metal": "Co",
+      "failure_stage": "storage",
+      "mechanism": "converts to Co4(CO)12 in storage (6 % in one month at 40 degC under N2 with ~1 ppm O2); pyrophoric, air-sensitive, stored cold",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "parent of CCTBA (PREC_MET_05) and of the alkyne-dicobalt ALD precursors",
+      "sources": [
+        {
+          "citation": "US 9126849 (container containing a cobalt carbonyl complex)",
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9126849",
+          "evidence_level": "patent",
+          "bib_key": "nishimura2015US9126849"
+        },
+        {
+          "citation": "Sigma-Aldrich product 60811",
+          "url": "https://www.sigmaaldrich.com/product/ALDRICH/60811",
+          "evidence_level": "vendor"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Patent comparative example: Co2(CO)8 stored in N2 with 1 ppm O2 at 40 degC converts to Co4(CO)12 (6 % after one month). Co2(CO)8 has been used for Co ALD (Franz 2023 intro), with heavy carbon contamination.",
+        "evidence": [
+          {
+            "bib_key": "nishimura2015US9126849",
+            "page": 8,
+            "quote": "change rate after 1 month of storage at 40"
+          },
+          {
+            "bib_key": "franz2023CoHeptyneALD",
+            "page": 2,
+            "quote": "Kim et al. have reported the ALD of Co with Co2(CO)8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-007",
+      "name": "Al(OiPr)3 (aluminum tri-isopropoxide)",
+      "metal": "Al",
+      "failure_stage": "storage",
+      "mechanism": "trimer converts to an involatile tetramer below ~80 degC; vapor pressure of a given sample is unpredictable and Al2O3 CVD rate not reproducible",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "proposed later as an ALD alternative to TMA (TU Delft 2019)",
+      "sources": [
+        {
+          "citation": "US 5540777 / US 5648113 (aluminum oxide LPCVD system)",
+          "url": "https://patentimages.storage.googleapis.com/7d/49/62/d9f0bdf10b5f74/US5540777.pdf",
+          "evidence_level": "patent",
+          "bib_key": "barbee1996US5540777"
+        },
+        {
+          "citation": "Gordon group, MRS Fall 1996 (alumina CVD)",
+          "url": "https://gordon.faculty.chemistry.harvard.edu/resource/mrsfall96aluminapdf",
+          "evidence_level": "review_excerpt"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "IBM patent: Al(OiPr)3 is the LPCVD source, but prolonged storage below 80 degC changes its melting point, probably by conversion to the involatile tetramer, and growth rates were poorly reproducible.",
+        "evidence": [
+          {
+            "bib_key": "barbee1996US5540777",
+            "page": 9,
+            "quote": "Prolonged storage at temperatures below 80"
+          },
+          {
+            "bib_key": "barbee1996US5540777",
+            "page": 9,
+            "quote": "phase transformation to the involatile tetramer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-008",
+      "name": "TEMAZ (Zr(NEtMe)4)",
+      "metal": "Zr",
+      "failure_stage": "storage",
+      "mechanism": "discolors pale yellow to dark brown by thermal decomposition in storage (CpZr(NEtMe)3 unchanged after 3 months); decomposes above ~240 degC, ALD window below ~230 degC",
+      "label_suggestion": "conditional",
+      "in_project_db": "PREC_HK_04",
+      "sources": [
+        {
+          "citation": "US 9273391 (ALD of zirconium-containing films using cyclopentadienyl compounds)",
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9273391",
+          "evidence_level": "patent",
+          "bib_key": "barry2016US9273391"
+        },
+        {
+          "citation": "US 2010/0270508 (zirconium precursors for ALD)",
+          "url": "https://patents.justia.com/patent/20100270508",
+          "evidence_level": "patent",
+          "bib_key": "xu2010US20100270508"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "ATMI application: TEMAZ is a good current precursor but not suitable for the 4x nm node because of its thermal window (<230 degC). The storage discoloration claim attributed to US 9273391 B2 was not found in that patent; the ATMI application itself reports only about 2 % decomposition after 2 months at 110 degC.",
+        "evidence": [
+          {
+            "bib_key": "xu2010US20100270508",
+            "page": 18,
+            "quote": "TEMAZ is not suitable for the 4xnm node due to its limited thermal window"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-009",
+      "name": "(eta3-allyl)Co(CO)3 (unsubstituted)",
+      "metal": "Co",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposition temperature too low for any ALD process; neopentyl- and tert-butyl-allyl analogues are stable to ~150 degC",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "US 9028917 (high molecular weight alkyl-allyl cobalt tricarbonyl complexes)",
+          "url": "https://patents.google.com/patent/US9028917",
+          "evidence_level": "patent",
+          "bib_key": "odedra2015US9028917"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "low",
+        "rationale": "Patent assertion (Sigma-Aldrich): ALD processes are not attainable with (allyl)Co(CO)3 because it decomposes at low temperature.",
+        "evidence": [
+          {
+            "bib_key": "odedra2015US9028917",
+            "page": 15,
+            "quote": "not attainable with (allyl)Co(CO) due to its low thermal decomposition temperature"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-010",
+      "name": "Ba(thd)2 ([Ba(thd)2]4)",
+      "metal": "Ba",
+      "failure_stage": "evaporation",
+      "mechanism": "oligomeric (tetramer), low volatility; partly dissociates on evaporation so the vapor concentration falls with time at constant source temperature; window between evaporation and decomposition too small (bubbler aging)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "polyether/amine adducts and H(thd)-saturated carrier gas used as fixes",
+      "sources": [
+        {
+          "citation": "EP 0405634 A2 (volatile barium precursor)",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/patents/EP0405634NWA2/document.pdf",
+          "evidence_level": "patent",
+          "bib_key": "timmer1991EP0405634"
+        },
+        {
+          "citation": "Kinetics of evaporation of barium THD precursors used for OMCVD (Hebrew University)",
+          "url": "https://cris.huji.ac.il/en/publications/kinetics-of-evaporation-of-barium-thd-precursors-used-for-organom/",
+          "evidence_level": "primary_abstract"
+        },
+        {
+          "citation": "MOCVD precursor review, CVD 1998",
+          "url": "https://is.muni.cz/el/sci/podzim2006/C7780/um/Read/2712635/MOCVD_precur_CVD98_169.pdf",
+          "evidence_level": "review_excerpt"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "TNO patent: Ba(thd)2 dissociates partially during evaporation, so its vapor concentration falls with time; Ba beta-diketonates decompose rapidly at >= 200 degC. Ba(thd)2 is still named as a volatile, used precursor (Park 2023 intro).",
+        "evidence": [
+          {
+            "bib_key": "timmer1991EP0405634",
+            "page": 3,
+            "quote": "its concentration in the vapor phase diminishes as a function of time"
+          },
+          {
+            "bib_key": "park2023BaComplexes",
+            "page": 1,
+            "quote": "the instability of the β-diketonate precursors at their evaporation temperatures"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-011",
+      "name": "Sr(thd)2",
+      "metal": "Sr",
+      "failure_stage": "evaporation",
+      "mechanism": "Sr and Ba form polymeric/oligomeric complexes that are poorly volatile or non-volatile; bulky Cp (tBu3C5H2) complexes are the state of the art",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-049",
+      "sources": [
+        {
+          "citation": "US 8168811 (precursors for CVD/ALD of metal-containing films)",
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8168811",
+          "evidence_level": "patent",
+          "bib_key": "cameron2012US8168811"
+        },
+        {
+          "citation": "Park et al., ACS Omega 2023, 8, 22783 (heteroleptic Ba complexes; not a group-2 review), PMC10308515",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308515",
+          "evidence_level": "review_excerpt",
+          "doi": "10.1021/acsomega.3c01697",
+          "bib_key": "park2023BaComplexes"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "low",
+        "rationale": "Only class-level statements (Sr and Ba complexes tend to oligomerize; homoleptic Sr beta-diketonates polymerize); neither source names Sr(thd)2 as failed. The record's second source, PMC10308515, is a Ba-complex paper (Park 2023), not a group-2 review.",
+        "evidence": [
+          {
+            "bib_key": "cameron2012US8168811",
+            "page": 3,
+            "quote": "both Sr and Ba tend to form polymeric or oligomeric complexes"
+          },
+          {
+            "bib_key": "park2021SrComplexes",
+            "page": 1,
+            "quote": "homoleptic strontium complexes with β-diketonate ligands often polymerize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-012",
+      "name": "La(thd)3",
+      "metal": "La",
+      "failure_stage": "reactivity",
+      "mechanism": "polynuclear, high melting point, poor volatility; low reactivity toward water; 0.36 A/cycle with O3",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-036",
+      "sources": [
+        {
+          "citation": "Zhao et al., Coatings 2023, 13, 870 (La2O3 ALD with La(thd)3-DMEA; introduction)",
+          "url": "https://mdpi.com/2079-6412/13/5/870",
+          "evidence_level": "review_excerpt",
+          "doi": "10.3390/coatings13050870",
+          "bib_key": "zhao2023LathdDMEA"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Introduction of an ALD paper: La(thd)3 is polynuclear with a high melting point and poor volatility (evaporation 180 degC in ALD). The record's low water reactivity and 0.36 A/cycle are not in this paper.",
+        "evidence": [
+          {
+            "bib_key": "zhao2023LathdDMEA",
+            "page": 1,
+            "quote": "most lanthanide β-diketonates are polynuclear structures with high melting points and poor volatility, such as La(thd)3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-013",
+      "name": "Mg(thd)2",
+      "metal": "Mg",
+      "failure_stage": "reactivity",
+      "mechanism": "dimer evaporates cleanly but lacks reactivity with water",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-096",
+      "sources": [
+        {
+          "citation": "Park et al., ACS Omega 2021, 6, 15948 (Sr aminoalkoxide complexes), PMC8223417; does not mention Mg(thd)2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223417",
+          "evidence_level": "review_excerpt",
+          "doi": "10.1021/acsomega.1c01624",
+          "bib_key": "park2021SrComplexes"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "The cited source (PMC8223417 = Park et al. 2021, a Sr-complex paper) does not mention Mg(thd)2 or its reactivity with water.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-014",
+      "name": "FeCp2 (ferrocene)",
+      "metal": "Fe",
+      "failure_stage": "reactivity",
+      "mechanism": "no Fe deposited with water as co-reactant (Fe only with O3, 200-250 degC); with O3 at 200 degC very long pulses needed; GPC drops after several hundred cycles",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-046",
+      "sources": [
+        {
+          "citation": "Gd-Fe oxide ALD, CrystEngComm 2021 (d0ce01252a), supporting information",
+          "url": "https://pubs.rsc.org/en/content/articlepdf/2021/ce/d0ce01252a",
+          "evidence_level": "primary_abstract",
+          "bib_key": "yu2021GdFeOxideALD",
+          "doi": "10.1039/d0ce01252a"
+        },
+        {
+          "citation": "Martinson et al., ALD of Fe2O3 using ferrocene and ozone",
+          "url": "https://ouci.dntb.gov.ua/works/4VeAz2q7",
+          "evidence_level": "primary_abstract",
+          "bib_key": "martinson2011Fe2O3Ferrocene",
+          "doi": "10.1021/jp110203x"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: CrystEngComm 2021 (d0ce01252a) and Martinson et al. J. Phys. Chem. C 2011 are paywalled.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-015",
+      "name": "Ru(acac)3 (also Ru(tfac)3)",
+      "metal": "Ru",
+      "failure_stage": "evaporation",
+      "mechanism": "set aside as CVD sources for poor thermal stability (excerpt is a sentence fragment; Ru(tmhd)3 was named in the same list)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "low confidence: Ru(thd)3 (EXT-ALD-162) is an ALD positive in the project DB; confirm what the paper says about each compound",
+      "sources": [
+        {
+          "citation": "Lai, Chen, Chi et al., J. Mater. Chem. 2003, 13, 1999 (Ru(CO)2(diketonate)2 CVD sources; NTU repository copy)",
+          "url": "https://scholars.lib.ntu.edu.tw/bitstreams/c636c843-efbf-4ad0-8d88-7e7b21710c87/download",
+          "evidence_level": "primary_abstract",
+          "doi": "10.1039/b300517h",
+          "bib_key": "lai2003RuCVDSource"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "low",
+        "rationale": "Generic list statement in the introduction: several Ru complexes (the list includes ruthenocene, a working precursor) are not used at large scale for poor thermal stability or laborious synthesis. Not a failure report for Ru(acac)3.",
+        "evidence": [
+          {
+            "bib_key": "lai2003RuCVDSource",
+            "page": 1,
+            "quote": "poor thermal stabilities, or the involvement of laborious synthetic manipulations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-016",
+      "name": "CuCl",
+      "metal": "Cu",
+      "failure_stage": "deposition",
+      "mechanism": "needs 300-350 degC to volatilize; ALD with H2 on Ta: GPC limited at 0.8 A/cycle for <10 s pulses but rising with longer pulses (disproportionation to Cu0 + Cu(II) suggested); with Zn as reductant no saturation (1.0-5.5 A/cycle)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Gordon, Kurek, Barry, ECS J. Solid State Sci. Technol. 4, N3188 (2015), refs 22-25 therein",
+          "doi": "10.1149/2.0261501jss",
+          "url": "https://iopscience.iop.org/article/10.1149/2.0261501jss",
+          "evidence_level": "review_excerpt",
+          "bib_key": "gordon2015CuPrecursors"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review: CuCl gave conductive Cu films by CVD but needs 300-350 degC to volatilize.",
+        "evidence": [
+          {
+            "bib_key": "gordon2015CuPrecursors",
+            "page": 5,
+            "quote": "This precursor required an extremely high temperature to volatilize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-017",
+      "name": "Cu(I) guanidinate dimers [Cu(R2N-C(NiPr)2)]2",
+      "metal": "Cu",
+      "failure_stage": "deposition",
+      "mechanism": "carbodiimide deinsertion (solution, ~125 degC) and beta-H elimination (gas phase, fragmentation from ~150 degC, nearly complete by 260 degC) give Cu metal; Cu deposits at 225 degC without reductant. Iminopyrrolidinate analogue stable to ~350 degC",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Coyle, Monillas, Yap, Barry, Inorg. Chem. 2008 (synthesis and thermal chemistry of copper(I) guanidinates)",
+          "url": "https://data.zhenzhi.com/details/1/875094888",
+          "evidence_level": "primary_abstract"
+        },
+        {
+          "citation": "Coyle, Johnson, DiLabio, Barry, Inorg. Chem. 2010 (gas-phase decomposition)",
+          "url": "https://data.zhenzhi.com/details/1/914900678",
+          "evidence_level": "primary_abstract"
+        },
+        {
+          "citation": "Gordon, Kurek, Barry 2015 (Cu precursor review)",
+          "doi": "10.1149/2.0261501jss",
+          "url": "https://iopscience.iop.org/article/10.1149/2.0261501jss",
+          "evidence_level": "review_excerpt",
+          "bib_key": "gordon2015CuPrecursors"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review: Cu(I) guanidinates deposit Cu without a reducing gas at 225 degC (beta-hydrogen elimination), i.e. they decompose; [Cu(iPr-guan)]2 was used for pulsed CVD of Cu at 200 degC.",
+        "evidence": [
+          {
+            "bib_key": "gordon2015CuPrecursors",
+            "page": 8,
+            "quote": "copper metal was found to deposit without a reducing gas at 225"
+          },
+          {
+            "bib_key": "gordon2015CuPrecursors",
+            "page": 8,
+            "quote": "Cu(I) guanidinates decompose by β-hydrogen elimination"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-018",
+      "name": "Ag(I) guanidinates (trinuclear)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "decompose during sublimation; binuclear Ag amidinates thermally more attractive",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "note": "Ag review read in full (browser); primary ref doi:10.1002/ejic.201100262",
+      "sources": [
+        {
+          "citation": "Silver CVD and ALD precursors: synthesis, properties and application (review, PMC11643892)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11643892/",
+          "evidence_level": "review_excerpt",
+          "doi": "10.3390/molecules29235705",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Whitehorne, Coyle, Mahmood, Monillas, Yap, Barry, Eur. J. Inorg. Chem. 2011, 3240, doi:10.1002/ejic.201100262 (ref 92)",
+          "doi": "10.1002/ejic.201100262",
+          "url": "https://doi.org/10.1002/ejic.201100262",
+          "evidence_level": "review_fulltext",
+          "bib_key": "whitehorne2011Group11Amidinates"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review statement: trinuclear Ag guanidinates decompose during sublimation.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 16,
+            "quote": "trinuclear guanidinates decompose during sublimation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-019",
+      "name": "Me2Au(acac)",
+      "metal": "Au",
+      "failure_stage": "deposition",
+      "mechanism": "optimized for thermal decomposition (CVD/FEBID precursor); thermal decomposition from >120 degC in the cited experiments",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "source of the >120 degC statement not pinned to one paper; the Barry gold survey (JVST A 39, 022401) tabulates T_V, T_D and sigma for 46 Au compounds and is the best next read",
+      "sources": [
+        {
+          "citation": "Me2AuSSP(OiPr)2 ALD paper, Nanoscale 2025 (d4nr04765f) and FEBID literature in the same search",
+          "url": "https://pubs.rsc.org/en/content/articlehtml/2025/nr/d4nr04765f",
+          "evidence_level": "review_excerpt",
+          "bib_key": "parkhomenko2025AuDimethylgold",
+          "doi": "10.1039/d4nr04765f"
+        },
+        {
+          "citation": "Griffiths, Dubrawski, Gordon, Junige, Barry, J. Vac. Sci. Technol. A 39, 022401 (2021)",
+          "doi": "10.26434/chemrxiv.13077386.v1",
+          "url": "https://chemrxiv.org/engage/chemrxiv/article-details/60c750cebb8c1a32e83dbb73",
+          "evidence_level": "review_excerpt",
+          "bib_key": "griffiths2020AuFiguresOfMerit"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: the Nanoscale 2025 paper (d4nr04765f) is paywalled and the ChemRxiv Au survey is behind a bot check; the >120 degC statement could not be traced.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-020",
+      "name": "Hf(BH4)4 (also Zr(BH4)4)",
+      "metal": "Hf",
+      "failure_stage": "deposition",
+      "mechanism": "decomposition onset ~136 degC (Zr analogue ~130 degC); deposits HfB2 by thermal decomposition at 100-270 degC, i.e. a single-source CVD precursor, not an ALD one",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "TU Freiberg poster (Zr/Hf borohydride thermodynamics) and New J. Chem. 2024 (d3nj05601e)",
+          "url": "https://tu-freiberg.de/sites/default/files/2024-10/Poster_Zr_Hf.pdf",
+          "evidence_level": "poster",
+          "bib_key": "burkmann2024ZrHfBoranatePoster"
+        },
+        {
+          "citation": "Wayda, Schneemeyer, Opila, 1988 (HfB2 films from Hf[BH4]4)",
+          "url": "https://digitalcommons.montclair.edu/chem-biochem-facpubs/92",
+          "evidence_level": "primary_abstract"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "medium",
+        "rationale": "The poster calls Zr(BH4)4 and Hf(BH4)4 well-established CVD precursors for borides and measures Tdec = 130.4 / 136.4 degC. Being a single-source CVD precursor rather than an ALD one is not a failure.",
+        "evidence": [
+          {
+            "bib_key": "burkmann2024ZrHfBoranatePoster",
+            "page": 1,
+            "quote": "are well established precursors for the chemical vapor deposition of borides"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-021",
+      "name": "Co2(CO)6(1-heptyne)",
+      "metal": "Co",
+      "failure_stage": "deposition",
+      "mechanism": "ALD window 50-110 degC; decomposition from 125 degC turns growth into CVD",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "same chemistry class as CCTBA (PREC_MET_05)",
+      "sources": [
+        {
+          "citation": "Low temperature ALD of cobalt using dicobalt hexacarbonyl-1-heptyne, Beilstein J. Nanotechnol. 2023, 14, 951",
+          "url": "https://www.beilstein-journals.org/bjnano/articles/14/78",
+          "evidence_level": "primary_abstract",
+          "doi": "10.3762/bjnano.14.78",
+          "bib_key": "franz2023CoHeptyneALD"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "high",
+        "rationale": "The paper itself reports a working ALD process (window 50-110 degC); decomposition from 125 degC only marks the upper end of the window, as for any ALD precursor.",
+        "evidence": [
+          {
+            "bib_key": "franz2023CoHeptyneALD",
+            "page": 1,
+            "quote": "decomposition occurs at temperatures of 125 °C and above, resulting in a film growth in chemical vapour deposition mode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-022",
+      "name": "Me3Au(PMe3)",
+      "metal": "Au",
+      "failure_stage": "deposition",
+      "mechanism": "PMe3 ligand less stable on a gold surface at higher substrate temperature, which hinders self-limiting adsorption",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "low confidence: surface-science result, not a precursor-screening verdict",
+      "sources": [
+        {
+          "citation": "Vihervaara et al., ACS Mater. Au 2023, 3, 206 (reductive thermal Au ALD), PMC10176613; the PCCP surface study of Me3AuPMe3 was not identified",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176613",
+          "evidence_level": "review_excerpt",
+          "doi": "10.1021/acsmaterialsau.2c00075",
+          "bib_key": "vihervaara2023AuThermalALD"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "medium",
+        "rationale": "The cited open-access paper (PMC10176613 = Vihervaara 2023) names Me3Au(PMe3) as the precursor of the first two gold PEALD processes. The surface-instability claim of the record is not in it (the PCCP surface study was not identified).",
+        "evidence": [
+          {
+            "bib_key": "vihervaara2023AuThermalALD",
+            "page": 1,
+            "quote": "The first gold ALD process9 was plasma-enhanced ALD (PEALD) and used trimethyl(trimethylphosphine)gold(III)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-023",
+      "name": "Ag(I) beta-diketonates, base-free (e.g. [Ag(hfac)]n, [Ag(acac)]n)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "polymeric, no common building block that can pass to the gas phase; decompose on heating, no vaporization even in vacuum; not suitable for classical MOCVD",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Vikulova et al. 2022 Molecules 27, 677, doi:10.3390/molecules27030677 (ref 64)",
+          "doi": "10.3390/molecules27030677",
+          "url": "https://doi.org/10.3390/molecules27030677",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2022AgFluorinatedDiketonates"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: base-free Ag beta-diketonates do not vaporize even in vacuum and are unsuitable for classical MOCVD.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 9,
+            "quote": "even in vacuum conditions, vaporization is not observed"
+          }
+        ],
+        "notes": "The first pass cited only Vikulova 2022 (the review's ref 64), which does not contain this sentence; the review, where the sentence is, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-024",
+      "name": "[Ag(hfac)(SR2)] (R2S = SMe2, SEt2, SnPr2, SnBu2, 1,4-oxathiane)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposed on attempted sublimation even at 0.05 Torr; condensate not the original compound",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Xu, Corbitt, Hampden-Smith, Kodas, Duesler, J. Chem. Soc. Dalton Trans. 1994, 2841, doi:10.1039/dt9940002841 (ref 80)",
+          "doi": "10.1039/dt9940002841",
+          "url": "https://doi.org/10.1039/dt9940002841",
+          "evidence_level": "review_fulltext",
+          "bib_key": "xu1994AgHfacAdducts"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: the thioether adducts [Ag(hfac)(SR2)] decomposed even at reduced pressure.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 13,
+            "quote": "decomposition was observed even at reduced pressure (0.05 Torr)"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-025",
+      "name": "[Ag(hfac)(glyme)] polyether adducts (diglyme, triglyme, tetraglyme)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "low-melting molecular/ionic complexes, all decomposed at atmospheric and low pressure (no clean sublimation)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Darr, Poliakoff, Blake, Li, Inorg. Chem. 1998, 37, 5491, doi:10.1021/ic971206c (ref 81)",
+          "doi": "10.1021/ic971206c",
+          "url": "https://doi.org/10.1021/ic971206c",
+          "evidence_level": "review_fulltext",
+          "bib_key": "darr1998AgHfacPolyether"
+        },
+        {
+          "citation": "Liu et al., Dalton Trans. (AA-MOCVD of Ag beta-diketonate adducts) (ref 36)",
+          "evidence_level": "review_fulltext"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: the glyme adducts of Ag(hfac) were low-melting but all decomposed at atmospheric and low pressure.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 13,
+            "quote": "all adducts decomposed at both atmospheric and low pressure"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-026",
+      "name": "[Ag(3,5-tBu2pz)]3 (non-fluorinated silver pyrazolate)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposed on heating, while the CF3 analogues are volatile at atmospheric pressure",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Chi, Lay, Chou, Song, Carty, Chem. Vap. Deposition 2005, 11, 206, doi:10.1002/cvde.200406351 (ref 46)",
+          "doi": "10.1002/cvde.200406351",
+          "url": "https://doi.org/10.1002/cvde.200406351",
+          "evidence_level": "review_fulltext",
+          "bib_key": "chi2005AgPyrazolate"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: the non-fluorinated Ag pyrazolate decomposed on heating (the fluorinated one is the working precursor).",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 17,
+            "quote": "The non-fluorinated complex decomposed upon heating"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-027",
+      "name": "Ag methanesulfonate and methanedisulfonate (base-free)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "not volatile",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Roberts, Org. Mass Spectrom. 1981, 16, 546, doi:10.1002/oms.1210161209 (ref 118)",
+          "doi": "10.1002/oms.1210161209",
+          "url": "https://doi.org/10.1002/oms.1210161209",
+          "evidence_level": "review_fulltext",
+          "bib_key": "roberts1981AgSaltsMS"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: Ag methane(di)sulfonates were not volatile.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 23,
+            "quote": "which were not volatile"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-028",
+      "name": "Ag(I) N-hydroxysuccinimide (base-free)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposes on heating, likely because of its polymeric structure",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Sibiescu et al., Proc. SPIE 10010 (2016) (ref 129)",
+          "evidence_level": "review_fulltext"
+        },
+        {
+          "citation": "Tao et al., Appl. Organomet. Chem. (ref 128)",
+          "evidence_level": "review_fulltext"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: the Ag N-hydroxysuccinimide complex decomposes on heating, probably because it is polymeric.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 23,
+            "quote": "the complex decomposes upon heating, likely due to its polymeric structure"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-029",
+      "name": "Ag(I) beta-ketoiminate phosphine adducts, non-fluorinated",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "all decomposed on heating (fluorinated ones usable in AA-MOCVD)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Ngo, Banger, Toscano, Welch, Polyhedron 2002, 21, 1289 (ref 61)",
+          "evidence_level": "review_fulltext"
+        },
+        {
+          "citation": "Edwards, Harker, Mahon, Molloy, AACVD of Ag from PPh3 adducts (ref 79)",
+          "evidence_level": "review_fulltext"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: the non-fluorinated beta-ketoiminate phosphine adducts all decomposed on heating; only the fluorinated ones worked (AA-MOCVD).",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 24,
+            "quote": "All of these adducts decomposed upon heating"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-030",
+      "name": "Ag S-donor chelate complex with Ag3S3 core (single-source Ag2S/Ag precursor)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "oligonuclear, not volatile enough for classical CVD (only aerosol-assisted at 475-525 degC)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Panneerselvam, Malik, O'Brien, Raftery, J. Mater. Chem. 2008, 18, 3264, doi:10.1039/b802616e (ref 141)",
+          "doi": "10.1039/b802616e",
+          "url": "https://doi.org/10.1039/b802616e",
+          "evidence_level": "review_fulltext",
+          "bib_key": "panneerselvam2008Ag2SCVD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review: the Ag3S3 complex is not volatile enough for classical CVD, but gave a metal film zone in AA-MOCVD at 475-525 degC.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 26,
+            "quote": "the complex was not volatile enough to be used in classical CVD; however, in AA-MOCVD"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-031",
+      "name": "Ag(PPh3)(eta5-Cp)",
+      "metal": "Ag",
+      "failure_stage": "storage",
+      "mechanism": "decomposes within minutes at room temperature under inert atmosphere; made and stored at -70 to -80 degC; sensitive to O2, moisture, light",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Hofstee, Boersma, van der Kerk, J. Organomet. Chem. 1976, 120, 313, doi:10.1016/S0022-328X(00)98034-3 (ref 154)",
+          "doi": "10.1016/S0022-328X(00)98034-3",
+          "url": "https://doi.org/10.1016/S0022-328X(00",
+          "evidence_level": "review_fulltext",
+          "bib_key": "hofstee1976AgCpPPh3"
+        },
+        {
+          "citation": "Sievers et al., Chem. Sci. 2024, 15, 2990, doi:10.1039/D3SC06299F (ref 153)",
+          "doi": "10.1039/D3SC06299F",
+          "url": "https://doi.org/10.1039/D3SC06299F",
+          "evidence_level": "review_fulltext",
+          "bib_key": "sievers2024CoinageCp"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: Ag(PPh3)(eta5-Cp) decomposes within minutes at room temperature.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 28,
+            "quote": "decomposes within a few minutes at room temperature"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-032",
+      "name": "Ag(PBu3)(1,2,4-(SiMe3)3C5H2)",
+      "metal": "Ag",
+      "failure_stage": "storage",
+      "mechanism": "decomposition temperature 32 degC",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Stammler, Jutzi, Wieland, Neumann, Acta Cryst. C 1998, 54, IUC9800064, doi:10.1107/S0108270198099168 (ref 155)",
+          "doi": "10.1107/S0108270198099168",
+          "url": "https://doi.org/10.1107/S0108270198099168",
+          "evidence_level": "review_fulltext",
+          "bib_key": "stammler1998AgCpPBu3"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: the bulky silyl-Cp phosphine adduct only raises the decomposition temperature to 32 degC.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 28,
+            "quote": "increased the decomposition temperature to 32"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-033",
+      "name": "Ag(PEt3)(C5Ph5)",
+      "metal": "Ag",
+      "failure_stage": "storage",
+      "mechanism": "decomposition temperature 40 degC, air-sensitive",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Lettko, Rausch, Organometallics 2000, 19, 4060, doi:10.1021/om000618h (ref 156)",
+          "doi": "10.1021/om000618h",
+          "url": "https://doi.org/10.1021/om000618h",
+          "evidence_level": "review_fulltext",
+          "bib_key": "lettko2000AgCpPEt3"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: with C5Ph5 and PEt3 the decomposition temperature rises only to 40 degC.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 28,
+            "quote": "increase only up to 40"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-034",
+      "name": "1-methyl-1-propenylsilver (non-fluorinated sigma-organosilver)",
+      "metal": "Ag",
+      "failure_stage": "storage",
+      "mechanism": "decomposes at room temperature (the perfluoro analogue [Ag(C4F7)]4 is stable to 175 degC and sublimes)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Miller, Snider, Hummel, J. Am. Chem. Soc. 1969, 91, 6532, doi:10.1021/ja01051a086 (ref 159)",
+          "doi": "10.1021/ja01051a086",
+          "url": "https://doi.org/10.1021/ja01051a086",
+          "evidence_level": "review_fulltext",
+          "bib_key": "miller1969PerfluoroPropenylAg"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "low",
+        "rationale": "The review sentence contradicts itself (decomposes at room temperature and is stable up to 175 degC) and the primary paper (Miller 1969, on the perfluoro compound) was not read.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 28,
+            "quote": "decomposes at room temperature and is stable up to 175"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-035",
+      "name": "Ag(I) carboxylates (polymeric, base-free)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "at atmospheric pressure decompose to Ag + CO2 before or during melting; vaporization possible only in dynamic vacuum",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Szczesny, Szlyk, J. Therm. Anal. Calorim. 2013, 111, 1325, doi:10.1007/s10973-012-2485-1 (ref 11)",
+          "doi": "10.1007/s10973-012-2485-1",
+          "url": "https://doi.org/10.1007/s10973-012-2485-1",
+          "evidence_level": "review_fulltext",
+          "bib_key": "szczesny2013AgCarboxylates"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review: at atmospheric pressure all Ag carboxylates decompose to Ag + CO2 before or during melting; in vacuum most sublime at least partly. The primary TG study (N2, atmospheric) finds decomposition to Ag at 215-465 degC.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 6,
+            "quote": "At atmospheric pressure, all silver carboxylates decompose with the release of metal and carbon dioxide before or during melting"
+          },
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 6,
+            "quote": "in vacuum, most of the complexes shown in Figure 2 are capable of sublimation"
+          },
+          {
+            "bib_key": "szczesny2013AgCarboxylates",
+            "page": 1,
+            "quote": "decomposed in one- or multistep processes with metallic silver formation in the range 215"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-036",
+      "name": "[HB(3,4,5-(CF3)3pz)3]Ag(CO)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposes at 117-120 degC (methyl-substituted [MeB(3-(C2F5)pz)3]Ag(CO) at 276-277 degC)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Jayaratna et al., Inorg. Chem. 2013, 52, 1691, doi:10.1021/ic302715d (ref 150)",
+          "doi": "10.1021/ic302715d",
+          "url": "https://doi.org/10.1021/ic302715d",
+          "evidence_level": "review_fulltext",
+          "bib_key": "jayaratna2013AgTpCO"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "low",
+        "rationale": "Review expectation only: the adducts are not expected to be volatile; no evaporation test is reported.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 27,
+            "quote": "not expected to exhibit significant volatility"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-037",
+      "name": "Ag(I) alkoxides",
+      "metal": "Ag",
+      "failure_stage": "storage",
+      "mechanism": "known instability (ligand reduces Ag+)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Macomber, Ford, Wenzel, Synth. React. Inorg. Met. Chem. 1977, 7, 111, doi:10.1080/00945717708055947 (ref 111)",
+          "doi": "10.1080/00945717708055947",
+          "url": "https://doi.org/10.1080/00945717708055947",
+          "evidence_level": "review_fulltext",
+          "bib_key": "macomber1977AgAlkoxides"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review cites the known instability of Ag alkoxides (primary paper title: 'The Instability of Silver Alkoxides').",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 22,
+            "quote": "the known instability of the corresponding derivatives"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-038",
+      "name": "Ag(I) aryloxide-PPh3 adduct with CH2NMe2-substituted phenoxide",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposition at 55 degC (Cl-substituted analogue 195 degC)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Vikulova et al., Molecules 2024, 29, 5705 (Ag CVD/ALD precursor review; the text actually read; the primary paper below was not read)",
+          "doi": "10.3390/molecules29235705",
+          "url": "https://doi.org/10.3390/molecules29235705",
+          "evidence_level": "review_fulltext",
+          "bib_key": "vikulova2024AgPrecursors"
+        },
+        {
+          "citation": "Edwards, Mahon, Molloy, Ogrodnik, Inorg. Chim. Acta 2003, 349, 37 (ref 115)",
+          "evidence_level": "review_fulltext"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review (TGA, atmospheric pressure): the CH2NMe2-substituted aryloxide adduct decomposes at 55 degC versus 195 degC for the Cl analogue; no use reported.",
+        "evidence": [
+          {
+            "bib_key": "vikulova2024AgPrecursors",
+            "page": 22,
+            "quote": "55 °C (R = CH2N(CH3)2) << 195 °C (Cl)"
+          }
+        ],
+        "notes": "The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source."
+      }
+    },
+    {
+      "id": "LITNEG-039",
+      "name": "(mes)W(CO)3 (mesitylene tungsten tricarbonyl)",
+      "metal": "W",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue 48.9 +/- 0.8 % (W content 47 %): decomposition overlaps sublimation under N2 flow; ALD attempts gave pressure build-up (CO, organics) and no reliable growth under any condition; can be sublimed only under continuous vacuum",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Thermogravimetric analysis of commercial tungsten molecular precursors, RSC Adv. 2024, 14, 39867, doi:10.1039/d4ra07284g",
+          "doi": "10.1039/d4ra07284g",
+          "url": "https://doi.org/10.1039/d4ra07284g",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "currie2024WTGA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA plus ALD attempts: high residue and no reliable ALD growth under any condition tried.",
+        "evidence": [
+          {
+            "bib_key": "currie2024WTGA",
+            "page": 6,
+            "quote": "reliable ALD growth could not be achieved under any of the conditions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-040",
+      "name": "(1,5-cod)W(CO)4",
+      "metal": "W",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue 19.5 +/- 0.4 % (W 45.5 %): competing decomposition, but window judged adaptable to ALD",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "matched_positives_same_paper": "W(CO)6, WH2Cp2, WH2(iPrCp)2, [WCl5]2, WCl6, BTBMW: minimal residue",
+      "sources": [
+        {
+          "citation": "RSC Adv. 2024, 14, 39867, doi:10.1039/d4ra07284g",
+          "doi": "10.1039/d4ra07284g",
+          "url": "https://doi.org/10.1039/d4ra07284g",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "currie2024WTGA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "medium",
+        "rationale": "The authors judge (1,5-cod)W(CO)4 likely adaptable to ALD despite higher-than-average residue.",
+        "evidence": [
+          {
+            "bib_key": "currie2024WTGA",
+            "page": 5,
+            "quote": "is likely adaptable to an ALD growth process"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-041",
+      "name": "[AuCl2(Et2dtc)] (and the class [AuCl2(dtc)])",
+      "metal": "Au",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue ~50 % (Au content 47.3 %): decomposes to metallic Au, also as pure crystals; class judged unsuitable for ALD",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Organometallics 2025, 44, 2202, doi:10.1021/acs.organomet.5c00242",
+          "doi": "10.1021/acs.organomet.5c00242",
+          "url": "https://doi.org/10.1021/acs.organomet.5c00242",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "brown2025AuDtc"
+        },
+        {
+          "citation": "Makela et al., original Au precursor screening (cited there)",
+          "evidence_level": "primary_fulltext"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA: [AuCl2(dtc)] are unsuitable ALD precursors even as pure crystals.",
+        "evidence": [
+          {
+            "bib_key": "brown2025AuDtc",
+            "page": 4,
+            "quote": "are unsuitable ALD precursors even when used in a pure, crystalline form"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-042",
+      "name": "[Au(dtc)]n gold(I) dithiocarbamates (e.g. [Au(Et2dtc)]n)",
+      "metal": "Au",
+      "failure_stage": "evaporation",
+      "mechanism": "single-step mass loss to ~65 % residue (Au 57 %): decomposition to Au rather than volatilization; not good ALD precursors",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "[AuMe2(Et2dtc)] (ALD precursor, little residue), [AuMe2(Me2dtc)] (~5 % residue)",
+      "sources": [
+        {
+          "citation": "Organometallics 2025, 44, 2202, doi:10.1021/acs.organomet.5c00242",
+          "doi": "10.1021/acs.organomet.5c00242",
+          "url": "https://doi.org/10.1021/acs.organomet.5c00242",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "brown2025AuDtc"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA: [Au(dtc)]n are not good precursors for gold ALD.",
+        "evidence": [
+          {
+            "bib_key": "brown2025AuDtc",
+            "page": 5,
+            "quote": "are not good precursors for the ALD of gold thin films"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-043",
+      "name": "[AuMe2(p-tolyl2dtc)]",
+      "metal": "Au",
+      "failure_stage": "evaporation",
+      "mechanism": "two-step mass loss: decomposition rather than clean volatilization; residue rises with molar mass across [AuMe2(R2dtc)]",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Organometallics 2025, 44, 2202, doi:10.1021/acs.organomet.5c00242",
+          "doi": "10.1021/acs.organomet.5c00242",
+          "url": "https://doi.org/10.1021/acs.organomet.5c00242",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "brown2025AuDtc"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own TGA: two-step mass loss; the authors conclude the diaryl-dtc complexes are unlikely to make good ALD precursors.",
+        "evidence": [
+          {
+            "bib_key": "brown2025AuDtc",
+            "page": 5,
+            "quote": "were unlikely to make good ALD precursors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-044",
+      "name": "Ge(acac)(mpa) (mpa = N-methoxypropanamidate)",
+      "metal": "Ge",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue 47.1 %, multistep decomposition, T50 399 degC: poor vaporization",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "Ge(tmhd)Cl 0 % residue, Ge(tmhd)(edpa) 2.0 %, Ge(acac)Cl 3.4 %, Ge(tmhd)(empa) 4.6 %",
+      "sources": [
+        {
+          "citation": "New heteroleptic germanium precursors for GeO2 ALD, ACS Omega 2023, 8, 43759, doi:10.1021/acsomega.3c05657 (complex 3)",
+          "doi": "10.1021/acsomega.3c05657",
+          "url": "https://doi.org/10.1021/acsomega.3c05657",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "choi2023GeHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own TGA: complexes 3-7 leave high residues (3: 47.1 %, 5: 32.2 %, 7: 42.9 %) with poor vaporization; Ge(tmhd)Cl is the ALD precursor of the paper.",
+        "evidence": [
+          {
+            "bib_key": "choi2023GeHeteroleptic",
+            "page": 9,
+            "quote": "Complexes 3−7 exhibited high residues of up to 47.1% with poor vaporization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-045",
+      "name": "Ge(acac)(empa) (empa = N-ethoxy-2-methylpropanamidate)",
+      "metal": "Ge",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue 32.2 %, multistep decomposition",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "ACS Omega 2023, 8, 43759, doi:10.1021/acsomega.3c05657 (complex 5)",
+          "doi": "10.1021/acsomega.3c05657",
+          "url": "https://doi.org/10.1021/acsomega.3c05657",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "choi2023GeHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own TGA: complexes 3-7 leave high residues (3: 47.1 %, 5: 32.2 %, 7: 42.9 %) with poor vaporization; Ge(tmhd)Cl is the ALD precursor of the paper.",
+        "evidence": [
+          {
+            "bib_key": "choi2023GeHeteroleptic",
+            "page": 9,
+            "quote": "Complexes 3−7 exhibited high residues of up to 47.1% with poor vaporization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-046",
+      "name": "Ge(acac)(mba) (mba = N-methoxybenzamidate)",
+      "metal": "Ge",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue 42.9 %, T50 285 degC",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "ACS Omega 2023, 8, 43759, doi:10.1021/acsomega.3c05657 (complex 7)",
+          "doi": "10.1021/acsomega.3c05657",
+          "url": "https://doi.org/10.1021/acsomega.3c05657",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "choi2023GeHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own TGA: complexes 3-7 leave high residues (3: 47.1 %, 5: 32.2 %, 7: 42.9 %) with poor vaporization; Ge(tmhd)Cl is the ALD precursor of the paper.",
+        "evidence": [
+          {
+            "bib_key": "choi2023GeHeteroleptic",
+            "page": 9,
+            "quote": "Complexes 3−7 exhibited high residues of up to 47.1% with poor vaporization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-047",
+      "name": "Ge(acac)(mdpa), Ge(acac)(edpa)",
+      "metal": "Ge",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue 15.4 %, 18.1 %, 12.5 % (intermediate)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "ACS Omega 2023, 8, 43759, doi:10.1021/acsomega.3c05657 (complexes 4, 6)",
+          "doi": "10.1021/acsomega.3c05657",
+          "url": "https://doi.org/10.1021/acsomega.3c05657",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "choi2023GeHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Split: Ge(acac)(mdpa) (4, 15.4 %) and Ge(acac)(edpa) (6, 18.1 %) fall in the authors' poorly vaporizing group 3-7. Ge(tmhd)(mba) (12, 12.5 %) belongs to the tmhd group the authors call volatile and is removed from this record.",
+        "evidence": [
+          {
+            "bib_key": "choi2023GeHeteroleptic",
+            "page": 9,
+            "quote": "Complexes 3−7 exhibited high residues of up to 47.1% with poor vaporization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-048",
+      "name": "Ir(acac)3",
+      "metal": "Ir",
+      "failure_stage": "deposition",
+      "mechanism": "too stable rather than unstable: vapor thermally stable in H2 so deposition needs > 460 degC; low volatility (source > 200 degC)",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-127",
+      "sources": [
+        {
+          "citation": "Karakovskaya et al., Volatile iridium and platinum MOCVD precursors, Coatings 2021, 11, 78, doi:10.3390/coatings11010078",
+          "doi": "10.3390/coatings11010078",
+          "url": "https://doi.org/10.3390/coatings11010078",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "karakovskaya2021IrPtMOCVD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review: Ir(acac)3 is the most common Ir precursor, but its vapor is so stable in H2 that deposition needs >460 degC. In the project DB as a positive (EXT-ALD-127).",
+        "evidence": [
+          {
+            "bib_key": "karakovskaya2021IrPtMOCVD",
+            "page": 13,
+            "quote": "which requires high deposition temperatures (>460"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-049",
+      "name": "[Ir(cod)(acac)]",
+      "metal": "Ir",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue 3.4 % (partial decomposition on volatilization) vs < 0.3 % for Pt(acac)2 under identical conditions",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Coatings 2021, 11, 78, doi:10.3390/coatings11010078",
+          "doi": "10.3390/coatings11010078",
+          "url": "https://doi.org/10.3390/coatings11010078",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "karakovskaya2021IrPtMOCVD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "medium",
+        "rationale": "Review: [Ir(cod)(acac)] sublimes with partial decomposition (3.4 % residue) but was used for Ir MOCVD since 1967 and for PtIr co-deposition.",
+        "evidence": [
+          {
+            "bib_key": "karakovskaya2021IrPtMOCVD",
+            "page": 28,
+            "quote": "passes into the gaseous phase with partial decomposition (3.4 mass.% residue)"
+          },
+          {
+            "bib_key": "karakovskaya2021IrPtMOCVD",
+            "page": 14,
+            "quote": "were deposited from [Ir(cod)(OMe)]2 and [Ir(cod)(acac)] in the presence of hydrogen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-050",
+      "name": "Me(R)PtQ2 and Me2PtQ with Q = nitrile (RCN) or nbd",
+      "metal": "Pt",
+      "failure_stage": "evaporation",
+      "mechanism": "lowest thermal stability of the Pt(II) alkyl family, decompose on heating; many are air-unstable powders (Me2Pt(cod) decomposes partially)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Coatings 2021, 11, 78, doi:10.3390/coatings11010078",
+          "doi": "10.3390/coatings11010078",
+          "url": "https://doi.org/10.3390/coatings11010078",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "karakovskaya2021IrPtMOCVD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: Pt complexes with Q = nitrile or nbd have the lowest thermal stability.",
+        "evidence": [
+          {
+            "bib_key": "karakovskaya2021IrPtMOCVD",
+            "page": 19,
+            "quote": "Q = RCN, nbd and their derivatives possess the lowest thermal stability"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-051",
+      "name": "CuCl2",
+      "metal": "Cu",
+      "failure_stage": "evaporation",
+      "mechanism": "no known CVD or ALD process, attributed to low volatility compared with CuCl",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Gordon, Kurek, Barry, ECS J. Solid State Sci. Technol. 4, N3188 (2015), doi:10.1149/2.0261501jss",
+          "doi": "10.1149/2.0261501jss",
+          "url": "https://doi.org/10.1149/2.0261501jss",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "gordon2015CuPrecursors"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review: no CVD or ALD process uses CuCl2, presumably because of its low volatility.",
+        "evidence": [
+          {
+            "bib_key": "gordon2015CuPrecursors",
+            "page": 7,
+            "quote": "There are no known CVD or ALD processes using copper(II) chloride"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-052",
+      "name": "[Cu(iPr-amd)]2 (copper(I) N,N'-diisopropylacetamidinate)",
+      "metal": "Cu",
+      "failure_stage": "deposition",
+      "mechanism": "decomposes at 140 degC without H2 (very slow), accelerating above 200 degC",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-083 ([Cu(sBuAMD)]2)",
+      "sources": [
+        {
+          "citation": "Gordon, Kurek, Barry 2015, doi:10.1149/2.0261501jss (refs 36, 37 therein)",
+          "doi": "10.1149/2.0261501jss",
+          "url": "https://doi.org/10.1149/2.0261501jss",
+          "evidence_level": "review_fulltext",
+          "bib_key": "gordon2015CuPrecursors"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review: [Cu(iPr-amd)]2 was used for Cu CVD (200-300 degC with H2) but decomposes slowly from 140 degC, faster above 200 degC.",
+        "evidence": [
+          {
+            "bib_key": "gordon2015CuPrecursors",
+            "page": 8,
+            "quote": "[Cu(iPr-amd)]2 was used for CVD deposition of copper metal in 2009"
+          },
+          {
+            "bib_key": "gordon2015CuPrecursors",
+            "page": 8,
+            "quote": "very slow decomposition at 140"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-053",
+      "name": "Ce(thd)3(MOMA) (MOMA = N-(2-methoxyethyl)methylamine)",
+      "metal": "Ce",
+      "failure_stage": "evaporation",
+      "mechanism": "adduct decomposes (the mixed O,N neutral ligand binds Ce more weakly than thd); judged not suitable as ALD precursor",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "Ce(thd)3(MEDA) (ALD precursor, 1.97 % residue), Ce(thd)3(phen) (0.96 %)",
+      "sources": [
+        {
+          "citation": "Zhao, Zhou, Li, Lu, Ding, Molecules 2024, 29, 2987, doi:10.3390/molecules29132987 (complex 3)",
+          "doi": "10.3390/molecules29132987",
+          "url": "https://doi.org/10.3390/molecules29132987",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "zhao2024CeHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own TGA and verdict: the adducts with a mixed O,N-donor neutral ligand (3: 0.01 %, 4: 1.02 % residue) lose the neutral ligand on heating and were judged unsuitable; the MEDA adduct 2 is the ALD precursor.",
+        "evidence": [
+          {
+            "bib_key": "zhao2024CeHeteroleptic",
+            "page": 6,
+            "quote": "which was not suitable as ALD precursor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-054",
+      "name": "Ce(thd)3(DMDE) (DMDE = N,N-dimethylethanolamine)",
+      "metal": "Ce",
+      "failure_stage": "evaporation",
+      "mechanism": "adduct decomposes; not suitable as ALD precursor",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Molecules 2024, 29, 2987, doi:10.3390/molecules29132987 (complex 4)",
+          "doi": "10.3390/molecules29132987",
+          "url": "https://doi.org/10.3390/molecules29132987",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "zhao2024CeHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own TGA and verdict: the adducts with a mixed O,N-donor neutral ligand (3: 0.01 %, 4: 1.02 % residue) lose the neutral ligand on heating and were judged unsuitable; the MEDA adduct 2 is the ALD precursor.",
+        "evidence": [
+          {
+            "bib_key": "zhao2024CeHeteroleptic",
+            "page": 6,
+            "quote": "which was not suitable as ALD precursor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-055",
+      "name": "[Tm(tfaa)3(DME)] (tfaa = trifluoroacetylacetonate)",
+      "metal": "Tm",
+      "failure_stage": "evaporation",
+      "mechanism": "under sublimation conditions only decomposition (loss of DME and F-containing species), no volatile Tm species transported",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "[Tm(hfaa)3(DME)] (high transport rate, no decomposition after 2 h at 100 degC)",
+      "sources": [
+        {
+          "citation": "Thulium fluoroacetylacetonate complexes, Crystals 2023, 13, 1467, doi:10.3390/cryst13101467 (compound 5)",
+          "doi": "10.3390/cryst13101467",
+          "url": "https://doi.org/10.3390/cryst13101467",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "fuhrmann2023TmFluoroacac"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own sublimation tests: the authors conclude compound 5 is not a suitable volatile precursor.",
+        "evidence": [
+          {
+            "bib_key": "fuhrmann2023TmFluoroacac",
+            "page": 15,
+            "quote": "Thus, 5 is not a suitable volatile precursor material"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-056",
+      "name": "[Tm(tfaa)3(H2O)2]",
+      "metal": "Tm",
+      "failure_stage": "storage",
+      "mechanism": "unstable (unlike the hfaa diaquo complex)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Crystals 2023, 13, 1467, doi:10.3390/cryst13101467 (compound 2a)",
+          "doi": "10.3390/cryst13101467",
+          "url": "https://doi.org/10.3390/cryst13101467",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "fuhrmann2023TmFluoroacac"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "low",
+        "rationale": "The hydrate 2a is unstable (it loses water and turns into 1); a statement about the hydrate, not about volatility.",
+        "evidence": [
+          {
+            "bib_key": "fuhrmann2023TmFluoroacac",
+            "page": 15,
+            "quote": "[Tm(tfaa)3(H2O)2] (2a) is unstable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-057",
+      "name": "[Tm(hfaa)3(H2O)2]",
+      "metal": "Tm",
+      "failure_stage": "evaporation",
+      "mechanism": "slowly decomposes at 100 degC in vacuo",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Crystals 2023, 13, 1467, doi:10.3390/cryst13101467 (compound 3)",
+          "doi": "10.3390/cryst13101467",
+          "url": "https://doi.org/10.3390/cryst13101467",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "fuhrmann2023TmFluoroacac"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "low",
+        "rationale": "Complex 3 is volatile but slowly decomposes at 100 degC in vacuo.",
+        "evidence": [
+          {
+            "bib_key": "fuhrmann2023TmFluoroacac",
+            "page": 14,
+            "quote": "Complex 3 slowly decomposes at 100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-058",
+      "name": "Acetylruthenocene CpRu(C5H4C(O)Me)",
+      "metal": "Ru",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposes at evaporator conditions, isothermal 95 degC, large isothermal-TG residue; not recommended as CVD precursor",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "RuCp2, 1,1'-diacetylruthenocene, CpRu(C5H4CH2NMe2), (C5H4SiMe3)2Ru, ester-substituted ruthenocenes: < 2 % residue",
+      "sources": [
+        {
+          "citation": "Thermal stability and sublimation pressures of some ruthenocene compounds, Materials 2010, 3, 1172, doi:10.3390/ma30211722 (compound 5; numbering from the abstract)",
+          "doi": "10.3390/ma3021172",
+          "url": "https://doi.org/10.3390/ma3021172",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "siddiqi2010Ruthenocenes"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA and sublimation-pressure study: compounds 5, 7 and 8 are not recommended as CVD precursors (numbering checked in the experimental section).",
+        "evidence": [
+          {
+            "bib_key": "siddiqi2010Ruthenocenes",
+            "page": 11,
+            "quote": "not recommended to be used as CVD precursors"
+          }
+        ],
+        "notes": "DOI typo in the first-pass citation fixed (10.3390/ma3021172)."
+      }
+    },
+    {
+      "id": "LITNEG-059",
+      "name": "CpRu(C5H4C(O)(CH2)3CO2H)",
+      "metal": "Ru",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposes at 143 degC isothermal, large residue; not recommended",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Materials 2010, 3, 1172, doi:10.3390/ma3021172 (compound 7)",
+          "doi": "10.3390/ma3021172",
+          "url": "https://doi.org/10.3390/ma3021172",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "siddiqi2010Ruthenocenes"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA and sublimation-pressure study: compounds 5, 7 and 8 are not recommended as CVD precursors (numbering checked in the experimental section).",
+        "evidence": [
+          {
+            "bib_key": "siddiqi2010Ruthenocenes",
+            "page": 11,
+            "quote": "not recommended to be used as CVD precursors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-060",
+      "name": "CpRu(C5H4C(O)(CH2)2CO2H)",
+      "metal": "Ru",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposes at 143 degC isothermal, large residue; not recommended (the methyl ester sublimes cleanly)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Materials 2010, 3, 1172, doi:10.3390/ma3021172 (compound 8)",
+          "doi": "10.3390/ma3021172",
+          "url": "https://doi.org/10.3390/ma3021172",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "siddiqi2010Ruthenocenes"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA and sublimation-pressure study: compounds 5, 7 and 8 are not recommended as CVD precursors (numbering checked in the experimental section).",
+        "evidence": [
+          {
+            "bib_key": "siddiqi2010Ruthenocenes",
+            "page": 11,
+            "quote": "not recommended to be used as CVD precursors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-061",
+      "name": "[Ni(acac)2]3",
+      "metal": "Ni",
+      "failure_stage": "evaporation",
+      "mechanism": "trimeric; four mass-loss events and a high non-volatile residue in TGA (Ni(acac)2(TMEDA) evaporates in one step ~100 degC lower, no residue)",
+      "label_suggestion": "negative",
+      "in_project_db": "EXT-ALD-059",
+      "sources": [
+        {
+          "citation": "Stienen et al., RSC Adv. 2022, 12, 22974 (M(tfac)2(TMEDA) MOCVD precursors), PMC9379779",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9379779/",
+          "evidence_level": "primary_fulltext",
+          "doi": "10.1039/d2ra01338j",
+          "bib_key": "stienen2022MtfacTMEDA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Introduction of a primary paper (citing ref 10): [Ni(acac)2]3 shows four mass-loss steps and a high non-volatile residue. The source reports no use, but Ni(acac)2 is a positive in the project DB (EXT-ALD-059), so the label is conditional.",
+        "evidence": [
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 2,
+            "quote": "four distinctive mass loss events and a high amount of non-volatile residue"
+          }
+        ],
+        "notes": "Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans."
+      }
+    },
+    {
+      "id": "LITNEG-062",
+      "name": "[Co(acac)2]4",
+      "metal": "Co",
+      "failure_stage": "evaporation",
+      "mechanism": "tetranuclear oligomer, low volatility, variable water content, poor sublimation (TMEDA adduct clean)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-084 (Co(thd)2)",
+      "sources": [
+        {
+          "citation": "Stienen et al., RSC Adv. 2022, PMC9379779 (ref 11 therein)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9379779/",
+          "evidence_level": "review_fulltext",
+          "doi": "10.1039/d2ra01338j",
+          "bib_key": "stienen2022MtfacTMEDA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Introduction: oligomeric M(acac)2 such as tetranuclear (Co(acac)2)4 have low volatility; ref 11 reports the same behaviour as for [Ni(acac)2]3 (multi-step loss, high residue) for Co(acac)2.",
+        "evidence": [
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 1,
+            "quote": "Such oligomeric complexes not only exhibit low volatilities"
+          },
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 2,
+            "quote": "A comparable thermal behaviour was recently reported for Co(acac)2 and Co(acac)2 (TMEDA)"
+          }
+        ],
+        "notes": "Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans."
+      }
+    },
+    {
+      "id": "LITNEG-063",
+      "name": "Fe(acac)2 and Fe(acac)2(TMEDA)",
+      "metal": "Fe",
+      "failure_stage": "evaporation",
+      "mechanism": "high non-volatile residue in TGA (Fe(tfac)2(TMEDA) and Fe(hfac)2(TMEDA) < 1 %)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Stienen et al., RSC Adv. 2022, 12, 22974, PMC9379779",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9379779/",
+          "evidence_level": "primary_fulltext",
+          "doi": "10.1039/d2ra01338j",
+          "bib_key": "stienen2022MtfacTMEDA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Introduction: high non-volatile residues for Fe(acac)2 and Fe(acac)2(TMEDA).",
+        "evidence": [
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 3,
+            "quote": "a high amount of non-volatile residues remained for Fe(acac)2 and Fe(acac)2 (TMEDA)"
+          }
+        ],
+        "notes": "Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans."
+      }
+    },
+    {
+      "id": "LITNEG-064",
+      "name": "[Zn(acac)2]n",
+      "metal": "Zn",
+      "failure_stage": "evaporation",
+      "mechanism": "oligomeric; sublimation from ~120 degC with a high non-volatile residue (Zn(acac)2(TMEDA) sublimes without residue)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Stienen et al., RSC Adv. 2022, 12, 22974, PMC9379779",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9379779/",
+          "evidence_level": "primary_fulltext",
+          "doi": "10.1039/d2ra01338j",
+          "bib_key": "stienen2022MtfacTMEDA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own TGA: [Zn(acac)2]n loses water from ~75 degC, then sublimes from ~120 degC with a high non-volatile residue; the TMEDA adducts evaporate much better.",
+        "evidence": [
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 3,
+            "quote": "The second mass loss indicates the sublimation of [Zn(acac)2]n"
+          },
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 3,
+            "quote": "Compared to the uncoordinated [M(acac)2]n, the TMEDA adducts show a"
+          }
+        ],
+        "notes": "Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans."
+      }
+    },
+    {
+      "id": "LITNEG-065",
+      "name": "M(acac)3, M = Cr, Mn, Fe, Co",
+      "metal": "Mn",
+      "failure_stage": "evaporation",
+      "mechanism": "tend to decompose on heating into M(acac)2 and by-products",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-042 (Mn(thd)3), EXT-ALD-073 (Fe(thd)3)",
+      "sources": [
+        {
+          "citation": "Stienen et al., RSC Adv. 2022, PMC9379779 (ref 3 therein)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9379779/",
+          "evidence_level": "review_fulltext",
+          "doi": "10.1039/d2ra01338j",
+          "bib_key": "stienen2022MtfacTMEDA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Introduction: M(acac)3 (Cr, Mn, Fe, Co) tend to decompose to M(acac)2; they are used as solution precursors.",
+        "evidence": [
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 1,
+            "quote": "tend to decompose into M(acac)2"
+          }
+        ],
+        "notes": "Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans."
+      }
+    },
+    {
+      "id": "LITNEG-066",
+      "name": "Cu(tfac)2(TMEDA)",
+      "metal": "Cu",
+      "failure_stage": "evaporation",
+      "mechanism": "signs of decomposition on heating under low vacuum, limiting MOCVD use (Fe, Ni, Zn analogues suitable)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-062 (Cu(acac)2), EXT-ALD-093 (Cu(hfac)2)",
+      "sources": [
+        {
+          "citation": "Stienen et al., RSC Adv. 2022, PMC9379779 (complex 3)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9379779/",
+          "evidence_level": "primary_fulltext",
+          "doi": "10.1039/d2ra01338j",
+          "bib_key": "stienen2022MtfacTMEDA"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "high",
+        "rationale": "Own data: complex 3 decomposes under low vacuum, which limits its MOCVD use; it sublimes in high vacuum and deposited Cu.",
+        "evidence": [
+          {
+            "bib_key": "stienen2022MtfacTMEDA",
+            "page": 8,
+            "quote": "which limits the use of 3 as a MOCVD precursor"
+          }
+        ],
+        "notes": "Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans."
+      }
+    },
+    {
+      "id": "LITNEG-067",
+      "name": "Ln(thd)3 in commercial bubblers (Tm, Er, ...)",
+      "metal": "Tm",
+      "failure_stage": "evaporation",
+      "mechanism": "low vapour pressure, high decomposition temperature, instability in air and at the temperatures needed for vapour pressure; significant residues in commercial bubblers",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Crystals 2023, 13, 1467, doi:10.3390/cryst13101467 (ref 11 therein)",
+          "doi": "10.3390/cryst13101467",
+          "url": "https://doi.org/10.3390/cryst13101467",
+          "evidence_level": "review_fulltext",
+          "bib_key": "fuhrmann2023TmFluoroacac"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Introduction (citing ref 11): significant residues in commercial Ln(thd)3 bubblers.",
+        "evidence": [
+          {
+            "bib_key": "fuhrmann2023TmFluoroacac",
+            "page": 1,
+            "quote": "Significant amounts of residues were observed in commercial bubblers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-068",
+      "name": "[Au(tBu2N3)]n (gold(I) 1,3-di-tert-butyltriazenide, dimer and tetramer)",
+      "metal": "Au",
+      "failure_stage": "evaporation",
+      "mechanism": "extensive thermolysis in TGA: 39 % and 43 % residue (Au content ~56 %)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "matched_positives_same_paper": "Cu(I) tBu2-triazenide < 1 % residue",
+      "sources": [
+        {
+          "citation": "Group 11 triazenides, Inorg. Chem. 2022, doi:10.1021/acs.inorgchem.2c03071 (3a, 3b)",
+          "doi": "10.1021/acs.inorgchem.2c03071",
+          "url": "https://doi.org/10.1021/acs.inorgchem.2c03071",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "samii2022Group11Triazenides"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "high",
+        "rationale": "Own data: the Au and Ag triazenides sublimed quantitatively at reduced pressure and are called highly promising single-source precursors (TGA residues 39/43 % and 7 % at atmospheric pressure).",
+        "evidence": [
+          {
+            "bib_key": "samii2022Group11Triazenides",
+            "page": 1,
+            "quote": "highly promising as single-source precursors"
+          },
+          {
+            "bib_key": "samii2022Group11Triazenides",
+            "page": 7,
+            "quote": "sublimed quantitatively at reduced pressure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-069",
+      "name": "[Ag(tBu2N3)]n (silver(I) 1,3-di-tert-butyltriazenide)",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "7 % residue; decomposes from 120 degC in solution thermolysis",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Inorg. Chem. 2022, doi:10.1021/acs.inorgchem.2c03071 (2)",
+          "doi": "10.1021/acs.inorgchem.2c03071",
+          "url": "https://doi.org/10.1021/acs.inorgchem.2c03071",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "samii2022Group11Triazenides"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "high",
+        "rationale": "Own data: the Au and Ag triazenides sublimed quantitatively at reduced pressure and are called highly promising single-source precursors (TGA residues 39/43 % and 7 % at atmospheric pressure).",
+        "evidence": [
+          {
+            "bib_key": "samii2022Group11Triazenides",
+            "page": 1,
+            "quote": "highly promising as single-source precursors"
+          },
+          {
+            "bib_key": "samii2022Group11Triazenides",
+            "page": 7,
+            "quote": "sublimed quantitatively at reduced pressure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-070",
+      "name": "Group 11 1,3-diaryltriazenides",
+      "metal": "Cu",
+      "failure_stage": "evaporation",
+      "mechanism": "most likely not volatile (pi-stacking), judged unsuitable for vapour deposition (authors' expectation, not measured)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Inorg. Chem. 2022, doi:10.1021/acs.inorgchem.2c03071 (refs 28-33 therein)",
+          "doi": "10.1021/acs.inorgchem.2c03071",
+          "url": "https://doi.org/10.1021/acs.inorgchem.2c03071",
+          "evidence_level": "review_fulltext",
+          "bib_key": "samii2022Group11Triazenides"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "low",
+        "rationale": "Authors' expectation only: diaryltriazenides are 'most likely not volatile'; no test reported.",
+        "evidence": [
+          {
+            "bib_key": "samii2022Group11Triazenides",
+            "page": 2,
+            "quote": "rendering them unsuitable for vapor deposition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-071",
+      "name": "Au(I) amidinates, monocyclic and bicyclic",
+      "metal": "Au",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residue ~40 % (monocyclic) and 25 % (bicyclic)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Inorg. Chem. 2022, doi:10.1021/acs.inorgchem.2c03071 (refs 5, 27 therein)",
+          "doi": "10.1021/acs.inorgchem.2c03071",
+          "url": "https://doi.org/10.1021/acs.inorgchem.2c03071",
+          "evidence_level": "review_fulltext",
+          "bib_key": "samii2022Group11Triazenides"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "medium",
+        "rationale": "Au amidinates leave 40/25 % TGA residue but gave Au films by low-temperature CVD (introduction).",
+        "evidence": [
+          {
+            "bib_key": "samii2022Group11Triazenides",
+            "page": 6,
+            "quote": "40 and 25% for the mono- and bicyclic Au amidinate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-072",
+      "name": "[Ag(tBuNHC)(maac)]",
+      "metal": "Ag",
+      "failure_stage": "isolation",
+      "mechanism": "could not be isolated: decomposes at room temperature after isolation",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Boysen, Philip, Rogalla, Karppinen, Devi, Chem. Eur. J. 2022, 28, e202103798, doi:10.1002/chem.202103798",
+          "doi": "10.1002/chem.202103798",
+          "url": "https://doi.org/10.1002/chem.202103798",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "boysen2022NHCCoinage"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own synthesis: [Ag(tBuNHC)(maac)] could not be isolated, unstable at room temperature.",
+        "evidence": [
+          {
+            "bib_key": "boysen2022NHCCoinage",
+            "page": 3,
+            "quote": "could not be isolated due to its inherently unstable nature at room-temperature"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-073",
+      "name": "[Ag(tBuNHC)(acac)], [Ag(tBuNHC)(dmm)], [Ag(tBuNHC)(hfac)]",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "multi-step evaporation, thermally unstable, TGA residue 40.1 % (acac), 29.3 % (dmm), 32.9 % (hfac); acac and dmm decomposed before evaporation in EI-MS; DSC stability fod > hfac > acac > dmm",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "[Cu(tBuNHC)(acac)] and the other Cu analogues: volatile, thermally stable; Cu(acac) analogue used for ALD",
+      "sources": [
+        {
+          "citation": "Chem. Eur. J. 2022, 28, e202103798, doi:10.1002/chem.202103798",
+          "doi": "10.1002/chem.202103798",
+          "url": "https://doi.org/10.1002/chem.202103798",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "boysen2022NHCCoinage"
+        },
+        {
+          "citation": "Boysen, Philip, Rogalla, Karppinen, Devi, Chem. Eur. J. 2022, 28, e202103798, doi:10.1002/chem.202103798 (ref 83)",
+          "doi": "10.1002/chem.202103798",
+          "url": "https://doi.org/10.1002/chem.202103798",
+          "evidence_level": "review_fulltext",
+          "bib_key": "boysen2022NHCCoinage"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA (residues 40.1, 29.3, 32.9 %) and verdict: only the fod complex might suit Ag ALD.",
+        "evidence": [
+          {
+            "bib_key": "boysen2022NHCCoinage",
+            "page": 9,
+            "quote": "All the other synthesized complexes might not be specifically suited for the ALD of silver metal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-074",
+      "name": "[Ag(tBuNHC)(fod)]",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "single-step evaporation, onset 158 degC, but 17.0 % residue (slight decomposition)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Chem. Eur. J. 2022, 28, e202103798, doi:10.1002/chem.202103798",
+          "doi": "10.1002/chem.202103798",
+          "url": "https://doi.org/10.1002/chem.202103798",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "boysen2022NHCCoinage"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "medium",
+        "rationale": "The authors single out [Ag(tBuNHC)(fod)] (17.0 % residue, slight decomposition) as the candidate for future ALD.",
+        "evidence": [
+          {
+            "bib_key": "boysen2022NHCCoinage",
+            "page": 9,
+            "quote": "might be used in ALD experiments in future studies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-075",
+      "name": "Ag(I) and Cu(I) simple alkyls",
+      "metal": "Ag",
+      "failure_stage": "isolation",
+      "mechanism": "Ag alkyls stable only seconds to minutes at low temperature; Cu alkyls even less stable",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Chem. Eur. J. 2022, 28, e202103798, doi:10.1002/chem.202103798 (literature statement)",
+          "doi": "10.1002/chem.202103798",
+          "url": "https://doi.org/10.1002/chem.202103798",
+          "evidence_level": "review_fulltext",
+          "bib_key": "boysen2022NHCCoinage"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Introduction: simple Ag and Cu alkyls are stable only for seconds to minutes.",
+        "evidence": [
+          {
+            "bib_key": "boysen2022NHCCoinage",
+            "page": 4,
+            "quote": "only stable for a short period of time (seconds to minutes)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-076",
+      "name": "[Co(dmamp)(acac)]2, [Co(dmamp)(tfac)]2, [Co(dmamp)(hfac)]2",
+      "metal": "Co",
+      "failure_stage": "evaporation",
+      "mechanism": "two-step TGA mass loss (fragmentation), residues 12/4/6 %; non-volatile up to 150 degC/0.5 Torr and partially decomposed on prolonged heating",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "[Co(dmamp)(tmhd)]2 and [Co(dmamb)(tmhd)]2 sublime at 120-130 degC/0.5 Torr",
+      "sources": [
+        {
+          "citation": "New heteroleptic cobalt precursors, ACS Omega 2017, doi:10.1021/acsomega.7b00800 (complexes 3-5)",
+          "doi": "10.1021/acsomega.7b00800",
+          "url": "https://doi.org/10.1021/acsomega.7b00800",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "han2017CoHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own sublimation tests: complexes 3-5 stayed non-volatile up to 150 degC/0.5 Torr and partly decomposed; the tmhd analogues sublime.",
+        "evidence": [
+          {
+            "bib_key": "han2017CoHeteroleptic",
+            "page": 5,
+            "quote": "remained nonvolatile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-077",
+      "name": "Heteroleptic Sn(II) aminoalkoxide/carboxamide complexes [Sn(dmamp)(empa)]2, [Sn(dmamp)(mdpa)]2, [Sn(dmamp)(edpa)]2",
+      "metal": "Sn",
+      "failure_stage": "evaporation",
+      "mechanism": "all complexes decomposed during TGA (multistep weight loss, thermal instability); used only for solution deposition, not vapour",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-047 (Sn(dmamp)2)",
+      "sources": [
+        {
+          "citation": "Novel heteroleptic tin(II) complexes, ACS Omega 2022, doi:10.1021/acsomega.1c05744",
+          "doi": "10.1021/acsomega.1c05744",
+          "url": "https://doi.org/10.1021/acsomega.1c05744",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "han2022SnHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Own TGA: compounds 4-6 decompose thermally; 6 was used for solution deposition (CSD) only. [XSn(dmamp)]2 (1-3) were not TGA-tested and are removed from the record.",
+        "evidence": [
+          {
+            "bib_key": "han2022SnHeteroleptic",
+            "page": 5,
+            "quote": "thermal decomposition of compounds 4−6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-078",
+      "name": "[Ce(bedmg)3] and [Ce(dpdeg)3] (tris-guanidinates, asymmetric tBu/Et or NEt2 backbone)",
+      "metal": "Ce",
+      "failure_stage": "evaporation",
+      "mechanism": "evaporation accompanied by decomposition, TGA residues 34.1 % and 33.4 %",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "[Ce(dpdmg)3] (complex 1, 25.2 % residue; the paper's ALD precursor), [Ce(dpamd)3] (complex 4, one-step weight loss); 5.2 % residue belongs to [Yb(dpamd)3] (complex 7)",
+      "sources": [
+        {
+          "citation": "Kaur, Mai, Muriqi, ..., Devi, Chem. Eur. J. 2021, 27, 4913, doi:10.1002/chem.202003907 (complexes 2, 3)",
+          "doi": "10.1002/chem.202003907",
+          "url": "https://doi.org/10.1002/chem.202003907",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "kaur2021CeYbGuanidinates"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "medium",
+        "rationale": "Own TGA: 2 and 3 (34.1 / 33.4 % residue) show lower thermal stability than 1, which is itself the ALD precursor with 25.2 % residue; a relative statement, not a failure verdict.",
+        "evidence": [
+          {
+            "bib_key": "kaur2021CeYbGuanidinates",
+            "page": 7,
+            "quote": "indicating lower thermal stability for the complexes 2 and 3 when compared to complex 1"
+          }
+        ],
+        "notes": "Citation corrected: Kaur et al., Chem. Eur. J. 2021, 27, 4913 (not Beer et al., 27, 4320). Matched positive corrected: complex 7 is [Yb(dpamd)3], not [Ce(dpamd)3]."
+      }
+    },
+    {
+      "id": "LITNEG-079",
+      "name": "[Ce(dpdmg)3] and [Yb(dpdmg)3]",
+      "metal": "Ce",
+      "failure_stage": "evaporation",
+      "mechanism": "TGA residues 25.2 % and 20.8 % with volatile decomposition products (co-existing evaporation and decomposition)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Chem. Eur. J. 2021, 27, 4913, doi:10.1002/chem.202003907 (complexes 1, 6)",
+          "doi": "10.1002/chem.202003907",
+          "url": "https://doi.org/10.1002/chem.202003907",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "kaur2021CeYbGuanidinates"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "high",
+        "rationale": "[Ce(dpdmg)3] (1) is the paper's ALD precursor (self-limiting with water at 160 degC); [Yb(dpdmg)3] (6) is named for potential use.",
+        "evidence": [
+          {
+            "bib_key": "kaur2021CeYbGuanidinates",
+            "page": 1,
+            "quote": "[Ce(dpdmg)3] 1 was used for proof-of-principle ALD depositions of CeO2"
+          },
+          {
+            "bib_key": "kaur2021CeYbGuanidinates",
+            "page": 6,
+            "quote": "The potential applicability of the complexes 6 and 7 is indicated based on the TGA"
+          }
+        ],
+        "notes": "Citation corrected: Kaur et al., Chem. Eur. J. 2021, 27, 4913 (not Beer et al., 27, 4320)."
+      }
+    },
+    {
+      "id": "LITNEG-080",
+      "name": "[Ce(beamd)3] (asymmetric tBu/Et amidinate)",
+      "metal": "Ce",
+      "failure_stage": "evaporation",
+      "mechanism": "two-step loss, decomposition product evaporates at 278 degC, 15.5 % residue; lower stability than symmetric [Ce(dpamd)3]",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Chem. Eur. J. 2021, 27, 4913, doi:10.1002/chem.202003907 (complex 5)",
+          "doi": "10.1002/chem.202003907",
+          "url": "https://doi.org/10.1002/chem.202003907",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "kaur2021CeYbGuanidinates"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "medium",
+        "rationale": "Own TGA: [Ce(beamd)3] (15.5 % residue) has lower thermal stability than complex 4; relative statement only.",
+        "evidence": [
+          {
+            "bib_key": "kaur2021CeYbGuanidinates",
+            "page": 6,
+            "quote": "the asymmetry in complex 5 results in lower thermal stability compared to complex 4"
+          }
+        ],
+        "notes": "Citation corrected: Kaur et al., Chem. Eur. J. 2021, 27, 4913 (not Beer et al., 27, 4320)."
+      }
+    },
+    {
+      "id": "LITNEG-081",
+      "name": "NaN(SiMe3)2 (Na-HMDS)",
+      "metal": "Na",
+      "failure_stage": "evaporation",
+      "mechanism": "examined for ALD but deemed unsuitable: decomposes instead of subliming on heating (polymeric in the solid)",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-044 (LiN(SiMe3)2), EXT-ALD-063 (NaOtBu)",
+      "matched_positives_same_paper": "LiN(SiMe3)2 (sublimes 60-75 degC, used for ALD), LiOtBu, NaOtBu, KOtBu",
+      "sources": [
+        {
+          "citation": "Atomic and molecular layer deposition of alkali metal based thin films, ACS Appl. Mater. Interfaces 2021, doi:10.1021/acsami.1c17519 (ref 49 therein)",
+          "doi": "10.1021/acsami.1c17519",
+          "url": "https://doi.org/10.1021/acsami.1c17519",
+          "evidence_level": "review_fulltext",
+          "bib_key": "madadi2021AlkaliALD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review (citing ref 49): Na/K-HMDS and K-TMSO were deemed unsuitable for ALD because they decomposed instead of subliming.",
+        "evidence": [
+          {
+            "bib_key": "madadi2021AlkaliALD",
+            "page": 9,
+            "quote": "deemed unsuitable for ALD, as they seemed to decompose instead of sublimating when heated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-082",
+      "name": "KN(SiMe3)2 (K-HMDS)",
+      "metal": "K",
+      "failure_stage": "evaporation",
+      "mechanism": "deemed unsuitable: decomposes instead of subliming",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-044 (LiN(SiMe3)2), EXT-ALD-086 (KOtBu)",
+      "sources": [
+        {
+          "citation": "ACS Appl. Mater. Interfaces 2021, doi:10.1021/acsami.1c17519 (ref 49 therein)",
+          "doi": "10.1021/acsami.1c17519",
+          "url": "https://doi.org/10.1021/acsami.1c17519",
+          "evidence_level": "review_fulltext",
+          "bib_key": "madadi2021AlkaliALD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review (citing ref 49): Na/K-HMDS and K-TMSO were deemed unsuitable for ALD because they decomposed instead of subliming.",
+        "evidence": [
+          {
+            "bib_key": "madadi2021AlkaliALD",
+            "page": 9,
+            "quote": "deemed unsuitable for ALD, as they seemed to decompose instead of sublimating when heated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-083",
+      "name": "KOSiMe3 (potassium trimethylsilanolate, K-TMSO)",
+      "metal": "K",
+      "failure_stage": "evaporation",
+      "mechanism": "deemed unsuitable: decomposes instead of subliming",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-086 (KOtBu)",
+      "sources": [
+        {
+          "citation": "ACS Appl. Mater. Interfaces 2021, doi:10.1021/acsami.1c17519 (ref 49 therein)",
+          "doi": "10.1021/acsami.1c17519",
+          "url": "https://doi.org/10.1021/acsami.1c17519",
+          "evidence_level": "review_fulltext",
+          "bib_key": "madadi2021AlkaliALD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Review (citing ref 49): Na/K-HMDS and K-TMSO were deemed unsuitable for ALD because they decomposed instead of subliming.",
+        "evidence": [
+          {
+            "bib_key": "madadi2021AlkaliALD",
+            "page": 9,
+            "quote": "deemed unsuitable for ALD, as they seemed to decompose instead of sublimating when heated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-084",
+      "name": "[Sr(ddemamb)(tmhd)]2",
+      "metal": "Sr",
+      "failure_stage": "evaporation",
+      "mechanism": "decomposed under the sublimation conditions (150 degC, 0.7 Torr) where its two analogues sublimed; TGA residue 4.99 % (clean in ramp TGA, fails in isothermal sublimation)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "matched_positives_same_paper": "[Sr(ddemap)(tmhd)]2 (ALD precursor), [Sr(ddemmp)(tmhd)]",
+      "sources": [
+        {
+          "citation": "Synthesis of heteroleptic [Sr(ddemap)(tmhd)]2 and ALD of SrO, RSC Adv. 2026, doi:10.1039/d5ra08373g (complex 3)",
+          "doi": "10.1039/d5ra08373g",
+          "url": "https://doi.org/10.1039/d5ra08373g",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "lee2026SrHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own sublimation test: compound 3 decomposed at 150 degC / 0.7 Torr (4.99 % TGA residue); the ddemap analogue is the ALD precursor.",
+        "evidence": [
+          {
+            "bib_key": "lee2026SrHeteroleptic",
+            "page": 4,
+            "quote": "compound 3 was decomposed at this condition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-085",
+      "name": "[Sr(bdeamp)(hfac)]3, [Sr(dadamb)(hfac)]3, [Sr3(dadamb)4(tmhd)2]",
+      "metal": "Sr",
+      "failure_stage": "evaporation",
+      "mechanism": "oligomeric (trinuclear) species with low vapour pressure, limited ALD performance",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "RSC Adv. 2026, doi:10.1039/d5ra08373g (ref 36 therein)",
+          "doi": "10.1039/d5ra08373g",
+          "url": "https://doi.org/10.1039/d5ra08373g",
+          "evidence_level": "review_fulltext",
+          "bib_key": "lee2026SrHeteroleptic"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "low",
+        "rationale": "Introduction (citing ref 36): these Sr complexes form oligomers with low vapor pressure and limited ALD performance.",
+        "evidence": [
+          {
+            "bib_key": "lee2026SrHeteroleptic",
+            "page": 2,
+            "quote": "leading to low vapor pressure and limited ALD performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-086",
+      "name": "In(dmguan)3 = tris(N,N-dimethyl-N',N''-diisopropylguanidinato)indium(III)",
+      "metal": "In",
+      "failure_stage": "evaporation",
+      "mechanism": "poor precursor for InN, prone to decompose on sublimation into the reactor (carbodiimide deinsertion); lowest-quality InN films; works for low-T In2O3 ALD with water",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "relative_in_project_db": "EXT-ALD-124 (In(iPrAMD)3)",
+      "matched_positives_same_paper": "tris(N,N'-diisopropylformamidinato)indium(III) (best InN films)",
+      "sources": [
+        {
+          "citation": "Buttera, Ronnby, Pedersen, Ojamae, Barry, J. Vac. Sci. Technol. A 2018, 36, 01A101, doi:10.1116/1.5002634",
+          "doi": "10.1116/1.5002634",
+          "url": "https://doi.org/10.1116/1.5002634",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "buttera2018InGuanidinate"
+        },
+        {
+          "citation": "Rouf et al., J. Phys. Chem. C 2019, 123, 25691",
+          "evidence_level": "primary_fulltext"
+        },
+        {
+          "citation": "Review: Cryst. Growth Des. 2023, doi:10.1021/acs.cgd.3c00775",
+          "doi": "10.1021/acs.cgd.3c00775",
+          "url": "https://doi.org/10.1021/acs.cgd.3c00775",
+          "evidence_level": "review_fulltext",
+          "bib_key": "pedersen2023InNALD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Review: the trisguanidinate gave the lowest-quality InN films and decomposes on sublimation.",
+        "evidence": [
+          {
+            "bib_key": "pedersen2023InNALD",
+            "page": 10,
+            "quote": "prone to decompose upon sublimation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-087",
+      "name": "[Cu(tBuNHC)(NacNacMe)] and [Cu(tBuNHC)(NacacMe)]",
+      "metal": "Cu",
+      "failure_stage": "evaporation",
+      "mechanism": "decompose during evaporation; TGA residue 16 % (= Cu content 18 %); judged MOCVD-only, not ALD",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Boysen, Devi et al., Chemistry 2023, 5, 138 (MDPI), doi:10.3390/chemistry5030138",
+          "doi": "10.3390/chemistry5030138",
+          "url": "https://doi.org/10.3390/chemistry5030138",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "selvakumar2023NHCCuAg"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "high",
+        "rationale": "Own data and conclusion: all four NHC complexes are suitable MOCVD precursor candidates.",
+        "evidence": [
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 15,
+            "quote": "are suitable candidates for precursors for the MOCVD"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-088",
+      "name": "[Ag(tBuNHC)(NacNacMe)] and [Ag(tBuNHC)(NacacMe)]",
+      "metal": "Ag",
+      "failure_stage": "evaporation",
+      "mechanism": "exothermic decomposition from 139 degC, residue 27 % (= Ag content 28 %) and 35 %; more volatile but less stable than Cu analogues",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Chemistry 2023, 5, 138, doi:10.3390/chemistry5030138",
+          "doi": "10.3390/chemistry5030138",
+          "url": "https://doi.org/10.3390/chemistry5030138",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "selvakumar2023NHCCuAg"
+        },
+        {
+          "citation": "Selvakumar, Boysen, Buerger, Devi, Chemistry 2023 (NHC Cu/Ag precursors) (ref 101)",
+          "evidence_level": "review_fulltext",
+          "bib_key": "selvakumar2023NHCCuAg",
+          "doi": "10.3390/chemistry5030138"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "high",
+        "rationale": "Own data and conclusion: all four NHC complexes are suitable MOCVD precursor candidates.",
+        "evidence": [
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 15,
+            "quote": "are suitable candidates for precursors for the MOCVD"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-089",
+      "name": "[Cu(TMVS)(hfac)]",
+      "metal": "Cu",
+      "failure_stage": "evaporation",
+      "mechanism": "alkene ligand labile; disproportionates on vaporization at higher temperature, low saturation, F incorporation",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Chemistry 2023, 5, 138, doi:10.3390/chemistry5030138 (ref 26 therein)",
+          "doi": "10.3390/chemistry5030138",
+          "url": "https://doi.org/10.3390/chemistry5030138",
+          "evidence_level": "review_fulltext",
+          "bib_key": "selvakumar2023NHCCuAg"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Introduction: [Cu(TMVS)(hfac)] is a current precursor but disproportionates on vaporization at higher temperatures.",
+        "evidence": [
+          {
+            "bib_key": "selvakumar2023NHCCuAg",
+            "page": 2,
+            "quote": "reported to disproportionate upon vaporizing at higher temperatures"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-090",
+      "name": "La(iPrCp)3",
+      "metal": "La",
+      "failure_stage": "deposition",
+      "mechanism": "early studies judged it thermally unstable and unsuited for ALD; later work found no decomposition affecting growth up to 480 degC (contested label)",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-110",
+      "sources": [
+        {
+          "citation": "Sperling et al., J. Vac. Sci. Technol. A 2018, 36, 031513 (in-situ IR during La2O3 ALD from La(iPrCp)3/H2O), PMC7079703",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7079703/",
+          "evidence_level": "search_excerpt",
+          "doi": "10.1116/1.5026488",
+          "bib_key": "sperling2018LaiPrCp3IR"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "medium",
+        "rationale": "In-situ IR paper: early studies called Cp-type La compounds unsuited for ALD, later work found no decomposition up to 480 degC, and La(iPrCp)3 functions satisfactorily as an ALD precursor. With 500 s exposures it decomposes at 350 degC.",
+        "evidence": [
+          {
+            "bib_key": "sperling2018LaiPrCp3IR",
+            "page": null,
+            "quote": "functions satisfactorily as an ALD precursor"
+          },
+          {
+            "bib_key": "sperling2018LaiPrCp3IR",
+            "page": null,
+            "quote": "clear evidence of La( i PrCp) 3 decomposition is observed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-091",
+      "name": "Ti(OiPr)4 (TTIP)",
+      "metal": "Ti",
+      "failure_stage": "storage",
+      "mechanism": "decomposes during storage, transport and canister vaporization; impurities change growth rate and film composition",
+      "label_suggestion": "conditional",
+      "in_project_db": "PREC_TI_02",
+      "sources": [
+        {
+          "citation": "Decomposition characteristics of the TTIP precursor for ALD, Materials 2022, 15, 3021, doi:10.3390/ma15093021",
+          "doi": "10.3390/ma15093021",
+          "url": "https://doi.org/10.3390/ma15093021",
+          "evidence_level": "search_excerpt",
+          "bib_key": "kim2022TTIPDecomposition"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "high",
+        "rationale": "Own stress test: TTIP, a standard TiO2 ALD precursor, decomposes in a closed container under thermal stress; the impurities change growth rate and film composition.",
+        "evidence": [
+          {
+            "bib_key": "kim2022TTIPDecomposition",
+            "page": 1,
+            "quote": "impurities are generated by the decomposition of TTIP under thermal stress"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-092",
+      "name": "Zr(NMe2)4 (TDMAZ)",
+      "metal": "Zr",
+      "failure_stage": "deposition",
+      "mechanism": "thermal decomposition above ~250 degC gives CVD-like growth (ALD window 200-250 degC)",
+      "label_suggestion": "conditional",
+      "in_project_db": "PREC_HK_05",
+      "sources": [
+        {
+          "citation": "Liu et al., Nanoscale Res. Lett. 2019, 14, 154 (ZrO2 ALD from TDMAZ and O3), PMC6505036",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6505036/",
+          "evidence_level": "search_excerpt",
+          "doi": "10.1186/s11671-019-2989-8",
+          "bib_key": "liu2019ZrO2TDMAZ"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "not_failure",
+        "confidence": "high",
+        "rationale": "The paper reports a working ALD process (window 200-250 degC); decomposition above 250 degC marks the upper end of the window.",
+        "evidence": [
+          {
+            "bib_key": "liu2019ZrO2TDMAZ",
+            "page": 3,
+            "quote": "thermal decomposition of TDMAZr at the high deposition temperatures, which leads to CVD-like deposition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-093",
+      "name": "Ce(mmp)4 (mmp = 1-methoxy-2-methyl-2-propoxide)",
+      "metal": "Ce",
+      "failure_stage": "evaporation",
+      "mechanism": "limited thermal stability and high TGA residue, limits high-temperature processing (good H2O reactivity)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "CeO2 by PE-ALD and thermal ALD, ACS Omega 2026, doi:10.1021/acsomega.6c02424 (intro)",
+          "doi": "10.1021/acsomega.6c02424",
+          "url": "https://doi.org/10.1021/acsomega.6c02424",
+          "evidence_level": "review_fulltext",
+          "bib_key": "seo2026CeO2ALD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Introduction: Ce(mmp)4 reacts with water but has limited thermal stability and high residue.",
+        "evidence": [
+          {
+            "bib_key": "seo2026CeO2ALD",
+            "page": 2,
+            "quote": "suffers from limited thermal stability and a high residue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-094",
+      "name": "Ce(iPrCp)3 with H2O",
+      "metal": "Ce",
+      "failure_stage": "reactivity",
+      "mechanism": "incomplete surface reaction with H2O, carbon incorporation, growth inconsistent with bubbler/reactor temperature; clean only with O2 plasma",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "ACS Omega 2026, doi:10.1021/acsomega.6c02424 (intro)",
+          "doi": "10.1021/acsomega.6c02424",
+          "url": "https://doi.org/10.1021/acsomega.6c02424",
+          "evidence_level": "review_fulltext",
+          "bib_key": "seo2026CeO2ALD"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "conditional",
+        "confidence": "medium",
+        "rationale": "Introduction: with H2O, Ce(iPrCp)3 gave incomplete surface reactions.",
+        "evidence": [
+          {
+            "bib_key": "seo2026CeO2ALD",
+            "page": 2,
+            "quote": "use of H2O as the oxidant resulted in incomplete surface reactions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-095",
+      "name": "[(La(L1)2tmhd)2M(tmhd)2], M = Cu, Co, Ni (L1 = fluorinated methoxy-beta-diketonate); Ln analogues",
+      "metal": "La",
+      "failure_stage": "evaporation",
+      "mechanism": "heterometallic complexes are not volatile and decompose on heating in vacuum (to TM oxides + Ln fluorides), whereas the homometallic parts (Cu(tmhd)2 sublimes 130 degC, Ln(L)3 resublime) are volatile",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Krisyuk et al., Molecules 2022, 27, 8400, doi:10.3390/molecules27238400 (complexes 1-6, 8)",
+          "doi": "10.3390/molecules27238400",
+          "url": "https://doi.org/10.3390/molecules27238400",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "krisyuk2022LnTMHeterometallics"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own data: the heterometallic complexes are not volatile and decompose on heating.",
+        "evidence": [
+          {
+            "bib_key": "krisyuk2022LnTMHeterometallics",
+            "page": 1,
+            "quote": "The heterometallic complexes were found to be not volatile and decomposed under heating"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-096",
+      "name": "[(La(L1)2tmhd)2Mn(tmhd)2]",
+      "metal": "Mn",
+      "failure_stage": "isolation",
+      "mechanism": "very unstable during recrystallization; also non-volatile",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Molecules 2022, 27, 8400, doi:10.3390/molecules27238400 (complex 7)",
+          "doi": "10.3390/molecules27238400",
+          "url": "https://doi.org/10.3390/molecules27238400",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "krisyuk2022LnTMHeterometallics"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "medium",
+        "rationale": "Own synthesis: the Mn derivative was very unstable during recrystallization.",
+        "evidence": [
+          {
+            "bib_key": "krisyuk2022LnTMHeterometallics",
+            "page": 3,
+            "quote": "the manganese derivative turned out to be very unstable during recrystallization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-097",
+      "name": "(MeCp)2ZrMe2 (bis(methylcyclopentadienyl)dimethylzirconium)",
+      "metal": "Zr",
+      "failure_stage": "evaporation",
+      "mechanism": "catastrophic decomposition at the source temperatures needed for vapour transport; useless in production",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "relative_in_project_db": "PREC_HK_06 (ZMA, Zr(CpMe)2(OMe)Me)",
+      "note": "matched pair with ZMA = Zr(CpMe)2(OMe)Me, a positive in the project DB: one Me replaced by OMe",
+      "sources": [
+        {
+          "citation": "Rushworth et al., Surf. Coat. Technol. 2007, 201, 9060 (thermal stability of Hf/Zr ALD precursors)",
+          "evidence_level": "search_excerpt",
+          "doi": "10.1016/j.surfcoat.2007.04.050",
+          "bib_key": "rushworth2007HfZrThermalStability"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: the paper (Surf. Coat. Technol. 2007, doi:10.1016/j.surfcoat.2007.04.050) is paywalled.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-098",
+      "name": "Hf(NEtMe)4 (TEMAH)",
+      "metal": "Hf",
+      "failure_stage": "deposition",
+      "mechanism": "low thermal stability: TEMA ligand decomposes more readily than TDMA; outer carbon atoms dissociate and remain on the surface",
+      "label_suggestion": "conditional",
+      "in_project_db": "PREC_HK_01",
+      "sources": [
+        {
+          "citation": "Kim et al., Nanoscale Res. Lett. 2020, 15, 72 (HZO from TEMA vs TDMA precursors), PMC7138889",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7138889/",
+          "evidence_level": "search_excerpt",
+          "doi": "10.1186/s11671-020-03301-4",
+          "bib_key": "kim2020HZOTEMAvsTDMA"
+        },
+        {
+          "citation": "Dow formamidinate Hf/Zr precursor paper (search excerpt)",
+          "evidence_level": "search_excerpt"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "insufficient",
+        "confidence": "medium",
+        "rationale": "Own comparison: TEMA ligands decompose more readily than TDMA (3.9 vs 2.4 at.% C), yet the TEMAH/TEMAZ films were ferroelectric; a relative weakness, not a failure.",
+        "evidence": [
+          {
+            "bib_key": "kim2020HZOTEMAvsTDMA",
+            "page": 5,
+            "quote": "The outmost carbon atoms in the TEMA ligands are prone to be thermally dissociated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LITNEG-099",
+      "name": "Ti(NMe2)4 (TDMAT)",
+      "metal": "Ti",
+      "failure_stage": "deposition",
+      "mechanism": "low thermal stability; ALD limited to <= ~250 degC before CVD-like decomposition",
+      "label_suggestion": "conditional",
+      "in_project_db": "PREC_TI_01",
+      "sources": [
+        {
+          "citation": "search excerpts (Dow formamidinate paper; TiO2 ALD literature)",
+          "evidence_level": "search_excerpt"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "No source identified (search excerpts only).",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-100",
+      "name": "Er(tBuNC(Me)NtBu)3 (erbium tris(N,N'-di-tert-butylacetamidinate))",
+      "metal": "Er",
+      "failure_stage": "reactivity",
+      "mechanism": "unreactive toward water in ALD (ozone needed)",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "sources": [
+        {
+          "citation": "Er2O3 ALD literature, search excerpt; Winter group, Wayne State dissertation digitalcommons.wayne.edu/oa_dissertations/3734",
+          "evidence_level": "search_excerpt",
+          "bib_key": "jayakodiarachchi2022ErDissertation"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: the dissertation PDF (Wayne State, 2022) is behind a Cloudflare bot check.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-101",
+      "name": "Er(thd)3",
+      "metal": "Er",
+      "failure_stage": "reactivity",
+      "mechanism": "no reaction with water; needs ozone",
+      "label_suggestion": "conditional",
+      "in_project_db": "EXT-ALD-065",
+      "sources": [
+        {
+          "citation": "Wayne State dissertation digitalcommons.wayne.edu/oa_dissertations/3734 (search excerpt)",
+          "evidence_level": "search_excerpt",
+          "bib_key": "jayakodiarachchi2022ErDissertation"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: the dissertation PDF (Wayne State, 2022) is behind a Cloudflare bot check.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-102",
+      "name": "Er enaminolate complexes (compounds 1-3 of the dissertation)",
+      "metal": "Er",
+      "failure_stage": "evaporation",
+      "mechanism": "sublimation accompanied by decomposition to non-volatile residues",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "note": "exact ligands not identified",
+      "sources": [
+        {
+          "citation": "Wayne State dissertation digitalcommons.wayne.edu/oa_dissertations/3734 (search excerpt)",
+          "evidence_level": "search_excerpt",
+          "bib_key": "jayakodiarachchi2022ErDissertation"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "Source not obtained: the dissertation PDF (Wayne State, 2022) is behind a Cloudflare bot check. The public abstract says all new complexes sublimed and that the thermal stability of the enaminolates depends on the substituents.",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-103",
+      "name": "Ge(II) and Pb(II) amidinates",
+      "metal": "Ge",
+      "failure_stage": "evaporation",
+      "mechanism": "judged unsuitable as vapour deposition precursors (\"no such Ge and Pb compounds are suitable\")",
+      "label_suggestion": "conditional",
+      "in_project_db": null,
+      "note": "exact compounds not identified",
+      "sources": [
+        {
+          "citation": "search excerpt (Ge/Sn/Pb amidinate thermal study)",
+          "evidence_level": "search_excerpt"
+        }
+      ],
+      "verified_fulltext": false,
+      "verification": {
+        "label_verified": "unverified",
+        "confidence": null,
+        "rationale": "No source identified (search excerpts only).",
+        "evidence": []
+      }
+    },
+    {
+      "id": "LITNEG-104",
+      "name": "[Cu(tBuNHC)(maac)] and [Cu(tBuNHC)(dmm)] (ester-containing beta-dicarbonyl anions)",
+      "metal": "Cu",
+      "failure_stage": "evaporation",
+      "mechanism": "poor thermal stability: multi-step weight loss, TGA residue 27.7 % and 23.5 %, decomposition instead of a melting point; strong fragmentation in EI-MS",
+      "label_suggestion": "negative",
+      "in_project_db": null,
+      "matched_positives_same_paper": "[Cu(tBuNHC)(fod)] 0.5 %, [Cu(tBuNHC)(hfac)] 0.6 %, [Cu(tBuNHC)(acac)] 3.6 % (ALD precursor)",
+      "sources": [
+        {
+          "citation": "Boysen, Philip, Rogalla, Karppinen, Devi, Chem. Eur. J. 2022, 28, e202103798 (Table 2)",
+          "doi": "10.1002/chem.202103798",
+          "url": "https://doi.org/10.1002/chem.202103798",
+          "evidence_level": "primary_fulltext",
+          "bib_key": "boysen2022NHCCoinage"
+        }
+      ],
+      "verified_fulltext": true,
+      "verification": {
+        "label_verified": "negative",
+        "confidence": "high",
+        "rationale": "Own TGA: the ester-containing anions give poor thermal stability (27.7 and 23.5 % residue) versus 0.5-3.6 % for fod/hfac/acac.",
+        "evidence": [
+          {
+            "bib_key": "boysen2022NHCCoinage",
+            "page": 8,
+            "quote": "only a poor thermal stability"
+          }
+        ]
+      }
+    }
+  ]
+}
