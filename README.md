@@ -125,8 +125,8 @@ synth_acc/
 │   │   ├── atomiclimits_precursors_extracted.json # 814 precursors after alias merge (all reactant fields A-D)
 │   │   ├── curated_target_element_identifiers.json # 75 RDKit-validated SMILES/formula/CAS entries (Ir, Rh, As, Ga, In, Ru)
 │   │   ├── expanded_semiconductor_precursors_master.json # 205 entries: 27 baseline + 93 top AtomicLimits + 85 Ir/Rh/As/Ga/In/Ru
-│   │   ├── literature_failed_precursors_candidates.json # 104 literature-reported failed/conditional precursors (2026-12-18); NEEDS FURTHER VERIFICATION, read by no pipeline
-│   │   ├── literature_matched_series_eval.json # 13 same-paper fail/work series (78 SMILES) scored by the current filter; exploratory, NEEDS FURTHER VERIFICATION
+│   │   ├── literature_failed_precursors_candidates.json # 104 literature-reported failed/conditional precursors (2026-12-18); second pass 2026-12-19: use verification.label_verified (evidence: docs/literature/failed_precursors/); read by no pipeline
+│   │   ├── literature_matched_series_eval.json # 13 same-paper fail/work series (78 SMILES) scored by the current filter; exploratory; outcome_verified added 2026-12-19 (14 outcomes changed); summary from scripts/benchmark/summarize_literature_matched_series.py
 │   │   └── (atomiclimits_raw.json)     # Raw dump, local only / gitignored (redistribution terms unconfirmed); get with --fetch
 │   ├── mlip/                           # Results computed by one MLIP, one folder per model tag (see §4.1 "MLIP results")
 │   │   ├── 7net-0/                     # SevenNet-0 archive: element_refs, features_*.json, NEB, Zenodo, redistribution, derived/
@@ -183,6 +183,7 @@ synth_acc/
 │       ├── inverse_design_model.py     # Section 19 CoOrd-Inv compositional inverse-design enumerator & retro benchmark
 │       ├── mechanistic_ml_model.py     # Section 20 M+L first-principles physics, 4-regime generalization & kinetic motif map
 │       ├── run_patent_lit_expansion.py # 38-candidate KR/JP/CN/US/TW patent & metal-literature TMC-SA screening runner
+│       ├── summarize_literature_matched_series.py # summary of literature_matched_series_eval.json from its stored per-record values
 │       ├── run_patent_expansion_sevenn.py # SevenNet-0 LBFGS relaxation, BDE, Dimer & dEf/vM enrichment for 38 expansion candidates
 │       ├── history_and_expansion_html_section.py # Section 21 analysis history & Section 22 / Step 4-5 patent-lit expansion builder
 │       ├── br_sascore_theory_section.py # Background Theory tab (Sec 1 2009 SAScore issues + Sec 2 unified BR-SAScore)
@@ -301,7 +302,12 @@ python verify_github_and_precursors.py
 
 # 3. Compile index.html and synthetic_accessibility_report.html
 python generate_html.py
+
+# 4. Check the literature failed-precursor quotes against the local PDFs (--build also regenerates EVIDENCE.md, references.bib, README.md)
+python scripts/data/verify_failed_precursor_evidence.py
 ```
+
+- Decision (2026-12-19): the 104 literature failed-precursor candidates carry a second-pass `verification` block (label_verified, confidence, rationale, verbatim quotes with PDF page); `label_suggestion` is the first-pass label, kept for traceability. Result: negative 47, conditional 24, not_failure 14 (the source reports the compound working: remove from any negative set), insufficient 8 (relative or expected weakness only), unverified 11 (source paywalled, bot-blocked or never identified). Only `negative` with high/medium confidence is a candidate negative label; `conditional` needs the condition. Sources are in `docs/literature/failed_precursors/` (`references.bib`, `manifest.json`, `EVIDENCE.md`; PDFs local and gitignored), and `verify_failed_precursor_evidence.py` checks every quote on its cited page (111/111). The matched-series summary (`literature_matched_series_eval.json`) uses `outcome_verified`; the first-pass summary stays as `summary_first_pass`, and `summarize_literature_matched_series.py --check-first-pass` reproduces it from the first-pass fields.
 
 ---
 
@@ -309,6 +315,7 @@ python generate_html.py
 
 > [!NOTE]
 > For the complete section-by-section categorized bibliography, local file paths, and ready-to-use BibTeX collection, see [**`docs/literature/BIBLIOGRAPHY.md`**](./docs/literature/BIBLIOGRAPHY.md).
+> For the sources of the literature failed-precursor candidates (67 entries, BibTeX, per-record quotes), see [**`docs/literature/failed_precursors/`**](./docs/literature/failed_precursors/README.md).
 > For the local runtime and Phase 2 validation audits, see [**`docs/audits/LOCAL_BENCHMARK_ENVIRONMENT_AUDIT.md`**](./docs/audits/LOCAL_BENCHMARK_ENVIRONMENT_AUDIT.md) and [**`docs/audits/PHASE2_SEVENN_VALIDATION_AUDIT.md`**](./docs/audits/PHASE2_SEVENN_VALIDATION_AUDIT.md).
 > For mandatory report authoring, English stat/model terminology, and declarative-prose rules, see [**`docs/guidelines/REPORT_WRITING_GUIDELINES.md`**](./docs/guidelines/REPORT_WRITING_GUIDELINES.md).
 

@@ -1,13 +1,273 @@
 {
  "metadata": {
-  "verification_status": "NEEDS FURTHER VERIFICATION. Exploratory run, not a benchmark result. (1) SMILES were drawn by hand in the Phase-1 convention (kappa1 chelates, dimers/oligomers as monomers) and not cross-checked against CAS/PubChem or crystal structures. (2) Outcomes (work/fail/cond) are one reader's interpretation of each paper; TGA residues come from different labs. (3) Physics is one model (7net-omni matpes_pbe, one GPU run) with the simple dimer, not the 3-model consensus with BDE v2 and dimer v2 used for the project flags. (4) The scripts that produced this file are not in the repository, so it cannot be regenerated from the repo. (5) 78 compounds in 13 series: too few for firm statistics.",
+  "verification_status": "NEEDS FURTHER VERIFICATION. Exploratory run, not a benchmark result. (1) SMILES were drawn by hand in the Phase-1 convention (kappa1 chelates, dimers/oligomers as monomers) and not cross-checked against CAS/PubChem or crystal structures. (2) Outcomes (work/fail/cond) are one reader's interpretation of each paper, checked against the source text on 2026-12-19 (outcome_verified); TGA residues come from different labs. (3) Physics is one model (7net-omni matpes_pbe, one GPU run) with the simple dimer, not the 3-model consensus with BDE v2 and dimer v2 used for the project flags. (4) The scripts that computed the per-record values are not in the repository, so those cannot be regenerated from the repo (the summary can). (5) 78 compounds in 13 series: too few for firm statistics.",
   "description": "Same-paper matched series from the literature failed-precursor candidates (13 series, 78 compounds): each failed compound with the working analogues measured in the same paper. Exploratory evaluation of the current filter, run 2026-12-18.",
   "outcome": "work | fail | cond, as the paper reports (cond = partial decomposition or fails under one condition); tga_residue_pct when the paper gives it (labs differ, compare within a series only)",
   "smiles_convention": "project Phase-1 convention: kappa1 anionic chelates, eta1 Cp, monomer (dimers/oligomers drawn as one unit), neutral donors dative. geometry_smiles: eta5 dative form used for the physics of the 11 Cp compounds (the eta1 form gave Delta E_dimer -57 kcal/mol for (C5H4COMe)2Ru, the known eta1 artifact).",
   "filter": "Track 1 = pro-ligand min(BR-SAScore, SAScore) <= 4.0 and tmc_sa_scorer.evaluate_coord_chem_gate(include_design2=True), as in run_track1_ablation.py",
   "physics": "single model: 7net-omni matpes_pbe, run_phase2_sevenn_features.compute_precursor_physical_features (BDE_min over the usual cuts, simple non-overlapping dimer, not dimer v2). Project thresholds applied per model: BDE_min < 25, Delta E_dimer < -25 kcal/mol. NOT the 3-model 2/3-consensus flags (MACE-OMol, ORB not run).",
-  "scripts": "scratch only (matched_pairs.py, score_track1.py, run_sevenn_matched.py, analyze_matched.py); not in the repository",
+  "scripts": "per-record values: scratch only (matched_pairs.py, score_track1.py, run_sevenn_matched.py), not in the repository; summary: scripts/benchmark/summarize_literature_matched_series.py (reproduces summary_first_pass from the first-pass fields: --check-first-pass)",
   "summary": {
+   "n": 78,
+   "by_outcome": {
+    "work": {
+     "n": 44,
+     "track1_pass": 44,
+     "gate_reject": 0,
+     "lowBDE_flag": 1,
+     "dimer_flag": 3,
+     "any_phys_flag": 3,
+     "gate_or_phys_flag": 3,
+     "fallback_or_error": 0
+    },
+    "fail": {
+     "n": 29,
+     "track1_pass": 29,
+     "gate_reject": 2,
+     "lowBDE_flag": 2,
+     "dimer_flag": 1,
+     "any_phys_flag": 3,
+     "gate_or_phys_flag": 5,
+     "fallback_or_error": 0
+    },
+    "cond": {
+     "n": 2,
+     "track1_pass": 2,
+     "gate_reject": 0,
+     "lowBDE_flag": 1,
+     "dimer_flag": 0,
+     "any_phys_flag": 1,
+     "gate_or_phys_flag": 1,
+     "fallback_or_error": 0
+    },
+    "insufficient": {
+     "n": 3,
+     "track1_pass": 3,
+     "gate_reject": 0,
+     "lowBDE_flag": 0,
+     "dimer_flag": 0,
+     "any_phys_flag": 0,
+     "gate_or_phys_flag": 0,
+     "fallback_or_error": 0
+    }
+   },
+   "pair_concordance_lig_min": [
+    [
+     0.496,
+     114
+    ],
+    {
+     "S01_W_carbonyl_TGA": [
+      0.4,
+      5
+     ],
+     "S02_Au_dithiocarbamates": [
+      0.17,
+      6
+     ],
+     "S03_Ge_heteroleptic": [
+      0.64,
+      35
+     ],
+     "S04_Ce_thd3_adducts": [
+      0.5,
+      4
+     ],
+     "S05_Tm_fluoroacac": [
+      0.0,
+      2
+     ],
+     "S06_ruthenocenes": [
+      0.58,
+      18
+     ],
+     "S07_NHC_Cu_Ag": [
+      0.5,
+      24
+     ],
+     "S08_Co_aminoalkoxide": [
+      0.5,
+      6
+     ],
+     "S10_alkali": [
+      0.12,
+      12
+     ],
+     "S11_Sr_heteroleptic": [
+      1.0,
+      2
+     ]
+    }
+   ],
+   "pair_concordance_bde": [
+    [
+     0.579,
+     114
+    ],
+    {
+     "S01_W_carbonyl_TGA": [
+      1.0,
+      5
+     ],
+     "S02_Au_dithiocarbamates": [
+      1.0,
+      6
+     ],
+     "S03_Ge_heteroleptic": [
+      0.57,
+      35
+     ],
+     "S04_Ce_thd3_adducts": [
+      0.0,
+      4
+     ],
+     "S05_Tm_fluoroacac": [
+      0.5,
+      2
+     ],
+     "S06_ruthenocenes": [
+      0.5,
+      18
+     ],
+     "S07_NHC_Cu_Ag": [
+      0.58,
+      24
+     ],
+     "S08_Co_aminoalkoxide": [
+      0.0,
+      6
+     ],
+     "S10_alkali": [
+      0.75,
+      12
+     ],
+     "S11_Sr_heteroleptic": [
+      1.0,
+      2
+     ]
+    }
+   ],
+   "pair_concordance_dimer": [
+    [
+     0.461,
+     114
+    ],
+    {
+     "S01_W_carbonyl_TGA": [
+      1.0,
+      5
+     ],
+     "S02_Au_dithiocarbamates": [
+      1.0,
+      6
+     ],
+     "S03_Ge_heteroleptic": [
+      0.21,
+      35
+     ],
+     "S04_Ce_thd3_adducts": [
+      1.0,
+      4
+     ],
+     "S05_Tm_fluoroacac": [
+      0.0,
+      2
+     ],
+     "S06_ruthenocenes": [
+      0.61,
+      18
+     ],
+     "S07_NHC_Cu_Ag": [
+      0.58,
+      24
+     ],
+     "S08_Co_aminoalkoxide": [
+      0.0,
+      6
+     ],
+     "S10_alkali": [
+      0.42,
+      12
+     ],
+     "S11_Sr_heteroleptic": [
+      0.0,
+      2
+     ]
+    }
+   ],
+   "spearman_residue_vs_lig_min": {
+    "n": 45,
+    "rho": 0.118,
+    "p": 0.442,
+    "per_series": {
+     "S03_Ge_heteroleptic": {
+      "n": 12,
+      "rho": 0.32
+     },
+     "S04_Ce_thd3_adducts": {
+      "n": 4,
+      "rho": null
+     },
+     "S07_NHC_Cu_Ag": {
+      "n": 9,
+      "rho": null
+     },
+     "S09_Ce_Yb_guanidinates": {
+      "n": 6,
+      "rho": -0.29
+     }
+    }
+   },
+   "spearman_residue_vs_bde": {
+    "n": 45,
+    "rho": -0.419,
+    "p": 0.004,
+    "per_series": {
+     "S03_Ge_heteroleptic": {
+      "n": 12,
+      "rho": -0.25
+     },
+     "S04_Ce_thd3_adducts": {
+      "n": 4,
+      "rho": 0.0
+     },
+     "S07_NHC_Cu_Ag": {
+      "n": 9,
+      "rho": -0.57
+     },
+     "S09_Ce_Yb_guanidinates": {
+      "n": 6,
+      "rho": -0.26
+     }
+    }
+   },
+   "spearman_residue_vs_dimer": {
+    "n": 45,
+    "rho": 0.029,
+    "p": 0.852,
+    "per_series": {
+     "S03_Ge_heteroleptic": {
+      "n": 12,
+      "rho": 0.72
+     },
+     "S04_Ce_thd3_adducts": {
+      "n": 4,
+      "rho": 0.0
+     },
+     "S07_NHC_Cu_Ag": {
+      "n": 9,
+      "rho": -0.18
+     },
+     "S09_Ce_Yb_guanidinates": {
+      "n": 6,
+      "rho": 0.03
+     }
+    }
+   }
+  },
+  "relabel_2026_12_19": "Second-pass check of the candidate list (see literature_failed_precursors_candidates.json, verification blocks) changed the outcome of 14 of 78 compounds and corrected 2 TGA residues (S09: 5.2 % belongs to [Yb(dpamd)3], not [Ce(dpamd)3]). Each record now has `outcome_verified` (work | fail | cond | insufficient) and, where changed, `verification_note`. `summary` is recomputed with outcome_verified and the corrected residues (scripts/benchmark/summarize_literature_matched_series.py); the first-pass summary is kept as `summary_first_pass`. The per-record filter and physics values are unchanged.",
+  "outcome_verified": "outcome after the 2026-12-19 source check; insufficient = the paper gives only a relative statement, not a failure",
+  "summary_first_pass": {
    "n": 78,
    "by_outcome": {
     "work": {
@@ -193,11 +453,11 @@
      },
      "S04_Ce_thd3_adducts": {
       "n": 4,
-      "rho": NaN
+      "rho": null
      },
      "S07_NHC_Cu_Ag": {
       "n": 9,
-      "rho": NaN
+      "rho": null
      },
      "S09_Ce_Yb_guanidinates": {
       "n": 6,
@@ -266,7 +526,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 26.68,
-   "delta_e_dimer_kcal_mol": -7.34
+   "delta_e_dimer_kcal_mol": -7.34,
+   "outcome_verified": "fail"
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -280,7 +541,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 41.19,
-   "delta_e_dimer_kcal_mol": -2.03
+   "delta_e_dimer_kcal_mol": -2.03,
+   "outcome_verified": "work",
+   "verification_note": "LITNEG-040: authors judge it likely adaptable to ALD"
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -294,7 +557,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 41.17,
-   "delta_e_dimer_kcal_mol": -1.96
+   "delta_e_dimer_kcal_mol": -1.96,
+   "outcome_verified": "work"
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -308,7 +572,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 109.43,
-   "delta_e_dimer_kcal_mol": -0.85
+   "delta_e_dimer_kcal_mol": -0.85,
+   "outcome_verified": "work"
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -322,7 +587,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 101.92,
-   "delta_e_dimer_kcal_mol": -1.11
+   "delta_e_dimer_kcal_mol": -1.11,
+   "outcome_verified": "work"
   },
   {
    "series": "S01_W_carbonyl_TGA",
@@ -336,7 +602,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 69.93,
-   "delta_e_dimer_kcal_mol": -0.15
+   "delta_e_dimer_kcal_mol": -0.15,
+   "outcome_verified": "work"
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -350,7 +617,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 27.9,
-   "delta_e_dimer_kcal_mol": -2.79
+   "delta_e_dimer_kcal_mol": -2.79,
+   "outcome_verified": "fail"
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -364,7 +632,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 41.31,
-   "delta_e_dimer_kcal_mol": -27.3
+   "delta_e_dimer_kcal_mol": -27.3,
+   "outcome_verified": "fail"
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -378,7 +647,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 52.98,
-   "delta_e_dimer_kcal_mol": -2.82
+   "delta_e_dimer_kcal_mol": -2.82,
+   "outcome_verified": "fail",
+   "verification_note": "LITNEG-043: authors: unlikely to make good ALD precursors"
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -392,7 +663,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 53.4,
-   "delta_e_dimer_kcal_mol": -1.36
+   "delta_e_dimer_kcal_mol": -1.36,
+   "outcome_verified": "work"
   },
   {
    "series": "S02_Au_dithiocarbamates",
@@ -406,7 +678,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 53.01,
-   "delta_e_dimer_kcal_mol": -0.79
+   "delta_e_dimer_kcal_mol": -0.79,
+   "outcome_verified": "work"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -420,7 +693,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 84.42,
-   "delta_e_dimer_kcal_mol": -0.34
+   "delta_e_dimer_kcal_mol": -0.34,
+   "outcome_verified": "work"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -434,7 +708,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 58.19,
-   "delta_e_dimer_kcal_mol": -4.9
+   "delta_e_dimer_kcal_mol": -4.9,
+   "outcome_verified": "work"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -448,7 +723,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 29.06,
-   "delta_e_dimer_kcal_mol": 1.57
+   "delta_e_dimer_kcal_mol": 1.57,
+   "outcome_verified": "fail"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -462,7 +738,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 50.58,
-   "delta_e_dimer_kcal_mol": 1.44
+   "delta_e_dimer_kcal_mol": 1.44,
+   "outcome_verified": "fail",
+   "verification_note": "LITNEG-047: in the authors' poorly vaporizing group 3-7"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -476,7 +754,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 51.25,
-   "delta_e_dimer_kcal_mol": 1.85
+   "delta_e_dimer_kcal_mol": 1.85,
+   "outcome_verified": "fail"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -490,7 +769,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 28.1,
-   "delta_e_dimer_kcal_mol": -0.8
+   "delta_e_dimer_kcal_mol": -0.8,
+   "outcome_verified": "fail",
+   "verification_note": "LITNEG-047: in the authors' poorly vaporizing group 3-7"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -504,7 +785,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 51.33,
-   "delta_e_dimer_kcal_mol": 2.61
+   "delta_e_dimer_kcal_mol": 2.61,
+   "outcome_verified": "fail"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -518,7 +800,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 31.7,
-   "delta_e_dimer_kcal_mol": -3.06
+   "delta_e_dimer_kcal_mol": -3.06,
+   "outcome_verified": "work"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -532,7 +815,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 37.43,
-   "delta_e_dimer_kcal_mol": -0.14
+   "delta_e_dimer_kcal_mol": -0.14,
+   "outcome_verified": "work"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -546,7 +830,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 36.92,
-   "delta_e_dimer_kcal_mol": 0.17
+   "delta_e_dimer_kcal_mol": 0.17,
+   "outcome_verified": "work"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -560,7 +845,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 29.33,
-   "delta_e_dimer_kcal_mol": -0.8
+   "delta_e_dimer_kcal_mol": -0.8,
+   "outcome_verified": "work"
   },
   {
    "series": "S03_Ge_heteroleptic",
@@ -574,7 +860,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 33.43,
-   "delta_e_dimer_kcal_mol": 2.56
+   "delta_e_dimer_kcal_mol": 2.56,
+   "outcome_verified": "work",
+   "verification_note": "LITNEG-047: complex 12 is in the authors' volatile tmhd group"
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -588,7 +876,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 62.71,
-   "delta_e_dimer_kcal_mol": -0.48
+   "delta_e_dimer_kcal_mol": -0.48,
+   "outcome_verified": "work"
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -602,7 +891,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 73.24,
-   "delta_e_dimer_kcal_mol": -1.21
+   "delta_e_dimer_kcal_mol": -1.21,
+   "outcome_verified": "work"
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -616,7 +906,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 73.26,
-   "delta_e_dimer_kcal_mol": -1.99
+   "delta_e_dimer_kcal_mol": -1.99,
+   "outcome_verified": "fail"
   },
   {
    "series": "S04_Ce_thd3_adducts",
@@ -630,7 +921,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 73.9,
-   "delta_e_dimer_kcal_mol": -2.44
+   "delta_e_dimer_kcal_mol": -2.44,
+   "outcome_verified": "fail"
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -644,7 +936,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 45.66,
-   "delta_e_dimer_kcal_mol": -0.62
+   "delta_e_dimer_kcal_mol": -0.62,
+   "outcome_verified": "fail"
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -658,7 +951,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 3.96,
-   "delta_e_dimer_kcal_mol": -0.63
+   "delta_e_dimer_kcal_mol": -0.63,
+   "outcome_verified": "fail"
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -672,7 +966,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 12.59,
-   "delta_e_dimer_kcal_mol": -1.18
+   "delta_e_dimer_kcal_mol": -1.18,
+   "outcome_verified": "cond"
   },
   {
    "series": "S05_Tm_fluoroacac",
@@ -686,7 +981,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 45.25,
-   "delta_e_dimer_kcal_mol": -4.04
+   "delta_e_dimer_kcal_mol": -4.04,
+   "outcome_verified": "work"
   },
   {
    "series": "S06_ruthenocenes",
@@ -700,7 +996,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 98.39,
-   "delta_e_dimer_kcal_mol": -0.53
+   "delta_e_dimer_kcal_mol": -0.53,
+   "outcome_verified": "work"
   },
   {
    "series": "S06_ruthenocenes",
@@ -714,7 +1011,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 94.3,
-   "delta_e_dimer_kcal_mol": -0.9
+   "delta_e_dimer_kcal_mol": -0.9,
+   "outcome_verified": "work"
   },
   {
    "series": "S06_ruthenocenes",
@@ -728,7 +1026,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 88.7,
-   "delta_e_dimer_kcal_mol": -0.46
+   "delta_e_dimer_kcal_mol": -0.46,
+   "outcome_verified": "fail"
   },
   {
    "series": "S06_ruthenocenes",
@@ -742,7 +1041,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 88.34,
-   "delta_e_dimer_kcal_mol": 0.03
+   "delta_e_dimer_kcal_mol": 0.03,
+   "outcome_verified": "work"
   },
   {
    "series": "S06_ruthenocenes",
@@ -758,7 +1058,8 @@
    ],
    "filter_pass": false,
    "bde_min_kcal_mol": 86.99,
-   "delta_e_dimer_kcal_mol": -0.23
+   "delta_e_dimer_kcal_mol": -0.23,
+   "outcome_verified": "fail"
   },
   {
    "series": "S06_ruthenocenes",
@@ -774,7 +1075,8 @@
    ],
    "filter_pass": false,
    "bde_min_kcal_mol": 88.4,
-   "delta_e_dimer_kcal_mol": -0.61
+   "delta_e_dimer_kcal_mol": -0.61,
+   "outcome_verified": "fail"
   },
   {
    "series": "S06_ruthenocenes",
@@ -788,7 +1090,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 88.04,
-   "delta_e_dimer_kcal_mol": -0.29
+   "delta_e_dimer_kcal_mol": -0.29,
+   "outcome_verified": "work"
   },
   {
    "series": "S06_ruthenocenes",
@@ -802,7 +1105,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 88.17,
-   "delta_e_dimer_kcal_mol": -0.2
+   "delta_e_dimer_kcal_mol": -0.2,
+   "outcome_verified": "work"
   },
   {
    "series": "S06_ruthenocenes",
@@ -816,7 +1120,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 46.02,
-   "delta_e_dimer_kcal_mol": -0.32
+   "delta_e_dimer_kcal_mol": -0.32,
+   "outcome_verified": "work"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -830,7 +1135,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 67.8,
-   "delta_e_dimer_kcal_mol": -4.78
+   "delta_e_dimer_kcal_mol": -4.78,
+   "outcome_verified": "work"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -844,7 +1150,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 67.33,
-   "delta_e_dimer_kcal_mol": -11.02
+   "delta_e_dimer_kcal_mol": -11.02,
+   "outcome_verified": "work"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -858,7 +1165,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 29.05,
-   "delta_e_dimer_kcal_mol": -19.6
+   "delta_e_dimer_kcal_mol": -19.6,
+   "outcome_verified": "work"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -872,7 +1180,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 64.33,
-   "delta_e_dimer_kcal_mol": -1.37
+   "delta_e_dimer_kcal_mol": -1.37,
+   "outcome_verified": "fail"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -886,7 +1195,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 63.01,
-   "delta_e_dimer_kcal_mol": -11.25
+   "delta_e_dimer_kcal_mol": -11.25,
+   "outcome_verified": "fail"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -900,7 +1210,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 41.67,
-   "delta_e_dimer_kcal_mol": -9.4
+   "delta_e_dimer_kcal_mol": -9.4,
+   "outcome_verified": "work",
+   "verification_note": "LITNEG-074: authors name it the candidate for future Ag ALD"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -914,7 +1226,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 43.42,
-   "delta_e_dimer_kcal_mol": -8.37
+   "delta_e_dimer_kcal_mol": -8.37,
+   "outcome_verified": "fail"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -928,7 +1241,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 15.08,
-   "delta_e_dimer_kcal_mol": -16.11
+   "delta_e_dimer_kcal_mol": -16.11,
+   "outcome_verified": "fail"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -942,7 +1256,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 46.12,
-   "delta_e_dimer_kcal_mol": -11.5
+   "delta_e_dimer_kcal_mol": -11.5,
+   "outcome_verified": "fail"
   },
   {
    "series": "S07_NHC_Cu_Ag",
@@ -956,7 +1271,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 43.41,
-   "delta_e_dimer_kcal_mol": -21.29
+   "delta_e_dimer_kcal_mol": -21.29,
+   "outcome_verified": "fail"
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -970,7 +1286,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 74.06,
-   "delta_e_dimer_kcal_mol": -1.39
+   "delta_e_dimer_kcal_mol": -1.39,
+   "outcome_verified": "fail"
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -984,7 +1301,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 98.17,
-   "delta_e_dimer_kcal_mol": -3.87
+   "delta_e_dimer_kcal_mol": -3.87,
+   "outcome_verified": "fail"
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -998,7 +1316,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 77.43,
-   "delta_e_dimer_kcal_mol": -3.13
+   "delta_e_dimer_kcal_mol": -3.13,
+   "outcome_verified": "fail"
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -1012,7 +1331,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 66.64,
-   "delta_e_dimer_kcal_mol": -21.23
+   "delta_e_dimer_kcal_mol": -21.23,
+   "outcome_verified": "work"
   },
   {
    "series": "S08_Co_aminoalkoxide",
@@ -1026,7 +1346,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 63.54,
-   "delta_e_dimer_kcal_mol": -18.53
+   "delta_e_dimer_kcal_mol": -18.53,
+   "outcome_verified": "work"
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1040,7 +1361,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 58.51,
-   "delta_e_dimer_kcal_mol": -0.26
+   "delta_e_dimer_kcal_mol": -0.26,
+   "outcome_verified": "work",
+   "verification_note": "LITNEG-079: complex 1 is the paper's ALD precursor (self-limiting with water at 160 degC)"
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1054,7 +1377,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 83.93,
-   "delta_e_dimer_kcal_mol": -0.25
+   "delta_e_dimer_kcal_mol": -0.25,
+   "outcome_verified": "insufficient",
+   "verification_note": "LITNEG-078: only 'lower thermal stability than 1'"
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1068,7 +1393,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 54.1,
-   "delta_e_dimer_kcal_mol": -1.93
+   "delta_e_dimer_kcal_mol": -1.93,
+   "outcome_verified": "insufficient",
+   "verification_note": "LITNEG-078: only 'lower thermal stability than 1'"
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1082,7 +1409,10 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 56.37,
-   "delta_e_dimer_kcal_mol": -0.69
+   "delta_e_dimer_kcal_mol": -0.69,
+   "outcome_verified": "work",
+   "tga_residue_pct_verified": null,
+   "verification_note": "the 5.2 % residue in the paper is complex 7 = [Yb(dpamd)3]; the residue of [Ce(dpamd)3] (4) is in Table S2, not read"
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1096,7 +1426,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 92.74,
-   "delta_e_dimer_kcal_mol": 0.1
+   "delta_e_dimer_kcal_mol": 0.1,
+   "outcome_verified": "insufficient",
+   "verification_note": "LITNEG-080: only 'lower thermal stability than 4'"
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1110,7 +1442,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 56.57,
-   "delta_e_dimer_kcal_mol": -0.75
+   "delta_e_dimer_kcal_mol": -0.75,
+   "outcome_verified": "work",
+   "verification_note": "LITNEG-079: authors indicate potential applicability of 6 and 7"
   },
   {
    "series": "S09_Ce_Yb_guanidinates",
@@ -1124,7 +1458,10 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 62.32,
-   "delta_e_dimer_kcal_mol": -1.56
+   "delta_e_dimer_kcal_mol": -1.56,
+   "outcome_verified": "work",
+   "tga_residue_pct_verified": 5.2,
+   "verification_note": "complex 7, 5.2 % residue (Kaur et al. 2021, p. 6)"
   },
   {
    "series": "S10_alkali",
@@ -1138,7 +1475,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 74.38,
-   "delta_e_dimer_kcal_mol": 2.31
+   "delta_e_dimer_kcal_mol": 2.31,
+   "outcome_verified": "work"
   },
   {
    "series": "S10_alkali",
@@ -1152,7 +1490,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 49.56,
-   "delta_e_dimer_kcal_mol": -2.56
+   "delta_e_dimer_kcal_mol": -2.56,
+   "outcome_verified": "fail"
   },
   {
    "series": "S10_alkali",
@@ -1166,7 +1505,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 46.13,
-   "delta_e_dimer_kcal_mol": 2.6
+   "delta_e_dimer_kcal_mol": 2.6,
+   "outcome_verified": "fail"
   },
   {
    "series": "S10_alkali",
@@ -1180,7 +1520,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 64.92,
-   "delta_e_dimer_kcal_mol": 1.06
+   "delta_e_dimer_kcal_mol": 1.06,
+   "outcome_verified": "fail"
   },
   {
    "series": "S10_alkali",
@@ -1194,7 +1535,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 82.2,
-   "delta_e_dimer_kcal_mol": -4.6
+   "delta_e_dimer_kcal_mol": -4.6,
+   "outcome_verified": "work"
   },
   {
    "series": "S10_alkali",
@@ -1208,7 +1550,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 53.88,
-   "delta_e_dimer_kcal_mol": -0.22
+   "delta_e_dimer_kcal_mol": -0.22,
+   "outcome_verified": "work"
   },
   {
    "series": "S10_alkali",
@@ -1222,7 +1565,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 49.53,
-   "delta_e_dimer_kcal_mol": 2.13
+   "delta_e_dimer_kcal_mol": 2.13,
+   "outcome_verified": "work"
   },
   {
    "series": "S11_Sr_heteroleptic",
@@ -1236,7 +1580,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 76.01,
-   "delta_e_dimer_kcal_mol": -2.1
+   "delta_e_dimer_kcal_mol": -2.1,
+   "outcome_verified": "work"
   },
   {
    "series": "S11_Sr_heteroleptic",
@@ -1250,7 +1595,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 59.25,
-   "delta_e_dimer_kcal_mol": -1.8
+   "delta_e_dimer_kcal_mol": -1.8,
+   "outcome_verified": "work"
   },
   {
    "series": "S11_Sr_heteroleptic",
@@ -1264,7 +1610,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 54.33,
-   "delta_e_dimer_kcal_mol": 1.87
+   "delta_e_dimer_kcal_mol": 1.87,
+   "outcome_verified": "fail",
+   "verification_note": "LITNEG-084: decomposed in the sublimation test (150 degC / 0.7 Torr)"
   },
   {
    "series": "S12_In_amidinates_InN",
@@ -1278,7 +1626,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 42.94,
-   "delta_e_dimer_kcal_mol": -1.73
+   "delta_e_dimer_kcal_mol": -1.73,
+   "outcome_verified": "work"
   },
   {
    "series": "S12_In_amidinates_InN",
@@ -1292,7 +1641,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 37.18,
-   "delta_e_dimer_kcal_mol": -1.18
+   "delta_e_dimer_kcal_mol": -1.18,
+   "outcome_verified": "work"
   },
   {
    "series": "S12_In_amidinates_InN",
@@ -1306,7 +1656,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 49.42,
-   "delta_e_dimer_kcal_mol": -1.16
+   "delta_e_dimer_kcal_mol": -1.16,
+   "outcome_verified": "cond"
   },
   {
    "series": "S13_group11_triazenides",
@@ -1320,7 +1671,8 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 41.72,
-   "delta_e_dimer_kcal_mol": -26.81
+   "delta_e_dimer_kcal_mol": -26.81,
+   "outcome_verified": "work"
   },
   {
    "series": "S13_group11_triazenides",
@@ -1334,7 +1686,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 12.11,
-   "delta_e_dimer_kcal_mol": -34.71
+   "delta_e_dimer_kcal_mol": -34.71,
+   "outcome_verified": "work",
+   "verification_note": "LITNEG-069: sublimes quantitatively at reduced pressure; called highly promising"
   },
   {
    "series": "S13_group11_triazenides",
@@ -1348,7 +1702,9 @@
    "gate_reasons": [],
    "filter_pass": true,
    "bde_min_kcal_mol": 29.8,
-   "delta_e_dimer_kcal_mol": -39.12
+   "delta_e_dimer_kcal_mol": -39.12,
+   "outcome_verified": "work",
+   "verification_note": "LITNEG-068: sublimes quantitatively at reduced pressure; called highly promising"
   }
  ]
 }
