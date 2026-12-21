@@ -256,3 +256,7 @@
 - New `scripts/benchmark/ligand_decomposition_section.py`, appended to the Section 18 technical cards: the 316 ligand fragments of the 102 precursors go into 13 families (+other, 11 fragments) by ordered SMARTS rules; per family the precursor count, median BDE_min (active MLIP) and the decomposition pathways and design levers from the literature, each marked by its basis (literature / textbook / this report). Rows marked textbook (imido, silylamide, neutral pi, carbonyl, adducts, methyl) were not checked against a specific paper. The RSC 2025 Dalton review (10.1039/D4DT02608J) could not be read (403) and is not cited.
 - beta-diketonate and amidinate median BDE_min (29.4, 37.7) are low because of the kappa1-drawn chelate SMILES (fix deferred); the card says so. `tests/test_ligand_decomposition.py` checks the rules, the 316-instance total and the card in both HTML files.
 - Merged into dev_sw (PR #4): the card recomputes on the BDE v2 data; beta-diketonate / amidinate medians 21.6 / 42.8 kcal/mol, other families within 2.2.
+
+## 2026-12-21 — CpZr walkthrough figure
+
+- `pres_sec04_fig02b_cpzr_qa_walkthrough.svg` edited by hand to the BDE v2 data: MACE-MP bar removed, bars 68.5 / 86.6 / 87.3, median 86.6, sigma 8.7 (Medium), Delta E_dimer -0.66, Delta G_373 +26.0. Step 2 BDE_min 80.1 (eta1-era geometry) -> 68.5 in the figure and in `tab_presentation.html`.
