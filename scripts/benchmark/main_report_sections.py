@@ -1407,7 +1407,7 @@ def build_main_report_sections() -> Tuple[Dict[str, str], Dict[str, Any]]:
                   </div>
                   <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:6px; padding:11px 14px; font-size:0.81rem; color:#581c87; line-height:1.55; margin-bottom:12px;">
                     <strong>Item 2 (SevenNet-Omni 화학양론적 합성 반응 에너지 &Delta;E<sub>syn</sub> 검증):</strong>
-                    알코올 분해(<code>SYN_TEOS</code>: <strong>{_rxn_teos:.2f} kcal/mol</strong>)는 기체상에서도 발열성 정합을 보이며, 염 복분해 경로는 암염 결정 <code>LiCl(s)</code> 격자 기준을 적용할 때 실제 합성 구동력이 정확히 재현됩니다(<code>SYN_TDMAT</code> {_rxn_tdmat_g:+.2f} &rarr; <strong>{_rxn_tdmat_s:.2f} kcal/mol</strong>, <code>SYN_TEMAH</code> {_rxn_temah_g:+.2f} &rarr; <strong>{_rxn_temah_s:.2f} kcal/mol</strong>). 단, 염 복분해 경로의 <code>LiCl(s)</code> 격자 상쇄로 인해 비화학양론적 85종 단분자 스크리닝의 Descriptor 4로는 표준원소 화학퍼텐셜 기반 $\Delta E_f^{{\text{{std}}}}/v_M$이 압도적 변별력을 보입니다.
+                    알코올 분해(<code>SYN_TEOS</code>: <strong>{_rxn_teos:.2f} kcal/mol</strong>)는 기체상에서도 발열성 정합을 보이며, 염 복분해 경로는 암염 결정 <code>LiCl(s)</code> 격자 기준을 적용할 때 실제 합성 구동력이 정확히 재현됩니다(<code>SYN_TDMAT</code> {_rxn_tdmat_g:+.2f} &rarr; <strong>{_rxn_tdmat_s:.2f} kcal/mol</strong>, <code>SYN_TEMAH</code> {_rxn_temah_g:+.2f} &rarr; <strong>{_rxn_temah_s:.2f} kcal/mol</strong>). 단, 염 복분해 경로의 <code>LiCl(s)</code> 격자 상쇄로 인해 비화학양론적 85종 단분자 스크리닝의 Descriptor 4로는 표준원소 화학퍼텐셜 기반 $\Delta E_f^{{\text{{std}}}}/v_M$이 더 높은 변별력을 보입니다.
                   </div>
 
                   <!-- Descriptor 4 Physical Orthogonality & Entropy-Corrected Validation Box -->
