@@ -250,3 +250,9 @@
 ## 2026-12-21 — test_19 margin
 
 - Delta E_form/v_M vs legacy proxy AUROC margin lowered 0.20 -> 0.10 (now +0.161 on 130 records, +0.183 on 160; decision in README §4.2). Data unchanged. Report wording: "높은 변별력" -> "높지만 절대값은 보통 수준인 변별력", "압도적 변별력" -> "더 높은 변별력".
+
+## 2026-12-22 — Section 18 card 4: decomposition pathways by ligand family
+
+- New `scripts/benchmark/ligand_decomposition_section.py`, appended to the Section 18 technical cards: the 316 ligand fragments of the 102 precursors go into 13 families (+other, 11 fragments) by ordered SMARTS rules; per family the precursor count, median BDE_min (active MLIP) and the decomposition pathways and design levers from the literature, each marked by its basis (literature / textbook / this report). Rows marked textbook (imido, silylamide, neutral pi, carbonyl, adducts, methyl) were not checked against a specific paper. The RSC 2025 Dalton review (10.1039/D4DT02608J) could not be read (403) and is not cited.
+- beta-diketonate and amidinate median BDE_min (29.4, 37.7) are low because of the kappa1-drawn chelate SMILES (fix deferred); the card says so. `tests/test_ligand_decomposition.py` checks the rules, the 316-instance total and the card in both HTML files.
+- Merged into dev_sw (PR #4): the card recomputes on the BDE v2 data; beta-diketonate / amidinate medians 21.6 / 42.8 kcal/mol, other families within 2.2.

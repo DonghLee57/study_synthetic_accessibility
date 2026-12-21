@@ -6045,6 +6045,150 @@ $$\hat{y}\!\left(M, \{L_i\}_{i=1}^{N_L}\right) = f_M(\mathbf{z}_M) + \sum_{i=1}^
 </div>
 </div>
 </div>
+<div class="card" id="ligand-decomposition-pathways" style="margin-top:20px; border-top:4px solid #ea580c;">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+<h3 class="card-title" style="margin-bottom:0;">4. 리간드 계열별 열분해 경로 (문헌 정리)</h3>
+<span class="badge" style="background:#ffedd5; color:#9a3412; font-size:0.78rem;">13개 계열 + 기타 &bull; 305/316 결합 분류</span>
+</div>
+<p style="font-size:0.88rem; color:#334155; line-height:1.65; margin-bottom:12px;">
+위 통계의 리간드 절편 316개를 SMARTS 규칙으로 13개 계열(+기타)로 묶고, 계열마다 유기금속 화학에서 알려진 열분해 경로와 설계 대응을 정리했습니다. 프리커서의 분해는 대개 가장 약한 결합이 끊어지는 것이 아니라 <strong>리간드 종류가 정하는 협동 경로</strong>(β-H 제거, 카보다이이미드 탈삽입, 공여체 해리 등)로 시작합니다.
+BDE<sub>min</sub> 중앙값(SevenNet-Omni (MatPES-PBE), 해당 리간드를 가진 프리커서 기준)은 분자 전체의 최약 결합 절단값이라 이런 협동 경로의 장벽을 재지 못합니다. 예를 들어 다이알킬아마이드나 알킬을 가진 프리커서도 BDE<sub>min</sub>은 높게 나올 수 있으므로, 두 값을 함께 봐야 합니다.
+</p>
+<div class="table-responsive">
+<table class="data-table collapsible-table" style="font-size:0.79rem;">
+<thead>
+<tr>
+<th>리간드 계열<br><span style="font-weight:400;">(DB 최빈 절편)</span></th>
+<th class="u25">포함 프리커서</th>
+<th style="text-align:center; text-transform:none;">BDE<sub>min</sub> 중앙값<br>(kcal/mol)</th>
+<th>주요 열분해 경로</th>
+<th>설계 대응</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>메틸 (β-H 없음)</strong><br><span style="font-size:0.71rem; color:#64748b;">Me</span></td>
+<td class="u04"><strong>23</strong> / 102<br><span class="u14">55개 결합</span></td>
+<td class="u04">53.8</td>
+<td style="font-size:0.77rem; line-height:1.5;">β-H가 없어 β-H 제거가 막혀 있습니다. 남는 경로는 M&ndash;C 균일 해리(CH<sub>3</sub>&middot; 생성), α-H 이동과 메탄 탈리, 이웃 리간드와의 σ-결합 복분해이며 대체로 β-H 제거보다 높은 온도가 필요합니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">β-H가 없는 알킬(Me, CH<sub>2</sub>tBu, CH<sub>2</sub>SiMe<sub>3</sub>)로 바꾸는 것이 알킬 프리커서 안정화의 기본 수단입니다. 대가는 표면 탄소 잔류입니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#e0f2fe; color:#075985; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">교과서</span><br>Crabtree 2014 (6판) 7장; Hartwig 2010 10장</td>
+</tr>
+<tr>
+<td><strong>다이알킬아마이드 (NMe2·NEtMe·NEt2)</strong><br><span style="font-size:0.71rem; color:#64748b;">NMe2, NEtMe, mu-NMe2, NEt2</span></td>
+<td class="u04"><strong>21</strong> / 102<br><span class="u14">63개 결합</span></td>
+<td class="u04">68.5</td>
+<td style="font-size:0.77rem; line-height:1.5;">N-알킬의 C&ndash;H가 금속으로 이동(β-H 제거·C&ndash;H 활성화)해 금속아지리딘(η<sup>2</sup>-이민) 고리와 이민(CH<sub>2</sub>=NMe)을 만들고, H를 받은 이웃 아마이드가 HNMe<sub>2</sub>로 떠납니다. TDMAT의 기상 분해에서 β-H 제거와 금속고리 형성이 질량 분석으로 확인되었습니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">Cp 같은 구경꾼 리간드와 섞어 노출된 아마이드 수를 줄이거나(ZAC: CpZr(NMe<sub>2</sub>)<sub>3</sub>), 킬레이트 다이아마이드로 고리를 만듭니다. 비대칭 아민(NEtMe)은 증기압을 높이는 대신 분해 온도를 낮춥니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">문헌</span><br>Amato-Wierda, Norton, Wierda, MRS Proc. 606, 103 (2000), 10.1557/PROC-606-103; ZAC: 10.1021/acsami.5c11791; 본 보고서 Section 07 CpZr CI-NEB</td>
+</tr>
+<tr>
+<td><strong>Cp류 (Cp·MeCp·EtCp·Cp*·피롤릴)</strong><br><span style="font-size:0.71rem; color:#64748b;">EtCp, MeCp, Cp, pyr</span></td>
+<td class="u04"><strong>17</strong> / 102<br><span class="u14">23개 결합</span></td>
+<td class="u04">78.7</td>
+<td style="font-size:0.77rem; line-height:1.5;">M&ndash;Cp 결합이 강해 Cp는 대개 끝까지 남는 구경꾼 리간드이고, 분해는 함께 붙은 아마이드·알킬 등에서 먼저 일어납니다. Cp가 떨어지려면 H를 받아 CpH로 빠져야 하며, 본 보고서 CpZr 계산에서도 이 경로가 아마이드 β-H 경로보다 높았습니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">Cp(또는 MeCp·EtCp)를 하나 넣어 표면 노출 리간드 수를 줄이면 ALD 상한 온도가 올라갑니다(ZAC가 TDMAZ보다 높은 온도에서 사용).</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">문헌</span><br>10.1021/acsami.5c11791; 본 보고서 Section 07 CpZr Channel B</td>
+</tr>
+<tr>
+<td><strong>C2 이상 알킬 (β-H 보유)</strong><br><span style="font-size:0.71rem; color:#64748b;">Et, CC(C)C, [CH]CC(C)(C)C</span></td>
+<td class="u04"><strong>12</strong> / 102<br><span class="u14">27개 결합</span></td>
+<td class="u04">49.6</td>
+<td style="font-size:0.77rem; line-height:1.5;">β-H 제거: 금속이 β-탄소의 H를 받아 M&ndash;H와 알켄(C<sub>2</sub>H<sub>4</sub>, C<sub>3</sub>H<sub>6</sub>)을 내놓는 4중심 협동 반응으로, 균일 해리보다 장벽이 낮습니다. 빈 배위 자리와 syn-평면 배치가 필요합니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">에틸·이소프로필을 메틸이나 β-H 없는 알킬로 교체, 배위 포화(킬레이트·부가물)로 빈 자리 차단. GaEt<sub>3</sub>는 β-H 제거 때문에 약 250 &deg;C 이상에서 열 ALD 상한이 생깁니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">문헌</span><br>GaEt3: 10.1021/jp5116405; 본 보고서 Section 07 GaEt3 CI-NEB</td>
+</tr>
+<tr>
+<td><strong>할라이드 (F·Cl·Br·I)</strong><br><span style="font-size:0.71rem; color:#64748b;">Cl, I, Br</span></td>
+<td class="u04"><strong>11</strong> / 102<br><span class="u14">24개 결합</span></td>
+<td class="u04">76.0</td>
+<td style="font-size:0.77rem; line-height:1.5;">M&ndash;X 결합이 강해 ALD 온도에서 단분자 분해는 드뭅니다. 반응은 공반응물과의 HX 탈리로 일어나고, Si&ndash;Si 골격(HCDS·DCDS)에서는 1,2-Cl·1,2-H 이동으로 실릴렌이 빠지는 경로가 열분해를 정합니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">탄소 오염이 없는 고온 공정이 가능하지만 HCl 부식과 낮은 휘발성(이합체화)을 감수해야 합니다. Si&ndash;H를 Si&ndash;Cl로 바꾸면 열분해 온도가 올라갑니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#ede9fe; color:#5b21b6; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">본 보고서</span><br>본 보고서 Section 07 HCDS·DCDS CI-NEB</td>
+</tr>
+<tr>
+<td><strong>중성 π 탄화수소 (다이엔·아렌·알켄)</strong><br><span style="font-size:0.71rem; color:#64748b;">1,3-Cyclohexadiene, DMPD, C1=CCCC=CCC1, C=C(C)C(=C)C</span></td>
+<td class="u04"><strong>11</strong> / 102<br><span class="u14">14개 결합</span></td>
+<td class="u04">66.0</td>
+<td style="font-size:0.77rem; line-height:1.5;">다이엔·아렌·알켄은 전하 없는 L형 리간드라 통째로 떨어지는 해리가 가장 쉬운 경로입니다. 떨어진 자리가 비면 이웃 리간드의 분해가 이어집니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">Ru(0)·Co(0) 프리커서에서 일부러 쉽게 떨어지는 리간드로 씁니다. 너무 약하면 기화 중 분해되므로 킬레이트 다이엔(COD·CHD)으로 결합을 보강합니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#e0f2fe; color:#075985; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">교과서</span><br>Crabtree 2014 (6판) 4&middot;5장</td>
+</tr>
+<tr>
+<td><strong>알콕사이드 (OR·아미노알콕사이드)</strong><br><span style="font-size:0.71rem; color:#64748b;">OiPr, dmamp, OEt, OtBu</span></td>
+<td class="u04"><strong>9</strong> / 102<br><span class="u14">26개 결합</span></td>
+<td class="u04">71.2</td>
+<td style="font-size:0.77rem; line-height:1.5;">두 경로가 경쟁합니다. (1) O에 붙은 탄소의 H가 금속으로 이동해 케톤·알데하이드가 빠지는 경로(TTIP &rarr; 아세톤), (2) C&ndash;O 절단과 H 이동으로 알켄이 빠지고 M&ndash;OH가 남는 경로(TTIP &rarr; 프로펜, TEOS &rarr; 에틸렌). ReaxFF 계산에서는 β-H 제거 없이 C&ndash;O가 끊기는 경로도 큰 비중을 차지했습니다. OtBu는 O에 붙은 탄소에 H가 없어 (2)가 주 경로입니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">아미노알콕사이드(dmamp) 같은 킬레이트로 배위를 포화시켜 올리고머화와 빈 자리를 막습니다. 성장 표면의 &ndash;OH가 분해를 촉매하므로 기상 장벽보다 낮은 온도에서 공정 상한이 생깁니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">문헌</span><br>TTIP: 10.1021/acs.jpca.7b09904; 10.1116/1.4798587; arXiv:2212.11871 (npj Comput. Mater. 11, 296, 2025); 본 보고서 Section 07 TTIP·TEOS CI-NEB</td>
+</tr>
+<tr>
+<td><strong>β-다이케토네이트 (acac·thd·hfac·mhdk)</strong><br><span style="font-size:0.71rem; color:#64748b;">acac, thd / tmhd, mhdk</span></td>
+<td class="u04"><strong>8</strong> / 102<br><span class="u14">23개 결합</span></td>
+<td class="u04">21.6</td>
+<td style="font-size:0.77rem; line-height:1.5;">킬레이트라 열안정성이 높고 보통 리간드째(프로톤화된 Hacac·Hhfac) 떠납니다. 고온이나 금속 표면에서는 리간드 골격이 쪼개져(케텐일리덴 등) 막에 탄소가 남고, hfac은 금속 플루오린화물을 남길 수 있습니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">작은 금속에는 acac, 큰 금속에는 이합체화를 막는 thd처럼 크기를 맞춥니다. hfac은 휘발성을 높이지만 F 오염과 맞바꿉니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">문헌</span><br>Crane, You, Nuzzo, Girolami, J. Am. Chem. Soc. 122, 3422 (2000); 리간드 설계 리뷰 10.1088/2631-7990/acd88e</td>
+</tr>
+<tr>
+<td><strong>카보닐 (CO)</strong><br><span style="font-size:0.71rem; color:#64748b;">CO</span></td>
+<td class="u04"><strong>7</strong> / 102<br><span class="u14">21개 결합</span></td>
+<td class="u04">29.4</td>
+<td style="font-size:0.77rem; line-height:1.5;">CO가 하나씩 해리하는 탈카보닐화가 주 경로입니다(18전자 &rarr; 16전자 중간체). 본 보고서의 W(CO)<sub>6</sub>·Mo(CO)<sub>6</sub> BDE<sub>min</sub>도 CO 하나가 빠지는 절단에서 나옵니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">π-역결합이 강한 금속일수록 CO가 단단히 붙습니다. CO를 일부 다른 리간드로 바꿔 해리 온도를 조절합니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#e0f2fe; color:#075985; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">교과서</span><br>Crabtree 2014 (6판) 4장; 본 보고서 uMLIP 앙상블 BDE</td>
+</tr>
+<tr>
+<td><strong>아미디네이트·구아니디네이트·트리아제나이드</strong><br><span style="font-size:0.71rem; color:#64748b;">iPr-amd, iPr-Triazenide, iPr-Formamidinate, tBu-amd</span></td>
+<td class="u04"><strong>6</strong> / 102<br><span class="u14">14개 결합</span></td>
+<td class="u04">42.8</td>
+<td style="font-size:0.77rem; line-height:1.5;">(1) 카보다이이미드 탈삽입: RN=C=NR이 빠지고 M&ndash;R(M&ndash;NR<sub>2</sub>)이 남습니다. Cu(I) 구아니디네이트 이합체는 기상 225&ndash;250 &deg;C에서 이 경로로 Cu 금속을 냈습니다. (2) N-iPr 등의 β-H 제거. Cu 구아니디네이트 DFT에서는 두 경로 모두 발열이었고 실험에서는 β-H 제거가 우세했습니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">중심 탄소와 N을 고리로 묶어 탈삽입을 막고(이미노피롤리디네이트), N-치환기의 β-H를 메틸 등으로 없앱니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#dcfce7; color:#166534; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">문헌</span><br>Coyle et al., Inorg. Chim. Acta 357, 1299 (2004); Inorg. Chem. 47, 683 (2008); Inorg. Chem. 52, 910 (2013); 리뷰: Kurek et al., Aust. J. Chem. 67, 989 (2014), 10.1071/CH14172</td>
+</tr>
+<tr>
+<td><strong>중성 공여 부가물 (아민·에테르)</strong><br><span style="font-size:0.71rem; color:#64748b;">MeO(CH2)2NHtBu, CCCN(C)C, CCCC[N+](C)C, C1CC[O+]C1</span></td>
+<td class="u04"><strong>6</strong> / 102<br><span class="u14">6개 결합</span></td>
+<td class="u04">6.7</td>
+<td style="font-size:0.77rem; line-height:1.5;">아민·에테르(THF) 같은 중성 공여체가 루이스 산 중심에서 떨어지는 해리가 가장 쉬운 경로입니다. 부가물은 기화 전후로 공여체를 잃고 원래의 알킬 화합물처럼 행동합니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">분자 내 킬레이트 공여체(Me<sub>2</sub>N(CH<sub>2</sub>)<sub>n</sub>&ndash;)로 바꾸면 해리 후 재결합이 쉬워집니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#e0f2fe; color:#075985; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">교과서</span><br>일반 주족 화학 (개별 논문 미확인)</td>
+</tr>
+<tr>
+<td><strong>이미도·1차 아마이드 (NtBu·NHtBu)</strong><br><span style="font-size:0.71rem; color:#64748b;">tBuN / tBuNH</span></td>
+<td class="u04"><strong>4</strong> / 102<br><span class="u14">7개 결합</span></td>
+<td class="u04">75.4</td>
+<td style="font-size:0.77rem; line-height:1.5;">M=N 이미도 결합 자체는 강하지만, tBu 같은 3차 알킬의 N&ndash;C 결합이 끊기며 이소부텐이 빠지는 경로가 이미도·아마이드 혼합 프리커서(TBTDET류)의 대표적 분해 경로로 알려져 있습니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">N-치환기의 β-H 수를 줄이거나 분해 경로가 막의 질소 공급원이 되도록 공정 온도를 맞춥니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#e0f2fe; color:#075985; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">교과서</span><br>일반 유기금속 화학 (개별 논문 미확인)</td>
+</tr>
+<tr>
+<td><strong>실릴아마이드 (N(SiMe3)2)</strong><br><span style="font-size:0.71rem; color:#64748b;">N(SiMe3)2</span></td>
+<td class="u04"><strong>2</strong> / 102<br><span class="u14">2개 결합</span></td>
+<td class="u04">54.9</td>
+<td style="font-size:0.77rem; line-height:1.5;">β-H가 없어 β-H 제거는 막혀 있습니다. 대신 SiMe<sub>3</sub>의 메틸 C&ndash;H가 금속에 활성화되는 고리화 금속화(cyclometalation)와 Si&ndash;N 절단이 알려진 경로입니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">β-H 없는 부피 큰 아마이드로 단량체를 유지하는 대신 Si 혼입 가능성을 고려합니다.</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#e0f2fe; color:#075985; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">교과서</span><br>일반 유기금속 화학 (개별 논문 미확인)</td>
+</tr>
+<tr>
+<td><strong>기타 (oxo·NH2·단원자·기타)</strong><br><span style="font-size:0.71rem; color:#64748b;">Oxo / Hydroxo, [NH2+], N, CCONC(=O)C(C)(C)C</span></td>
+<td class="u04"><strong>6</strong> / 102<br><span class="u14">11개 결합</span></td>
+<td class="u04">64.3</td>
+<td style="font-size:0.77rem; line-height:1.5;">oxo·NH<sub>2</sub>·단원자 리간드와 분류 규칙에 걸리지 않은 리간드입니다. 계열별 일반 경로를 적용하지 않습니다.</td>
+<td style="font-size:0.77rem; line-height:1.5;">&ndash;</td>
+<td style="font-size:0.72rem; line-height:1.45;"><span style="display:inline-block; background:#f1f5f9; color:#475569; border-radius:4px; padding:0 6px; font-weight:700; margin-bottom:2px;">&ndash;</span><br>&ndash;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:10px 14px; margin-top:12px; font-size:0.8rem; color:#7c2d12; line-height:1.6;">
+<strong>읽는 법과 한계:</strong> (1) 한 프리커서가 여러 계열을 가지면 각 계열에 모두 셉니다. 계열은 첫 번째로 맞는 규칙 하나로 정하므로, 아미노알콕사이드(dmamp)는 알콕사이드, 킬레이트 다이아민은 다이알킬아마이드로 들어갑니다.
+(2) 근거 표시는 <strong>문헌</strong>(해당 리간드 계열을 다룬 논문), <strong>교과서</strong>(Crabtree, <em>The Organometallic Chemistry of the Transition Metals</em>, 6판, Wiley 2014; Hartwig, <em>Organotransition Metal Chemistry</em>, University Science Books 2010 등 일반 유기금속 화학), <strong>본 보고서</strong>(Section 07 CI-NEB와 uMLIP 앙상블)로 나눕니다. "개별 논문 미확인"으로 표시한 행은 일반 지식에 기댄 것이므로 인용 전에 원문 확인이 필요합니다.
+(3) 킬레이트 리간드 일부가 SMILES에서 한쪽 결합(κ<sup>1</sup>)으로 그려져 있어, β-다이케토네이트·아미디네이트를 가진 프리커서의 BDE<sub>min</sub>은 실제보다 낮게 나올 수 있습니다(구조 수정 예정).
+(4) 경로는 기상 단분자 분해 기준입니다. 실제 공정에서는 성장 표면(&ndash;OH, 금속 표면)이 분해를 촉매해 상한 온도가 더 낮아질 수 있습니다.
+</div>
+</div>
 </section>
 <section id="ml-mechanistic-generalization">
 <div class="section-header">
