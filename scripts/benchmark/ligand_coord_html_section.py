@@ -26,6 +26,8 @@ from sklearn.model_selection import GroupKFold, KFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+import mlip
+from ligand_decomposition_section import build_ligand_decomposition_card
 from neb_html_section import NEB_BENCH_PATH, compute_neb_kinetics_context
 
 # Human-readable chemical shorthand for canonical fragment SMILES
@@ -287,11 +289,15 @@ def compute_compositional_modeling_benchmark(precursors: List[Dict[str, Any]]) -
     return results
 
 
-def analyze_precursor_coordination_and_ligands(unified_json_path: str) -> Dict[str, Any]:
-    """Compute live multi-coordination and ligand statistics from the unified 160-molecule dataset."""
+def _load_records(unified_json_path: str) -> List[Dict[str, Any]]:
     with open(unified_json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
-    records = data["records"] if isinstance(data, dict) else data
+    return data["records"] if isinstance(data, dict) else data
+
+
+def analyze_precursor_coordination_and_ligands(unified_json_path: str) -> Dict[str, Any]:
+    """Compute live multi-coordination and ligand statistics from the unified 160-molecule dataset."""
+    records = _load_records(unified_json_path)
     by_id = {r["id"]: r for r in records}
     precursors = [
         r for r in records if r.get("group") in {"Audited Precursor (27)", "Expanded Precursor (75)"}
@@ -873,8 +879,10 @@ def build_ligand_coord_technical_html(
           </div>
         </div>"""
 
+    precursors = [r for r in _load_records(unified_json_path)
+                  if r.get("group") in {"Audited Precursor (27)", "Expanded Precursor (75)"}]
     return _render_template(
-        tpl,
+        tpl + build_ligand_decomposition_card(precursors, mlip.label()),
         {
             "__N_PREC__": stats["n_precursors"],
             "__N_METALS__": stats["n_unique_metals"],
