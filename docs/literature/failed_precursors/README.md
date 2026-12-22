@@ -1,8 +1,8 @@
 # Literature for the failed-precursor candidates
 
-> **Scope**: sources of `database/external/literature_failed_precursors_candidates.json` (104 records, second pass 2026-12-19)  
-> **Metadata check**: 54 / 54 DOI sources verified against CrossRef; 11 patents against their front page; 1 poster and 1 dissertation against the document or landing page  
-> **Local full texts**: 46 / 67 in `pdf/` (gitignored, like `downloaded_papers/`)
+> **Scope**: sources of `database/external/literature_failed_precursors_candidates.json` (104 records, second pass 2026-12-19, third pass 2026-12-22)  
+> **Metadata check**: 75 / 75 DOI sources verified against CrossRef; 11 patents against their front page; 1 poster and 1 dissertation against the document or landing page  
+> **Local full texts**: 48 / 88 in `pdf/` (gitignored, like `downloaded_papers/`)
 
 Generated from `manifest.json` by `scripts/data/verify_failed_precursor_evidence.py --build`.
 
@@ -21,14 +21,14 @@ Re-check all quotes against the PDFs (needs poppler `pdftotext`):
 python scripts/data/verify_failed_precursor_evidence.py
 ```
 
-## Local full texts (46)
+## Local full texts (48)
 
 | key (= file name) | year | first author | title | type | evidence for records |
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | `vikulova2024AgPrecursors` | 2024 | Evgeniia S. Vikulova | Silver CVD and ALD Precursors: Synthesis, Properties, and Application in Deposition Processes | Journal | 018, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 037, 038 |
 | `vikulova2022AgFluorinatedDiketonates` | 2022 | Evgeniia S. Vikulova | Structural Diversity of Silver Fluorinated β-Diketonates: Effect of the Terminal Substituent and Solvent | Journal | - (read, nothing used) |
 | `park2023BaComplexes` | 2023 | Chanwoo Park | Novel Volatile Heteroleptic Barium Complexes Using Tetradentate Ligand and β‑Diketonato Ligand | Journal | 010 |
-| `park2021SrComplexes` | 2021 | Chanwoo Park | Synthesis and Crystal Structures of New Strontium Complexes with Aminoalkoxy and β-Diketonato Ligands | Journal | 011 |
+| `park2021SrComplexes` | 2021 | Chanwoo Park | Synthesis and Crystal Structures of New Strontium Complexes with Aminoalkoxy and β-Diketonato Ligands | Journal | 011, 085 |
 | `stienen2022MtfacTMEDA` | 2022 | Christian Stienen | Fluorinated β-diketonate complexes M(tfac)2(TMEDA) (M = Fe, Ni, Cu, Zn) as precursors for the MOCVD growth of metal and metal oxide thin films | Journal | 061, 062, 063, 064, 065, 066 |
 | `sperling2018LaiPrCp3IR` | 2018 | Brent A. Sperling | In situ infrared spectroscopy during La2O3 atomic layer deposition using La(iPrCp)3 and H2O | Journal | 090 |
 | `liu2019ZrO2TDMAZ` | 2019 | Junqing Liu | Structure and Dielectric Property of High-k ZrO2 Films Grown by Atomic Layer Deposition Using Tetrakis(Dimethylamido)Zirconium and Ozone | Journal | 092 |
@@ -42,7 +42,7 @@ python scripts/data/verify_failed_precursor_evidence.py
 | `sievers2024CoinageCp` | 2024 | Robin Sievers | Synthesis and structural characterization of stable coinage metal (Cu, Ag, Au) cyclopentadienyl complexes | Journal | - (read, nothing used) |
 | `szczesny2013AgCarboxylates` | 2013 | R. Szczęsny | Thermal decomposition of some silver(I) carboxylates under nitrogen atmosphere | Journal | 035 |
 | `currie2024WTGA` | 2024 | Taylor M. Currie | Thermogravimetric analysis of commercial tungsten molecular precursors for vapor phase deposition processes | Journal | 039, 040 |
-| `brown2025AuDtc` | 2025 | Ryan K. Brown | A Higher-Yielding Route for the Synthesis of Molecular Precursors to Thin Films of Gold by Atomic Layer Deposition | Journal | 041, 042, 043 |
+| `brown2025AuDtc` | 2025 | Ryan K. Brown | A Higher-Yielding Route for the Synthesis of Molecular Precursors to Thin Films of Gold by Atomic Layer Deposition | Journal | 019, 041, 042, 043 |
 | `choi2023GeHeteroleptic` | 2023 | Heenang Choi | New Heteroleptic Germanium Precursors for GeO2 Thin Films by Atomic Layer Deposition | Journal | 044, 045, 046, 047 |
 | `karakovskaya2021IrPtMOCVD` | 2021 | Ksenya I. Karakovskaya | Volatile Iridium and Platinum MOCVD Precursors: Chemistry, Thermal Properties, Materials and Prospects for Their Application in Medicine | Journal | 048, 049, 050 |
 | `zhao2024CeHeteroleptic` | 2024 | Wenyong Zhao | Atomic Layer Deposition of CeO2 Film with a Novel Heteroleptic Ce(III) Complex | Journal | 053, 054 |
@@ -52,7 +52,7 @@ python scripts/data/verify_failed_precursor_evidence.py
 | `boysen2022NHCCoinage` | 2022 | Nils Boysen | Role of Anionic Backbone in NHC‐Stabilized Coinage Metal Complexes: New Precursors for Atomic Layer Deposition** | Journal | 072, 073, 074, 075, 104 |
 | `han2017CoHeteroleptic` | 2017 | Seong Ho Han | New Heteroleptic Cobalt Precursors for Deposition of Cobalt-Based Thin Films | Journal | 076 |
 | `han2022SnHeteroleptic` | 2022 | Seong Ho Han | Novel Heteroleptic Tin(II) Complexes Capable of Forming SnO and SnO2 Thin Films Depending on Conditions Using Chemical Solution Deposition | Journal | 077 |
-| `kaur2021CeYbGuanidinates` | 2021 | Parmish Kaur | Rational Development of Guanidinate and Amidinate Based Cerium and Ytterbium Complexes as Atomic Layer Deposition Precursors: Synthesis, Modeling, and Application | Journal | 078, 079, 080 |
+| `kaur2021CeYbGuanidinates` | 2021 | Parmish Kaur | Rational Development of Guanidinate and Amidinate Based Cerium and Ytterbium Complexes as Atomic Layer Deposition Precursors: Synthesis, Modeling, and Application | Journal | 012, 078, 079, 080, 101 |
 | `madadi2021AlkaliALD` | 2021 | Milad Madadi | Atomic and Molecular Layer Deposition of Alkali Metal Based Thin Films | Journal | 081, 082, 083 |
 | `lee2026SrHeteroleptic` | 2026 | Yeji Lee | Synthesis of heteroleptic [Sr(ddemap)(tmhd)]2 and its use in atomic layer deposition of low carbon SrO thin films | Journal | 084, 085 |
 | `selvakumar2023NHCCuAg` | 2023 | Ilamparithy Selvakumar | In Pursuit of Next Generation N-Heterocyclic Carbene-Stabilized Copper and Silver Precursors for Metalorganic Chemical Vapor Deposition and Atomic Layer Deposition Processes | Journal | 087, 088, 089 |
@@ -71,16 +71,18 @@ python scripts/data/verify_failed_precursor_evidence.py
 | `timmer1991EP0405634` | 1991 | Klaas Timmer | Volatile organic barium, strontium and calcium compounds and method for the preparation of layered materials with barium, strontium or calcium oxides or fluorides from these compounds | Patent | 010 |
 | `cameron2012US8168811` | 2012 | Thomas M. Cameron | Precursors for CVD/ALD of metal-containing films | Patent | 011 |
 | `burkmann2024ZrHfBoranatePoster` | 2024 | Konrad Burkmann | Thermodynamic Study of Zirconium and Hafnium Boranate - Zr(BH4)4 and Hf(BH4)4 | poster | 020 |
+| `jin2015TiO2TDMAT` | 2015 | Chunyan Jin | Structure and photoluminescence of the TiO2 films grown by atomic layer deposition using tetrakis-dimethylamino titanium and ozone | Journal | 099 |
+| `samii2021GeSnPbTriazenides` | 2021 | Rouzbeh Samii | Synthesis, Characterization, and Thermal Study of Divalent Germanium, Tin, and Lead Triazenides as Potential Vapor Deposition Precursors | Journal | 103 |
 
-## Not obtained (21)
+## No local copy (40)
 
-Cited by a record but not read. Where a review was read instead, the record's evidence quotes the review.
+Cited by a record without a checked quote. Not read, unless the status column says that the abstract or an online copy was read. Where a review was read instead, the record's evidence quotes the review.
 
-| key | year | first author | title | why not obtained | cited by records |
+| key | year | first author | title | status | cited by records |
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | `bradley1971NbDialkylamides` | 1971 | D. C. Bradley | Covalent compounds of quadrivalent transition metals. Part IV. Niobium(IV) dialkylamides | RSC archive; no open-access copy found | 001 |
-| `adedeji1979DimethylamidoEnthalpies` | 1979 | Festus A. Adedeji | Enthalpies of formation of homoleptic dimethylamido compounds of tantlum (V), molybdenum (III), molybdenum (IV), tungsten (III) and tungsten (VI). Enthalpy contributions of metal–metal triple bonds | RSC archive; no open-access copy found | 002 |
-| `martinson2011Fe2O3Ferrocene` | 2011 | Alex B. F. Martinson | Atomic Layer Deposition of Fe2O3 Using Ferrocene and Ozone | ACS; no open-access copy found | 014 |
+| `adedeji1979DimethylamidoEnthalpies` | 1979 | Festus A. Adedeji | Enthalpies of formation of homoleptic dimethylamido compounds of tantlum (V), molybdenum (III), molybdenum (IV), tungsten (III) and tungsten (VI). Enthalpy contributions of metal–metal triple bonds | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 002 |
+| `martinson2011Fe2O3Ferrocene` | 2011 | Alex B. F. Martinson | Atomic Layer Deposition of Fe2O3 Using Ferrocene and Ozone | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 014 |
 | `yu2021GdFeOxideALD` | 2021 | Pengmei Yu | Fabrication of GdxFeyOz films using an atomic layer deposition-type approach | open access at RSC, but pubs.rsc.org blocks automated downloads (bot check); download it in a browser | 014 |
 | `whitehorne2011Group11Amidinates` | 2011 | Todd J. J. Whitehorne | Group 11 Amidinates and Guanidinates: Potential Precursors for Vapour Deposition | closed access (OpenAlex: no open-access copy) | 018 |
 | `parkhomenko2025AuDimethylgold` | 2025 | Roman G. Parkhomenko | ALD and CVD deposition of pure thin gold films from a stable dimethylgold( iii ) precursor | closed access (OpenAlex: no open-access copy) | 019 |
@@ -99,5 +101,24 @@ Cited by a record but not read. Where a review was read instead, the record's ev
 | `buttera2018InGuanidinate` | 2018 | Sydney C. Buttera | Thermal study of an indium trisguanidinate as a possible indium nitride precursor | green open-access copies (DiVA, ChemRxiv) behind a bot check | 086 |
 | `rushworth2007HfZrThermalStability` | 2007 | Simon Rushworth | Thermal stability studies for advanced Hafnium and Zirconium ALD precursors | Elsevier; no open-access copy found | 097 |
 | `jayakodiarachchi2022ErDissertation` | 2022 | Navoda Amali Jayakodiarachchi | Atomic Layer Deposition (ALD) of Lanthanide Oxide Films: Synthesis, Characterization, and Precursor Property Evaluation of New Classes of Lanthanide Complexes and Thermal ALD of Erbium Oxide Thin Films | open-access dissertation, but the PDF is behind a Cloudflare bot check; download it in a browser | 100, 101, 102 |
+| `bradley1962NbDialkylamides` | 1962 | D. C. Bradley | METALLO-ORGANIC COMPOUNDS CONTAINING METAL–NITROGEN BONDS: PART II. SOME DIALKYLAMINO DERIVATIVES OF Nb(V) AND Nb(IV) | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 001 |
+| `bradley1962TaDialkylamides` | 1962 | D. C. Bradley | METALLO-ORGANIC COMPOUNDS CONTAINING METAL–NITROGEN BONDS: PART III. DIALKYLAMINO COMPOUNDS OF TANTALUM | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 003 |
+| `jun1998PDEATTaCN` | 1998 | Gyu-Chang Jun | Low Temperature Deposition of TaCN Films Using Pentakis(diethylamido)tantalum | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 003 |
+| `cho1998PDEATTaN` | 1998 | Sung-Lae Cho | Chemical Vapor Deposition of Tantalum Nitride Films Using Pentakis(Diethylamido)Tantalum and Ammonia | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 003 |
+| `dickson1996CoMOCVD` | 1996 | Ron S. Dickson | The assessment of some cobalt and cobalt-tellurium complexes for MOCVD applications | Elsevier; no open-access copy and no public abstract found | 009 |
+| `liu2017AgTriglymeAACVD` | 2017 | H. Liu | Deposition of metallic silver coatings by Aerosol Assisted MOCVD using two new silver β-diketonate adduct metalorganic precursors | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 025 |
+| `ghiyasi2022FeZnALD` | 2022 | Ramin Ghiyasi | Atomic Layer Deposition of Intermetallic Fe4Zn9 Thin Films from Diethyl Zinc | no local copy; open-access full text read online (PMC9202305, 2026-12-22) | 051 |
+| `fischerrivera2001Co3O4CVD` | 2001 | E. Fischer Rivera | CVD deposition of cobalt oxide (CO3O4) from Co(acac)2 | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 062 |
+| `minami1994ZnOAPCVD` | 1994 | Tadatsugu Minami | Transparent and Conductive ZnO Thin Films Prepared by Atmospheric-Pressure Chemical Vapor Deposition Using Zinc Acetylacetonate | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 064 |
+| `carden2019AuFEBID` | 2019 | Will G. Carden | Design, Synthesis, and Evaluation of CF3AuCNR Precursors for Focused Electron Beam-Induced Deposition of Gold | no local copy; open-access full text read online (NSF PAR accepted manuscript, 2026-12-22) | 019 |
+| `tsarapkin2024AuCVD` | 2024 | Aleksei Tsarapkin | Area‐Selective Chemical Vapor Deposition of Gold by Electron Beam Seeding | no local copy; open-access full text read online (arXiv:2312.00653, 2026-12-22) | 019 |
+| `tamm2017ErFeOALD` | 2017 | Aile Tamm | Magnetic and Electrical Performance of Atomic Layer Deposited Iron Erbium Oxide Thin Films | no local copy; open-access full text read online (PMC6645657, 2026-12-22) | 101 |
+| `kalam2018ZrFeOALD` | 2018 | Kristjan Kalam | Atomic layer deposition and properties of ZrO2/Fe2O3 thin films | no local copy; open-access full text read online (PMC5789441, 2026-12-22) | 014 |
+| `hatanpaa1999MgthdALD` | 1999 | Timo Hatanpää | Properties of [Mg2(thd)4] as a Precursor for Atomic Layer Deposition of MgO Thin Films and Crystal Structures of [Mg2(thd)4] and [Mg(thd)2(EtOH)2] | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 013 |
+| `ostreng2014NaKALD` | 2014 | E. Østreng | Atomic layer deposition of sodium and potassium oxides: evaluation of precursors and deposition of thin films | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 081 |
+| `niinisto2008CpZrALD` | 2008 | Jaakko Niinistö | Advanced cyclopentadienyl precursors for atomic layer deposition of ZrO2 thin films | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 097 |
+| `paivasaari2005ErAmidinateALD` | 2005 | Jani Päiväsaari | Synthesis, structure and properties of volatile lanthanide complexes containing amidinate ligands: application for Er2O3 thin film growth by atomic layer deposition | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 100 |
+| `jayakodiarachchi2021LnEnaminolates` | 2021 | Navoda Jayakodiarachchi | Evaluation of Volatility and Thermal Stability in Monomeric and Dimeric Lanthanide(III) Complexes Containing Enaminolate Ligands | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 102 |
+| `jayakodiarachchi2023Er2O3ALD` | 2023 | Navoda Jayakodiarachchi | Thermal atomic layer deposition of Er2O3 films from a volatile, thermally stable enaminolate precursor | no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22) | 102 |
 
 Sources named in a record without an identifiable reference (search excerpts, a vendor page, a book excerpt) have no BibTeX entry; the records that rest only on them are `unverified` in `EVIDENCE.md`.

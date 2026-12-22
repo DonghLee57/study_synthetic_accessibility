@@ -95,7 +95,7 @@ def bib_entry(m):
 
 
 def write_bib(manifest):
-    head = ("% Sources of database/external/literature_failed_precursors_candidates.json (second pass 2026-12-19).\n"
+    head = ("% Sources of database/external/literature_failed_precursors_candidates.json (second pass 2026-12-19, third pass 2026-12-22).\n"
             "% Generated from manifest.json by scripts/data/verify_failed_precursor_evidence.py --build; edit the manifest, not this file.\n"
             "% Journal metadata verified against CrossRef; patents against their front page. `file` = local copy (gitignored).\n\n")
     with open(BIB, "w", encoding="utf-8") as f:
@@ -112,7 +112,7 @@ def write_evidence(records, manifest):
     trans = collections.Counter((r["label_suggestion"], r["verification"]["label_verified"]) for r in records)
     L = []
     w = L.append
-    w("# Evidence for the literature failed-precursor candidates (second pass, 2026-12-19)\n")
+    w("# Evidence for the literature failed-precursor candidates (second pass 2026-12-19, third pass 2026-12-22)\n")
     w("For each record of `database/external/literature_failed_precursors_candidates.json`: the first-pass label, the verified label, "
       "why, and short verbatim quotes with the page, so each judgement can be checked in the paper.\n")
     w("Generated from the JSON `verification` blocks and `manifest.json` by `scripts/data/verify_failed_precursor_evidence.py --build`; "
@@ -126,14 +126,16 @@ def write_evidence(records, manifest):
     w("## Labels\n")
     w("| verified label | meaning |")
     w("| :--- | :--- |")
-    w("| negative | the source reports a failure or unsuitability, and no use |")
-    w("| conditional | fails under one condition (temperature, co-reactant, storage, pressure) and is used under another, in the source or as a positive in the project DB |")
+    w("| negative | the source reports a failure or unsuitability, and no use was found |")
+    w("| conditional | fails under one condition (temperature, co-reactant, storage, pressure) and is used under another: in the source, in another paper listed in `sources`, or as a positive in the project DB |")
     w("| not_failure | the source reports the compound as working or promising: remove it from a negative set |")
     w("| insufficient | only a relative weakness, an expectation, or a generic class statement: not enough for a failure label |")
-    w("| unverified | the source could not be obtained (paywall, bot check) or was never identified |")
+    w("| unverified | there is no local copy of the deciding source, or the claim is not in the text that could be read; the note gives a provisional reading where there is one |")
     w("")
     w("Confidence: **high** = the paper's own measurement with an explicit verdict; **medium** = a review or introduction statement, or own data without an explicit verdict; "
       "**low** = an expectation, an ambiguous sentence, or a patent background assertion.\n")
+    w("The third pass re-read every quote in its context and searched other papers for a use of the negative compounds. Papers read only as an abstract or online are "
+      "paraphrased under Why and Note; they have no quote, so the script does not check them.\n")
     w("## Summary\n")
     w("| verified label | records |")
     w("| :--- | ---: |")
@@ -200,7 +202,7 @@ def write_readme(manifest):
     L = []
     w = L.append
     w("# Literature for the failed-precursor candidates\n")
-    w("> **Scope**: sources of `database/external/literature_failed_precursors_candidates.json` (104 records, second pass 2026-12-19)  ")
+    w("> **Scope**: sources of `database/external/literature_failed_precursors_candidates.json` (104 records, second pass 2026-12-19, third pass 2026-12-22)  ")
     w("> **Metadata check**: %d / %d DOI sources verified against CrossRef; %d patents against their front page; 1 poster and 1 dissertation against the document or landing page  "
       % (sum(m["verification"]["verified"] for m in journals), len(journals), sum(m.get("source_type") == "Patent" for m in manifest)))
     w("> **Local full texts**: %d / %d in `pdf/` (gitignored, like `downloaded_papers/`)\n" % (len(local), len(manifest)))
@@ -224,9 +226,9 @@ def write_readme(manifest):
         w("| `%s` | %s | %s | %s | %s | %s |" % (m["id"], m["year"], md_escape(first(m)), md_escape(m["title"]),
                                              m.get("source_type"), recs(m.get("evidence_for") or []) or "- (read, nothing used)"))
     w("")
-    w("## Not obtained (%d)\n" % len(other))
-    w("Cited by a record but not read. Where a review was read instead, the record's evidence quotes the review.\n")
-    w("| key | year | first author | title | why not obtained | cited by records |")
+    w("## No local copy (%d)\n" % len(other))
+    w("Cited by a record without a checked quote. Not read, unless the status column says that the abstract or an online copy was read. Where a review was read instead, the record's evidence quotes the review.\n")
+    w("| key | year | first author | title | status | cited by records |")
     w("| :--- | :---: | :--- | :--- | :--- | :--- |")
     for m in other:
         w("| `%s` | %s | %s | %s | %s | %s |" % (m["id"], m["year"], md_escape(first(m)), md_escape(m["title"]),

@@ -1,4 +1,4 @@
-# Evidence for the literature failed-precursor candidates (second pass, 2026-12-19)
+# Evidence for the literature failed-precursor candidates (second pass 2026-12-19, third pass 2026-12-22)
 
 For each record of `database/external/literature_failed_precursors_candidates.json`: the first-pass label, the verified label, why, and short verbatim quotes with the page, so each judgement can be checked in the paper.
 
@@ -15,52 +15,57 @@ Generated from the JSON `verification` blocks and `manifest.json` by `scripts/da
 
 | verified label | meaning |
 | :--- | :--- |
-| negative | the source reports a failure or unsuitability, and no use |
-| conditional | fails under one condition (temperature, co-reactant, storage, pressure) and is used under another, in the source or as a positive in the project DB |
+| negative | the source reports a failure or unsuitability, and no use was found |
+| conditional | fails under one condition (temperature, co-reactant, storage, pressure) and is used under another: in the source, in another paper listed in `sources`, or as a positive in the project DB |
 | not_failure | the source reports the compound as working or promising: remove it from a negative set |
 | insufficient | only a relative weakness, an expectation, or a generic class statement: not enough for a failure label |
-| unverified | the source could not be obtained (paywall, bot check) or was never identified |
+| unverified | there is no local copy of the deciding source, or the claim is not in the text that could be read; the note gives a provisional reading where there is one |
 
 Confidence: **high** = the paper's own measurement with an explicit verdict; **medium** = a review or introduction statement, or own data without an explicit verdict; **low** = an expectation, an ambiguous sentence, or a patent background assertion.
+
+The third pass re-read every quote in its context and searched other papers for a use of the negative compounds. Papers read only as an abstract or online are paraphrased under Why and Note; they have no quote, so the script does not check them.
 
 ## Summary
 
 | verified label | records |
 | :--- | ---: |
-| negative | 47 |
-| conditional | 24 |
-| not_failure | 14 |
-| insufficient | 8 |
-| unverified | 11 |
+| negative | 41 |
+| conditional | 29 |
+| not_failure | 16 |
+| insufficient | 11 |
+| unverified | 7 |
 | total | 104 |
 
 | first pass -> verified | records |
 | :--- | ---: |
-| negative -> negative | 43 |
+| negative -> negative | 37 |
 | conditional -> conditional | 21 |
-| conditional -> not_failure | 14 |
-| conditional -> unverified | 7 |
-| conditional -> insufficient | 6 |
+| conditional -> not_failure | 16 |
+| conditional -> insufficient | 8 |
+| negative -> conditional | 8 |
 | conditional -> negative | 4 |
 | negative -> unverified | 4 |
-| negative -> conditional | 3 |
-| negative -> insufficient | 2 |
+| conditional -> unverified | 3 |
+| negative -> insufficient | 3 |
 
-### Records whose label changed (40)
+### Records whose label changed (46)
 
 | id | compound | first pass | verified | confidence |
 | :--- | :--- | :--- | :--- | :--- |
 | [LITNEG-001](#litneg-001) | Nb(NEt2)5 (pentakis(diethylamido)niobium) | negative | **unverified** | - |
 | [LITNEG-002](#litneg-002) | Mo(NMe2)6 | negative | **unverified** | - |
+| [LITNEG-003](#litneg-003) | Ta(NEt2)5 (PDEAT) | negative | **conditional** | medium |
+| [LITNEG-009](#litneg-009) | (eta3-allyl)Co(CO)3 (unsubstituted) | negative | **conditional** | low |
 | [LITNEG-011](#litneg-011) | Sr(thd)2 | conditional | **insufficient** | low |
 | [LITNEG-013](#litneg-013) | Mg(thd)2 | conditional | **unverified** | - |
 | [LITNEG-014](#litneg-014) | FeCp2 (ferrocene) | conditional | **unverified** | - |
 | [LITNEG-015](#litneg-015) | Ru(acac)3 (also Ru(tfac)3) | conditional | **insufficient** | low |
 | [LITNEG-017](#litneg-017) | Cu(I) guanidinate dimers [Cu(R2N-C(NiPr)2)]2 | negative | **conditional** | medium |
-| [LITNEG-019](#litneg-019) | Me2Au(acac) | conditional | **unverified** | - |
+| [LITNEG-019](#litneg-019) | Me2Au(acac) | conditional | **not_failure** | medium |
 | [LITNEG-020](#litneg-020) | Hf(BH4)4 (also Zr(BH4)4) | conditional | **not_failure** | medium |
 | [LITNEG-021](#litneg-021) | Co2(CO)6(1-heptyne) | conditional | **not_failure** | high |
 | [LITNEG-022](#litneg-022) | Me3Au(PMe3) | conditional | **not_failure** | medium |
+| [LITNEG-025](#litneg-025) | [Ag(hfac)(glyme)] polyether adducts (diglyme, triglyme, tetraglyme) | negative | **conditional** | medium |
 | [LITNEG-030](#litneg-030) | Ag S-donor chelate complex with Ag3S3 core (single-source Ag2S/Ag precursor) | negative | **conditional** | medium |
 | [LITNEG-034](#litneg-034) | 1-methyl-1-propenylsilver (non-fluorinated sigma-organosilver) | negative | **insufficient** | low |
 | [LITNEG-036](#litneg-036) | [HB(3,4,5-(CF3)3pz)3]Ag(CO) | conditional | **insufficient** | low |
@@ -69,7 +74,10 @@ Confidence: **high** = the paper's own measurement with an explicit verdict; **m
 | [LITNEG-043](#litneg-043) | [AuMe2(p-tolyl2dtc)] | conditional | **negative** | medium |
 | [LITNEG-047](#litneg-047) | Ge(acac)(mdpa), Ge(acac)(edpa) | conditional | **negative** | medium |
 | [LITNEG-049](#litneg-049) | [Ir(cod)(acac)] | conditional | **not_failure** | medium |
+| [LITNEG-051](#litneg-051) | CuCl2 | negative | **insufficient** | low |
 | [LITNEG-061](#litneg-061) | [Ni(acac)2]3 | negative | **conditional** | medium |
+| [LITNEG-062](#litneg-062) | [Co(acac)2]4 | negative | **conditional** | medium |
+| [LITNEG-064](#litneg-064) | [Zn(acac)2]n | negative | **conditional** | medium |
 | [LITNEG-068](#litneg-068) | [Au(tBu2N3)]n (gold(I) 1,3-di-tert-butyltriazenide, dimer and tetramer) | conditional | **not_failure** | high |
 | [LITNEG-069](#litneg-069) | [Ag(tBu2N3)]n (silver(I) 1,3-di-tert-butyltriazenide) | conditional | **not_failure** | high |
 | [LITNEG-070](#litneg-070) | Group 11 1,3-diaryltriazenides | conditional | **insufficient** | low |
@@ -85,11 +93,11 @@ Confidence: **high** = the paper's own measurement with an explicit verdict; **m
 | [LITNEG-092](#litneg-092) | Zr(NMe2)4 (TDMAZ) | conditional | **not_failure** | high |
 | [LITNEG-097](#litneg-097) | (MeCp)2ZrMe2 (bis(methylcyclopentadienyl)dimethylzirconium) | negative | **unverified** | - |
 | [LITNEG-098](#litneg-098) | Hf(NEtMe)4 (TEMAH) | conditional | **insufficient** | medium |
-| [LITNEG-099](#litneg-099) | Ti(NMe2)4 (TDMAT) | conditional | **unverified** | - |
+| [LITNEG-099](#litneg-099) | Ti(NMe2)4 (TDMAT) | conditional | **not_failure** | high |
 | [LITNEG-100](#litneg-100) | Er(tBuNC(Me)NtBu)3 (erbium tris(N,N'-di-tert-butylacetamidinate)) | conditional | **unverified** | - |
-| [LITNEG-101](#litneg-101) | Er(thd)3 | conditional | **unverified** | - |
+| [LITNEG-101](#litneg-101) | Er(thd)3 | conditional | **insufficient** | low |
 | [LITNEG-102](#litneg-102) | Er enaminolate complexes (compounds 1-3 of the dissertation) | negative | **unverified** | - |
-| [LITNEG-103](#litneg-103) | Ge(II) and Pb(II) amidinates | conditional | **unverified** | - |
+| [LITNEG-103](#litneg-103) | Ge(II) and Pb(II) amidinates | conditional | **insufficient** | low |
 
 ## Records
 
@@ -98,8 +106,10 @@ Confidence: **high** = the paper's own measurement with an explicit verdict; **m
 **Nb(NEt2)5 (pentakis(diethylamido)niobium)** (Nb)  
 First pass: negative -> verified: **unverified**, confidence: -
 
-Why: Source not obtained: the RSC paper is paywalled and the DTIC report (AD0623088) returned an HTML page, not the PDF.
+Why: No local copy of the primary paper (Bradley 1962, abstract read). The 1971 RSC paper is paywalled and the DTIC report (AD0623088) returned an HTML page, not the PDF.
 
+
+Note: Third pass (2026-12-22): primary paper found, abstract read: with LiNR2 the reduction to Nb(IV) grows with the alkyl chain, only Nb(NMe2)5 was isolated of the NMe2/NEt2/NPr2/NBu2 series and the others gave Nb(NR2)4 on distillation; the NMeBu and piperidino pentakis amides were also isolated. Provisional reading: negative. The label stays unverified until a local copy allows the quote check.
 
 ### LITNEG-002
 
@@ -109,16 +119,20 @@ First pass: negative -> verified: **unverified**, confidence: -
 Why: Source not obtained: J. Chem. Soc. Faraday Trans. 1 (1979) is paywalled; the book excerpt is not a citable source.
 
 
+Note: Third pass (2026-12-22): the abstract of Adedeji 1979 (read) calls Mo(NMe2)6 an unknown compound and only estimates its enthalpy. Provisional reading: negative. The label stays unverified until a local copy allows the quote check.
+
 ### LITNEG-003
 
 **Ta(NEt2)5 (PDEAT)** (Ta)  
-First pass: negative -> verified: **negative**, confidence: low
+First pass: negative -> verified: **conditional**, confidence: medium
 
-Why: Patent background assertion (ATMI): PDEAT decomposes to an imide on heating; the patent's own example adds that PDEAT cannot be vacuum-distilled. No deposition use is reported in this source.
+Why: Fails: PDEAT decomposes to an imide on heating and cannot be vacuum-distilled (ATMI patent; the abstract of Bradley 1962 reports the same decomposition). Used: thermal MOCVD of Ta-C-N films at <= 400 degC (Jun 1998) and CVD of TaN with NH3 (Cho 1998), abstracts read.
 
 - `chen2006US20060013943`, p. 6, `pdf/chen2006US20060013943.pdf`: "readily decomposing to a tantalum imide Species"
 - `chen2006US20060013943`, p. 6, `pdf/chen2006US20060013943.pdf`: "unsatisfactory as a liquid Source reagent for TaN barrier layer formation"
 - `chen2006US20060013943`, p. 13, `pdf/chen2006US20060013943.pdf`: "PDEAT and pentaethylmethylaminotantalum (PEMAT) are unstable and cannot be purified by vacuum distillation"
+
+Note: Third pass (2026-12-22): negative -> conditional. The patent reports no use, but other papers deposited films from PDEAT.
 
 ### LITNEG-004
 
@@ -141,7 +155,7 @@ Why: Review statement: InCp works for In2O3 ALD but cannot be used for InN ALD. 
 
 - `pedersen2023InNALD`, p. 9, `pdf/pedersen2023InNALD.pdf`: "InCp can thus not be used in ALD of InN"
 
-Note: US 11859283 B2 PDF has no text layer; its Google Patents full text was searched instead.
+Note: US 11859283 B2 PDF has no text layer; its Google Patents full text was searched instead. Third pass (2026-12-22): the liquid-state instability claim (not found in the source) and the InCp* remark (another compound) removed from mechanism; failure_stage storage -> reactivity.
 
 ### LITNEG-006
 
@@ -152,6 +166,8 @@ Why: Patent comparative example: Co2(CO)8 stored in N2 with 1 ppm O2 at 40 degC 
 
 - `nishimura2015US9126849`, p. 8, `pdf/nishimura2015US9126849.pdf`: "change rate after 1 month of storage at 40"
 - `franz2023CoHeptyneALD`, p. 2, `pdf/franz2023CoHeptyneALD.pdf`: "Kim et al. have reported the ALD of Co with Co2(CO)8"
+
+Note: Third pass (2026-12-22): the quoted paper added to sources; it was missing there.
 
 ### LITNEG-007
 
@@ -173,15 +189,22 @@ In the project DB as a positive: PREC_HK_04
 Why: ATMI application: TEMAZ is a good current precursor but not suitable for the 4x nm node because of its thermal window (<230 degC). The storage discoloration claim attributed to US 9273391 B2 was not found in that patent; the ATMI application itself reports only about 2 % decomposition after 2 months at 110 degC.
 
 - `xu2010US20100270508`, p. 18, `pdf/xu2010US20100270508.pdf`: "TEMAZ is not suitable for the 4xnm node due to its limited thermal window"
+- `xu2010US20100270508`, p. 20, `pdf/xu2010US20100270508.pdf`: "frequently decomposes prematurely in ALD applications"
+
+Note: Third pass (2026-12-22): the storage discoloration claim and the ~240 degC value (not found in the sources) removed from mechanism; failure_stage storage -> deposition.
 
 ### LITNEG-009
 
 **(eta3-allyl)Co(CO)3 (unsubstituted)** (Co)  
-First pass: negative -> verified: **negative**, confidence: low
+First pass: negative -> verified: **conditional**, confidence: low
 
-Why: Patent assertion (Sigma-Aldrich): ALD processes are not attainable with (allyl)Co(CO)3 because it decomposes at low temperature.
+Why: Patent (Sigma-Aldrich): ALD is not attainable with (allyl)Co(CO)3 because it decomposes at low temperature. The same patent calls it the previously used precursor, cites its use in MOCVD (Dickson 1996) and says its films hold too much carbon (> 3 %).
 
 - `odedra2015US9028917`, p. 15, `pdf/odedra2015US9028917.pdf`: "not attainable with (allyl)Co(CO) due to its low thermal decomposition temperature"
+- `odedra2015US9028917`, p. 10, `pdf/odedra2015US9028917.pdf`: "previously used unsubstituted precursor"
+- `odedra2015US9028917`, p. 10, `pdf/odedra2015US9028917.pdf`: "yield metal film layers which contain an impermissible level of carbon incorporation"
+
+Note: Third pass (2026-12-22): negative -> conditional; failure_stage evaporation -> deposition, because the claim is decomposition in the ALD temperature range.
 
 ### LITNEG-010
 
@@ -192,6 +215,8 @@ Why: TNO patent: Ba(thd)2 dissociates partially during evaporation, so its vapor
 
 - `timmer1991EP0405634`, p. 3, `pdf/timmer1991EP0405634.pdf`: "its concentration in the vapor phase diminishes as a function of time"
 - `park2023BaComplexes`, p. 1, `pdf/park2023BaComplexes.pdf`: "the instability of the β-diketonate precursors at their evaporation temperatures"
+
+Note: Third pass (2026-12-22): the quoted paper added to sources; it was missing there.
 
 ### LITNEG-011
 
@@ -205,6 +230,8 @@ Why: Only class-level statements (Sr and Ba complexes tend to oligomerize; homol
 - `cameron2012US8168811`, p. 3, `pdf/cameron2012US8168811.pdf`: "both Sr and Ba tend to form polymeric or oligomeric complexes"
 - `park2021SrComplexes`, p. 1, `pdf/park2021SrComplexes.pdf`: "homoleptic strontium complexes with β-diketonate ligands often polymerize"
 
+Note: Third pass (2026-12-22): the quoted paper added to sources; it was missing there.
+
 ### LITNEG-012
 
 **La(thd)3** (La)  
@@ -212,9 +239,12 @@ First pass: conditional -> verified: **conditional**, confidence: medium
   
 In the project DB as a positive: EXT-ALD-036
 
-Why: Introduction of an ALD paper: La(thd)3 is polynuclear with a high melting point and poor volatility (evaporation 180 degC in ALD). The record's low water reactivity and 0.36 A/cycle are not in this paper.
+Why: Introduction of an ALD paper: La(thd)3 is polynuclear with a high melting point and poor volatility (evaporation 180 degC in ALD). The need for ozone is a class statement (Kaur 2021, introduction).
 
 - `zhao2023LathdDMEA`, p. 1, `pdf/zhao2023LathdDMEA.pdf`: "most lanthanide β-diketonates are polynuclear structures with high melting points and poor volatility, such as La(thd)3"
+- `kaur2021CeYbGuanidinates`, p. 2, `pdf/kaur2021CeYbGuanidinates.pdf`: "often require strong oxidizing agents such as ozone"
+
+Note: Third pass (2026-12-22): the 0.36 A/cycle value (no source) removed from mechanism; the low reactivity is supported only at class level.
 
 ### LITNEG-013
 
@@ -226,6 +256,8 @@ In the project DB as a positive: EXT-ALD-096
 Why: The cited source (PMC8223417 = Park et al. 2021, a Sr-complex paper) does not mention Mg(thd)2 or its reactivity with water.
 
 
+Note: Third pass (2026-12-22): primary paper found, abstract read: [Mg2(thd)4] volatilizes completely and gives MgO by ALD with H2O2 at 325-425 degC. The missing reactivity with water is not in the abstract and stays unconfirmed.
+
 ### LITNEG-014
 
 **FeCp2 (ferrocene)** (Fe)  
@@ -233,8 +265,10 @@ First pass: conditional -> verified: **unverified**, confidence: -
   
 In the project DB as a positive: EXT-ALD-046
 
-Why: Source not obtained: CrystEngComm 2021 (d0ce01252a) and Martinson et al. J. Phys. Chem. C 2011 are paywalled.
+Why: Source not obtained: Yu 2021 (CrystEngComm, d0ce01252a) is open access, but the publisher site refuses automated downloads; Martinson 2011 (J. Phys. Chem. C) is paywalled (abstract read).
 
+
+Note: Third pass (2026-12-22): the ozone process is confirmed (Martinson 2011, abstract read: self-limiting at 200 degC; Kalam 2018, read online: very long pulses needed at 200 degC). The result without iron for water (Yu 2021, supporting information) could not be read.
 
 ### LITNEG-015
 
@@ -276,10 +310,13 @@ Why: Review statement: trinuclear Ag guanidinates decompose during sublimation.
 ### LITNEG-019
 
 **Me2Au(acac)** (Au)  
-First pass: conditional -> verified: **unverified**, confidence: -
+First pass: conditional -> verified: **not_failure**, confidence: medium
 
-Why: Source not obtained: the Nanoscale 2025 paper (d4nr04765f) is paywalled and the ChemRxiv Au survey is behind a bot check; the >120 degC statement could not be traced.
+Why: Listed among the existing precursors to Au thin films ([AuMe2(bdk)], bdk = acac or thd; Brown 2025, Fig. 1) and used for Au CVD (Tsarapkin 2024, read online). The > 120 degC statement comes from an electron-beam deposition study in which thermal decomposition starts to compete with the electron-induced one (Carden 2019, p. 2, read online): normal behaviour of a CVD precursor, not a failure.
 
+- `brown2025AuDtc`, p. 1, `pdf/brown2025AuDtc.pdf`: "Existing precursors to Au thin films via ALD"
+
+Note: Third pass (2026-12-22): unverified -> not_failure; the > 120 degC statement is now traced.
 
 ### LITNEG-020
 
@@ -308,6 +345,8 @@ Why: The cited open-access paper (PMC10176613 = Vihervaara 2023) names Me3Au(PMe
 
 - `vihervaara2023AuThermalALD`, p. 1, `pdf/vihervaara2023AuThermalALD.pdf`: "The first gold ALD process9 was plasma-enhanced ALD (PEALD) and used trimethyl(trimethylphosphine)gold(III)"
 
+Note: Third pass (2026-12-22): no source found for the surface-instability claim in mechanism; it is now marked as a first-pass claim.
+
 ### LITNEG-023
 
 **Ag(I) beta-diketonates, base-free (e.g. [Ag(hfac)]n, [Ag(acac)]n)** (Ag)  
@@ -333,13 +372,14 @@ Note: The first pass cited only the primary paper (not read); the review, the te
 ### LITNEG-025
 
 **[Ag(hfac)(glyme)] polyether adducts (diglyme, triglyme, tetraglyme)** (Ag)  
-First pass: negative -> verified: **negative**, confidence: medium
+First pass: negative -> verified: **conditional**, confidence: medium
 
-Why: Review: the glyme adducts of Ag(hfac) were low-melting but all decomposed at atmospheric and low pressure.
+Why: Fails: the glyme adducts of Ag(hfac) were low-melting but all decomposed at atmospheric and low pressure (review). Used: the triglyme adduct [Ag(triglyme)2][Ag(hfac)2] gave pure Ag coatings by aerosol-assisted MOCVD (Liu 2017, the review's ref 36, abstract read).
 
 - `vikulova2024AgPrecursors`, p. 13, `pdf/vikulova2024AgPrecursors.pdf`: "all adducts decomposed at both atmospheric and low pressure"
+- `vikulova2024AgPrecursors`, p. 38, `pdf/vikulova2024AgPrecursors.pdf`: "Deposition of metallic silver coatings by Aerosol Assisted MOCVD"
 
-Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source.
+Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source. Third pass (2026-12-22): negative -> conditional; ref 36 identified (its DOI was missing).
 
 ### LITNEG-026
 
@@ -405,7 +445,7 @@ Why: Review: Ag(PPh3)(eta5-Cp) decomposes within minutes at room temperature.
 
 - `vikulova2024AgPrecursors`, p. 28, `pdf/vikulova2024AgPrecursors.pdf`: "decomposes within a few minutes at room temperature"
 
-Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source.
+Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source. Third pass (2026-12-22): truncated URL fixed.
 
 ### LITNEG-032
 
@@ -466,25 +506,27 @@ Note: The first pass cited only the primary paper (not read); the review, the te
 
 ### LITNEG-037
 
-**Ag(I) alkoxides** (Ag)  
+**Ag(I) alkoxides (non-fluorinated)** (Ag)  
 First pass: negative -> verified: **negative**, confidence: medium
 
-Why: Review cites the known instability of Ag alkoxides (primary paper title: 'The Instability of Silver Alkoxides').
+Why: Review cites the known instability of Ag alkoxides (primary paper title: 'The Instability of Silver Alkoxides'). Bulky fluorinated alkoxides are the exception: AgOC(CF3)3 sublimes at 130 degC / 0.0075 Torr.
 
 - `vikulova2024AgPrecursors`, p. 22, `pdf/vikulova2024AgPrecursors.pdf`: "the known instability of the corresponding derivatives"
+- `vikulova2024AgPrecursors`, p. 22, `pdf/vikulova2024AgPrecursors.pdf`: "the ability of the complex to sublime at 130"
 
-Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source.
+Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source. Third pass (2026-12-22): restricted to non-fluorinated alkoxides.
 
 ### LITNEG-038
 
 **Ag(I) aryloxide-PPh3 adduct with CH2NMe2-substituted phenoxide** (Ag)  
 First pass: conditional -> verified: **negative**, confidence: medium
 
-Why: Review (TGA, atmospheric pressure): the CH2NMe2-substituted aryloxide adduct decomposes at 55 degC versus 195 degC for the Cl analogue; no use reported.
+Why: Review (TGA, atmospheric pressure): the CH2NMe2-substituted aryloxide adduct decomposes at 55 degC versus 195 degC for the Cl analogue; the PPh3 adducts of this class were ineffective even in AA-MOCVD.
 
 - `vikulova2024AgPrecursors`, p. 22, `pdf/vikulova2024AgPrecursors.pdf`: "55 °C (R = CH2N(CH3)2) << 195 °C (Cl)"
+- `vikulova2024AgPrecursors`, p. 22, `pdf/vikulova2024AgPrecursors.pdf`: "were ineffective even in the AA-MOCVD process"
 
-Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source.
+Note: The first pass cited only the primary paper (not read); the review, the text actually read, is now listed as the first source. Third pass (2026-12-22): 'no use reported' replaced by the review's explicit verdict.
 
 ### LITNEG-039
 
@@ -521,6 +563,8 @@ First pass: negative -> verified: **negative**, confidence: high
 Why: Own TGA: [Au(dtc)]n are not good precursors for gold ALD.
 
 - `brown2025AuDtc`, p. 5, `pdf/brown2025AuDtc.pdf`: "are not good precursors for the ALD of gold thin films"
+
+Note: Third pass (2026-12-22): residue of the matched positive [AuMe2(Et2dtc)] corrected: ~20 % in this paper (p. 4), not little.
 
 ### LITNEG-043
 
@@ -567,6 +611,8 @@ Why: Split: Ge(acac)(mdpa) (4, 15.4 %) and Ge(acac)(edpa) (6, 18.1 %) fall in th
 
 - `choi2023GeHeteroleptic`, p. 9, `pdf/choi2023GeHeteroleptic.pdf`: "Complexes 3−7 exhibited high residues of up to 47.1% with poor vaporization"
 
+Note: Third pass (2026-12-22): the 12.5 % value of the removed Ge(tmhd)(mba) deleted from mechanism.
+
 ### LITNEG-048
 
 **Ir(acac)3** (Ir)  
@@ -590,21 +636,26 @@ Why: Review: [Ir(cod)(acac)] sublimes with partial decomposition (3.4 % residue)
 
 ### LITNEG-050
 
-**Me(R)PtQ2 and Me2PtQ with Q = nitrile (RCN) or nbd** (Pt)  
+**Me(R)PtQ2 with Q = nitrile (HCN, RCN)** (Pt)  
 First pass: negative -> verified: **negative**, confidence: medium
 
-Why: Review: Pt complexes with Q = nitrile or nbd have the lowest thermal stability.
+Why: Review: the nitrile complexes have the lowest thermal stability, gave films with up to 40 at.% C and found no real application in MOCVD.
 
 - `karakovskaya2021IrPtMOCVD`, p. 19, `pdf/karakovskaya2021IrPtMOCVD.pdf`: "Q = RCN, nbd and their derivatives possess the lowest thermal stability"
+- `karakovskaya2021IrPtMOCVD`, p. 17, `pdf/karakovskaya2021IrPtMOCVD.pdf`: "have not found a real application in MOCVD processes"
+
+Note: Third pass (2026-12-22): Me2Pt(nbd) removed from the record. The same review lists it as a liquid-delivery MOCVD precursor (Table 7, p. 26, ref 78) and counts Me2Pt(Q) among the most widely used Pt precursors (p. 24).
 
 ### LITNEG-051
 
 **CuCl2** (Cu)  
-First pass: negative -> verified: **negative**, confidence: medium
+First pass: negative -> verified: **insufficient**, confidence: low
 
-Why: Review: no CVD or ALD process uses CuCl2, presumably because of its low volatility.
+Why: The 2015 review knows no CVD or ALD process with CuCl2 and presumes low volatility (no measurement). That is outdated: Ghiyasi 2022 obtained Cu-Zn films from CuCl2 + diethylzinc in preliminary ALD tests (full text read online).
 
 - `gordon2015CuPrecursors`, p. 7, `pdf/gordon2015CuPrecursors.pdf`: "There are no known CVD or ALD processes using copper(II) chloride"
+
+Note: Third pass (2026-12-22): negative -> insufficient. Non-use is not a failure report, and a later paper reports a use.
 
 ### LITNEG-052
 
@@ -670,7 +721,7 @@ Why: Own TGA and sublimation-pressure study: compounds 5, 7 and 8 are not recomm
 
 - `siddiqi2010Ruthenocenes`, p. 11, `pdf/siddiqi2010Ruthenocenes.pdf`: "not recommended to be used as CVD precursors"
 
-Note: DOI typo in the first-pass citation fixed (10.3390/ma3021172).
+Note: DOI typo in the first-pass citation fixed (10.3390/ma3021172). Third pass (2026-12-22): the same typo corrected in the citation text as well.
 
 ### LITNEG-059
 
@@ -706,37 +757,38 @@ Note: Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779),
 ### LITNEG-062
 
 **[Co(acac)2]4** (Co)  
-First pass: negative -> verified: **negative**, confidence: medium
+First pass: negative -> verified: **conditional**, confidence: medium
 
-Why: Introduction: oligomeric M(acac)2 such as tetranuclear (Co(acac)2)4 have low volatility; ref 11 reports the same behaviour as for [Ni(acac)2]3 (multi-step loss, high residue) for Co(acac)2.
+Why: Fails: oligomeric M(acac)2 such as tetranuclear (Co(acac)2)4 have low volatility; ref 11 reports the same behaviour as for [Ni(acac)2]3 (multi-step loss, high residue) for Co(acac)2 (introduction). Used: Co3O4 CVD from Co(acac)2 + O2 at 200-500 degC (Fischer Rivera 2001, abstract read).
 
 - `stienen2022MtfacTMEDA`, p. 1, `pdf/stienen2022MtfacTMEDA.pdf`: "Such oligomeric complexes not only exhibit low volatilities"
 - `stienen2022MtfacTMEDA`, p. 2, `pdf/stienen2022MtfacTMEDA.pdf`: "A comparable thermal behaviour was recently reported for Co(acac)2 and Co(acac)2 (TMEDA)"
+- `stienen2022MtfacTMEDA`, p. 1, `pdf/stienen2022MtfacTMEDA.pdf`: "were resolved by injecting these precursors into the gas-phase reactor"
 
-Note: Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans.
+Note: Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans. Third pass (2026-12-22): negative -> conditional, consistent with [Ni(acac)2]3 (LITNEG-061) and M(acac)3 (LITNEG-065).
 
 ### LITNEG-063
 
 **Fe(acac)2 and Fe(acac)2(TMEDA)** (Fe)  
 First pass: negative -> verified: **negative**, confidence: medium
 
-Why: Introduction: high non-volatile residues for Fe(acac)2 and Fe(acac)2(TMEDA).
+Why: Own TGA (atmospheric pressure): high non-volatile residues for Fe(acac)2 and Fe(acac)2(TMEDA); the fluorinated analogues evaporate almost completely.
 
 - `stienen2022MtfacTMEDA`, p. 3, `pdf/stienen2022MtfacTMEDA.pdf`: "a high amount of non-volatile residues remained for Fe(acac)2 and Fe(acac)2 (TMEDA)"
 
-Note: Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans.
+Note: Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans. Third pass (2026-12-22): no vapour-phase use of Fe(acac)2 found. The introduction says for M(acac)2 in general that solution injection (DLI-, AA-, PSE-CVD) resolves these problems (p. 1), without naming Fe(acac)2.
 
 ### LITNEG-064
 
 **[Zn(acac)2]n** (Zn)  
-First pass: negative -> verified: **negative**, confidence: medium
+First pass: negative -> verified: **conditional**, confidence: medium
 
-Why: Own TGA: [Zn(acac)2]n loses water from ~75 degC, then sublimes from ~120 degC with a high non-volatile residue; the TMEDA adducts evaporate much better.
+Why: Fails: own TGA: [Zn(acac)2]n loses water from ~75 degC, then sublimes from ~120 degC with a high non-volatile residue; the TMEDA adducts evaporate much better. Used: transparent conductive ZnO by atmospheric-pressure CVD from Zn(acac)2 + H2O (Minami 1994, abstract read).
 
 - `stienen2022MtfacTMEDA`, p. 3, `pdf/stienen2022MtfacTMEDA.pdf`: "The second mass loss indicates the sublimation of [Zn(acac)2]n"
 - `stienen2022MtfacTMEDA`, p. 3, `pdf/stienen2022MtfacTMEDA.pdf`: "Compared to the uncoordinated [M(acac)2]n, the TMEDA adducts show a"
 
-Note: Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans.
+Note: Citation corrected: Stienen et al., RSC Adv. 2022, 12, 22974 (PMC9379779), not Dalton Trans. Third pass (2026-12-22): negative -> conditional.
 
 ### LITNEG-065
 
@@ -825,6 +877,8 @@ Why: Own TGA (residues 40.1, 29.3, 32.9 %) and verdict: only the fod complex mig
 
 - `boysen2022NHCCoinage`, p. 9, `pdf/boysen2022NHCCoinage.pdf`: "All the other synthesized complexes might not be specifically suited for the ALD of silver metal"
 
+Note: Third pass (2026-12-22): duplicate source entry (same paper) removed.
+
 ### LITNEG-074
 
 **[Ag(tBuNHC)(fod)]** (Ag)  
@@ -846,11 +900,13 @@ Why: Introduction: simple Ag and Cu alkyls are stable only for seconds to minute
 ### LITNEG-076
 
 **[Co(dmamp)(acac)]2, [Co(dmamp)(tfac)]2, [Co(dmamp)(hfac)]2** (Co)  
-First pass: negative -> verified: **negative**, confidence: high
+First pass: negative -> verified: **negative**, confidence: medium
 
 Why: Own sublimation tests: complexes 3-5 stayed non-volatile up to 150 degC/0.5 Torr and partly decomposed; the tmhd analogues sublime.
 
 - `han2017CoHeteroleptic`, p. 5, `pdf/han2017CoHeteroleptic.pdf`: "remained nonvolatile"
+
+Note: Third pass (2026-12-22): confidence high -> medium. The failure rests on the sublimation test; the conclusions also mention minimal TGA residues for complexes 4-7 and good stability for all complexes.
 
 ### LITNEG-077
 
@@ -904,6 +960,8 @@ Why: Review (citing ref 49): Na/K-HMDS and K-TMSO were deemed unsuitable for ALD
 
 - `madadi2021AlkaliALD`, p. 9, `pdf/madadi2021AlkaliALD.pdf`: "deemed unsuitable for ALD, as they seemed to decompose instead of sublimating when heated"
 
+Note: Third pass (2026-12-22): the primary abstract says Na-HMDS was also tried in depositions; only NaOtBu, KOtBu and sodium trimethylsilanolate showed self-limiting growth. The label stays.
+
 ### LITNEG-082
 
 **KN(SiMe3)2 (K-HMDS)** (K)  
@@ -931,14 +989,20 @@ Why: Own sublimation test: compound 3 decomposed at 150 degC / 0.7 Torr (4.99 % 
 
 - `lee2026SrHeteroleptic`, p. 4, `pdf/lee2026SrHeteroleptic.pdf`: "compound 3 was decomposed at this condition"
 
+Note: Third pass (2026-12-22): the same paragraph (p. 4) says all three complexes have high potential as ALD or CVD precursors; the failure rests on the sublimation test alone.
+
 ### LITNEG-085
 
 **[Sr(bdeamp)(hfac)]3, [Sr(dadamb)(hfac)]3, [Sr3(dadamb)4(tmhd)2]** (Sr)  
-First pass: negative -> verified: **negative**, confidence: low
+First pass: negative -> verified: **negative**, confidence: medium
 
-Why: Introduction (citing ref 36): these Sr complexes form oligomers with low vapor pressure and limited ALD performance.
+Why: The primary paper (Park 2021, ref 36 of Lee 2026) measured multi-step mass loss with 36, 30 and 29 % residue (its complexes 5-7, close to SrCO3) and calls complex 6 thermally unstable; Lee 2026 adds low vapor pressure and limited ALD performance.
 
 - `lee2026SrHeteroleptic`, p. 2, `pdf/lee2026SrHeteroleptic.pdf`: "leading to low vapor pressure and limited ALD performance"
+- `park2021SrComplexes`, p. 6, `pdf/park2021SrComplexes.pdf`: "complexes 4 and 6 were thermally unstable"
+- `park2021SrComplexes`, p. 7, `pdf/park2021SrComplexes.pdf`: "showed non-volatile residual masses of 40, 36, 30, and 29%"
+
+Note: Third pass (2026-12-22): confidence low -> medium; ref 36 is Park 2021, already a local source.
 
 ### LITNEG-086
 
@@ -957,6 +1021,9 @@ First pass: conditional -> verified: **not_failure**, confidence: high
 Why: Own data and conclusion: all four NHC complexes are suitable MOCVD precursor candidates.
 
 - `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "are suitable candidates for precursors for the MOCVD"
+- `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "very interesting as a precursor in ALD"
+
+Note: Third pass (2026-12-22): 'judged MOCVD-only, not ALD' contradicted the paper and was removed.
 
 ### LITNEG-088
 
@@ -967,6 +1034,8 @@ Why: Own data and conclusion: all four NHC complexes are suitable MOCVD precurso
 
 - `selvakumar2023NHCCuAg`, p. 15, `pdf/selvakumar2023NHCCuAg.pdf`: "are suitable candidates for precursors for the MOCVD"
 
+Note: Third pass (2026-12-22): citation completed (authors, first page 2038); duplicate source entry (same paper) removed.
+
 ### LITNEG-089
 
 **[Cu(TMVS)(hfac)]** (Cu)  
@@ -975,6 +1044,8 @@ First pass: conditional -> verified: **conditional**, confidence: medium
 Why: Introduction: [Cu(TMVS)(hfac)] is a current precursor but disproportionates on vaporization at higher temperatures.
 
 - `selvakumar2023NHCCuAg`, p. 2, `pdf/selvakumar2023NHCCuAg.pdf`: "reported to disproportionate upon vaporizing at higher temperatures"
+
+Note: Third pass (2026-12-22): citation completed (authors, first page 2038).
 
 ### LITNEG-090
 
@@ -1046,6 +1117,8 @@ Why: Own synthesis: the Mn derivative was very unstable during recrystallization
 
 - `krisyuk2022LnTMHeterometallics`, p. 3, `pdf/krisyuk2022LnTMHeterometallics.pdf`: "the manganese derivative turned out to be very unstable during recrystallization"
 
+Note: Third pass (2026-12-22): the paper gives the non-volatility for the heterometallic complexes as a class; mechanism now says so.
+
 ### LITNEG-097
 
 **(MeCp)2ZrMe2 (bis(methylcyclopentadienyl)dimethylzirconium)** (Zr)  
@@ -1053,6 +1126,8 @@ First pass: negative -> verified: **unverified**, confidence: -
 
 Why: Source not obtained: the paper (Surf. Coat. Technol. 2007, doi:10.1016/j.surfcoat.2007.04.050) is paywalled.
 
+
+Note: Third pass (2026-12-22): not a clean negative: Niinistö 2008 (abstract read) reports self-limiting ZrO2 ALD from this compound with O3 at 350 degC and no decomposition up to 400 degC. The decomposition claim of Rushworth 2007 could not be read. Provisional reading: conditional.
 
 ### LITNEG-098
 
@@ -1068,12 +1143,16 @@ Why: Own comparison: TEMA ligands decompose more readily than TDMA (3.9 vs 2.4 a
 ### LITNEG-099
 
 **Ti(NMe2)4 (TDMAT)** (Ti)  
-First pass: conditional -> verified: **unverified**, confidence: -
+First pass: conditional -> verified: **not_failure**, confidence: high
   
 In the project DB as a positive: PREC_TI_01
 
-Why: No source identified (search excerpts only).
+Why: The paper reports a working ALD process with O3 (window 100-250 degC, self-limiting at 0.46 A/cycle); decomposition above 250 degC marks the upper end of the window.
 
+- `jin2015TiO2TDMAT`, whole text (XML), `pdf/jin2015TiO2TDMAT.xml`: "a saturated growth window appears at the growth temperature from 100°C to 250°C"
+- `jin2015TiO2TDMAT`, whole text (XML), `pdf/jin2015TiO2TDMAT.xml`: "strong thermal decomposition of the TDMAT precursor"
+
+Note: Third pass (2026-12-22): unverified -> not_failure; source found and saved locally. Same rule as LITNEG-021 and LITNEG-092. For the process with water the paper cites a narrow window (120-150 degC) or none.
 
 ### LITNEG-100
 
@@ -1083,15 +1162,20 @@ First pass: conditional -> verified: **unverified**, confidence: -
 Why: Source not obtained: the dissertation PDF (Wayne State, 2022) is behind a Cloudflare bot check.
 
 
+Note: Third pass (2026-12-22): abstract of the primary paper read: Er2O3 ALD with ozone at 225-300 degC, thickness gradients above 300 degC, sublimes without decomposition. The missing reactivity with water is not in the abstract and stays unconfirmed.
+
 ### LITNEG-101
 
 **Er(thd)3** (Er)  
-First pass: conditional -> verified: **unverified**, confidence: -
+First pass: conditional -> verified: **insufficient**, confidence: low
   
 In the project DB as a positive: EXT-ALD-065
 
-Why: Source not obtained: the dissertation PDF (Wayne State, 2022) is behind a Cloudflare bot check.
+Why: Class statement only: rare-earth beta-diketonates often need a strong oxidant such as ozone (Kaur 2021, introduction); no source read tests Er(thd)3 with water. With ozone it is a working ALD precursor (Tamm 2017, read online; positive in the project DB).
 
+- `kaur2021CeYbGuanidinates`, p. 2, `pdf/kaur2021CeYbGuanidinates.pdf`: "often require strong oxidizing agents such as ozone"
+
+Note: Third pass (2026-12-22): unverified -> insufficient. The dissertation is still unread.
 
 ### LITNEG-102
 
@@ -1101,13 +1185,19 @@ First pass: negative -> verified: **unverified**, confidence: -
 Why: Source not obtained: the dissertation PDF (Wayne State, 2022) is behind a Cloudflare bot check. The public abstract says all new complexes sublimed and that the thermal stability of the enaminolates depends on the substituents.
 
 
+Note: Third pass (2026-12-22): the group's published abstracts contradict the claim: the enaminolates sublime at 95-160 degC / 0.5 Torr, the Ln(L3)3 series (incl. Er) is called promising for ALD, and Er(L1)3 gives Er2O3 by ALD with water at 200 degC. Which compounds are 1-3 of the dissertation is still unknown.
+
 ### LITNEG-103
 
 **Ge(II) and Pb(II) amidinates** (Ge)  
-First pass: conditional -> verified: **unverified**, confidence: -
+First pass: conditional -> verified: **insufficient**, confidence: low
 
-Why: No source identified (search excerpts only).
+Why: Literature-gap statement only: no volatility data reported for Ge(II) and Pb(II) amidinates and none demonstrated as suitable (abstract and introduction). The paper tests triazenides, not amidinates.
 
+- `samii2021GeSnPbTriazenides`, whole text (XML), `pdf/samii2021GeSnPbTriazenides.xml`: "Volatility data have not been reported for the tetracoordinated Ge(II) and Pb(II) amidinates"
+- `samii2021GeSnPbTriazenides`, whole text (XML), `pdf/samii2021GeSnPbTriazenides.xml`: "No Ge(II) and Pb(II) amidinates suitable for vapor deposition have been demonstrated"
+
+Note: Third pass (2026-12-22): unverified -> insufficient; source found and saved locally; 'judged unsuitable' removed from mechanism. For Ge the statement is doubtful: US 9190609 B2 and US 9070875 B2 (read online) name germanium n-butylamidinate as an example Ge precursor for GeSbTe films; no worked example with it was checked.
 
 ### LITNEG-104
 
@@ -1134,6 +1224,7 @@ Open one file and check all its quotes in page order.
 - p. 9, LITNEG-074: "might be used in ALD experiments in future studies"
 
 **`pdf/brown2025AuDtc.pdf`**: A Higher-Yielding Route for the Synthesis of Molecular Precursors to Thin Films of Gold by Atomic Layer Deposition (2025)  
+- p. 1, LITNEG-019: "Existing precursors to Au thin films via ALD"
 - p. 4, LITNEG-041: "are unsuitable ALD precursors even when used in a pure, crystalline form"
 - p. 5, LITNEG-042: "are not good precursors for the ALD of gold thin films"
 - p. 5, LITNEG-043: "were unlikely to make good ALD precursors"
@@ -1183,14 +1274,21 @@ Open one file and check all its quotes in page order.
 **`pdf/han2022SnHeteroleptic.pdf`**: Novel Heteroleptic Tin(II) Complexes Capable of Forming SnO and SnO2 Thin Films Depending on Conditions Using Chemical Solution Deposition (2022)  
 - p. 5, LITNEG-077: "thermal decomposition of compounds 4−6"
 
+**`pdf/jin2015TiO2TDMAT.xml`**: Structure and photoluminescence of the TiO2 films grown by atomic layer deposition using tetrakis-dimethylamino titanium and ozone (2015)  
+- p. -, LITNEG-099: "a saturated growth window appears at the growth temperature from 100°C to 250°C"
+- p. -, LITNEG-099: "strong thermal decomposition of the TDMAT precursor"
+
 **`pdf/karakovskaya2021IrPtMOCVD.pdf`**: Volatile Iridium and Platinum MOCVD Precursors: Chemistry, Thermal Properties, Materials and Prospects for Their Application in Medicine (2021)  
 - p. 13, LITNEG-048: "which requires high deposition temperatures (>460"
 - p. 14, LITNEG-049: "were deposited from [Ir(cod)(OMe)]2 and [Ir(cod)(acac)] in the presence of hydrogen"
+- p. 17, LITNEG-050: "have not found a real application in MOCVD processes"
 - p. 19, LITNEG-050: "Q = RCN, nbd and their derivatives possess the lowest thermal stability"
 - p. 28, LITNEG-049: "passes into the gaseous phase with partial decomposition (3.4 mass.% residue)"
 
 **`pdf/kaur2021CeYbGuanidinates.pdf`**: Rational Development of Guanidinate and Amidinate Based Cerium and Ytterbium Complexes as Atomic Layer Deposition Precursors: Synthesis, Modeling, and Application (2021)  
 - p. 1, LITNEG-079: "[Ce(dpdmg)3] 1 was used for proof-of-principle ALD depositions of CeO2"
+- p. 2, LITNEG-012: "often require strong oxidizing agents such as ozone"
+- p. 2, LITNEG-101: "often require strong oxidizing agents such as ozone"
 - p. 6, LITNEG-079: "The potential applicability of the complexes 6 and 7 is indicated based on the TGA"
 - p. 6, LITNEG-080: "the asymmetry in complex 5 results in lower thermal stability compared to complex 4"
 - p. 7, LITNEG-078: "indicating lower thermal stability for the complexes 2 and 3 when compared to complex 1"
@@ -1224,10 +1322,14 @@ Open one file and check all its quotes in page order.
 - p. 8, LITNEG-006: "change rate after 1 month of storage at 40"
 
 **`pdf/odedra2015US9028917.pdf`**: High molecular weight alkyl-allyl cobalttricarbonyl complexes and use thereof for preparing dielectric thin films (2015)  
+- p. 10, LITNEG-009: "previously used unsubstituted precursor"
+- p. 10, LITNEG-009: "yield metal film layers which contain an impermissible level of carbon incorporation"
 - p. 15, LITNEG-009: "not attainable with (allyl)Co(CO) due to its low thermal decomposition temperature"
 
 **`pdf/park2021SrComplexes.pdf`**: Synthesis and Crystal Structures of New Strontium Complexes with Aminoalkoxy and β-Diketonato Ligands (2021)  
 - p. 1, LITNEG-011: "homoleptic strontium complexes with β-diketonate ligands often polymerize"
+- p. 6, LITNEG-085: "complexes 4 and 6 were thermally unstable"
+- p. 7, LITNEG-085: "showed non-volatile residual masses of 40, 36, 30, and 29%"
 
 **`pdf/park2023BaComplexes.pdf`**: Novel Volatile Heteroleptic Barium Complexes Using Tetradentate Ligand and β‑Diketonato Ligand (2023)  
 - p. 1, LITNEG-010: "the instability of the β-diketonate precursors at their evaporation temperatures"
@@ -1235,6 +1337,10 @@ Open one file and check all its quotes in page order.
 **`pdf/pedersen2023InNALD.pdf`**: Atomic Layer Deposition as the Enabler for the Metastable Semiconductor InN and Its Alloys (2023)  
 - p. 9, LITNEG-005: "InCp can thus not be used in ALD of InN"
 - p. 10, LITNEG-086: "prone to decompose upon sublimation"
+
+**`pdf/samii2021GeSnPbTriazenides.xml`**: Synthesis, Characterization, and Thermal Study of Divalent Germanium, Tin, and Lead Triazenides as Potential Vapor Deposition Precursors (2021)  
+- p. -, LITNEG-103: "No Ge(II) and Pb(II) amidinates suitable for vapor deposition have been demonstrated"
+- p. -, LITNEG-103: "Volatility data have not been reported for the tetracoordinated Ge(II) and Pb(II) amidinates"
 
 **`pdf/samii2022Group11Triazenides.pdf`**: Synthesis, Structure, and Thermal Properties of Volatile Group 11 Triazenides as Potential Precursors for Vapor Deposition (2022)  
 - p. 1, LITNEG-068: "highly promising as single-source precursors"
@@ -1247,6 +1353,7 @@ Open one file and check all its quotes in page order.
 **`pdf/selvakumar2023NHCCuAg.pdf`**: In Pursuit of Next Generation N-Heterocyclic Carbene-Stabilized Copper and Silver Precursors for Metalorganic Chemical Vapor Deposition and Atomic Layer Deposition Processes (2023)  
 - p. 2, LITNEG-089: "reported to disproportionate upon vaporizing at higher temperatures"
 - p. 15, LITNEG-087: "are suitable candidates for precursors for the MOCVD"
+- p. 15, LITNEG-087: "very interesting as a precursor in ALD"
 - p. 15, LITNEG-088: "are suitable candidates for precursors for the MOCVD"
 
 **`pdf/seo2026CeO2ALD.pdf`**: Comparative Growth and Functional Integration of CeO2 Films via Plasma-Enhanced and Thermal ALD Using a Tailored Cerium Precursor for Artificial Synaptic Devices (2026)  
@@ -1268,6 +1375,7 @@ Open one file and check all its quotes in page order.
 
 **`pdf/stienen2022MtfacTMEDA.pdf`**: Fluorinated β-diketonate complexes M(tfac)2(TMEDA) (M = Fe, Ni, Cu, Zn) as precursors for the MOCVD growth of metal and metal oxide thin films (2022)  
 - p. 1, LITNEG-062: "Such oligomeric complexes not only exhibit low volatilities"
+- p. 1, LITNEG-062: "were resolved by injecting these precursors into the gas-phase reactor"
 - p. 1, LITNEG-065: "tend to decompose into M(acac)2"
 - p. 2, LITNEG-061: "four distinctive mass loss events and a high amount of non-volatile residue"
 - p. 2, LITNEG-062: "A comparable thermal behaviour was recently reported for Co(acac)2 and Co(acac)2 (TMEDA)"
@@ -1293,8 +1401,10 @@ Open one file and check all its quotes in page order.
 - p. 13, LITNEG-025: "all adducts decomposed at both atmospheric and low pressure"
 - p. 16, LITNEG-018: "trinuclear guanidinates decompose during sublimation"
 - p. 17, LITNEG-026: "The non-fluorinated complex decomposed upon heating"
+- p. 22, LITNEG-037: "the ability of the complex to sublime at 130"
 - p. 22, LITNEG-037: "the known instability of the corresponding derivatives"
 - p. 22, LITNEG-038: "55 °C (R = CH2N(CH3)2) << 195 °C (Cl)"
+- p. 22, LITNEG-038: "were ineffective even in the AA-MOCVD process"
 - p. 23, LITNEG-027: "which were not volatile"
 - p. 23, LITNEG-028: "the complex decomposes upon heating, likely due to its polymeric structure"
 - p. 24, LITNEG-029: "All of these adducts decomposed upon heating"
@@ -1304,9 +1414,11 @@ Open one file and check all its quotes in page order.
 - p. 28, LITNEG-032: "increased the decomposition temperature to 32"
 - p. 28, LITNEG-033: "increase only up to 40"
 - p. 28, LITNEG-034: "decomposes at room temperature and is stable up to 175"
+- p. 38, LITNEG-025: "Deposition of metallic silver coatings by Aerosol Assisted MOCVD"
 
 **`pdf/xu2010US20100270508.pdf`**: Zirconium precursors useful in atomic layer deposition of zirconium-containing films (2010)  
 - p. 18, LITNEG-008: "TEMAZ is not suitable for the 4xnm node due to its limited thermal window"
+- p. 20, LITNEG-008: "frequently decomposes prematurely in ALD applications"
 
 **`pdf/zhao2023LathdDMEA.pdf`**: Atomic Layer Deposition of La2O3 Film with Precursor La(thd)3-DMEA (2023)  
 - p. 1, LITNEG-012: "most lanthanide β-diketonates are polynuclear structures with high melting points and poor volatility, such as La(thd)3"

@@ -125,7 +125,7 @@ synth_acc/
 │   │   ├── atomiclimits_precursors_extracted.json # 814 precursors after alias merge (all reactant fields A-D)
 │   │   ├── curated_target_element_identifiers.json # 75 RDKit-validated SMILES/formula/CAS entries (Ir, Rh, As, Ga, In, Ru)
 │   │   ├── expanded_semiconductor_precursors_master.json # 205 entries: 27 baseline + 93 top AtomicLimits + 85 Ir/Rh/As/Ga/In/Ru
-│   │   ├── literature_failed_precursors_candidates.json # 104 literature-reported failed/conditional precursors (2026-12-18); second pass 2026-12-19: use verification.label_verified (evidence: docs/literature/failed_precursors/); read by no pipeline
+│   │   ├── literature_failed_precursors_candidates.json # 104 literature-reported failed/conditional precursors (2026-12-18); second pass 2026-12-19, third pass 2026-12-22: use verification.label_verified (evidence: docs/literature/failed_precursors/); read by no pipeline
 │   │   ├── literature_matched_series_eval.json # 13 same-paper fail/work series (78 SMILES) scored by the current filter; exploratory; outcome_verified added 2026-12-19 (14 outcomes changed); summary from scripts/benchmark/summarize_literature_matched_series.py
 │   │   └── (atomiclimits_raw.json)     # Raw dump, local only / gitignored (redistribution terms unconfirmed); get with --fetch
 │   ├── mlip/                           # Results computed by one MLIP, one folder per model tag (see §4.1 "MLIP results")
@@ -307,7 +307,7 @@ python generate_html.py
 python scripts/data/verify_failed_precursor_evidence.py
 ```
 
-- Decision (2026-12-19): the 104 literature failed-precursor candidates carry a second-pass `verification` block (label_verified, confidence, rationale, verbatim quotes with PDF page); `label_suggestion` is the first-pass label, kept for traceability. Result: negative 47, conditional 24, not_failure 14 (the source reports the compound working: remove from any negative set), insufficient 8 (relative or expected weakness only), unverified 11 (source paywalled, bot-blocked or never identified). Only `negative` with high/medium confidence is a candidate negative label; `conditional` needs the condition. Sources are in `docs/literature/failed_precursors/` (`references.bib`, `manifest.json`, `EVIDENCE.md`; PDFs local and gitignored), and `verify_failed_precursor_evidence.py` checks every quote on its cited page (111/111). The matched-series summary (`literature_matched_series_eval.json`) uses `outcome_verified`; the first-pass summary stays as `summary_first_pass`, and `summarize_literature_matched_series.py --check-first-pass` reproduces it from the first-pass fields.
+- Decision (2026-12-19, updated by the third pass 2026-12-22): the 104 literature failed-precursor candidates carry a `verification` block (label_verified, confidence, rationale, verbatim quotes with PDF page); `label_suggestion` is the first-pass label, kept for traceability. Result: negative 41, conditional 29, not_failure 16 (the source reports the compound working: remove from any negative set), insufficient 11 (relative or expected weakness only), unverified 7 (no local copy of the deciding source, or the claim is not in the text that could be read). One source that reports no use is not enough for `negative`: the third pass re-read the sources, searched other papers for a deposition use and moved 6 of the 47 second-pass negatives (Ta(NEt2)5, (allyl)Co(CO)3, Ag(hfac)-glyme, Co(acac)2 and Zn(acac)2 to `conditional`, CuCl2 to `insufficient`). Only `negative` with high/medium confidence is a candidate negative label; `conditional` needs the condition. Sources are in `docs/literature/failed_precursors/` (`references.bib`, `manifest.json`, `EVIDENCE.md`; PDFs local and gitignored), and `verify_failed_precursor_evidence.py` checks every quote on its cited page (129/129). The matched-series summary (`literature_matched_series_eval.json`) uses `outcome_verified`; the first-pass summary stays as `summary_first_pass`, and `summarize_literature_matched_series.py --check-first-pass` reproduces it from the first-pass fields.
 
 ---
 
@@ -315,7 +315,7 @@ python scripts/data/verify_failed_precursor_evidence.py
 
 > [!NOTE]
 > For the complete section-by-section categorized bibliography, local file paths, and ready-to-use BibTeX collection, see [**`docs/literature/BIBLIOGRAPHY.md`**](./docs/literature/BIBLIOGRAPHY.md).
-> For the sources of the literature failed-precursor candidates (67 entries, BibTeX, per-record quotes), see [**`docs/literature/failed_precursors/`**](./docs/literature/failed_precursors/README.md).
+> For the sources of the literature failed-precursor candidates (88 entries, BibTeX, per-record quotes), see [**`docs/literature/failed_precursors/`**](./docs/literature/failed_precursors/README.md).
 > For the local runtime and Phase 2 validation audits, see [**`docs/audits/LOCAL_BENCHMARK_ENVIRONMENT_AUDIT.md`**](./docs/audits/LOCAL_BENCHMARK_ENVIRONMENT_AUDIT.md) and [**`docs/audits/PHASE2_SEVENN_VALIDATION_AUDIT.md`**](./docs/audits/PHASE2_SEVENN_VALIDATION_AUDIT.md).
 > For mandatory report authoring, English stat/model terminology, and declarative-prose rules, see [**`docs/guidelines/REPORT_WRITING_GUIDELINES.md`**](./docs/guidelines/REPORT_WRITING_GUIDELINES.md).
 
