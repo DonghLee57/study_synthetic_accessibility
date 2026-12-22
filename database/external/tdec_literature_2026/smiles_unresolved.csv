@@ -1,0 +1,53 @@
+family,compound,metal,value_kind,source_id,reason
+g4,TEMAZ:N;N'-dimethylacetamidine composition (reaction product; structure not defined),Zr,onset,US8142847B2,단일 화합물이 아님
+g4,TEMAZ:N;N'-diisopropylcarbodiimide 1:1 formulation,Zr,stable_to,US8142847B2,단일 화합물이 아님
+g4,Zr alkoxide Compound No. 9 (from ZrCl4 + 2-methyl-3-buten-2-ol),Zr,isothermal_decomp,US8003814B2,단일 화합물이 아님
+g4,Hf alkoxide Compound No. 15 (from HfCl4 + 2-methyl-3-buten-2-ol),Hf,isothermal_decomp,US8003814B2,단일 화합물이 아님
+g4,"Comparative Compound 1 (Hf/Zr compound; structure only in drawing, solid mp 32 C)",,onset,US12577660B2,특허 그림에만 구조
+g4,"Comparative Compound 2 (Hf/Zr compound; structure only in drawing, solid mp 56 C)",,onset,US12577660B2,특허 그림에만 구조
+late3d,Comparative Compound 1 (cobalt diazadienyl complex; structure only as image),Co,onset,US10253408B2,특허 그림에만 구조
+late3d,Comparative Compound 2 (nickel diazadienyl complex; structure only as image),Ni,onset,US10253408B2,특허 그림에만 구조
+late3d,Comparative Compound 3 (manganese diazadienyl complex; structure only as image),Mn,onset,US10253408B2,특허 그림에만 구조
+late3d,"low-spin Co(IV) bis(beta-silyldiamide), compound 1",Co,onset,10.1002/anie.202001518,이름만으로 구조 불확정
+late3d,"[Cu2(AMDH)2(mu-O2CCF3)4] (1), amidine-perfluorocarboxylate Cu(II)",Cu,tga_decomp,10.3390/ma14123145,이름만으로 구조 불확정
+late3d,[Cu2(AMDH)2(mu-O2CC2F5)4] (2),Cu,tga_decomp,10.3390/ma14123145,이름만으로 구조 불확정
+late3d,[Cu2(AMDH)2(mu-O2CC3F7)4] (3),Cu,tga_decomp,10.3390/ma14123145,이름만으로 구조 불확정
+late3d,[Cu2(AMDH)2(mu-O2CC4F9)4] (4),Cu,tga_decomp,10.3390/ma14123145,이름만으로 구조 불확정
+maingroup,"Comparative Example 2 aluminum compound (Formula 4B, structure only in image)",Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,"Comparative Example 3 aluminum compound (Formula 4C, structure only in image)",Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,"Aluminum Compound No. 19 (diethyl-heptanediiminate Al, from AlCl3 route; structure in image)",Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,Aluminum Compound No. 26 (diethyl-heptanediiminate Al with iPr; structure in image),Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,Aluminum Compound No. 27 (diisopropyl-heptanediiminate Al; structure in image),Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,Aluminum Compound No. 33 (diethyl-heptanediiminate Al dimethylamide; structure in image),Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,Aluminum Compound No. 34 (diisopropyl-heptanediiminate Al; structure in image),Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,Aluminum Compound No. 40 (diethyl-heptanediiminate Al; structure in image),Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,Aluminum Compound No. 69 (N-ethyl-4-imino-2-pentanonate Al; structure in image),Al,onset,US11332486B2,특허 그림에만 구조
+maingroup,"TMA/tert-pentyl alcohol product (Formula 5, white solid; structure in image)",Al,onset,US9472345B2,특허 그림에만 구조
+maingroup,"Comparative Example 2 aluminum precursor (Formula 6, structure in image)",Al,onset,US9472345B2,특허 그림에만 구조
+maingroup,Comparative Compound 2 (structure in image),Al,onset,US9663538B2,특허 그림에만 구조
+maingroup,Comparative Compound 3 (structure in image),Al,onset,US9663538B2,특허 그림에만 구조
+noble,(trifluoromethyl-cyclohexadiene)tricarbonylruthenium (Ru(CF3-CHD)(CO)3),Ru,stable_to,US20150225437A1,단일 화합물이 아님
+noble,"Ag(tBuNHC)(NacNac) (1,3-di-tert-butylimidazol-2-ylidene silver beta-diketiminate)",Ag,onset,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,silver hexamethyldisilazanide tetramer ([Ag(hmds)]4),Ag,stable_to,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,Ag(tBuNHC)(hmds),Ag,stable_to,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,binuclear silver iminopyrrolidinate,Ag,stable_to,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,tetrakis(trans-perfluoro-1-methyl-1-propenyl)silver ([Ag(C4F7)]4),Ag,stable_to,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,[Ag{(OPPh2)2N}]4 (silver tetraphenyldioxoimidodiphosphinate),Ag,stable_to,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,[Ag{(SP(iPr)2)2N}]3 (silver tetraisopropyldithioimidodiphosphinate),Ag,tga_decomp,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,"Ag(CO)[HB(3,4,5-(CF3)3Pz)3]",Ag,onset,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,Ag(CO)[MeB(3-(C2F5)Pz)3],Ag,onset,10.3390/molecules29235705,리뷰 2차 인용·치환기 불명
+noble,Ag disulfonate adduct with P(OMe)3 (Q/Ag=2-3),Ag,tga_decomp,10.3390/molecules29235705,단일 화합물이 아님
+rare,Comparison Compound 1 (Y compound; structure only in image; solid mp 124 C),Y,onset,US12378272B2,특허 그림에만 구조
+rare,Comparison Compound 2 (Y compound; structure only in image; liquid),Y,onset,US12378272B2,특허 그림에만 구조
+rare,Comparative Compound 1 (Y beta-diketonate with tBu; image only; solid mp 170 C; possibly Y(thd)3),Y,onset,US12509764B2,특허 그림에만 구조
+rare,Sc(Amd-Et;Me)3 (amidinate scandium precursor),Sc,stable_to,US11512098B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Sr bis(beta-ketoiminate with ether-functionalized ligand) [Example 1],Sr,peak,US9359382B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Sr bis(beta-ketoiminate) [Example 2],Sr,peak,US9359382B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Sr bis(beta-ketoiminate) [Example 3],Sr,peak,US9359382B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Sr bis(beta-ketoiminate) [Comparative Example 5],Sr,peak,US9359382B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Sr bis(beta-ketoiminate) [Comparative Example 6],Sr,peak,US9359382B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Sr bis(beta-ketoiminate) [Comparative Example 7],Sr,peak,US9359382B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Sr bis(beta-ketoiminate) [Comparative Example 8],Sr,peak,US9359382B2,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Ca(II) amidinate complex 1 (homoleptic dimeric Ca amidinate; ligand per paper),Ca,ald_window_max,10.1002/anie.201602406,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Ca(II) amidinate complex 1 (homoleptic dimeric Ca amidinate; ligand per paper),Ca,stable_to,10.1002/anie.201602406,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)
+rare,Ca(II) amidinate complex 2 (homoleptic Ca amidinate; ligand per paper),Ca,stable_to,10.1002/anie.201602406,리간드 정의가 원문 다른 곳에 있음(접속 제한으로 미확인)

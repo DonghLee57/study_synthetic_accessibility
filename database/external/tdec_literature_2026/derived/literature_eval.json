@@ -1,0 +1,144 @@
+{
+ "res": {
+  "출처 평균": {
+   "mae": 47.112908610485185,
+   "pair_acc": 0.25,
+   "pairs": 252,
+   "rho_w": -0.6968111138226061,
+   "n_src_eval": 23,
+   "unseen_src_pair_acc": 0.5,
+   "unseen_src_pairs": 252,
+   "unseen_src_rho_w": null,
+   "unseen_src_n_src_eval": 0
+  },
+  "출처 평균 + 금속 보정": {
+   "mae": 47.417822291296304,
+   "pair_acc": 0.4107142857142857,
+   "pairs": 252,
+   "rho_w": -0.4804545197209039,
+   "n_src_eval": 23,
+   "unseen_src_pair_acc": 0.5833333333333334,
+   "unseen_src_pairs": 252,
+   "unseen_src_rho_w": 0.5422452629659293,
+   "unseen_src_n_src_eval": 5
+  },
+  "RF 금속 특징 + 출처 오프셋": {
+   "mae": 47.823874904081926,
+   "pair_acc": 0.4742063492063492,
+   "pairs": 252,
+   "rho_w": -0.26227417320092794,
+   "n_src_eval": 23,
+   "unseen_src_pair_acc": 0.5654761904761905,
+   "unseen_src_pairs": 252,
+   "unseen_src_rho_w": 0.41614400635728077,
+   "unseen_src_n_src_eval": 6
+  },
+  "RF 리간드 특징 + 출처 오프셋": {
+   "mae": 44.12656712625711,
+   "pair_acc": 0.5535714285714286,
+   "pairs": 252,
+   "rho_w": -0.057080658381038214,
+   "n_src_eval": 23,
+   "unseen_src_pair_acc": 0.6468253968253969,
+   "unseen_src_pairs": 252,
+   "unseen_src_rho_w": 0.17514316301480365,
+   "unseen_src_n_src_eval": 23
+  },
+  "RF 금속+리간드 + 출처 오프셋": {
+   "mae": 43.68497734288575,
+   "pair_acc": 0.6011904761904762,
+   "pairs": 252,
+   "rho_w": -0.04245388924972702,
+   "n_src_eval": 23,
+   "unseen_src_pair_acc": 0.6607142857142857,
+   "unseen_src_pairs": 252,
+   "unseen_src_rho_w": 0.16943075881771236,
+   "unseen_src_n_src_eval": 23
+  },
+  "Ridge 금속+리간드 + 출처 오프셋": {
+   "mae": 50.94296023984002,
+   "pair_acc": 0.4861111111111111,
+   "pairs": 252,
+   "rho_w": -0.06049618573200834,
+   "n_src_eval": 23,
+   "unseen_src_pair_acc": 0.5575396825396826,
+   "unseen_src_pairs": 252,
+   "unseen_src_rho_w": 0.17969244083252406,
+   "unseen_src_n_src_eval": 23
+  }
+ },
+ "anchors": [
+  {
+   "compound": "(methylene-1,3-propanediyl)(p-cymene)ruthenium (Ru(TMM)(p-cymene))",
+   "n_src": 2,
+   "values": {
+    "US11434563B2|onset": 198.0,
+    "US11434563B2|tga_decomp": 188.0
+   },
+   "spread": 10.0
+  },
+  {
+   "compound": "benzene(methylene-1,3-propanediyl)ruthenium (Ru(TMM)(C6H6))",
+   "n_src": 2,
+   "values": {
+    "US11434563B2|onset": 228.0,
+    "US11434563B2|tga_decomp": 200.0
+   },
+   "spread": 28.0
+  },
+  {
+   "compound": "Al(iPrNNNiPr)3 (compound 1)",
+   "n_src": 2,
+   "values": {
+    "10.1021/ACS.INORGCHEM.0C03496|nmr_onset": 210.0,
+    "10.1021/ACS.INORGCHEM.0C03496|onset": 150.0
+   },
+   "spread": 60.0
+  },
+  {
+   "compound": "bis(ethylcyclopentadienyl)ruthenium (Ru(EtCp)2)",
+   "n_src": 2,
+   "values": {
+    "EP1293509A2|onset": 320.0,
+    "US11434563B2|onset": 364.0
+   },
+   "spread": 44.0
+  },
+  {
+   "compound": "bis(3-dimethylamino-1-propyl)platinum(II) (Pt[(CH2)3NMe2]2)",
+   "n_src": 2,
+   "values": {
+    "10.1021/ACS.ORGANOMET.4C00186|nmr_onset": 90.0,
+    "10.1021/ACS.ORGANOMET.4C00186|tga_decomp": 130.0
+   },
+   "spread": 40.0
+  },
+  {
+   "compound": "Ti(NMe2)4 (TDMAT)",
+   "n_src": 2,
+   "values": {
+    "US11447859B2|onset": 270.0,
+    "US12421259B2|onset": 229.0
+   },
+   "spread": 41.0
+  },
+  {
+   "compound": "CpZr(NMe2)3",
+   "n_src": 2,
+   "values": {
+    "US11447859B2|onset": 285.0,
+    "US9082611B2|onset": 160.0
+   },
+   "spread": 125.0
+  },
+  {
+   "compound": "(1,3-cyclohexadiene)tricarbonylruthenium (Ru(CHD)(CO)3)",
+   "n_src": 2,
+   "values": {
+    "US11913110B2|onset": 190.0,
+    "US20150225437A1|tga_decomp": 120.0
+   },
+   "spread": 70.1
+  }
+ ]
+}

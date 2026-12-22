@@ -198,3 +198,12 @@
 - Card 4 dialkylamide row: removed the unsourced claim that NEtMe lowers T_dec; the curated Zr/Hf values show TEMA 25-40 C above TDMA.
 - Zenodo Group 4 values not used (same compound listed with conflicting values, e.g. TDEAT 300 and 140 C).
 - New `tests/test_group4_series.py` (3 tests).
+
+## 2026-12-22 — Literature T_dec collection and composition-only model (no MLIP)
+
+- New `database/external/tdec_literature_2026/`: 264 decomposition-temperature rows from 77 patents/papers (`records.csv`, `PROTOCOL.md`, `README.md`), collected by family (Group 4, Group 5/6, 3d, noble, main group, rare earth/Group 2, Si). 213 rows read verbatim, 51 from web-reader summaries; 24 SMILES drawn from names during review, 52 rows without a structure listed in `smiles_unresolved.csv`.
+- New `scripts/benchmark/tdec_composition/`: `features.py` (metal descriptors + 17 ligand-family counts, donor atoms, chelates, beta-H; reuses the card-4 classifier), `eval_zenodo.py`, `eval_literature.py` (per source x value-kind offset model), `bootstrap_ranking.py`. Outputs in `derived/`.
+- Zenodo (Kwak & Kang 2026): no model beats the global median (labels mix properties; same-structure records differ by 140 C on average, 70 C after filtering). Literature set: 156 modelled rows; within held-out sources, RF metal+ligand pairwise ranking 0.65, source-bootstrap 95% CI 0.46-0.72 (chance 0.50). Not significant yet.
+- Same compound across sources (DSC onset): TDMAT 229/270, Ru(EtCp)2 320/364, CpZr(NMe2)3 160/285 C, so values are compared only within a source.
+- Google Patents rate-limited automated reading during collection. Unread leads with likely DSC tables: US10763001B2, US20160362786A1, US20220205099A1, US20250369115A1, US10364259B2, US9087690B2 (Group 4); US10174423B2 (Nb); WO2018042871A1, US9206507B2, US20140242298A1 (Ni/Co); US12522626B2, US11084837B2, US10145009B2, US11047046B2, US9957614B2 (Ru/Ir/Au); US12467134, US20230142848A1, US12281383 (Ga/Zn/In); US8871304B2, US10011623B2, US12486573B2 (rare earth). Papers: 10.1002/ejic.202200161, RSC d5lf00360a, d5dt00944h, d1dt02480a, d2dt02562k, c5dt02072g.
+- New `tests/test_tdec_literature.py` (2 tests).
