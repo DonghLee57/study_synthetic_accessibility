@@ -28,6 +28,7 @@ from sklearn.preprocessing import StandardScaler
 
 import mlip
 from ligand_decomposition_section import build_ligand_decomposition_card
+from group4_series_section import build_group4_series_card
 from neb_html_section import NEB_BENCH_PATH, compute_neb_kinetics_context
 
 # Human-readable chemical shorthand for canonical fragment SMILES
@@ -882,7 +883,7 @@ def build_ligand_coord_technical_html(
     precursors = [r for r in _load_records(unified_json_path)
                   if r.get("group") in {"Audited Precursor (27)", "Expanded Precursor (75)"}]
     return _render_template(
-        tpl + build_ligand_decomposition_card(precursors, mlip.label()),
+        tpl + build_ligand_decomposition_card(precursors, mlip.label()) + build_group4_series_card(),
         {
             "__N_PREC__": stats["n_precursors"],
             "__N_METALS__": stats["n_unique_metals"],

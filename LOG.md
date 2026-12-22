@@ -190,3 +190,11 @@
 
 - New `scripts/benchmark/ligand_decomposition_section.py`, appended to the Section 18 technical cards: the 316 ligand fragments of the 102 precursors go into 13 families (+other, 11 fragments) by ordered SMARTS rules; per family the precursor count, median BDE_min (active MLIP) and the decomposition pathways and design levers from the literature, each marked by its basis (literature / textbook / this report). Rows marked textbook (imido, silylamide, neutral pi, carbonyl, adducts, methyl) were not checked against a specific paper. The RSC 2025 Dalton review (10.1039/D4DT02608J) could not be read (403) and is not cited.
 - beta-diketonate and amidinate median BDE_min (29.4, 37.7) are low because of the kappa1-drawn chelate SMILES (fix deferred); the card says so. `tests/test_ligand_decomposition.py` checks the rules, the 316-instance total and the card in both HTML files.
+
+## 2026-12-22 — Section 18 card 5: Group 4 ligand-swap series vs measured decomposition temperature
+
+- New `scripts/benchmark/group4_series_section.py`, appended after card 4: the 9 Ti/Zr/Hf precursors with a literature T_dec range in `database/external/thermal_decomposition_db.json`, 9 one-change swaps (metal, NMe2 -> NEtMe, one NMe2 -> Cp, amide -> alkoxide), Delta T (range midpoints) vs Delta BDE_min for 7net-omni and 7net-0, Spearman rho, existing CI-NEB barriers, and a scatter of T vs Omni BDE_min.
+- Result on main data: homoleptic amides (5) rho 0.97 (Omni) vs 0.21 (7net-0); all 9 rho 0.51. Cp substitution raises T (+92, +20 C) while Omni BDE_min drops (-14.9, -7.5). Omni matches the direction in 7/9 swaps, 7net-0 in 4/9.
+- Card 4 dialkylamide row: removed the unsourced claim that NEtMe lowers T_dec; the curated Zr/Hf values show TEMA 25-40 C above TDMA.
+- Zenodo Group 4 values not used (same compound listed with conflicting values, e.g. TDEAT 300 and 140 C).
+- New `tests/test_group4_series.py` (3 tests).

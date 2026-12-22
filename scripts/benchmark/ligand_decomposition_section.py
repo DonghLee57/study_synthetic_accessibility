@@ -54,7 +54,7 @@ _FAMILY_NOTES: Dict[str, Dict[str, str]] = {
     },
     "dialkylamide": {
         "path": "N-알킬의 C&ndash;H가 금속으로 이동(β-H 제거·C&ndash;H 활성화)해 금속아지리딘(η<sup>2</sup>-이민) 고리와 이민(CH<sub>2</sub>=NMe)을 만들고, H를 받은 이웃 아마이드가 HNMe<sub>2</sub>로 떠납니다. TDMAT의 기상 분해에서 β-H 제거와 금속고리 형성이 질량 분석으로 확인되었습니다.",
-        "design": "Cp 같은 구경꾼 리간드와 섞어 노출된 아마이드 수를 줄이거나(ZAC: CpZr(NMe<sub>2</sub>)<sub>3</sub>), 킬레이트 다이아마이드로 고리를 만듭니다. 비대칭 아민(NEtMe)은 증기압을 높이는 대신 분해 온도를 낮춥니다.",
+        "design": "Cp 같은 구경꾼 리간드와 섞어 노출된 아마이드 수를 줄이거나(ZAC: CpZr(NMe<sub>2</sub>)<sub>3</sub>), 킬레이트 다이아마이드로 고리를 만듭니다. 아마이드를 NMe<sub>2</sub>에서 NEtMe로 바꾸면 β-H 제거 경로가 생기지만, 열분해 정리본의 Zr·Hf 값에서는 분해 온도가 오히려 25&ndash;40 &deg;C 높습니다(카드 5).",
         "basis": "문헌",
         "src": "Amato-Wierda, Norton, Wierda, MRS Proc. 606, 103 (2000), 10.1557/PROC-606-103; ZAC: 10.1021/acsami.5c11791; 본 보고서 Section 07 CpZr CI-NEB",
     },
