@@ -260,3 +260,22 @@
 ## 2026-12-21 — CpZr walkthrough figure
 
 - `pres_sec04_fig02b_cpzr_qa_walkthrough.svg` edited by hand to the BDE v2 data: MACE-MP bar removed, bars 68.5 / 86.6 / 87.3, median 86.6, sigma 8.7 (Medium), Delta E_dimer -0.66, Delta G_373 +26.0. Step 2 BDE_min 80.1 (eta1-era geometry) -> 68.5 in the figure and in `tab_presentation.html`.
+
+## 2026-12-22 — Section 18 card 5: Group 4 ligand-swap series vs measured decomposition temperature
+
+- New `scripts/benchmark/group4_series_section.py`, appended after card 4: the 9 Ti/Zr/Hf precursors with a literature T_dec range in `database/external/thermal_decomposition_db.json`, 9 one-change swaps (metal, NMe2 -> NEtMe, one NMe2 -> Cp, amide -> alkoxide), Delta T (range midpoints) vs Delta BDE_min for 7net-omni and 7net-0, Spearman rho, existing CI-NEB barriers, and a scatter of T vs Omni BDE_min.
+- Result on main data: homoleptic amides (5) rho 0.97 (Omni) vs 0.21 (7net-0); all 9 rho 0.51. Cp substitution raises T (+92, +20 C) while Omni BDE_min drops (-14.9, -7.5). Omni matches the direction in 7/9 swaps, 7net-0 in 4/9.
+- Card 4 dialkylamide row: removed the unsourced claim that NEtMe lowers T_dec; the curated Zr/Hf values show TEMA 25-40 C above TDMA.
+- Zenodo Group 4 values not used (same compound listed with conflicting values, e.g. TDEAT 300 and 140 C).
+- New `tests/test_group4_series.py` (3 tests).
+- Merged into dev_sw (PR #4): the card recomputes on the BDE v2 data: homoleptic amides rho 0.97 (unchanged), all 9 rho 0.58; Cp swaps -13.8 / -7.1 kcal/mol; Omni matches 6/9 swaps (TDMAH -> TEMAH is now +0.3, below the 1 kcal/mol tolerance).
+
+## 2026-12-22 — Literature T_dec collection and composition-only model (no MLIP)
+
+- New `database/external/tdec_literature_2026/`: 264 decomposition-temperature rows from 77 patents/papers (`records.csv`, `PROTOCOL.md`, `README.md`), collected by family (Group 4, Group 5/6, 3d, noble, main group, rare earth/Group 2, Si). 213 rows read verbatim, 51 from web-reader summaries; 24 SMILES drawn from names during review, 52 rows without a structure listed in `smiles_unresolved.csv`.
+- New `scripts/benchmark/tdec_composition/`: `features.py` (metal descriptors + 17 ligand-family counts, donor atoms, chelates, beta-H; reuses the card-4 classifier), `eval_zenodo.py`, `eval_literature.py` (per source x value-kind offset model), `bootstrap_ranking.py`. Outputs in `derived/`.
+- Zenodo (Kwak & Kang 2026): no model beats the global median (labels mix properties; same-structure records differ by 140 C on average, 70 C after filtering). Literature set: 156 modelled rows; within held-out sources, RF metal+ligand pairwise ranking 0.65, source-bootstrap 95% CI 0.46-0.72 (chance 0.50). Not significant yet.
+- Same compound across sources (DSC onset): TDMAT 229/270, Ru(EtCp)2 320/364, CpZr(NMe2)3 160/285 C, so values are compared only within a source.
+- Google Patents rate-limited automated reading during collection. Unread leads with likely DSC tables: US10763001B2, US20160362786A1, US20220205099A1, US20250369115A1, US10364259B2, US9087690B2 (Group 4); US10174423B2 (Nb); WO2018042871A1, US9206507B2, US20140242298A1 (Ni/Co); US12522626B2, US11084837B2, US10145009B2, US11047046B2, US9957614B2 (Ru/Ir/Au); US12467134, US20230142848A1, US12281383 (Ga/Zn/In); US8871304B2, US10011623B2, US12486573B2 (rare earth). Papers: 10.1002/ejic.202200161, RSC d5lf00360a, d5dt00944h, d1dt02480a, d2dt02562k, c5dt02072g.
+- New `tests/test_tdec_literature.py` (2 tests).
+- Group 4 amide test (`scripts/benchmark/tdec_composition/group4_amide_pairwise.py`): 30 Ti/Zr/Hf amide rows, 7 sources, 104 within-source pairs, pairwise logistic regression on topology-only pathway features (amide beta-H by carbon type and chelate ring, gamma-H, dative amine, Cp, pendant donors, azolates). Within US11447859B2 (leave one compound out) 0.88; held-out sources 0.64 (permutation p = 0.05) vs 0.72 for the generic composition features. Chelated amide N and dative amine raise T_dec; pyrazolate (-80 C) and pendant-donor effects appear in one patent each, so they cannot transfer. Fixed three MeN(CH2CHMeNMe)2M(NMe2)2 SMILES that had an N-N bond.
