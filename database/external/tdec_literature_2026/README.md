@@ -44,3 +44,6 @@ from the compound name during review; those rows say so in `evidence`.
 - This set: 156 modelled rows (148 compounds, 24 metals, 55 source x kind groups). Within held-out sources, the
   random forest on metal + ligand features orders pairs correctly 0.65 of the time (chance 0.50), source
   bootstrap 95% CI 0.46-0.72: not distinguishable from chance yet.
+- Group 4 amides only (`group4_amide_pairwise.py`, 30 rows, 104 within-source pairs): pathway features rank
+  pairs inside the largest patent at 0.88 but held-out sources at 0.64; each ligand effect (chelate, pyrazolate,
+  pendant donor) is measured in one source only.
