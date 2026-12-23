@@ -46,10 +46,10 @@ US10224200B2|onset,[CH3][Al]([CH3])[CH3],Al,237.0,trimethylaluminum,verbatim,com
 US10242877B2|peak,CCC(=NC(C)(C)C)[N]([Al]([CH2]C)[CH2]C)C(C)(C)C,Al,403.0,(di-tert-butyl(ethyl)amidinate)diethylaluminum,verbatim,invention,CCC(=NC(C)(C)C)[N]([Al]([CH2]C)[CH2]C)C(C)(C)C|Al,alkyl
 US10242877B2|peak,C[CH2][Al]([CH2]C)[N](C(C)=NC(C)(C)C)C(C)(C)C,Al,396.0,(di-tert-butyl(methyl)amidinate)diethylaluminum,verbatim,invention,C[CH2][Al]([CH2]C)[N](C(C)=NC(C)(C)C)C(C)(C)C|Al,alkyl
 US10242877B2|peak,C[CH2][Al]([CH2]C)[N](C(C)=NC(C)C)C(C)C,Al,353.0,(di-iso-propyl(methyl)amidinate)diethylaluminum,verbatim,comparative,C[CH2][Al]([CH2]C)[N](C(C)=NC(C)C)C(C)C|Al,alkyl
-US10253408B2|onset,CCC[N]1C=C[N](C(C)C)[Co]12[N](C(C)(C)C)C=C[N]2C(C)(C)C,Co,260.0,Co(iPr-DAD)(tBu-DAD) Compound No. 3 (from CoCl2 + iPr-DAD + tBu-DAD + Li),verbatim,invention,CCC[N]1C=C[N](C(C)C)[Co]12[N](C(C)(C)C)C=C[N]2C(C)(C)C|Co,other
-US10253408B2|onset,CCC[N]1C=C[N](C(C)C)[Co]12[N](C(C)CC)C=C[N]2C(C)CC,Co,260.0,Co(iPr-DAD)(sBu-DAD) Compound No. 2 (from CoCl2 + iPr-DAD + sBu-DAD + Li),verbatim,invention,CCC[N]1C=C[N](C(C)C)[Co]12[N](C(C)CC)C=C[N]2C(C)CC|Co,other
-US10253408B2|onset,CCC[N]1C=C[N](C(C)C)[Mn]12[N](C(C)(C)C)C=C[N]2C(C)(C)C,Mn,230.0,Mn(iPr-DAD)(tBu-DAD) Compound No. 39,verbatim,invention,CCC[N]1C=C[N](C(C)C)[Mn]12[N](C(C)(C)C)C=C[N]2C(C)(C)C|Mn,other
-US10253408B2|onset,CCC[N]1C=C[N](C(C)C)[Ni]12[N](C(C)(C)C)C=C[N]2C(C)(C)C,Ni,210.0,Ni(iPr-DAD)(tBu-DAD) Compound No. 30,verbatim,invention,CCC[N]1C=C[N](C(C)C)[Ni]12[N](C(C)(C)C)C=C[N]2C(C)(C)C|Ni,other
+US10253408B2|onset,CC(C)[N]1C=C[N](C(C)C)[Co]12[N](C(C)(C)C)C=C[N]2C(C)(C)C,Co,260.0,Co(iPr-DAD)(tBu-DAD) Compound No. 3 (from CoCl2 + iPr-DAD + tBu-DAD + Li),verbatim,invention,CC(C)[N]1C=C[N](C(C)C)[Co]12[N](C(C)(C)C)C=C[N]2C(C)(C)C|Co,other
+US10253408B2|onset,CC(C)[N]1C=C[N](C(C)C)[Mn]12[N](C(C)(C)C)C=C[N]2C(C)(C)C,Mn,230.0,Mn(iPr-DAD)(tBu-DAD) Compound No. 39,verbatim,invention,CC(C)[N]1C=C[N](C(C)C)[Mn]12[N](C(C)(C)C)C=C[N]2C(C)(C)C|Mn,other
+US10253408B2|onset,CC(C)[N]1C=C[N](C(C)C)[Ni]12[N](C(C)(C)C)C=C[N]2C(C)(C)C,Ni,210.0,Ni(iPr-DAD)(tBu-DAD) Compound No. 30,verbatim,invention,CC(C)[N]1C=C[N](C(C)C)[Ni]12[N](C(C)(C)C)C=C[N]2C(C)(C)C|Ni,other
+US10253408B2|onset,CCC(C)[N]1C=C[N](C(C)CC)[Co]12[N](C(C)C)C=C[N]2C(C)C,Co,260.0,Co(iPr-DAD)(sBu-DAD) Compound No. 2 (from CoCl2 + iPr-DAD + sBu-DAD + Li),verbatim,invention,CCC(C)[N]1C=C[N](C(C)CC)[Co]12[N](C(C)C)C=C[N]2C(C)C|Co,other
 US10253408B2|onset,CCC[N]1C=C[N](CCC)[Co]12[N](C(C)(C)C)C=C[N]2C(C)(C)C,Co,230.0,Co(nPr-DAD)(tBu-DAD) Compound No. 9,verbatim,invention,CCC[N]1C=C[N](CCC)[Co]12[N](C(C)(C)C)C=C[N]2C(C)(C)C|Co,other
 US11091649B2|onset,[SiH3][Si]([SiH3])([SiH3])[SiH2][Si]([SiH3])([SiH3])[SiH3],Si,273.0,2;2;4;4-tetrasilylpentasilane,verbatim,invention,[SiH3][Si]([SiH3])([SiH3])[SiH2][Si]([SiH3])([SiH3])[SiH3]|Si,carbonyl
 US11332486B2|onset,CC(=CC(C)=NC(C)C)[N](C(C)C)[Al]([CH3])[CH3],Al,390.0,"Me2Al(N,N'-diisopropyl-2,4-pentanediiminate) (Compound No. 3)",verbatim,invention,CC(=CC(C)=NC(C)C)[N](C(C)C)[Al]([CH3])[CH3]|Al,methyl
@@ -65,10 +65,10 @@ US11434563B2|tga_decomp,C=C1[CH2][Ru][CH2]1.c1ccccc1,Ru,200.0,"benzene(methylene
 US11447859B2|onset,CC(C)[N]1C(C)C[N]2(C)->[Hf]1([N](C)C)([N](C)C)[N](C(C)C)C(C)C2,Hf,320.0,MeN(CH2CHMeN-iPr)2Hf(NMe2)2,summary,invention,CC(C)[N]1C(C)C[N]2(C)->[Hf]1([N](C)C)([N](C)C)[N](C(C)C)C(C)C2|Hf,dialkylamide
 US11447859B2|onset,CC(C)[N]1CC[N]2(C)->[Hf]1([N](C)C)([N](C)C)[N](C(C)C)CC2,Hf,315.0,MeN(CH2CH2N-iPr)2Hf(NMe2)2,summary,invention,CC(C)[N]1CC[N]2(C)->[Hf]1([N](C)C)([N](C)C)[N](C(C)C)CC2|Hf,dialkylamide
 US11447859B2|onset,CC(C)[O][Ti]12([O]C(C)C)<-[N](C)(CC[N]1C)CC[N]2C,Ti,295.0,MeN(CH2CH2NMe)2Ti(OiPr)2,summary,invention,CC(C)[O][Ti]12([O]C(C)C)<-[N](C)(CC[N]1C)CC[N]2C|Ti,alkoxide
-US11447859B2|onset,CC1CN(C)[N]2CC(C)[N](C)[Hf]2([N](C)C)([N](C)C)[N]1C,Hf,315.0,MeN(CH2CHMeNMe)2Hf(NMe2)2,summary,invention,CC1CN(C)[N]2CC(C)[N](C)[Hf]2([N](C)C)([N](C)C)[N]1C|Hf,dialkylamide
-US11447859B2|onset,CC1CN(C)[N]2CC(C)[N](C)[Ti]2([N](C)C)([N](C)C)[N]1C,Ti,305.0,MeN(CH2CHMeNMe)2Ti(NMe2)2,summary,invention,CC1CN(C)[N]2CC(C)[N](C)[Ti]2([N](C)C)([N](C)C)[N]1C|Ti,dialkylamide
-US11447859B2|onset,CC1CN(C)[N]2CC(C)[N](C)[Zr]2([N](C)C)([N](C)C)[N]1C,Zr,307.0,MeN(CH2CHMeNMe)2Zr(NMe2)2,summary,invention,CC1CN(C)[N]2CC(C)[N](C)[Zr]2([N](C)C)([N](C)C)[N]1C|Zr,dialkylamide
+US11447859B2|onset,CC1C[N]2(C)->[Hf]([N](C)C)([N](C)C)([N]1C)[N](C)C(C)C2,Hf,315.0,MeN(CH2CHMeNMe)2Hf(NMe2)2,summary,invention,CC1C[N]2(C)->[Hf]([N](C)C)([N](C)C)([N]1C)[N](C)C(C)C2|Hf,dialkylamide
 US11447859B2|onset,CC1C[N]2(C)->[Mo](=[N]C(C)(C)C)(=[N]C(C)(C)C)([N]1C)[N](C)C(C)C2,Mo,240.0,MeN(CH2CHMeNMe)2Mo(=NtBu)2,summary,invention,CC1C[N]2(C)->[Mo](=[N]C(C)(C)C)(=[N]C(C)(C)C)([N]1C)[N](C)C(C)C2|Mo,imido
+US11447859B2|onset,CC1C[N]2(C)->[Ti]([N](C)C)([N](C)C)([N]1C)[N](C)C(C)C2,Ti,305.0,MeN(CH2CHMeNMe)2Ti(NMe2)2,summary,invention,CC1C[N]2(C)->[Ti]([N](C)C)([N](C)C)([N]1C)[N](C)C(C)C2|Ti,dialkylamide
+US11447859B2|onset,CC1C[N]2(C)->[Zr]([N](C)C)([N](C)C)([N]1C)[N](C)C(C)C2,Zr,307.0,MeN(CH2CHMeNMe)2Zr(NMe2)2,summary,invention,CC1C[N]2(C)->[Zr]([N](C)C)([N](C)C)([N]1C)[N](C)C(C)C2|Zr,dialkylamide
 US11447859B2|onset,CC[N](C)[Hf]([N](C)CC)([N](C)CC)[N](C)CC,Hf,270.0,Hf(NEtMe)4 (TEMAH),summary,comparative,CC[N](C)[Hf]([N](C)CC)([N](C)CC)[N](C)CC|Hf,dialkylamide
 US11447859B2|onset,CC[N](C)[Hf]12([N](C)CC)<-[N](C)(CC(C)[N]1C)CC(C)[N]2C,Hf,320.0,MeN(CH2CHMeNMe)2Hf(NEtMe)2,summary,invention,CC[N](C)[Hf]12([N](C)CC)<-[N](C)(CC(C)[N]1C)CC(C)[N]2C|Hf,dialkylamide
 US11447859B2|onset,CC[N](C)[Hf]12([N](C)CC)<-[N](C)(CC[N]1C)CC[N]2C,Hf,290.0,MeN(CH2CH2NMe)2Hf(NEtMe)2,summary,invention,CC[N](C)[Hf]12([N](C)CC)<-[N](C)(CC[N]1C)CC[N]2C|Hf,dialkylamide
@@ -142,9 +142,9 @@ US8952188B2|onset,CCOC(=O)C=C(C)[O][Ti]([O]CC)([O]CC)[O]C(C)=CC(=O)OCC,Ti,278.0,
 US8952188B2|onset,CCOC(=O)C=C([O][Ti]([O]CC)([O]CC)[O]C(=CC(=O)OCC)C(C)(C)C)C(C)(C)C,Ti,310.0,"bis(ethoxy)bis(ethyl 4,4-dimethyl-3-oxopentanoato)titanium",verbatim,invention,CCOC(=O)C=C([O][Ti]([O]CC)([O]CC)[O]C(=CC(=O)OCC)C(C)(C)C)C(C)(C)C|Ti,diketonate
 US8952188B2|onset,COC(=O)C=C(C)[O][Ti]([O]C)([O]C)[O]C(C)=CC(=O)OC,Ti,253.0,bis(methoxy)bis(methyl acetoacetato)titanium,verbatim,comparative,COC(=O)C=C(C)[O][Ti]([O]C)([O]C)[O]C(C)=CC(=O)OC|Ti,diketonate
 US8952188B2|onset,COC(=O)C=C([O][Ti]([O]C)([O]C)[O]C(=CC(=O)OC)C(C)(C)C)C(C)(C)C,Ti,298.0,"bis(methoxy)bis(methyl 4,4-dimethyl-3-oxopentanoato)titanium",verbatim,invention,COC(=O)C=C([O][Ti]([O]C)([O]C)[O]C(=CC(=O)OC)C(C)(C)C)C(C)(C)C|Ti,diketonate
-US9082611B2|onset,CCN(CC)[SiH2]N(CC)CC,Si,200.0,bis(diethylamino)silane (BDEAS; outside Group 4 scope),verbatim,invention,CCN(CC)[SiH2]N(CC)CC|Si,dialkylamide
+US9082611B2|onset,CCN(CC)[SiH2]N(CC)CC,Si,200.0,BDEAS bis(diethylamino)silane,verbatim,invention,CCN(CC)[SiH2]N(CC)CC|Si,dialkylamide
 US9082611B2|onset,CC[N](CC)[Zr]([N](CC)CC)([N](CC)CC)[N](CC)CC,Zr,140.0,tetrakis(diethylamino)zirconium (TDEAZ),verbatim,comparative,CC[N](CC)[Zr]([N](CC)CC)([N](CC)CC)[N](CC)CC|Zr,dialkylamide
-US9082611B2|onset,CN(C)[SiH](N(C)C)N(C)C,Si,360.0,tris(dimethylamino)silane (3DMAS; outside Group 4 scope),verbatim,comparative,CN(C)[SiH](N(C)C)N(C)C|Si,dialkylamide
+US9082611B2|onset,CN(C)[SiH](N(C)C)N(C)C,Si,360.0,TDMAS tris(dimethylamino)silane,verbatim,comparative,CN(C)[SiH](N(C)C)N(C)C|Si,dialkylamide
 US9082611B2|onset,C[N](C)[Zr]([CH]1C=CC=C1)([N](C)C)[N](C)C,Zr,160.0,cyclopentadienyl tris(dimethylamino)zirconium (TDCZ; CpZr(NMe2)3),verbatim,invention,C[N](C)[Zr]([CH]1C=CC=C1)([N](C)C)[N](C)C|Zr,dialkylamide
 US9472345B2|onset,[CH3][Al]([CH3])[O]C(=CC(=O)C(C)(C)C)C(C)(C)C,Al,320.0,"Me2Al(thd) (TMA + dipivaloylmethane 1:1, Formula 4)",verbatim,invention,[CH3][Al]([CH3])[O]C(=CC(=O)C(C)(C)C)C(C)(C)C|Al,methyl
 US9663538B2|onset,CC(C)[N](C)[Al]([N](C)CCN(C)C)[N](C)C(C)C,Al,330.0,Al(NiPrMe)2(N(Me)CH2CH2NMe2) (Compound No. 2),verbatim,invention,CC(C)[N](C)[Al]([N](C)CCN(C)C)[N](C)C(C)C|Al,dialkylamide
