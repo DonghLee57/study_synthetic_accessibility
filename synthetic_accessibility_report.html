@@ -11813,6 +11813,22 @@ verdictBadge = '<span class="db-mini-pill" style="background:#fee2e2;color:#b91c
 verdictBadge = '<span class="db-mini-pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;font-weight:700;">출발 시약</span>';
 }
 const srcTxt = escapeHtmlStr(r.card_source || r.db_label || '-');
+const rawRefStr = String(r.patent_references || '');
+const cardPats = rawRefStr.match(/\b(?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}[A-Z]\d?\b/g) || [];
+const cardDois = [];
+if (r.doi) cardDois.push(String(r.doi));
+let _dm;
+const _dRe = /DOI:(10\.\d{4,9}\/[^\s;,]+)/gi;
+while ((_dm = _dRe.exec(rawRefStr)) !== null) {
+if (!cardDois.includes(_dm[1])) cardDois.push(_dm[1]);
+}
+let srcHtml = `<div style="font-weight:600; color:#334155; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${srcTxt}">${srcTxt}</div>`;
+if (cardPats.length || cardDois.length) {
+const pills = [];
+if (cardPats.length) pills.push(`<span class="db-mini-pill" style="background:#ede9fe;color:#5b21b6;border-color:#c4b5fd;font-weight:700;" title="${escapeHtmlStr(cardPats.join(', '))}">특허 ${cardPats.length}</span>`);
+if (cardDois.length) pills.push(`<span class="db-mini-pill" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc;font-weight:700;" title="${escapeHtmlStr(cardDois.join(', '))}">DOI ${cardDois.length}</span>`);
+srcHtml = `<div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:3px;" title="${srcTxt}">${pills.join('')}</div>`;
+}
 const riskTxt = escapeHtmlStr(r.card_risk || '-');
 const riskColor = (r.sapis_pass === false) ? '#b91c1c' : ((r.sapis_pass === true) ? '#15803d' : '#475569');
 let usageNoteCardHtml = '';
@@ -11849,7 +11865,7 @@ const uniformSummaryHtml = `<div style="display:grid; grid-template-columns:1fr 
 </div>
 <div>
 <div style="color:#64748b; font-size:0.67rem;">출처</div>
-<div style="font-weight:600; color:#334155; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${srcTxt}">${srcTxt}</div>
+${srcHtml}
 </div>
 <div style="grid-column:1 / -1; border-top:1px dashed #e2e8f0; padding-top:5px;">
 <div style="color:#64748b; font-size:0.67rem;">${r.sapis_pass === false ? '불가 원인 / 위험성' : '위험성'}</div>
@@ -11973,14 +11989,33 @@ if (r.mw != null) addRow('Molecular Weight', `${r.mw} g/mol`);
 if (r.coord_number != null) addRow('Coordination / Valence e-', `CN<sub>eff</sub> = ${r.coord_number} &bull; N<sub>ve</sub> = ${r.valence_electrons}`);
 if (r.hapticity) addRow('Hapticity (π-결합 방식)', `<strong>${escapeHtmlStr(r.hapticity)}</strong>${r.hapticity_note ? ' <span style="font-size:0.76rem;color:#475569;">(' + escapeHtmlStr(r.hapticity_note) + ')</span>' : ''}<br><span style="font-size:0.74rem;color:#64748b;">SMILES의 배위결합(→) 수에서 계산한 η · 큐레이션 기준값과 일치</span>`);
 if (r.target_films) addRow('Target Films / Process', `${escapeHtmlStr(r.target_films)} (${escapeHtmlStr(r.process_type || '-')})`);
-if (r.jurisdictions || r.patent_references) {
-const rawRef = r.patent_references || '';
-const hasPatNum = /\b(?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}[A-Z]\d?\b/.test(rawRef);
-const refLinked = escapeHtmlStr(rawRef)
-.replace(/DOI:(10\.\d{4,9}\/[^\s;,]+)/gi, '<a href="https://doi.org/$1" target="_blank" style="color:#0284c7;">DOI:$1</a>')
-.replace(/\b((?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}[A-Z]\d?)\b/g, '<a href="https://patents.google.com/patent/$1/en" target="_blank" style="color:#0284c7;">$1</a>');
-const jurTag = (r.jurisdictions && r.jurisdictions !== 'Literature') ? '<strong>[' + escapeHtmlStr(r.jurisdictions) + ']</strong> ' : '';
-addRow(hasPatNum ? 'Patent / Literature' : 'Literature Reference', `${jurTag}${refLinked}`);
+// Separate Patents vs Literature DOIs cleanly in modal
+{
+const rawRef = String(r.patent_references || '');
+const patMatches = rawRef.match(/\b(?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}[A-Z]\d?\b/g) || [];
+const uniquePats = [...new Set(patMatches)];
+const doiMatches = [];
+if (r.doi) doiMatches.push(String(r.doi));
+let dm;
+const dRe = /DOI:(10\.\d{4,9}\/[^\s;,]+)/gi;
+while ((dm = dRe.exec(rawRef)) !== null) {
+if (!doiMatches.includes(dm[1])) doiMatches.push(dm[1]);
+}
+const remainder = rawRef
+.replace(/DOI:10\.\d{4,9}\/[^\s;,]+/gi, '')
+.replace(/\b(?:US|WO|EP|KR|JP|CN|CA|TW)\d{6,}[A-Z]\d?\b/g, '')
+.replace(/[;|,\s]+/g, ' ')
+.trim();
+if (uniquePats.length || (r.jurisdictions && r.jurisdictions !== 'Literature')) {
+const jurTag = (r.jurisdictions && r.jurisdictions !== 'Literature') ? `<strong>[${escapeHtmlStr(r.jurisdictions)}]</strong> ` : '';
+const patLinks = uniquePats.map(p => `<a href="https://patents.google.com/patent/${escapeHtmlStr(p)}/en" target="_blank" style="color:#5b21b6;font-weight:600;">${escapeHtmlStr(p)}</a>`).join(', ');
+addRow('특허 출처 (Patents)', `${jurTag}${patLinks || '-'}`);
+}
+if (doiMatches.length || remainder) {
+const doiLinks = doiMatches.map(d => `<a href="https://doi.org/${escapeHtmlStr(d)}" target="_blank" style="color:#0284c7;">DOI:${escapeHtmlStr(d)}</a>`).join('<br>');
+const extraTxt = remainder ? `<div style="font-size:0.76rem;color:#475569;margin-top:${doiLinks ? '3px' : '0'};">${escapeHtmlStr(remainder)}</div>` : '';
+addRow('문헌 출처 (Literature DOI)', `${doiLinks}${extraTxt}`);
+}
 }
 if (r.mechanism_note) addRow('Deposition / Chemical Note', escapeHtmlStr(r.mechanism_note));
 if (r.diag_note) addRow('SAPIENS Boundary Diagnostic', escapeHtmlStr(r.diag_note));
@@ -12051,7 +12086,6 @@ rf.doi
 addRow('T_dec 문헌 출처', `<div style="font-size:0.76rem;line-height:1.5;">${refHtml}</div>`);
 }
 }
-if (r.doi) addRow('Reference DOI', `<a href="https://doi.org/${escapeHtmlStr(r.doi)}" target="_blank">${escapeHtmlStr(r.doi)}</a>`);
 const smiBlock = r.smiles
 ? `<div style="display:flex; align-items:center; gap:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
 <code style="flex:1; font-size:0.78rem; word-break:break-all; color:#0f172a;">${escapeHtmlStr(r.smiles)}</code>
