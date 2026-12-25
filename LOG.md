@@ -294,3 +294,15 @@
 - Checked against both patents (Google Patents text and drawings, 2026-12-23): US10253408B2 defines iPr as isopropyl and Pr as propyl, makes all six compounds from N,N'-diisopropyl-1,4-diaza-1,3-butadiene, and the 1H NMR of No. 30 has two 6H doublets and two 1H multiplets (two iPr groups); only No. 9 uses the n-propyl ligand. Its Tables 1-3 and Table 1 of US9082611B2 (140/160/360/200 C, one value per compound) match the rows.
 - `derived/literature_table.csv` and `literature_eval.json` regenerated. They had not been rerun after 360cba3 corrected three chelate SMILES, so this run includes that change too. Still 156 modelled rows and 148 compounds; held-out-source RF metal+ligand ranking 0.63, 95% CI 0.45-0.71 (0.65, 0.46-0.73 just before this correction). The conclusion is unchanged: not distinguishable from chance. The Group 4 amide result is identical.
 - `tests/test_tdec_literature.py`: 2 new tests (iPr-DAD alkyls, no compound entered twice).
+
+## 2026-12-25 — DB explorer: textbook-style 2D drawings of pi ligands
+
+- New `scripts/benchmark/hapto_depict.py`, used first by `html_common.render_mol2d_svg` for metal SMILES: Cp, arenes, dienes, pentadienyl and COD are drawn with one line from the metal to the centre of the bound atoms (midpoint for eta2), a circle in eta5 rings, open-chain pi ligands curved with the mouth toward the metal, two-ligand sandwiches laid out in a line, and no charges that only come from the dative notation.
+- Reads all three notations in the database: one dative bond per bound atom, one dative bond for the whole pi system, and sigma-bonded Cp (drawn eta5 only when the metal has at most two such rings, so Cp4M keeps its mixed hapticity). Several metals, bridging pi ligands and pi ligands that are also sigma-bonded fall back to the plain RDKit drawing.
+- `draw()` restores RDKit's CoordGen preference afterwards; leaving it switched caused "unrecognized bond type" warnings in later sections.
+- 1,5-COD bound through both C=C is drawn as the usual tub projection (both double bonds facing the metal, one CH2CH2 bridge behind and one in front) with a line from the metal to each C=C, instead of a flat octagon with one line to its centre.
+
+## 2026-12-25 — main merged into dev_sw (PR #5, pi-ligand drawings)
+
+- `LOG.md` conflict: both sides kept. The two HTML files were regenerated with `generate_html.py`, not merged by hand.
+- `pytest tests`: 90 passed, 2 failed (test_05, test_09, environment-only). DB explorer cards (Cp, COD, DOI pills) checked in the browser pane.
