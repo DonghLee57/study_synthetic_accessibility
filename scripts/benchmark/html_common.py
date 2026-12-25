@@ -16,6 +16,11 @@ from rdkit import Chem
 from rdkit.Chem import rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
 
+try:
+    from . import hapto_depict  # type: ignore
+except ImportError:
+    import hapto_depict  # type: ignore
+
 # High-frequency inline styles mapped to compact utility classes (.u01 - .u25).
 _HIGH_FREQ_STYLES: List[Tuple[str, str]] = [
     ("text-align:center; white-space:nowrap;", "u01"),
@@ -279,12 +284,26 @@ def render_mol2d_svg(smi: str, width: int = 240, height: int = 165) -> str:
             rdDepictor.Compute2DCoords(mol)
         except Exception:
             pass
-    drawer = rdMolDraw2D.MolDraw2DSVG(width, height)
-    opts = drawer.drawOptions()
-    opts.clearBackground = False
-    opts.padding = 0.12
-    opts.bondLineWidth = 1.6
-    opts.minFontSize = 11
+    def _new_drawer():
+        d = rdMolDraw2D.MolDraw2DSVG(width, height)
+        o = d.drawOptions()
+        o.clearBackground = False
+        o.padding = 0.12
+        o.bondLineWidth = 1.6
+        o.minFontSize = 11
+        return d
+
+    if has_metal_or_dative:
+        # pi ligands (Cp, arenes, dienes, COD) drawn as in papers: one metal-to-centre line per ligand
+        drawer = _new_drawer()
+        try:
+            if hapto_depict.draw(drawer, mol):
+                drawer.FinishDrawing()
+                # SetLineWidth only takes whole pixels: give the metal lines and ring circles the bond width
+                return minify_rdkit_svg(drawer.GetDrawingText().replace("stroke-width:2.0px", "stroke-width:1.6px"))
+        except Exception:
+            pass
+    drawer = _new_drawer()
     drawer.DrawMolecule(mol)
     drawer.FinishDrawing()
     return minify_rdkit_svg(drawer.GetDrawingText())
