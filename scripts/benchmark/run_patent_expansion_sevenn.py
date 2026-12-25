@@ -39,7 +39,8 @@ from element_physics import (  # noqa: E402
     find_central_atom_intrinsic,
     get_element_properties,
 )
-from run_phase2_sevenn_features import compute_precursor_physical_features  # noqa: E402
+from run_phase2_sevenn_features import (compute_precursor_physical_features, relax_is_current,  # noqa: E402
+                                        relax_provenance_fields)
 
 IN_PATH = mlip.derived_path("patent_lit_expansion_candidates.json")
 OUT_PATH = mlip.data_path("features_patent_expansion_49.json")
@@ -126,16 +127,21 @@ def run_patent_expansion_sevenn(num_threads: int = 6, resume: bool = True) -> No
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
     torch.set_num_threads(num_threads)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
 
     with open(IN_PATH, "r", encoding="utf-8") as fh:
         candidates = json.load(fh)["records"]
+    smiles_by_id = {c["id"]: c["smiles"] for c in candidates}
 
     cached_by_id: Dict[str, Dict[str, Any]] = {}
     if resume and os.path.exists(OUT_PATH):
         with open(OUT_PATH, "r", encoding="utf-8") as fh:
             prev = json.load(fh)
         for rec in prev.get("features", []):
-            if rec.get("id") and not rec.get("is_fallback"):
+            # a record whose input SMILES changed is recomputed (the dative-patched ones carry it as geometry_smiles)
+            same_input = (rec.get("geometry_smiles") or rec.get("smiles")) == smiles_by_id.get(rec.get("id"))
+            if rec.get("id") and not rec.get("is_fallback") and same_input and relax_is_current(rec):
                 cached_by_id[rec["id"]] = rec
 
     print(
@@ -197,6 +203,7 @@ def run_patent_expansion_sevenn(num_threads: int = 6, resume: bool = True) -> No
             "delta_e_form_per_bond_kcal_mol": extra["delta_e_form_per_bond_kcal_mol"],
             "radius_of_gyration_ang": float(p_data["rg"]),  # units: A
             "mol_volume_ang3": float(p_data["vol_mol"]),  # units: A^3
+            **relax_provenance_fields(p_data),
         }
         results.append(rec)
         results_by_id[eid] = rec

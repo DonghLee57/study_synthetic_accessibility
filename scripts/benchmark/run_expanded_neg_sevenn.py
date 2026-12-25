@@ -25,7 +25,8 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import mlip  # noqa: E402
 
-from run_phase2_sevenn_features import compute_precursor_physical_features  # noqa: E402
+from run_phase2_sevenn_features import (compute_precursor_physical_features, relax_is_current,  # noqa: E402
+                                        relax_provenance_fields)
 
 BASE_SEVENN_PATH = mlip.data_path("features_phase2_55.json")
 NEG_DB_PATH = os.path.join(PROJECT_ROOT, "database", "expanded_negative_controls.json")
@@ -69,12 +70,14 @@ def main(num_threads: int = 4, resume: bool = True) -> None:
     if resume and os.path.exists(OUT_PATH):
         with open(OUT_PATH, "r", encoding="utf-8") as f:
             for rec in json.load(f).get("features", []):
-                if rec.get("id") and not rec.get("is_fallback"):
+                if rec.get("id") and not rec.get("is_fallback") and relax_is_current(rec):
                     cached_by_id[rec["id"]] = rec
 
     selected = [r for r in neg_records if r["id"] not in base_ids]
     print(f"Selected {len(selected)} expanded negative controls (cached={len(cached_by_id)}, to_compute={len(selected) - len(cached_by_id)}).", flush=True)
 
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6)  # a full GPU spills to host memory on Windows (CLAUDE.md)
     calc = mlip.make_calculator()
     frag_cache: Dict[str, float] = {}
     results: List[dict] = []
@@ -110,6 +113,7 @@ def main(num_threads: int = 4, resume: bool = True) -> None:
             "delta_e_complex_kcal_mol": p_data["delta_e_complex_kcal_mol"],  # units: kcal/mol
             "radius_of_gyration_ang": p_data["rg"],  # units: A
             "mol_volume_ang3": p_data["vol_mol"],  # units: A^3
+            **relax_provenance_fields(p_data),
         }
         results.append(rec)
         print(

@@ -159,6 +159,32 @@
 
 - Diagnosis: one CO had left Ir during the monomer relaxation (Ir-C 4.3 A), so BDE_min was CO loss from Ir(CO)2(C3tBu3)...CO. The embed started it at Ir-C 2.5 A with a tBu H 1.69 A from its carbon (max force 9 eV/A). omni has a bound piano stool (4 starts all -> Ir-C 1.92 x3, 24.4 kcal/mol lower). Fix and new values: README 2026-12-16.
 - Reruns (GPU, 1 worker, peak 1.2 GB): hd `--ids` 4 records 83 s; cache `--mode caches --ids` 80 s (same values as hd); tiered dimer 4 records 46 s. Downstream CPU analyses, rxn check, figures, HTML regenerated; rxn check differed by 0.02 kcal/mol (run-to-run), file restored.
+- `ensemble_geoms_198` holds ETKDG start geometries (MACE/ORB single points), not relaxed ones. M-donor > 1.3 x R_cov there: CCTBA (CO at Co-C 2.55-2.78 A; ETKDG only, no UFF params) and EXP_21. omni relaxation of both keeps every donor bonded (<= 1.04 x).
+- Wrong-arrow SMILES (4) and the ensemble start geometries: fixed, README 2026-12-16 (later).
+
+## 2026-12-16 — wrong-arrow SMILES fixed; ensemble start geometries rebuilt
+
+- Re-check before fixing (RDKit): W(CO)6 donors = O1 + 5 C; EXP_21 donor = C5 with 3 H bonded to Si and Cu; EXT-ALD-052 donor = C6 with 3 H, P not bonded to Ag. Corrected strings keep the formula; EXP_21 gives one eta2 group.
+- GPU reruns (1 worker, cap 0.6, peak about 1.9 GB total): patent sevenn 3 records (EXP_17 fallback was recomputed too and restored: unrelated); backfill EXT-ALD-052 42 s; hd EXP_21 49 s; caches 43 s; tiered 3 records; dimer v2 16 records 680 s + reference pass 123 s, then EXP_45/46 again after the clash fix (108 s). rxn check differed by 0.02 kcal/mol (run-to-run), file restored.
+- CPU: MACE/ORB single points 16 records (`--ids`), dimer v2 MACE/ORB single points 16 records, omni aggregate, downstream analyses, figures, HTML, dataset tiers (0 stale mentions).
+- EXP_21 embed: seed 42 starts with hfac O at 2.66 A; seed 43 at 1.75 A. Fully relaxed (fmax 0.02): seed 42 -184.639 eV, seed 43 -184.403 eV. The 100-step feature relaxation from seed 43 ended unconverged (fmax 0.38, BDE 29.5 vs 34.0).
+- Not fixed: Ni(PF3)4 and Pt(PF3)4 ETKDG starts are near square planar (P-M-P 165/171 deg) instead of tetrahedral; Ni(PF3)4 MACE-OMol BDE_min -20.2 and dimer v2 -33.0 kcal/mol stay. 89 records of `ensemble_geoms_198` carry the pre-tiered `sevenn_0.de_dimer`; the aggregate replaces it with dimer v2, so it is unused. The report said 17 low-BDE precursors where the data had 15 (now 10).
+- `pytest tests`: 70 passed, 2 failed (test_05, test_09, environment-only).
+
+## 2026-12-16 — diagnosis: M(PF3)4 start geometry, monomer 100-step cap, 7net-0 coexistence (scratchpad scripts, no code change)
+
+- Start geometries were model-independent; near-planar Ni/Pt(PF3)4 came from loose RDKit bounds of a dative-only metal (Ni(0)/Pt(0) d10 are Td); 65/209 omni monomers stopped at the 100-step cap; MACE/ORB were rigid single points on start geometries compared with relaxed SevenNet BDEs. Acted on: README 2026-12-16 (BDE v2 and relax provenance).
+
+## 2026-12-16 — BDE v2, relax provenance, 7net-omni recompute
+
+- GPU (one job at a time, peak 3.4 GB total with 2 workers): phase2 55 (1070 s), expanded 75 (the script also picked 12 new master records EXT-ALD-206..217; dropped, the file keeps its 75), neg 30, patent 49, Zenodo 12, backfill 74 (2 workers), hd 41 (2 workers) + caches, tiered 209 (2 workers), then after the donor-orientation fix patent 8 + tiered 9 again and dimer v2 for the 8 changed starts (1 worker, 298 s). CPU: v1 MACE/ORB SP for the 8 ids, BDE v2 MACE 295 (819 s) and ORB 295 (152 s), downstream, rxn check, figures, HTML, dataset tiers.
+- AuCl(PF3) regression found during the run: the first regularization turned the PF3 rigidly onto the linear vertex with its ETKDG tilt (Au-F 2.85/2.90 A); omni bound F to Au and dropped PF3 (Au-P 3.63 A, BDE 43.9 -> 4.8). With the donor axis aligned (test_40) it relaxes to Au-P 2.17 A, -25.746 eV (the same minimum as the old start) and BDE 43.9.
+- First aggregate used stale SevenNet values: `export-relaxed` ran before the unified 160 / patent outputs were regenerated (DIPAS 76.85 vs cache 82.97). Re-exported after downstream; test_39 now compares all 295 with the caches. MACE/ORB v2 needed no recompute (geometry hash unchanged).
+- rxn check: DIPAS left `newly_rescued_precursors` (monomer now converged: fmax 0.22 -> 0.03, %V_bur 41.2 -> 39.7, Delta E_dimer -6.8 -> -0.4); kept. TEMAH synthesis Delta E moved 0.03 kcal/mol.
+- Report text updated: flags (27/227, controls 4/40, low BDE 12, dimer 16), filter-2 split 198/21, outlier audit (NiCp2 MACE-MP-0 -53.6, negative single-model BDE 5 in 4 molecules), CpZr walkthrough (now Low: MACE-MP-0 31.2), tier counts 137/72, Tier 2 non-az0 53/72 (26 mu2 slips), dimer v2 reference corrections 40 and pose counts 209/71/13.
+- MACE-MP-0 out of every evaluation (README, same day): re-aggregate only (no new single points); grades 42/179/74 -> 109/164/22, flags 27/227 -> 37/227, controls 4/40 -> 6/40, filter-2 split 198/21 -> 188/31; ligand redistribution not regenerated (Cp enumeration bug, README).
+- 2026-12-17: Cp redistribution fix (README) recomputed, 2 GPU workers (peak 1.7 GB): `--mode sevenn` 15 species 286 s (6 unconverged -> `refine` all converged), `hapto` 50 variants about 3 min, `permodel-relax` SevenNet 40 starts < 2 min, MACE-OMol 3 CPU workers about 75 min, ORB 3 CPU workers 498 s; `aggregate` 27 applicable / 25 usable / 18 consensus.
+
 - Detached-ligand scan of the stored omni ensemble geometries (295, eta1 SMILES for non-dative records): 1.3 x R_cov exceeded for PREC_MET_05 CCTBA (a Co-C(alkyne) at 1.38) and EXP_21 Cu(hfac)(vtms) (one hfac O at 1.35); not investigated.
 
 ## 2026-12-16 — PR #3 merged; ensemble inputs of the 4 re-embedded piano stools recomputed
@@ -186,10 +212,54 @@
 - `run_expanded_neg_control_validation.py` re-run (the stored output dated from 2026-11-13, before later gate-code changes; two runs give identical output). The current gate reads NEG-019 CrPh3 as three Cr-C sigma bonds (`metal_c_sigma_frac` 0 -> 1) and rejects it as `overcrowded_poly_aryl_tm`: gate 39/40 -> 40/40 (nonvolatile_poly_aryl 5/6 -> 6/6), gate LOFMO TNR 0.972 -> 1.000. That descriptor change also shifts the ML cohort: CV-5 balanced accuracy SVC 0.929 -> 0.950, LR 0.925 -> 0.938, RF 0.858 -> 0.871, OneClassSVM 0.779 -> 0.746; OneClassSVM LOFMO unseen TNR 0.865 -> 0.794 (unstable_homoleptic_tm_alkyl 1.0 -> 0.571).
 - Used by the DB explorer (negative-control gate verdicts) and test_17 only; the report's CV/LOFMO tables read `benchmark_unified_latest_160.json`. test_17: gate 40/40 / 100.0; the OneClassSVM bound 0.80 becomes >= 0.75 and > SVC + 0.5 (the claim it guards: positive-only novelty detection extrapolates far better than SVC 0.16 / LR 0.02).
 
+## 2026-12-17 — main merged into dev_sw; main's recomputed records redone with BDE v2
+
+- Merge: 24 conflicts. Code/inputs from main (EXP_21 sigma SMILES and its annotation); generated data from dev_sw; README/LOG keep both sides. Merge commit first, recompute next.
+- Stale check (`relax_is_current` on every feature cache): 0 records. `run_patent_lit_expansion` -> `run_hapto_dative_sevenn --ids EXP_21` (drops it, no compute) -> `run_patent_expansion_sevenn` (GPU, 1 process; EXP_21 47 s; EXP_17 fallback recomputed too and restored) -> tiered dimer for EXP_21 (checkpoint line removed; 137/72) -> `run_patent_lit_expansion`, `run_track1_ablation`, `run_unified_latest_160_analysis`, `run_latent_space_projection`, `run_neg_control_model_search` (147 s).
+- `export-geoms`: positions move for PREC_MET_05 and EXP_21 only. `run_dimer_ensemble_v2` sevenn + sevenn-ref for the 4 ids (1 GPU worker, 48 s, peak 1.3 GB), MACE/ORB dimer points for the 4 (CPU). `export-relaxed` -> `eval-bde-mace`/`eval-bde-orb`: 1 record each (EXP_21). `aggregate`: changes only in these 4 records; EXT-ALD-083 dimer votes 1/3 (no flag). Ligand redistribution `--mode sevenn` (0 to relax) + `aggregate`: only the EXP_21 SMILES string changes.
+- Not redone: CpZr walkthrough SVG (main hand-edited it to its own 4-model v1 numbers: SevenNet-Omni 68.9, sigma 3.8 High; dev_sw data: 68.5 / 86.6 / 87.3, median 86.6, sigma 8.7 Medium); no generator.
+- test_34 then failed: stored EXP_21 start Cu-O11 1.25 x (ETKDG seeds 42-51: 1.37, 1.32, 1.34, 1.25 (kept, <= 1.3), 1.09, ...). A global 1.15 stop would move 6 starts (EXT-ALD-052/114/161, EXP_21/45/46); the chelate-only retry moves EXP_21 alone. EXP_21 re-exported, dimer v2 + ref (-8.19 -> -5.02), MACE/ORB dimer points, aggregate: flags unchanged.
+- `pytest tests`: 79 passed, 3 failed (test_05, test_09 environment; test_19 margin, pending).
+
+## 2026-12-18 — literature-reported failed precursors (candidate list, not wired in)
+
+- Why: on the stored omni data the pro-ligand BR/SA stage passes 220/227 precursors and 40/40 negative controls (`track1_ablation.json`), and the uMLIP risk flags hit 40/237 precursors vs 6/40 controls, so the coord gate does all the separation, on the 40 controls it was built from. A literature-backed negative set is needed to test any replacement.
+- `database/external/literature_failed_precursors_candidates.json`: 104 candidates (52 negative, 52 conditional; stages evaporation 69, storage 12, deposition 12, reactivity 6, isolation 5; 31 metals). No SMILES drawn, nothing reads the file yet.
+  - LITNEG-001..022: search excerpts only (ChemRxiv PDF 403, PMC CAPTCHA via fetch, Europe PMC 503, thesis > 10 MB).
+  - LITNEG-023..104: open-access full texts (PMC, MDPI, IOP) read in the built-in browser, keyword sentences extracted by script; 73 records have `verified_fulltext=true`. Main sources: Ag review (Molecules 2024, 29, 5705), Ir/Pt review (Coatings 2021, 11, 78), Cu review (ECS JSS 2015), W TGA (RSC Adv 2024), Au dtc (Organometallics 2025), Ge/Ce/Sr/Co/Tm/ruthenocene/M(tfac)2(TMEDA)/NHC series papers, alkali and InN reviews.
+  - Not readable: RSC, AIP and ChemRxiv (Cloudflare bot check), so the Barry Au sigma table (46 compounds) is still unread.
+- 14 candidates are positives in the master DB (TEMAZ, TEMAH, TDMAZ, TDMAT, TTIP, InCp, Sr(thd)2, La(thd)3, La(iPrCp)3, Mg(thd)2, Er(thd)3, FeCp2, Ir(acac)3, Ni(acac)2); 10 more are close analogues of positives, e.g. (MeCp)2ZrMe2 (catastrophic decomposition) vs ZMA. Reported failures are mostly conditional.
+- 14 records carry `matched_positives_same_paper` (same lab, same TGA protocol: e.g. Ge(acac)(mpa) 47 % residue vs Ge(tmhd)Cl 0 %, [Ag(tBuNHC)(acac)] vs [Cu(tBuNHC)(acac)], Ce(thd)3(MOMA) vs Ce(thd)3(MEDA)): the cleanest test set for a physics filter.
+- Bias: 39 of 104 records are Ag/Cu/Au.
+- The repository's Zenodo thermal set has T_onset/T_decomp but no volatility temperature or failure label (sources are CAS numbers), so it gives no negatives by itself.
+
+## 2026-12-18 — current filter on the same-paper matched series
+
+- `database/external/literature_matched_series_eval.json`: 13 series, 78 compounds (37 work, 27 fail, 14 cond), each failure with the working analogues from the same paper; SMILES in the Phase-1 convention (kappa1 chelates, monomers); the 11 Cp compounds computed on eta5 dative geometry (eta1 gave Delta E_dimer -57 kcal/mol for (C5H4COMe)2Ru). Scripts were scratch-only.
+- First-pass outcomes (recomputed 2026-12-19 below). Track 1 (pro-ligand min(BR, SA) <= 4) passes 78/78. Coord gate rejects 2/27 failures (both ruthenocene carboxylic acids, `carboxylic_acid`; their methyl esters work) and 0/37 working compounds.
+- SevenNet-Omni single model, project thresholds (BDE_min < 25, Delta E_dimer < -25 kcal/mol; not the 3-model consensus, simple dimer not v2): flags 3/27 failures ([Tm(tfaa)3(H2O)2], [Ag(NHC)(acac)] low BDE; [Au(Et2dtc)] dimer), 1/37 working ([Cu(tBu2N3)] dimer -26.8), 3/14 cond. Gate + flags: 5/27 failures caught, 1/37 working rejected.
+- Within-series pair concordance (fail ranked worse than work, 90 pairs): lig_min 0.47, BDE_min 0.58, Delta E_dimer 0.44. Spearman of TGA residue vs BDE_min rho = -0.42 (n = 45, p = 0.004, pooled; NHC series -0.57, Ge -0.25, Ce/Yb guanidinates 0.03).
+- Misses follow the mechanism: Ce(thd)3 adducts that lose the neutral ligand (fail BDE_min 73 = working MEDA adduct), Co(dmamp)(beta-diketonate) dimers (failures have higher BDE_min than the working tmhd analogues), Na/K-HMDS vs LiHMDS, ester-containing anions (Cu maac/dmm 28/24 % residue vs acac 3.6 %). Homolytic BDE_min and a monomer dimer energy do not encode adduct loss, oligomer structure or ligand-internal decomposition.
+- Added to PR #4 (dev_sw) with `verification_status: NEEDS FURTHER VERIFICATION` in both files' metadata (superseded by the 2026-12-19 second pass): 31/104 candidates are excerpt-only, labels and SMILES are one reader's work with no second check, physics is single-model; neither file is read by a pipeline.
+
+## 2026-12-19 — second pass on the literature failed-precursor candidates
+
+- Decision and result in README §4.2 (negative 47, conditional 24, not_failure 14, insufficient 8, unverified 11, superseded by the 2026-12-22 third pass; 40/104 labels changed; first-pass citation and content errors listed per record in `docs/literature/failed_precursors/EVIDENCE.md`). `python scripts/data/verify_failed_precursor_evidence.py`: 111/111 quotes on the cited PDF page. 21 of 67 sources not obtained (closed access or bot checks, not bypassed).
+- Matched series recomputed with `outcome_verified` (`python scripts/benchmark/summarize_literature_matched_series.py --write`; `--check-first-pass` reproduces the first-pass summary: True). work/fail/cond/insufficient 37/27/14/0 -> 44/29/2/3. Gate + single-model flags: failures caught 5/27 -> 5/29, working compounds flagged 1/37 -> 3/44 (all three [M(tBu2N3)], Ag and Au were cond: dimer flags -26.8/-34.7/-39.1 kcal/mol on the monomer drawing; the real compounds are tetramers that sublime). Pair concordance (90 -> 114 pairs; S09 has no failure left, S11 enters): lig_min 0.472 -> 0.496, BDE_min 0.578 -> 0.579, Delta E_dimer 0.444 -> 0.461. Spearman TGA residue vs BDE_min -0.418 -> -0.419 (n = 45; S09 -0.26 with the residue on [Yb(dpamd)3]). As in the first pass, only BDE_min ranks the failure worse in more than 55 % of pairs; the pairs share compounds, so no significance is claimed.
+
+## 2026-12-21 — test_19 margin
+
+- Delta E_form/v_M vs legacy proxy AUROC margin lowered 0.20 -> 0.10 (now +0.161 on 130 records, +0.183 on 160; decision in README §4.2). Data unchanged. Report wording: "높은 변별력" -> "높지만 절대값은 보통 수준인 변별력", "압도적 변별력" -> "더 높은 변별력".
+
 ## 2026-12-22 — Section 18 card 4: decomposition pathways by ligand family
 
 - New `scripts/benchmark/ligand_decomposition_section.py`, appended to the Section 18 technical cards: the 316 ligand fragments of the 102 precursors go into 13 families (+other, 11 fragments) by ordered SMARTS rules; per family the precursor count, median BDE_min (active MLIP) and the decomposition pathways and design levers from the literature, each marked by its basis (literature / textbook / this report). Rows marked textbook (imido, silylamide, neutral pi, carbonyl, adducts, methyl) were not checked against a specific paper. The RSC 2025 Dalton review (10.1039/D4DT02608J) could not be read (403) and is not cited.
 - beta-diketonate and amidinate median BDE_min (29.4, 37.7) are low because of the kappa1-drawn chelate SMILES (fix deferred); the card says so. `tests/test_ligand_decomposition.py` checks the rules, the 316-instance total and the card in both HTML files.
+- Merged into dev_sw (PR #4): the card recomputes on the BDE v2 data; beta-diketonate / amidinate medians 21.6 / 42.8 kcal/mol, other families within 2.2.
+
+## 2026-12-21 — CpZr walkthrough figure
+
+- `pres_sec04_fig02b_cpzr_qa_walkthrough.svg` edited by hand to the BDE v2 data: MACE-MP bar removed, bars 68.5 / 86.6 / 87.3, median 86.6, sigma 8.7 (Medium), Delta E_dimer -0.66, Delta G_373 +26.0. Step 2 BDE_min 80.1 (eta1-era geometry) -> 68.5 in the figure and in `tab_presentation.html`.
 
 ## 2026-12-22 — Section 18 card 5: Group 4 ligand-swap series vs measured decomposition temperature
 
@@ -198,6 +268,7 @@
 - Card 4 dialkylamide row: removed the unsourced claim that NEtMe lowers T_dec; the curated Zr/Hf values show TEMA 25-40 C above TDMA.
 - Zenodo Group 4 values not used (same compound listed with conflicting values, e.g. TDEAT 300 and 140 C).
 - New `tests/test_group4_series.py` (3 tests).
+- Merged into dev_sw (PR #4): the card recomputes on the BDE v2 data: homoleptic amides rho 0.97 (unchanged), all 9 rho 0.58; Cp swaps -13.8 / -7.1 kcal/mol; Omni matches 6/9 swaps (TDMAH -> TEMAH is now +0.3, below the 1 kcal/mol tolerance).
 
 ## 2026-12-22 — Literature T_dec collection and composition-only model (no MLIP)
 
@@ -209,9 +280,29 @@
 - New `tests/test_tdec_literature.py` (2 tests).
 - Group 4 amide test (`scripts/benchmark/tdec_composition/group4_amide_pairwise.py`): 30 Ti/Zr/Hf amide rows, 7 sources, 104 within-source pairs, pairwise logistic regression on topology-only pathway features (amide beta-H by carbon type and chelate ring, gamma-H, dative amine, Cp, pendant donors, azolates). Within US11447859B2 (leave one compound out) 0.88; held-out sources 0.64 (permutation p = 0.05) vs 0.72 for the generic composition features. Chelated amide N and dative amine raise T_dec; pyrazolate (-80 C) and pendant-donor effects appear in one patent each, so they cannot transfer. Fixed three MeN(CH2CHMeNMe)2M(NMe2)2 SMILES that had an N-N bond.
 
+## 2026-12-22 — third pass on the literature failed-precursor candidates
+
+- Decision in README §4.2. Counts (negative/conditional/not_failure/insufficient/unverified) 47/24/14/8/11 -> 41/29/16/11/7. Every quote was re-read in its source context, every DOI resolved in CrossRef, project-DB ids and counts checked, and OpenAlex, Europe PMC and CrossRef searched for a deposition use of the negative compounds. `python scripts/data/verify_failed_precursor_evidence.py`: 129/129 quotes on the cited page (111 before).
+- 10 labels changed: 003 Ta(NEt2)5, 009 (allyl)Co(CO)3, 025 Ag(hfac)-glyme, 062 [Co(acac)2]4, 064 [Zn(acac)2]n negative -> conditional (films deposited from them elsewhere: abstracts read for 003, 025, 062, 064; for 009 only as cited by the patent); 051 CuCl2 negative -> insufficient (used in ALD tests in 2022); 019 Me2Au(acac) unverified -> not_failure; 101 Er(thd)3 unverified -> insufficient; 099 Ti(NMe2)4 unverified -> not_failure and 103 Ge(II)/Pb(II) amidinates unverified -> insufficient, after Jin 2015 and Samii 2021 (CC BY 4.0, Europe PMC XML) were saved in `docs/literature/failed_precursors/pdf/`.
+- Scope and content: Me2Pt(nbd) removed from 050 (the cited review itself lists it as an MOCVD precursor); 037 limited to non-fluorinated alkoxides; 085 now rests on the primary TGA (Park 2021, already local); claims without a source removed from `mechanism` (005, 008, 012, 047, 087) or marked as such (022, 096); failure_stage corrected (005, 008, 009); citation errors fixed (031 URL, 058 DOI, 087-089 page), missing quoted source added (006, 010, 011), duplicate source removed (073, 088). Each of the 41 changed records says in its note what changed.
+- Still unverified (7): 001, 002, 097 have a provisional reading in their note (abstract or online text read, no local copy); 013, 014, 100 lack only a source for "no reaction with water"; the compounds of 102 are not identified.
+- `literature_matched_series_eval.json` is not affected by the label changes. Open: it has no residue for [AuMe2(Et2dtc)], although Brown 2025 (p. 4) reports ~20 %.
+
+## 2026-12-23 — corrections to the literature T_dec set
+
+- `database/external/tdec_literature_2026/records.csv`, 264 -> 260 rows: the iPr-DAD ligand was drawn with n-propyl on one N in 6 rows of US10253408B2 (Co No. 2, 3, 5, 6; Ni No. 30; Mn No. 39), now isopropyl on both; the 4 compounds of US9082611B2 were entered in both the `g4` and `silicon` batches, now once each (Zr in `g4`, Si in `silicon`). Co No. 2/5 and 3/6 stay: the patent draws them as separate compounds that differ in which ligand is the dative diimine and which the dianion, a distinction our SMILES do not encode.
+- Checked against both patents (Google Patents text and drawings, 2026-12-23): US10253408B2 defines iPr as isopropyl and Pr as propyl, makes all six compounds from N,N'-diisopropyl-1,4-diaza-1,3-butadiene, and the 1H NMR of No. 30 has two 6H doublets and two 1H multiplets (two iPr groups); only No. 9 uses the n-propyl ligand. Its Tables 1-3 and Table 1 of US9082611B2 (140/160/360/200 C, one value per compound) match the rows.
+- `derived/literature_table.csv` and `literature_eval.json` regenerated. They had not been rerun after 360cba3 corrected three chelate SMILES, so this run includes that change too. Still 156 modelled rows and 148 compounds; held-out-source RF metal+ligand ranking 0.63, 95% CI 0.45-0.71 (0.65, 0.46-0.73 just before this correction). The conclusion is unchanged: not distinguishable from chance. The Group 4 amide result is identical.
+- `tests/test_tdec_literature.py`: 2 new tests (iPr-DAD alkyls, no compound entered twice).
+
 ## 2026-12-25 — DB explorer: textbook-style 2D drawings of pi ligands
 
 - New `scripts/benchmark/hapto_depict.py`, used first by `html_common.render_mol2d_svg` for metal SMILES: Cp, arenes, dienes, pentadienyl and COD are drawn with one line from the metal to the centre of the bound atoms (midpoint for eta2), a circle in eta5 rings, open-chain pi ligands curved with the mouth toward the metal, two-ligand sandwiches laid out in a line, and no charges that only come from the dative notation.
 - Reads all three notations in the database: one dative bond per bound atom, one dative bond for the whole pi system, and sigma-bonded Cp (drawn eta5 only when the metal has at most two such rings, so Cp4M keeps its mixed hapticity). Several metals, bridging pi ligands and pi ligands that are also sigma-bonded fall back to the plain RDKit drawing.
 - `draw()` restores RDKit's CoordGen preference afterwards; leaving it switched caused "unrecognized bond type" warnings in later sections.
 - 1,5-COD bound through both C=C is drawn as the usual tub projection (both double bonds facing the metal, one CH2CH2 bridge behind and one in front) with a line from the metal to each C=C, instead of a flat octagon with one line to its centre.
+
+## 2026-12-25 — main merged into dev_sw (PR #5, pi-ligand drawings)
+
+- `LOG.md` conflict: both sides kept. The two HTML files were regenerated with `generate_html.py`, not merged by hand.
+- `pytest tests`: 90 passed, 2 failed (test_05, test_09, environment-only). DB explorer cards (Cp, COD, DOI pills) checked in the browser pane.

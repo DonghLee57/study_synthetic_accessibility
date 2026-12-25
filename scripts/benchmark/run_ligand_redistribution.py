@@ -4,8 +4,9 @@ Every species (heteroleptic + homoleptic analogues) goes through one identical p
   1. 3 RDKit ETKDGv3 conformers (seeds 42/7/2026; coordination-template fallback),
   2. SevenNet-0 LBFGS relaxation (fmax 0.04 eV/A, <=150 steps, FIRE safeguard);
      unconverged species continued from the stored geometry (--mode refine: LBFGS 800 + FIRE 600),
-  3. lowest-energy conformer kept; MACE-OMol / MACE-MP-0 / ORB-v3-omol single points
-     on that SevenNet-0 geometry (same convention as the 4-uMLIP SAPIS ensemble).
+  3. lowest-energy conformer kept; MACE-OMol / ORB-v3-omol single points
+     on that SevenNet-0 geometry (same convention as the 3-uMLIP SAPIS ensemble; MACE-MP-0 is
+     not evaluated since 2026-12-16, its older values stay in the MACE files, unread).
 
 Modes (run from repo root):
   python scripts/benchmark/run_ligand_redistribution.py --mode sevenn          # main env
@@ -48,7 +49,6 @@ SEVENN_MODEL = mlip.label()  # display name of the active SevenNet model in per-
 PERMODEL_OUT = {
     SEVENN_MODEL: mlip.data_path("ligand_redistribution_permodel.json"),
     "MACE-OMol": mlip.data_path("ligand_redistribution_permodel_mace_omol.json", "mace"),
-    "MACE-MP-0": mlip.data_path("ligand_redistribution_permodel_mace_mp.json", "mace"),
     "ORB-v3-omol": mlip.data_path("ligand_redistribution_permodel.json", "orb-v3-omol"),
 }
 EV_TO_KCAL = 23.0605
@@ -71,11 +71,13 @@ def _reactions() -> List[Dict[str, Any]]:
     return out
 
 
-def _init_worker() -> None:
+def _init_worker(workers: int = 1) -> None:
     global _CALC
     import torch
 
     torch.set_num_threads(2)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6 / workers)  # a full GPU spills to host memory on Windows (CLAUDE.md)
     _CALC = mlip.make_calculator()
 
 
@@ -139,7 +141,7 @@ def run_sevenn(workers: int) -> None:
     todo = [s for s in species if s not in done]
     print(f"{sum(r.get('applicable', False) for r in rxs)} reactions, {len(species)} species, {len(todo)} to relax")
     t0 = time.time()
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as ex:
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(workers,)) as ex:
         futs = {ex.submit(_relax_species, s): s for s in todo}
         for k, f in enumerate(as_completed(futs), 1):
             res = f.result()
@@ -180,7 +182,7 @@ def run_refine(workers: int) -> None:
     todo = [s for s in data["species"] if s.get("ok") and not s.get("converged")]
     print(f"refining {len(todo)} unconverged species", flush=True)
     t0 = time.time()
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as ex:
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(workers,)) as ex:
         futs = {ex.submit(_refine_one, s): s["smiles"] for s in todo}
         for k, f in enumerate(as_completed(futs), 1):
             res = f.result()
@@ -223,10 +225,10 @@ def _relax_variant(job: Tuple[str, Tuple[int, ...]]) -> Dict[str, Any]:
 _SPECIES: Dict[str, Any] = {}
 
 
-def _init_hapto(species: Dict[str, Any]) -> None:
+def _init_hapto(species: Dict[str, Any], workers: int) -> None:
     global _SPECIES
     _SPECIES = species
-    _init_worker()
+    _init_worker(workers)
 
 
 def run_hapto(workers: int) -> None:
@@ -254,7 +256,7 @@ def run_hapto(workers: int) -> None:
         jobs += [(smi, v) for v in hapticity_variants(len(ligs))]
     print(f"{len(jobs)} hapticity variants", flush=True)
     t0 = time.time()
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_hapto, initargs=(by_smi,)) as ex:
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_hapto, initargs=(by_smi, workers)) as ex:
         futs = {ex.submit(_relax_variant, j): j for j in jobs}
         for k, f in enumerate(as_completed(futs), 1):
             smi, v = futs[f]
@@ -320,6 +322,7 @@ def run_permodel_prep(eta1_source: str) -> None:
 
     Starts per species: the SevenNet-0 eta1 minimum (RDKit atom order, from `eta1_source`) and, for
     Cp-type species, the first eta5 variant at each count k = n, n-1, n-2 built by hapticity.py.
+    A species already in PERMODEL_STARTS keeps its stored starts (its per-model results came from them).
     """
     from rdkit import Chem
     from element_physics import find_central_atom_intrinsic
@@ -329,8 +332,15 @@ def run_permodel_prep(eta1_source: str) -> None:
         ref = {x["smiles"]: x for x in json.load(fh)["species"] if x.get("ok")}
     rxs = _pi_reactions()
     species = sorted({r["heteroleptic_smiles"] for r in rxs} | {p["smiles"] for r in rxs for p in r["products"]})
+    stored: Dict[str, Any] = {}
+    if os.path.exists(PERMODEL_STARTS):
+        with open(PERMODEL_STARTS, "r", encoding="utf-8") as fh:
+            stored = {x["smiles"]: x for x in json.load(fh)["species"]}
     out = []
     for smi in species:
+        if smi in stored:
+            out.append(stored[smi])
+            continue
         mol = Chem.AddHs(Chem.MolFromSmiles(smi))
         c = find_central_atom_intrinsic(mol)[0]
         ligs = cp_ligands(mol, c)
@@ -360,19 +370,18 @@ def _pm_make_calc(model: str):
     if model == "MACE-OMol":
         from mace.calculators import mace_omol
         return mace_omol(model="extra_large", device="cpu", default_dtype="float64"), True
-    if model == "MACE-MP-0":
-        from mace.calculators import mace_mp
-        return mace_mp(model="small", device="cpu", default_dtype="float64"), False
     from orb_models.forcefield import pretrained
     from orb_models.forcefield.calculator import ORBCalculator
     orbff = pretrained.orb_v3_conservative_omol(device="cpu", precision="float32-high", compile=False)
     return ORBCalculator(orbff, device="cpu"), True
 
 
-def _pm_init(model: str, threads: int) -> None:
+def _pm_init(model: str, threads: int, workers: int) -> None:
     global _PM_CALC, _PM_OMOL
     import torch
     torch.set_num_threads(threads)
+    if torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(0.6 / workers)  # a full GPU spills to host memory on Windows (CLAUDE.md)
     _PM_CALC, _PM_OMOL = _pm_make_calc(model)
 
 
@@ -423,7 +432,7 @@ def run_permodel_relax(model: str, workers: int) -> None:
     print(f"[{model}] {len(jobs)} relaxations", flush=True)
     t0 = time.time()
     threads = max(1, (os.cpu_count() or 4) // workers)
-    with ProcessPoolExecutor(max_workers=workers, initializer=_pm_init, initargs=(model, threads)) as ex:
+    with ProcessPoolExecutor(max_workers=workers, initializer=_pm_init, initargs=(model, threads, workers)) as ex:
         futs = [ex.submit(_pm_relax, j) for j in jobs]
         for n, f in enumerate(as_completed(futs), 1):
             res = f.result()
@@ -493,11 +502,10 @@ def _single_points(calcs: Dict[str, Any], omol: Dict[str, bool], out_path: str) 
 
 
 def run_eval_mace() -> None:
-    from mace.calculators import mace_mp, mace_omol
+    from mace.calculators import mace_omol
 
-    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float64"),
-             "MACE-MP-0": mace_mp(model="small", device="cpu", default_dtype="float64")}
-    _single_points(calcs, {"MACE-OMol": True, "MACE-MP-0": False}, MACE_OUT)
+    calcs = {"MACE-OMol": mace_omol(model="extra_large", device="cpu", default_dtype="float64")}
+    _single_points(calcs, {"MACE-OMol": True}, MACE_OUT)
 
 
 def run_eval_orb() -> None:
@@ -524,7 +532,7 @@ def run_aggregate() -> None:
             with open(path, "r", encoding="utf-8") as fh:
                 for smi, row in json.load(fh).items():
                     energies.setdefault(smi, {}).update(row)
-    models = [SEVENN_MODEL, "MACE-OMol", "MACE-MP-0", "ORB-v3-omol"]
+    models = [SEVENN_MODEL, "MACE-OMol", "ORB-v3-omol"]
     out = []
     # re-enumerate so classification fixes (e.g. cod as L-type) apply without re-relaxing
     for r in _reactions():
@@ -580,9 +588,9 @@ def _apply_permodel(out: List[Dict[str, Any]], models: List[str]) -> None:
 
     A model counts for a reaction only if every Cp-type ring in every species ends eta5 or eta1
     (no eta0 detachment, no eta2-4 slippage) at that model's minimum. Median, spread and sign
-    consensus use the valid models. The reaction is usable when >= 3 models are valid, or (OMol-pair
-    rule) when both OMol-trained models are valid and differ by <= OMOL_PAIR_MAX_GAP_KCAL. The pair
-    rule exists because the MPtrj-trained models (SevenNet-0, MACE-MP-0) slip Cp rings even at their
+    consensus use the valid models. The reaction is usable when >= 3 models (all three) are valid, or
+    (OMol-pair rule) when both OMol-trained models are valid and differ by <= OMOL_PAIR_MAX_GAP_KCAL. The
+    pair rule exists because the MPtrj-trained models (SevenNet-0, MACE-MP-0) slip Cp rings even at their
     own minima, while both OMol models reproduce known metallocene hapticities (e.g. TiCp4 eta5x2/eta1x2).
     """
     pm: Dict[str, Dict[str, Any]] = {}

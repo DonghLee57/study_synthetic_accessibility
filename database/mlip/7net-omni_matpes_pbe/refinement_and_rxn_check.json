@@ -8,15 +8,7 @@
       "neg_control_pass": "2/10",
       "neg_control_tnr_pct": 80.0
     },
-    "newly_rescued_precursors": [
-      {
-        "id": "PREC_SI_01",
-        "name": "DIPAS",
-        "old_sa": 4.94,
-        "new_sa": 2.242,
-        "v_min": 34.0
-      }
-    ],
+    "newly_rescued_precursors": [],
     "expanded_75_topology": {
       "total": 75,
       "pi_haptic_complexes": 17,
@@ -50,10 +42,10 @@
         "id": "SYN_TEMAH",
         "name": "HfCl4 + 4 LiNMeEt -> Hf(NMeEt)4 + 4 LiCl(gas)",
         "delta_e_kcal_mol": {
-          "SevenNet-Omni (MatPES-PBE)": -47.83
+          "SevenNet-Omni (MatPES-PBE)": -47.8
         },
         "delta_e_with_solid_licl_kcal_mol": {
-          "SevenNet-Omni (MatPES-PBE)": -232.55
+          "SevenNet-Omni (MatPES-PBE)": -232.52
         }
       }
     ]

@@ -310,18 +310,36 @@ SIGMA_CLASH_VDW = 0.60  # a sigma donor closer than this x Bondi vdW sum to anot
 N_EMBED_SEEDS = 10  # core embeddings tried (seed, seed+1, ...) until the sigma donors are clear
 
 
-def _set_sigma_bond_lengths(mol_h: Chem.Mol, center: int, core: List[int], core_pos: np.ndarray) -> np.ndarray:
-    """Move each single-donor sigma ligand rigidly along its M-X direction to the R_cov sum.
+def set_sigma_bond_lengths(mol_h: Chem.Mol, center: int, core: List[int], core_pos: np.ndarray) -> np.ndarray:
+    """Move each single-donor sigma ligand (single or dative M-X bond) rigidly along M-X to the R_cov sum.
 
     UFF on the placeholder core leaves carbonyls at Ir-C 2.5 A (1.2 x R_cov); the stretched CO then
-    leaves the metal during relaxation. ``core_pos`` is relative to the center (A), in ``core`` order.
+    leaves the metal during relaxation. Multiple bonds (M=O, M=N) are left alone: they are shorter
+    than the single-bond R_cov sum. If the shifted ligand comes closer than SIGMA_CLASH_VDW x the
+    Bondi vdW sum to an atom outside it, it is turned about X so that its other atoms point away
+    from the metal and spun about M-X to the clearest of 36 angles (ETKDG left an F of Ni(PF3)4
+    pointing at Ni; the shift alone put F-F at 1.53 A).
+    ``core_pos`` is relative to the center (A), in ``core`` order.
     """
+    from element_physics import BONDI_VDW_RADII
+
+    def vdw(i: int) -> float:
+        sym = mol_h.GetAtomWithIdx(i).GetSymbol()
+        return BONDI_VDW_RADII.get(sym, float(covalent_radii[atomic_numbers[sym]]) + 0.70)
+
+    def clearance(branch: set) -> float:
+        rest = [k for k in core if k not in branch and k != center]
+        return min((float(np.linalg.norm(pos[at[j]] - pos[at[k]])) / (vdw(j) + vdw(k)) for j in branch for k in rest),
+                   default=9.9)
+
     pos = core_pos.copy()
     at = {old: k for k, old in enumerate(core)}
     rm = float(covalent_radii[mol_h.GetAtomWithIdx(center).GetAtomicNum()])
     for nb in mol_h.GetAtomWithIdx(center).GetNeighbors():
         x = nb.GetIdx()
         if x not in at or nb.GetAtomicNum() == 1:
+            continue
+        if mol_h.GetBondBetweenAtoms(center, x).GetBondType() not in (Chem.BondType.SINGLE, Chem.BondType.DATIVE):
             continue
         branch, stack = {x}, [x]
         while stack:
@@ -338,6 +356,121 @@ def _set_sigma_bond_lengths(mol_h: Chem.Mol, center: int, core: List[int], core_
             shift = (r - d) * pos[at[x]] / d
             for j in branch:
                 pos[at[j]] += shift
+            tail = [at[j] for j in branch if j != x]
+            if tail and clearance(branch) < SIGMA_CLASH_VDW:
+                u = pos[at[x]] / np.linalg.norm(pos[at[x]])
+                c = pos[tail].mean(axis=0) - pos[at[x]]
+                if np.linalg.norm(c) > 1e-6:
+                    rel = (pos[tail] - pos[at[x]]) @ _rotation(c / np.linalg.norm(c), u).T
+                    best, best_clear = None, -1.0
+                    for th in np.linspace(0, 2 * np.pi, 36, endpoint=False):
+                        pos[tail] = pos[at[x]] + rel @ _axis_rot(u, th).T
+                        cl = clearance(branch)
+                        if cl > best_clear:
+                            best, best_clear = pos[tail].copy(), cl
+                    pos[tail] = best
+    return pos
+
+
+# Elements that are not metals: a monodentate ligand branch made only of these is a terminal ligand.
+_NONMETAL_Z = frozenset({1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 32, 33, 34, 35, 36, 51, 52, 53, 54})
+
+
+def d_electron_count(mol_h: Chem.Mol, center: int) -> Optional[int]:
+    """d-electron count of a d-block ``center``: group number minus the formal oxidation state, which is the
+    formal charge plus the bond orders of the non-dative (X-type) bonds. ``None`` outside the d-block.
+    Ni(PF3)4 -> Ni(0) d10; Cl2Pt(PMe3)2 -> Pt(II) d8."""
+    z = mol_h.GetAtomWithIdx(center).GetAtomicNum()
+    if 21 <= z <= 30:
+        group = z - 18
+    elif 39 <= z <= 48:
+        group = z - 36
+    elif z == 57 or 72 <= z <= 80:
+        group = 3 if z == 57 else z - 68
+    else:
+        return None
+    atom = mol_h.GetAtomWithIdx(center)
+    ox = atom.GetFormalCharge() + sum(int(round(b.GetBondTypeAsDouble())) for b in atom.GetBonds()
+                                      if b.GetBondType() != Chem.BondType.DATIVE)
+    return group - ox
+
+
+def _fit_polyhedron(dirs: np.ndarray, ideal: np.ndarray) -> Tuple[np.ndarray, Tuple[int, ...]]:
+    """Proper rotation R and assignment p (ligand k -> vertex p[k]) that best map ``ideal`` onto the unit
+    vectors ``dirs`` (least squares, every permutation tried: CN <= 6)."""
+    best = (np.inf, np.eye(3), tuple(range(len(dirs))))
+    for perm in itertools.permutations(range(len(ideal)), len(dirs)):
+        v = ideal[list(perm)]
+        u_, _, vt = np.linalg.svd(v.T @ dirs)
+        d = np.sign(np.linalg.det(vt.T @ u_.T)) or 1.0
+        rot = vt.T @ np.diag([1.0, 1.0, d]) @ u_.T
+        res = float(np.sum((v @ rot.T - dirs) ** 2))
+        if res < best[0] - 1e-9:
+            best = (res, rot, perm)
+    return best[1], best[2]
+
+
+def regularize_monodentate_centers(mol_h: Chem.Mol, pos: np.ndarray) -> np.ndarray:
+    """Turn the ligands of each monodentate dative metal center onto the ideal polyhedron.
+
+    RDKit leaves a metal with dative bonds UNSPECIFIED, and the distance bounds then allow any L-M-L angle
+    of ~70-180 deg: ETKDG gave Ni(PF3)4 and Pt(PF3)4 near square planar (P-M-P 165/171 deg), and 20 seeds
+    never gave a tetrahedron. For a coordination center with a dative bond, no pi group, 2-6 neighbors,
+    only terminal ligands (no chelate ring, no metal in the ligand) and no covalent bond except to a one-atom
+    ligand (H, halide, oxo), each ligand is turned rigidly about the center onto the vertex of the ideal
+    polyhedron (CN4: square planar for d8, else tetrahedral) found by a least-squares fit and turned about
+    its donor so that the centroid of the donor's substituents lies on the M-L axis, away from the metal
+    (the ETKDG tilt left two F of the PF3 in AuCl(PF3) 2.9 A from Au, and the relaxation bound F to Au and
+    dropped PF3); then ``set_sigma_bond_lengths`` puts each M-L at the R_cov sum. A covalent bond to a larger ligand is excluded
+    because SMILES often draws a chelate kappa1 (Ru(CO)2(mhdk)2, Ag(fod)(PEt3)): its graph CN is not the real
+    one. Returns new positions (A).
+    """
+    from element_physics import hapto_groups, is_coordination_center_atom
+    from tmc_sa_scorer import _ideal_coordination_unit_vectors
+
+    pos = np.asarray(pos, dtype=float).copy()
+    every = list(range(mol_h.GetNumAtoms()))
+    for atom in mol_h.GetAtoms():
+        c = atom.GetIdx()
+        if not is_coordination_center_atom(atom.GetSymbol(), atom.GetAtomicNum()):
+            continue
+        if not any(b.GetBondType() == Chem.BondType.DATIVE for b in atom.GetBonds()) or hapto_groups(mol_h, c):
+            continue
+        if any(b.GetBondType() != Chem.BondType.DATIVE and b.GetOtherAtom(atom).GetDegree() > 1 for b in atom.GetBonds()):
+            continue  # covalent bond to a polyatomic ligand: possibly a kappa1-drawn chelate
+        nbs = [nb.GetIdx() for nb in atom.GetNeighbors()]
+        if not 2 <= len(nbs) <= 6:
+            continue
+        branches = []
+        for x in nbs:
+            branch, stack = {x}, [x]
+            while stack:
+                for y in mol_h.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                    j = y.GetIdx()
+                    if j != c and j not in branch:
+                        branch.add(j)
+                        stack.append(j)
+            branches.append(sorted(branch))
+        if any(set(nbs) & set(br) - {x} for x, br in zip(nbs, branches)):
+            continue  # chelate or bridge
+        if any(mol_h.GetAtomWithIdx(j).GetAtomicNum() not in _NONMETAL_Z for br in branches for j in br):
+            continue  # cluster or metal-containing ligand
+        dirs = np.array([(pos[x] - pos[c]) / max(1e-9, float(np.linalg.norm(pos[x] - pos[c]))) for x in nbs])
+        square = len(nbs) == 4 and d_electron_count(mol_h, c) == 8
+        ideal = _ideal_coordination_unit_vectors(len(nbs), atom.GetAtomicNum(), square_planar=square)
+        rot, perm = _fit_polyhedron(dirs, ideal)
+        for k, br in enumerate(branches):
+            turn = _rotation(dirs[k], rot @ ideal[perm[k]])
+            pos[br] = (pos[br] - pos[c]) @ turn.T + pos[c]
+            x = nbs[k]
+            subs = [y.GetIdx() for y in mol_h.GetAtomWithIdx(x).GetNeighbors() if y.GetIdx() != c]
+            if subs:  # point the donor's substituents away from the metal (lone pair at M, M-C-O linear)
+                lp = pos[subs].mean(axis=0) - pos[x]
+                if np.linalg.norm(lp) > 1e-6:
+                    out = pos[x] - pos[c]
+                    turn = _rotation(lp / np.linalg.norm(lp), out / np.linalg.norm(out))
+                    pos[br] = (pos[br] - pos[x]) @ turn.T + pos[x]
+        pos = set_sigma_bond_lengths(mol_h, c, every, pos - pos[c]) + pos[c]
     return pos
 
 
@@ -361,7 +494,26 @@ def sigma_donor_clearance(mol_h: Chem.Mol, center: int, pos: np.ndarray, pi_atom
     return best
 
 
-def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.ndarray]:
+def sigma_bond_deviation(mol_h: Chem.Mol, center: int, pos: np.ndarray, pi_atoms: set) -> float:
+    """Largest |d / (R_cov(M) + R_cov(X)) - 1| over single/dative sigma donors, chelating ones included.
+
+    ``set_sigma_bond_lengths`` cannot move a chelate ring donor: the hapto embed of Cu(hfac)(vtms)
+    left one hfac O at 2.66 A (1.35 x) for seed 42 and 1.75 A for seed 43.
+    """
+    zc = mol_h.GetAtomWithIdx(center).GetAtomicNum()
+    worst = 0.0
+    for b in mol_h.GetAtomWithIdx(center).GetBonds():
+        nb = b.GetOtherAtom(mol_h.GetAtomWithIdx(center))
+        if nb.GetIdx() in pi_atoms or nb.GetAtomicNum() == 1:
+            continue
+        if b.GetBondType() not in (Chem.BondType.SINGLE, Chem.BondType.DATIVE):
+            continue
+        r = float(covalent_radii[zc] + covalent_radii[nb.GetAtomicNum()])
+        worst = max(worst, abs(float(np.linalg.norm(pos[nb.GetIdx()] - pos[center])) / r - 1.0))
+    return worst
+
+
+def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42, require_bonded: bool = False) -> Optional[np.ndarray]:
     """3D coordinates for a complex whose pi-ligands are written with dative bonds (``->``).
 
     Plain ETKDG treats every dative bond as a 2-center bond, so eta5 rings come out tilted with
@@ -371,9 +523,13 @@ def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.
     face-on: donor centroid on the direction at ``d = sqrt(r^2 - rho^2)`` from the metal, where
     ``r = R_cov(M) + R_cov(C)`` and ``rho`` is the mean donor-centroid radius, ring normal along
     the direction (bulk away from the metal), rotated about it to maximize the closest contact.
-    Sigma donors off their covalent distance are moved to it (``_set_sigma_bond_lengths``); if a sigma
-    donor still clashes with another ligand (``sigma_donor_clearance`` < SIGMA_CLASH_VDW), the core is
-    re-embedded with the next seed, up to N_EMBED_SEEDS, keeping the clearest geometry.
+    Sigma donors off their covalent distance are moved to it (``set_sigma_bond_lengths``); if a sigma
+    donor still clashes with another ligand (``sigma_donor_clearance`` < SIGMA_CLASH_VDW) or a chelating
+    donor is still off its covalent distance (``sigma_bond_deviation`` > SIGMA_BOND_TOL), the core is
+    re-embedded with the next seed, up to N_EMBED_SEEDS, keeping the clearest geometry. The
+    chelate check applies only with ``require_bonded`` (start geometries used without relaxation):
+    for Cu(hfac)(vtms) the bonded seed relaxes (7net-omni, fmax 0.02) to a minimum 0.24 eV above
+    the one reached from seed 42, so relaxed features keep the default.
     Returns positions in ``mol_h`` atom order (A), or ``None`` if the complex has no pi-ligand.
     """
     from element_physics import hapto_groups  # local import: element_physics imports this module lazily
@@ -383,7 +539,7 @@ def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.
         return None
     frags = _pi_fragments(mol_h, center, groups)
     pi_atoms = {i for g in groups for i in g}
-    best, best_clear = None, -1.0
+    best, best_key = None, (False, -1.0)
     for k in range(N_EMBED_SEEDS):
         pos = _place_hapto(mol_h, center, groups, frags, seed + k)
         if pos is None:
@@ -391,10 +547,11 @@ def embed_hapto_3d(mol_h: Chem.Mol, center: int, seed: int = 42) -> Optional[np.
                 return None
             continue
         clear = sigma_donor_clearance(mol_h, center, pos, pi_atoms)
-        if clear >= SIGMA_CLASH_VDW:
+        bonded = not require_bonded or sigma_bond_deviation(mol_h, center, pos, pi_atoms) <= SIGMA_BOND_TOL
+        if clear >= SIGMA_CLASH_VDW and bonded:
             return pos
-        if clear > best_clear:
-            best, best_clear = pos, clear
+        if (bonded, clear) > best_key:
+            best, best_key = pos, (bonded, clear)
     return best
 
 
@@ -406,7 +563,7 @@ def _place_hapto(mol_h: Chem.Mol, center: int, groups: List[List[int]], frags: L
     if got is None:
         return None
     core_pos, dirs = got
-    core_pos = _set_sigma_bond_lengths(mol_h, center, core, core_pos)
+    core_pos = set_sigma_bond_lengths(mol_h, center, core, core_pos)
     pos = np.zeros((mol_h.GetNumAtoms(), 3))
     pos[core] = core_pos
     placed = list(core)

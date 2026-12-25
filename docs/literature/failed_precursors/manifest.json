@@ -1,0 +1,3126 @@
+[
+ {
+  "id": "vikulova2024AgPrecursors",
+  "name": "Ag CVD/ALD precursor review",
+  "year": 2024,
+  "authors": "Evgeniia S. Vikulova, Svetlana I. Dorovskikh, Tamara V. Basova, Aleksander A. Zheravin, Natalya B. Morozova",
+  "title": "Silver CVD and ALD Precursors: Synthesis, Properties, and Application in Deposition Processes",
+  "journal": "Molecules",
+  "volume": "29",
+  "issue": "23",
+  "pages": "5705",
+  "doi": "10.3390/molecules29235705",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11643892.1/PMC11643892.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Silver CVD and ALD Precursors: Synthesis, Properties, and Application in Deposition Processes",
+   "verified_container": "Molecules",
+   "verified_year": 2024,
+   "verified_authors": "Evgeniia S. Vikulova, Svetlana I. Dorovskikh, Tamara V. Basova, Aleksander A. Zheravin, Natalya B. Morozova"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/vikulova2024AgPrecursors.pdf",
+   "size_kb": 14529,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-018",
+   "LITNEG-023",
+   "LITNEG-024",
+   "LITNEG-025",
+   "LITNEG-026",
+   "LITNEG-027",
+   "LITNEG-028",
+   "LITNEG-029",
+   "LITNEG-030",
+   "LITNEG-031",
+   "LITNEG-032",
+   "LITNEG-033",
+   "LITNEG-034",
+   "LITNEG-035",
+   "LITNEG-036",
+   "LITNEG-037",
+   "LITNEG-038"
+  ],
+  "evidence_for": [
+   "LITNEG-018",
+   "LITNEG-023",
+   "LITNEG-024",
+   "LITNEG-025",
+   "LITNEG-026",
+   "LITNEG-027",
+   "LITNEG-028",
+   "LITNEG-029",
+   "LITNEG-030",
+   "LITNEG-031",
+   "LITNEG-032",
+   "LITNEG-033",
+   "LITNEG-034",
+   "LITNEG-035",
+   "LITNEG-036",
+   "LITNEG-037",
+   "LITNEG-038"
+  ]
+ },
+ {
+  "id": "vikulova2022AgFluorinatedDiketonates",
+  "name": "Ag fluorinated beta-diketonates",
+  "year": 2022,
+  "authors": "Evgeniia S. Vikulova, Taisiya S. Sukhikh, Sergey A. Gulyaev, Igor Yu. Ilyin, Natalia B. Morozova",
+  "title": "Structural Diversity of Silver Fluorinated β-Diketonates: Effect of the Terminal Substituent and Solvent",
+  "journal": "Molecules",
+  "volume": "27",
+  "issue": "3",
+  "pages": "677",
+  "doi": "10.3390/molecules27030677",
+  "download_url": "https://www.mdpi.com/1420-3049/27/3/677/pdf?version=1643024706",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Structural Diversity of Silver Fluorinated β-Diketonates: Effect of the Terminal Substituent and Solvent",
+   "verified_container": "Molecules",
+   "verified_year": 2022,
+   "verified_authors": "Evgeniia S. Vikulova, Taisiya S. Sukhikh, Sergey A. Gulyaev, Igor Yu. Ilyin, Natalia B. Morozova"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/vikulova2022AgFluorinatedDiketonates.pdf",
+   "size_kb": 5293,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-023"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "park2023BaComplexes",
+  "name": "Ba heteroleptic complexes (PMC10308515)",
+  "year": 2023,
+  "authors": "Chanwoo Park, Heenang Choi, Ga Yeon Lee, Bo Keun Park, Taek-Mo Chung",
+  "title": "Novel Volatile Heteroleptic Barium Complexes Using Tetradentate Ligand and β‑Diketonato Ligand",
+  "journal": "ACS Omega",
+  "volume": "8",
+  "issue": "25",
+  "pages": "22783-22787",
+  "doi": "10.1021/acsomega.3c01697",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10308515.1/PMC10308515.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Novel Volatile Heteroleptic Barium Complexes Using Tetradentate Ligand and β‑Diketonato Ligand",
+   "verified_container": "ACS Omega",
+   "verified_year": 2023,
+   "verified_authors": "Chanwoo Park, Heenang Choi, Ga Yeon Lee, Bo Keun Park, Taek-Mo Chung"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/park2023BaComplexes.pdf",
+   "size_kb": 1670,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-010",
+   "LITNEG-011"
+  ],
+  "evidence_for": [
+   "LITNEG-010"
+  ]
+ },
+ {
+  "id": "park2021SrComplexes",
+  "name": "Sr aminoalkoxide complexes (PMC8223417)",
+  "year": 2021,
+  "authors": "Chanwoo Park, Jeong Min Hwang, Yongmin Go, Heenang Choi, Bo Keun Park, Chang Gyoun Kim, Ji Yeon Ryu, Chang Seop Hong, Taek-Mo Chung",
+  "title": "Synthesis and Crystal Structures of New Strontium Complexes with Aminoalkoxy and β-Diketonato Ligands",
+  "journal": "ACS Omega",
+  "volume": "6",
+  "issue": "24",
+  "pages": "15948-15956",
+  "doi": "10.1021/acsomega.1c01624",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8223417.1/PMC8223417.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis and Crystal Structures of New Strontium Complexes with Aminoalkoxy and β-Diketonato Ligands",
+   "verified_container": "ACS Omega",
+   "verified_year": 2021,
+   "verified_authors": "Chanwoo Park, Jeong Min Hwang, Yongmin Go, Heenang Choi, Bo Keun Park, Chang Gyoun Kim, Ji Yeon Ryu, Chang Seop Hong, Taek-Mo Chung"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/park2021SrComplexes.pdf",
+   "size_kb": 3149,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-011",
+   "LITNEG-013",
+   "LITNEG-085"
+  ],
+  "evidence_for": [
+   "LITNEG-011",
+   "LITNEG-085"
+  ]
+ },
+ {
+  "id": "stienen2022MtfacTMEDA",
+  "name": "M(tfac)2(TMEDA) MOCVD precursors (PMC9379779)",
+  "year": 2022,
+  "authors": "Christian Stienen, Julian Grahl, Christoph Wölper, Stephan Schulz, Georg Bendt",
+  "title": "Fluorinated β-diketonate complexes M(tfac)2(TMEDA) (M = Fe, Ni, Cu, Zn) as precursors for the MOCVD growth of metal and metal oxide thin films",
+  "journal": "RSC Advances",
+  "volume": "12",
+  "issue": "35",
+  "pages": "22974-22983",
+  "doi": "10.1039/d2ra01338j",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9379779.1/PMC9379779.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Fluorinated β-diketonate complexes M(tfac)2(TMEDA) (M = Fe, Ni, Cu, Zn) as precursors for the MOCVD growth of metal and metal oxide thin films",
+   "verified_container": "RSC Advances",
+   "verified_year": 2022,
+   "verified_authors": "Christian Stienen, Julian Grahl, Christoph Wölper, Stephan Schulz, Georg Bendt"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/stienen2022MtfacTMEDA.pdf",
+   "size_kb": 1019,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-061",
+   "LITNEG-062",
+   "LITNEG-063",
+   "LITNEG-064",
+   "LITNEG-065",
+   "LITNEG-066"
+  ],
+  "evidence_for": [
+   "LITNEG-061",
+   "LITNEG-062",
+   "LITNEG-063",
+   "LITNEG-064",
+   "LITNEG-065",
+   "LITNEG-066"
+  ]
+ },
+ {
+  "id": "sperling2018LaiPrCp3IR",
+  "name": "In-situ IR of La(iPrCp)3/H2O ALD (PMC7079703)",
+  "year": 2018,
+  "authors": "Brent A. Sperling, James E. Maslar, Sergei V. Ivanov",
+  "title": "In situ infrared spectroscopy during La2O3 atomic layer deposition using La(iPrCp)3 and H2O",
+  "journal": "Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",
+  "volume": "36",
+  "issue": "3",
+  "pages": "031513",
+  "doi": "10.1116/1.5026488",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7079703.1/PMC7079703.1.xml",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "In situ infrared spectroscopy during La2O3 atomic layer deposition using La(iPrCp)3 and H2O",
+   "verified_container": "Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",
+   "verified_year": 2018,
+   "verified_authors": "Brent A. Sperling, James E. Maslar, Sergei V. Ivanov"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/sperling2018LaiPrCp3IR.xml",
+   "size_kb": 59,
+   "source": "pmc-oa-opendata (AWS), author manuscript XML (no PDF in PMC)",
+   "ext": "xml"
+  },
+  "cited_by": [
+   "LITNEG-090"
+  ],
+  "evidence_for": [
+   "LITNEG-090"
+  ]
+ },
+ {
+  "id": "liu2019ZrO2TDMAZ",
+  "name": "ZrO2 ALD from TDMAZ/O3 (PMC6505036)",
+  "year": 2019,
+  "authors": "Junqing Liu, Junpeng Li, Jianzhuo Wu, Jiaming Sun",
+  "title": "Structure and Dielectric Property of High-k ZrO2 Films Grown by Atomic Layer Deposition Using Tetrakis(Dimethylamido)Zirconium and Ozone",
+  "journal": "Nanoscale Research Letters",
+  "volume": "14",
+  "issue": "1",
+  "pages": "154",
+  "doi": "10.1186/s11671-019-2989-8",
+  "download_url": "https://link.springer.com/content/pdf/10.1186/s11671-019-2989-8.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Structure and Dielectric Property of High-k ZrO2 Films Grown by Atomic Layer Deposition Using Tetrakis(Dimethylamido)Zirconium and Ozone",
+   "verified_container": "Nanoscale Research Letters",
+   "verified_year": 2019,
+   "verified_authors": "Junqing Liu, Junpeng Li, Jianzhuo Wu, Jiaming Sun"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/liu2019ZrO2TDMAZ.pdf",
+   "size_kb": 4778,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-092"
+  ],
+  "evidence_for": [
+   "LITNEG-092"
+  ]
+ },
+ {
+  "id": "vihervaara2023AuThermalALD",
+  "name": "Reductive thermal Au ALD (PMC10176613)",
+  "year": 2023,
+  "authors": "Anton Vihervaara, Timo Hatanpää, Heta-Elisa Nieminen, Kenichiro Mizohata, Mykhailo Chundak, Mikko Ritala",
+  "title": "Reductive Thermal Atomic Layer Deposition Process for Gold",
+  "journal": "ACS Materials Au",
+  "volume": "3",
+  "issue": "3",
+  "pages": "206-214",
+  "doi": "10.1021/acsmaterialsau.2c00075",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10176613.1/PMC10176613.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Reductive Thermal Atomic Layer Deposition Process for Gold",
+   "verified_container": "ACS Materials Au",
+   "verified_year": 2023,
+   "verified_authors": "Anton Vihervaara, Timo Hatanpää, Heta-Elisa Nieminen, Kenichiro Mizohata, Mykhailo Chundak, Mikko Ritala"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/vihervaara2023AuThermalALD.pdf",
+   "size_kb": 10615,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-022"
+  ],
+  "evidence_for": [
+   "LITNEG-022"
+  ]
+ },
+ {
+  "id": "kim2020HZOTEMAvsTDMA",
+  "name": "HZO from TEMA vs TDMA precursors (PMC7138889)",
+  "year": 2020,
+  "authors": "Baek Su Kim, Seung Dam Hyun, Taehwan Moon, Keum Do Kim, Young Hwan Lee, Hyeon Woo Park, Yong Bin Lee, Jangho Roh, Beom Yong Kim, Ho Hyun Kim, Min Hyuk Park, Cheol Seong Hwang",
+  "title": "A Comparative Study on the Ferroelectric Performances in Atomic Layer Deposited Hf0.5Zr0.5O2 Thin Films Using Tetrakis(ethylmethylamino) and Tetrakis(dimethylamino) Precursors",
+  "journal": "Nanoscale Research Letters",
+  "volume": "15",
+  "issue": "1",
+  "pages": "72",
+  "doi": "10.1186/s11671-020-03301-4",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7138889.1/PMC7138889.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "A Comparative Study on the Ferroelectric Performances in Atomic Layer Deposited Hf0.5Zr0.5O2 Thin Films Using Tetrakis(ethylmethylamino) and Tetrakis(dimethylamino) Precursors",
+   "verified_container": "Nanoscale Research Letters",
+   "verified_year": 2020,
+   "verified_authors": "Baek Su Kim, Seung Dam Hyun, Taehwan Moon, Keum Do Kim, Young Hwan Lee, Hyeon Woo Park, Yong Bin Lee, Jangho Roh, Beom Yong Kim, Ho Hyun Kim, Min Hyuk Park, Cheol Seong Hwang"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/kim2020HZOTEMAvsTDMA.pdf",
+   "size_kb": 2309,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-098"
+  ],
+  "evidence_for": [
+   "LITNEG-098"
+  ]
+ },
+ {
+  "id": "zhao2023LathdDMEA",
+  "name": "La2O3 ALD with La(thd)3-DMEA",
+  "year": 2023,
+  "authors": "Wenyong Zhao, Jie Jiang, Yawen Luo, Jiahao Li, Yuqiang Ding",
+  "title": "Atomic Layer Deposition of La2O3 Film with Precursor La(thd)3-DMEA",
+  "journal": "Coatings",
+  "volume": "13",
+  "issue": "5",
+  "pages": "870",
+  "doi": "10.3390/coatings13050870",
+  "download_url": "https://www.mdpi.com/2079-6412/13/5/870/pdf?version=1683278636",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic Layer Deposition of La2O3 Film with Precursor La(thd)3-DMEA",
+   "verified_container": "Coatings",
+   "verified_year": 2023,
+   "verified_authors": "Wenyong Zhao, Jie Jiang, Yawen Luo, Jiahao Li, Yuqiang Ding"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/zhao2023LathdDMEA.pdf",
+   "size_kb": 4176,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-012"
+  ],
+  "evidence_for": [
+   "LITNEG-012"
+  ]
+ },
+ {
+  "id": "franz2023CoHeptyneALD",
+  "name": "Co ALD with Co2(CO)6(1-heptyne)",
+  "year": 2023,
+  "authors": "Mathias Franz, Mahnaz Safian Jouzdani, Lysann Kaßner, Marcus Daniel, Frank Stahr, Stefan E Schulz",
+  "title": "Low temperature atomic layer deposition of cobalt using dicobalt hexacarbonyl-1-heptyne as precursor",
+  "journal": "Beilstein Journal of Nanotechnology",
+  "volume": "14",
+  "issue": null,
+  "pages": "951-963",
+  "doi": "10.3762/bjnano.14.78",
+  "download_url": "https://www.beilstein-journals.org/bjnano/content/pdf/2190-4286-14-78.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Low temperature atomic layer deposition of cobalt using dicobalt hexacarbonyl-1-heptyne as precursor",
+   "verified_container": "Beilstein Journal of Nanotechnology",
+   "verified_year": 2023,
+   "verified_authors": "Mathias Franz, Mahnaz Safian Jouzdani, Lysann Kaßner, Marcus Daniel, Frank Stahr, Stefan E Schulz"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/franz2023CoHeptyneALD.pdf",
+   "size_kb": 2236,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-006",
+   "LITNEG-021"
+  ],
+  "evidence_for": [
+   "LITNEG-006",
+   "LITNEG-021"
+  ]
+ },
+ {
+  "id": "kim2022TTIPDecomposition",
+  "name": "TTIP decomposition",
+  "year": 2022,
+  "authors": "Hayeong Kim, Jihyeok An, SeonJeong Maeng, Jae-Soo Shin, Eunmi Choi, Ju-Young Yun",
+  "title": "Decomposition Characteristics of the TTIP (Tetraisopropyl Orthotitanate) Precursor for Atomic Layer Deposition",
+  "journal": "Materials",
+  "volume": "15",
+  "issue": "9",
+  "pages": "3021",
+  "doi": "10.3390/ma15093021",
+  "download_url": "https://www.mdpi.com/1996-1944/15/9/3021/pdf?version=1650605198",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Decomposition Characteristics of the TTIP (Tetraisopropyl Orthotitanate) Precursor for Atomic Layer Deposition",
+   "verified_container": "Materials",
+   "verified_year": 2022,
+   "verified_authors": "Hayeong Kim, Jihyeok An, SeonJeong Maeng, Jae-Soo Shin, Eunmi Choi, Ju-Young Yun"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/kim2022TTIPDecomposition.pdf",
+   "size_kb": 2147,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-091"
+  ],
+  "evidence_for": [
+   "LITNEG-091"
+  ]
+ },
+ {
+  "id": "pedersen2023InNALD",
+  "name": "InN ALD review",
+  "year": 2023,
+  "authors": "Henrik Pedersen, Chih-Wei Hsu, Neeraj Nepal, Jeffrey M. Woodward, Charles R. Eddy",
+  "title": "Atomic Layer Deposition as the Enabler for the Metastable Semiconductor InN and Its Alloys",
+  "journal": "Crystal Growth & Design",
+  "volume": "23",
+  "issue": "10",
+  "pages": "7010-7025",
+  "doi": "10.1021/acs.cgd.3c00775",
+  "download_url": "https://liu.diva-portal.org/smash/get/diva2:1805281/FULLTEXT01",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic Layer Deposition as the Enabler for the Metastable Semiconductor InN and Its Alloys",
+   "verified_container": "Crystal Growth & Design",
+   "verified_year": 2023,
+   "verified_authors": "Henrik Pedersen, Chih-Wei Hsu, Neeraj Nepal, Jeffrey M. Woodward, Charles R. Eddy"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/pedersen2023InNALD.pdf",
+   "size_kb": 8748,
+   "source": "OpenAlex repository location (published version)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-005",
+   "LITNEG-086"
+  ],
+  "evidence_for": [
+   "LITNEG-005",
+   "LITNEG-086"
+  ]
+ },
+ {
+  "id": "gordon2015CuPrecursors",
+  "name": "Cu CVD/ALD precursor review",
+  "year": 2015,
+  "authors": "Peter G. Gordon, Agnieszka Kurek, Seán T. Barry",
+  "title": "Trends in Copper Precursor Development for CVD and ALD Applications",
+  "journal": "ECS Journal of Solid State Science and Technology",
+  "volume": "4",
+  "issue": "1",
+  "pages": "N3188-N3197",
+  "doi": "10.1149/2.0261501jss",
+  "download_url": "https://iopscience.iop.org/article/10.1149/2.0261501jss/pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Trends in Copper Precursor Development for CVD and ALD Applications",
+   "verified_container": "ECS Journal of Solid State Science and Technology",
+   "verified_year": 2015,
+   "verified_authors": "Peter G. Gordon, Agnieszka Kurek, Seán T. Barry"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/gordon2015CuPrecursors.pdf",
+   "size_kb": 1234,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-016",
+   "LITNEG-017",
+   "LITNEG-051",
+   "LITNEG-052"
+  ],
+  "evidence_for": [
+   "LITNEG-016",
+   "LITNEG-017",
+   "LITNEG-051",
+   "LITNEG-052"
+  ]
+ },
+ {
+  "id": "sievers2024CoinageCp",
+  "name": "Coinage metal Cp complexes",
+  "year": 2024,
+  "authors": "Robin Sievers, Marc Reimann, Nico G. Kub, Susanne M. Rupf, Martin Kaupp, Moritz Malischewski",
+  "title": "Synthesis and structural characterization of stable coinage metal (Cu, Ag, Au) cyclopentadienyl complexes",
+  "journal": "Chemical Science",
+  "volume": "15",
+  "issue": "8",
+  "pages": "2990-2995",
+  "doi": "10.1039/D3SC06299F",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10882543.1/PMC10882543.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis and structural characterization of stable coinage metal (Cu, Ag, Au) cyclopentadienyl complexes",
+   "verified_container": "Chemical Science",
+   "verified_year": 2024,
+   "verified_authors": "Robin Sievers, Marc Reimann, Nico G. Kub, Susanne M. Rupf, Martin Kaupp, Moritz Malischewski"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/sievers2024CoinageCp.pdf",
+   "size_kb": 417,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-031"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "szczesny2013AgCarboxylates",
+  "name": "Ag carboxylate thermal decomposition",
+  "year": 2013,
+  "authors": "R. Szczęsny, E. Szłyk",
+  "title": "Thermal decomposition of some silver(I) carboxylates under nitrogen atmosphere",
+  "journal": "Journal of Thermal Analysis and Calorimetry",
+  "volume": "111",
+  "issue": "2",
+  "pages": "1325-1330",
+  "doi": "10.1007/s10973-012-2485-1",
+  "download_url": "https://link.springer.com/content/pdf/10.1007/s10973-012-2485-1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Thermal decomposition of some silver(I) carboxylates under nitrogen atmosphere",
+   "verified_container": "Journal of Thermal Analysis and Calorimetry",
+   "verified_year": 2013,
+   "verified_authors": "R. Szczęsny, E. Szłyk"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/szczesny2013AgCarboxylates.pdf",
+   "size_kb": 391,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-035"
+  ],
+  "evidence_for": [
+   "LITNEG-035"
+  ]
+ },
+ {
+  "id": "currie2024WTGA",
+  "name": "TGA of commercial W precursors",
+  "year": 2024,
+  "authors": "Taylor M. Currie, Terrick McNealy-James, S. Novia Berriel, Konstantin Preradovic, Alfred P. Sattelberger, Parag Banerjee, Titel Jurca",
+  "title": "Thermogravimetric analysis of commercial tungsten molecular precursors for vapor phase deposition processes",
+  "journal": "RSC Advances",
+  "volume": "14",
+  "issue": "54",
+  "pages": "39867-39873",
+  "doi": "10.1039/d4ra07284g",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11656762.1/PMC11656762.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Thermogravimetric analysis of commercial tungsten molecular precursors for vapor phase deposition processes",
+   "verified_container": "RSC Advances",
+   "verified_year": 2024,
+   "verified_authors": "Taylor M. Currie, Terrick McNealy-James, S. Novia Berriel, Konstantin Preradovic, Alfred P. Sattelberger, Parag Banerjee, Titel Jurca"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/currie2024WTGA.pdf",
+   "size_kb": 1069,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-039",
+   "LITNEG-040"
+  ],
+  "evidence_for": [
+   "LITNEG-039",
+   "LITNEG-040"
+  ]
+ },
+ {
+  "id": "brown2025AuDtc",
+  "name": "Au dithiocarbamate precursors",
+  "year": 2025,
+  "authors": "Ryan K. Brown, Joseph N. Bunyan, Ashi Agrawal, Graeme Hogarth, Christopher S. Blackman, Leonardo Santoni, Eva Rimoldi Rudatis, Caroline E. Knapp, David Pugh",
+  "title": "A Higher-Yielding Route for the Synthesis of Molecular Precursors to Thin Films of Gold by Atomic Layer Deposition",
+  "journal": "Organometallics",
+  "volume": "44",
+  "issue": "19",
+  "pages": "2202-2208",
+  "doi": "10.1021/acs.organomet.5c00242",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12522145.1/PMC12522145.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "A Higher-Yielding Route for the Synthesis of Molecular Precursors to Thin Films of Gold by Atomic Layer Deposition",
+   "verified_container": "Organometallics",
+   "verified_year": 2025,
+   "verified_authors": "Ryan K. Brown, Joseph N. Bunyan, Ashi Agrawal, Graeme Hogarth, Christopher S. Blackman, Leonardo Santoni, Eva Rimoldi Rudatis, Caroline E. Knapp, David Pugh"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/brown2025AuDtc.pdf",
+   "size_kb": 2479,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-019",
+   "LITNEG-041",
+   "LITNEG-042",
+   "LITNEG-043"
+  ],
+  "evidence_for": [
+   "LITNEG-019",
+   "LITNEG-041",
+   "LITNEG-042",
+   "LITNEG-043"
+  ]
+ },
+ {
+  "id": "choi2023GeHeteroleptic",
+  "name": "Ge heteroleptic precursors for GeO2 ALD",
+  "year": 2023,
+  "authors": "Heenang Choi, Chanwoo Park, Sung Kwang Lee, Ji Yeon Ryu, Seung Uk Son, Taeyong Eom, Taek-Mo Chung",
+  "title": "New Heteroleptic Germanium Precursors for GeO2 Thin Films by Atomic Layer Deposition",
+  "journal": "ACS Omega",
+  "volume": "8",
+  "issue": "46",
+  "pages": "43759-43770",
+  "doi": "10.1021/acsomega.3c05657",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10666237.1/PMC10666237.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "New Heteroleptic Germanium Precursors for GeO2 Thin Films by Atomic Layer Deposition",
+   "verified_container": "ACS Omega",
+   "verified_year": 2023,
+   "verified_authors": "Heenang Choi, Chanwoo Park, Sung Kwang Lee, Ji Yeon Ryu, Seung Uk Son, Taeyong Eom, Taek-Mo Chung"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/choi2023GeHeteroleptic.pdf",
+   "size_kb": 3198,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-044",
+   "LITNEG-045",
+   "LITNEG-046",
+   "LITNEG-047"
+  ],
+  "evidence_for": [
+   "LITNEG-044",
+   "LITNEG-045",
+   "LITNEG-046",
+   "LITNEG-047"
+  ]
+ },
+ {
+  "id": "karakovskaya2021IrPtMOCVD",
+  "name": "Ir/Pt MOCVD precursor review",
+  "year": 2021,
+  "authors": "Ksenya I. Karakovskaya, Svetlana I. Dorovskikh, Evgeniia S. Vikulova, Igor Yu. Ilyin, Kseniya V. Zherikova, Tamara V. Basova, Natalya B. Morozova",
+  "title": "Volatile Iridium and Platinum MOCVD Precursors: Chemistry, Thermal Properties, Materials and Prospects for Their Application in Medicine",
+  "journal": "Coatings",
+  "volume": "11",
+  "issue": "1",
+  "pages": "78",
+  "doi": "10.3390/coatings11010078",
+  "download_url": "https://www.mdpi.com/2079-6412/11/1/78/pdf?version=1610681439",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Volatile Iridium and Platinum MOCVD Precursors: Chemistry, Thermal Properties, Materials and Prospects for Their Application in Medicine",
+   "verified_container": "Coatings",
+   "verified_year": 2021,
+   "verified_authors": "Ksenya I. Karakovskaya, Svetlana I. Dorovskikh, Evgeniia S. Vikulova, Igor Yu. Ilyin, Kseniya V. Zherikova, Tamara V. Basova, Natalya B. Morozova"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/karakovskaya2021IrPtMOCVD.pdf",
+   "size_kb": 10834,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-048",
+   "LITNEG-049",
+   "LITNEG-050"
+  ],
+  "evidence_for": [
+   "LITNEG-048",
+   "LITNEG-049",
+   "LITNEG-050"
+  ]
+ },
+ {
+  "id": "zhao2024CeHeteroleptic",
+  "name": "Ce(thd)3 adducts for CeO2 ALD",
+  "year": 2024,
+  "authors": "Wenyong Zhao, Hong Zhou, Jiahao Li, Yuchen Lu, Yuqiang Ding",
+  "title": "Atomic Layer Deposition of CeO2 Film with a Novel Heteroleptic Ce(III) Complex",
+  "journal": "Molecules",
+  "volume": "29",
+  "issue": "13",
+  "pages": "2987",
+  "doi": "10.3390/molecules29132987",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11243042.1/PMC11243042.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic Layer Deposition of CeO2 Film with a Novel Heteroleptic Ce(III) Complex",
+   "verified_container": "Molecules",
+   "verified_year": 2024,
+   "verified_authors": "Wenyong Zhao, Hong Zhou, Jiahao Li, Yuchen Lu, Yuqiang Ding"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/zhao2024CeHeteroleptic.pdf",
+   "size_kb": 3658,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-053",
+   "LITNEG-054"
+  ],
+  "evidence_for": [
+   "LITNEG-053",
+   "LITNEG-054"
+  ]
+ },
+ {
+  "id": "fuhrmann2023TmFluoroacac",
+  "name": "Tm fluoroacetylacetonates",
+  "year": 2023,
+  "authors": "Daniel Fuhrmann, Kristin Kaden, Marika Kandler, Maik Icker, Harald Krautscheid",
+  "title": "Exploring Volatile Precursors: Synthesis, Characterization and Thermal Properties of Thulium Fluoroacetylacetonate Complexes",
+  "journal": "Crystals",
+  "volume": "13",
+  "issue": "10",
+  "pages": "1467",
+  "doi": "10.3390/cryst13101467",
+  "download_url": "https://www.mdpi.com/2073-4352/13/10/1467/pdf?version=1696668185",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Exploring Volatile Precursors: Synthesis, Characterization and Thermal Properties of Thulium Fluoroacetylacetonate Complexes",
+   "verified_container": "Crystals",
+   "verified_year": 2023,
+   "verified_authors": "Daniel Fuhrmann, Kristin Kaden, Marika Kandler, Maik Icker, Harald Krautscheid"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/fuhrmann2023TmFluoroacac.pdf",
+   "size_kb": 3288,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-055",
+   "LITNEG-056",
+   "LITNEG-057",
+   "LITNEG-067"
+  ],
+  "evidence_for": [
+   "LITNEG-055",
+   "LITNEG-056",
+   "LITNEG-057",
+   "LITNEG-067"
+  ]
+ },
+ {
+  "id": "siddiqi2010Ruthenocenes",
+  "name": "Ruthenocene thermal stability",
+  "year": 2010,
+  "authors": "M. Aslam Siddiqi, Rehan A. Siddiqui, Burak Atakan, Nina Roth, Heinrich Lang",
+  "title": "Thermal Stability and Sublimation Pressures of Some Ruthenocene Compounds",
+  "journal": "Materials",
+  "volume": "3",
+  "issue": "2",
+  "pages": "1172-1185",
+  "doi": "10.3390/ma3021172",
+  "download_url": "https://www.mdpi.com/1996-1944/3/2/1172/pdf?version=1266721195",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Thermal Stability and Sublimation Pressures of Some Ruthenocene Compounds",
+   "verified_container": "Materials",
+   "verified_year": 2010,
+   "verified_authors": "M. Aslam Siddiqi, Rehan A. Siddiqui, Burak Atakan, Nina Roth, Heinrich Lang"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/siddiqi2010Ruthenocenes.pdf",
+   "size_kb": 547,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-058",
+   "LITNEG-059",
+   "LITNEG-060"
+  ],
+  "evidence_for": [
+   "LITNEG-058",
+   "LITNEG-059",
+   "LITNEG-060"
+  ]
+ },
+ {
+  "id": "samii2022Group11Triazenides",
+  "name": "Group 11 triazenides",
+  "year": 2022,
+  "authors": "Rouzbeh Samii, Anton Fransson, Pamburayi Mpofu, Pentti Niiranen, Lars Ojamäe, Vadim Kessler, Nathan J. O’Brien",
+  "title": "Synthesis, Structure, and Thermal Properties of Volatile Group 11 Triazenides as Potential Precursors for Vapor Deposition",
+  "journal": "Inorganic Chemistry",
+  "volume": "61",
+  "issue": "51",
+  "pages": "20804-20813",
+  "doi": "10.1021/acs.inorgchem.2c03071",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9795554.1/PMC9795554.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis, Structure, and Thermal Properties of Volatile Group 11 Triazenides as Potential Precursors for Vapor Deposition",
+   "verified_container": "Inorganic Chemistry",
+   "verified_year": 2022,
+   "verified_authors": "Rouzbeh Samii, Anton Fransson, Pamburayi Mpofu, Pentti Niiranen, Lars Ojamäe, Vadim Kessler, Nathan J. O’Brien"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/samii2022Group11Triazenides.pdf",
+   "size_kb": 3104,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-068",
+   "LITNEG-069",
+   "LITNEG-070",
+   "LITNEG-071"
+  ],
+  "evidence_for": [
+   "LITNEG-068",
+   "LITNEG-069",
+   "LITNEG-070",
+   "LITNEG-071"
+  ]
+ },
+ {
+  "id": "boysen2022NHCCoinage",
+  "name": "NHC Cu/Ag beta-dicarbonyl complexes",
+  "year": 2022,
+  "authors": "Nils Boysen, Anish Philip, Detlef Rogalla, Maarit Karppinen, Anjana Devi",
+  "title": "Role of Anionic Backbone in NHC‐Stabilized Coinage Metal Complexes: New Precursors for Atomic Layer Deposition**",
+  "journal": "Chemistry – A European Journal",
+  "volume": "28",
+  "issue": "16",
+  "pages": "e202103798",
+  "doi": "10.1002/chem.202103798",
+  "download_url": "https://hss-opus.ub.ruhr-uni-bochum.de/opus4/files/8839/WoS2022DeviAnjana1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Role of Anionic Backbone in NHC‐Stabilized Coinage Metal Complexes: New Precursors for Atomic Layer Deposition**",
+   "verified_container": "Chemistry – A European Journal",
+   "verified_year": 2022,
+   "verified_authors": "Nils Boysen, Anish Philip, Detlef Rogalla, Maarit Karppinen, Anjana Devi"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/boysen2022NHCCoinage.pdf",
+   "size_kb": 4493,
+   "source": "OpenAlex repository location (published version)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-072",
+   "LITNEG-073",
+   "LITNEG-074",
+   "LITNEG-075",
+   "LITNEG-104"
+  ],
+  "evidence_for": [
+   "LITNEG-072",
+   "LITNEG-073",
+   "LITNEG-074",
+   "LITNEG-075",
+   "LITNEG-104"
+  ]
+ },
+ {
+  "id": "han2017CoHeteroleptic",
+  "name": "Co heteroleptic precursors",
+  "year": 2017,
+  "authors": "Seong Ho Han, Sheby Mary George, Ga Yeon Lee, Jeong Hwan Han, Bo Keun Park, Chang Gyoun Kim, Seung Uk Son, Myoung Soo Lah, Taek-Mo Chung",
+  "title": "New Heteroleptic Cobalt Precursors for Deposition of Cobalt-Based Thin Films",
+  "journal": "ACS Omega",
+  "volume": "2",
+  "issue": "9",
+  "pages": "5486-5493",
+  "doi": "10.1021/acsomega.7b00800",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6644557.1/PMC6644557.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "New Heteroleptic Cobalt Precursors for Deposition of Cobalt-Based Thin Films",
+   "verified_container": "ACS Omega",
+   "verified_year": 2017,
+   "verified_authors": "Seong Ho Han, Sheby Mary George, Ga Yeon Lee, Jeong Hwan Han, Bo Keun Park, Chang Gyoun Kim, Seung Uk Son, Myoung Soo Lah, Taek-Mo Chung"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/han2017CoHeteroleptic.pdf",
+   "size_kb": 1745,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-076"
+  ],
+  "evidence_for": [
+   "LITNEG-076"
+  ]
+ },
+ {
+  "id": "han2022SnHeteroleptic",
+  "name": "Sn(II) heteroleptic complexes",
+  "year": 2022,
+  "authors": "Seong Ho Han, Raphael Edem Agbenyeke, Ga Yeon Lee, Bo Keun Park, Chang Gyoun Kim, Taeyong Eom, Seung Uk Son, Jeong Hwan Han, Ji Yeon Ryu, Taek-Mo Chung",
+  "title": "Novel Heteroleptic Tin(II) Complexes Capable of Forming SnO and SnO2 Thin Films Depending on Conditions Using Chemical Solution Deposition",
+  "journal": "ACS Omega",
+  "volume": "7",
+  "issue": "1",
+  "pages": "1232-1243",
+  "doi": "10.1021/acsomega.1c05744",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8757355.1/PMC8757355.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Novel Heteroleptic Tin(II) Complexes Capable of Forming SnO and SnO2 Thin Films Depending on Conditions Using Chemical Solution Deposition",
+   "verified_container": "ACS Omega",
+   "verified_year": 2022,
+   "verified_authors": "Seong Ho Han, Raphael Edem Agbenyeke, Ga Yeon Lee, Bo Keun Park, Chang Gyoun Kim, Taeyong Eom, Seung Uk Son, Jeong Hwan Han, Ji Yeon Ryu, Taek-Mo Chung"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/han2022SnHeteroleptic.pdf",
+   "size_kb": 4886,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-077"
+  ],
+  "evidence_for": [
+   "LITNEG-077"
+  ]
+ },
+ {
+  "id": "kaur2021CeYbGuanidinates",
+  "name": "Ce/Yb guanidinates and amidinates",
+  "year": 2021,
+  "authors": "Parmish Kaur, Lukas Mai, Arbresha Muriqi, David Zanders, Ramin Ghiyasi, Muhammad Safdar, Nils Boysen, Manuela Winter, Michael Nolan, Maarit Karppinen, Anjana Devi",
+  "title": "Rational Development of Guanidinate and Amidinate Based Cerium and Ytterbium Complexes as Atomic Layer Deposition Precursors: Synthesis, Modeling, and Application",
+  "journal": "Chemistry – A European Journal",
+  "volume": "27",
+  "issue": "15",
+  "pages": "4913-4926",
+  "doi": "10.1002/chem.202003907",
+  "download_url": "https://hss-opus.ub.ruhr-uni-bochum.de/opus4/files/8819/chem.202003907.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Rational Development of Guanidinate and Amidinate Based Cerium and Ytterbium Complexes as Atomic Layer Deposition Precursors: Synthesis, Modeling, and Application",
+   "verified_container": "Chemistry – A European Journal",
+   "verified_year": 2021,
+   "verified_authors": "Parmish Kaur, Lukas Mai, Arbresha Muriqi, David Zanders, Ramin Ghiyasi, Muhammad Safdar, Nils Boysen, Manuela Winter, Michael Nolan, Maarit Karppinen, Anjana Devi"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/kaur2021CeYbGuanidinates.pdf",
+   "size_kb": 1989,
+   "source": "OpenAlex repository location (published version)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-012",
+   "LITNEG-078",
+   "LITNEG-079",
+   "LITNEG-080",
+   "LITNEG-101"
+  ],
+  "evidence_for": [
+   "LITNEG-012",
+   "LITNEG-078",
+   "LITNEG-079",
+   "LITNEG-080",
+   "LITNEG-101"
+  ]
+ },
+ {
+  "id": "madadi2021AlkaliALD",
+  "name": "Alkali metal ALD/MLD review",
+  "year": 2021,
+  "authors": "Milad Madadi, Juho Heiska, Jenna Multia, Maarit Karppinen",
+  "title": "Atomic and Molecular Layer Deposition of Alkali Metal Based Thin Films",
+  "journal": "ACS Applied Materials & Interfaces",
+  "volume": "13",
+  "issue": "48",
+  "pages": "56793-56811",
+  "doi": "10.1021/acsami.1c17519",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8662639.1/PMC8662639.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic and Molecular Layer Deposition of Alkali Metal Based Thin Films",
+   "verified_container": "ACS Applied Materials & Interfaces",
+   "verified_year": 2021,
+   "verified_authors": "Milad Madadi, Juho Heiska, Jenna Multia, Maarit Karppinen"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/madadi2021AlkaliALD.pdf",
+   "size_kb": 3419,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-081",
+   "LITNEG-082",
+   "LITNEG-083"
+  ],
+  "evidence_for": [
+   "LITNEG-081",
+   "LITNEG-082",
+   "LITNEG-083"
+  ]
+ },
+ {
+  "id": "lee2026SrHeteroleptic",
+  "name": "[Sr(ddemap)(tmhd)]2 and SrO ALD",
+  "year": 2026,
+  "authors": "Yeji Lee, Chanwoo Park, Sangyeon Jeong, Daeun Lim, Jonghyun Kim, Hyeongjun Kim, Eun A Kim, Seong-Yong Cho, Hyobin Yoo, Bo Keun Park, Teak-Mo Chung, Woongkyu Lee",
+  "title": "Synthesis of heteroleptic [Sr(ddemap)(tmhd)]2 and its use in atomic layer deposition of low carbon SrO thin films",
+  "journal": "RSC Advances",
+  "volume": "16",
+  "issue": "6",
+  "pages": "4740-4749",
+  "doi": "10.1039/d5ra08373g",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12822820.1/PMC12822820.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis of heteroleptic [Sr(ddemap)(tmhd)]2 and its use in atomic layer deposition of low carbon SrO thin films",
+   "verified_container": "RSC Advances",
+   "verified_year": 2026,
+   "verified_authors": "Yeji Lee, Chanwoo Park, Sangyeon Jeong, Daeun Lim, Jonghyun Kim, Hyeongjun Kim, Eun A Kim, Seong-Yong Cho, Hyobin Yoo, Bo Keun Park, Teak-Mo Chung, Woongkyu Lee"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/lee2026SrHeteroleptic.pdf",
+   "size_kb": 1251,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-084",
+   "LITNEG-085"
+  ],
+  "evidence_for": [
+   "LITNEG-084",
+   "LITNEG-085"
+  ]
+ },
+ {
+  "id": "selvakumar2023NHCCuAg",
+  "name": "NHC Cu/Ag precursors",
+  "year": 2023,
+  "authors": "Ilamparithy Selvakumar, Nils Boysen, Marco Bürger, Anjana Devi",
+  "title": "In Pursuit of Next Generation N-Heterocyclic Carbene-Stabilized Copper and Silver Precursors for Metalorganic Chemical Vapor Deposition and Atomic Layer Deposition Processes",
+  "journal": "Chemistry",
+  "volume": "5",
+  "issue": "3",
+  "pages": "2038-2055",
+  "doi": "10.3390/chemistry5030138",
+  "download_url": "https://www.mdpi.com/2624-8549/5/3/138/pdf?version=1695212536",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "In Pursuit of Next Generation N-Heterocyclic Carbene-Stabilized Copper and Silver Precursors for Metalorganic Chemical Vapor Deposition and Atomic Layer Deposition Processes",
+   "verified_container": "Chemistry",
+   "verified_year": 2023,
+   "verified_authors": "Ilamparithy Selvakumar, Nils Boysen, Marco Bürger, Anjana Devi"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/selvakumar2023NHCCuAg.pdf",
+   "size_kb": 3075,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-087",
+   "LITNEG-088",
+   "LITNEG-089"
+  ],
+  "evidence_for": [
+   "LITNEG-087",
+   "LITNEG-088",
+   "LITNEG-089"
+  ]
+ },
+ {
+  "id": "seo2026CeO2ALD",
+  "name": "CeO2 PE-ALD and thermal ALD",
+  "year": 2026,
+  "authors": "Yewon Seo, Debananda Mohapatra, Sola Moon, Jong-Seong Bae, Taehoon Cheon, Tae-Sik Yoon, Soo-Hyun Kim",
+  "title": "Comparative Growth and Functional Integration of CeO2 Films via Plasma-Enhanced and Thermal ALD Using a Tailored Cerium Precursor for Artificial Synaptic Devices",
+  "journal": "ACS Omega",
+  "volume": "11",
+  "issue": "13",
+  "pages": "21443-21453",
+  "doi": "10.1021/acsomega.6c02424",
+  "download_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13063032.1/PMC13063032.1.pdf",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Comparative Growth and Functional Integration of CeO2 Films via Plasma-Enhanced and Thermal ALD Using a Tailored Cerium Precursor for Artificial Synaptic Devices",
+   "verified_container": "ACS Omega",
+   "verified_year": 2026,
+   "verified_authors": "Yewon Seo, Debananda Mohapatra, Sola Moon, Jong-Seong Bae, Taehoon Cheon, Tae-Sik Yoon, Soo-Hyun Kim"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/seo2026CeO2ALD.pdf",
+   "size_kb": 6448,
+   "source": "pmc-oa-opendata (AWS)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-093",
+   "LITNEG-094"
+  ],
+  "evidence_for": [
+   "LITNEG-093",
+   "LITNEG-094"
+  ]
+ },
+ {
+  "id": "krisyuk2022LnTMHeterometallics",
+  "name": "Ln-TM heterometallic complexes",
+  "year": 2022,
+  "authors": "Vladislav V. Krisyuk, Samara Urkasym Kyzy, Tatyana V. Rybalova, Ilya V. Korolkov, Mariya A. Grebenkina, Alexander N. Lavrov",
+  "title": "Structure and Properties of Heterometallics Based on Lanthanides and Transition Metals with Methoxy-β-Diketonates",
+  "journal": "Molecules",
+  "volume": "27",
+  "issue": "23",
+  "pages": "8400",
+  "doi": "10.3390/molecules27238400",
+  "download_url": "https://www.mdpi.com/1420-3049/27/23/8400/pdf?version=1669886700",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Structure and Properties of Heterometallics Based on Lanthanides and Transition Metals with Methoxy-β-Diketonates",
+   "verified_container": "Molecules",
+   "verified_year": 2022,
+   "verified_authors": "Vladislav V. Krisyuk, Samara Urkasym Kyzy, Tatyana V. Rybalova, Ilya V. Korolkov, Mariya A. Grebenkina, Alexander N. Lavrov"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/krisyuk2022LnTMHeterometallics.pdf",
+   "size_kb": 3518,
+   "source": "OpenAlex best OA location (publisher PDF)",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-095",
+   "LITNEG-096"
+  ],
+  "evidence_for": [
+   "LITNEG-095",
+   "LITNEG-096"
+  ]
+ },
+ {
+  "id": "lai2003RuCVDSource",
+  "name": "Ru(CO)2(diketonate)2 CVD sources (NTU repository copy)",
+  "year": 2003,
+  "authors": "Ying-Hui Lai, Yao-Lun Chen, Yun Chi, Chao-Shiuan Liu, Arthur J. Carty, Shie-Ming Peng, Gene-Hsiang Lee",
+  "title": "Deposition of Ru and RuO2 thin films employing dicarbonyl bis-diketonate ruthenium complexes as CVD source reagents",
+  "journal": "Journal of Materials Chemistry",
+  "volume": "13",
+  "issue": "8",
+  "pages": "1999",
+  "doi": "10.1039/b300517h",
+  "download_url": "https://scholars.lib.ntu.edu.tw/bitstreams/c636c843-efbf-4ad0-8d88-7e7b21710c87/download",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Deposition of Ru and RuO2 thin films employing dicarbonyl bis-diketonate ruthenium complexes as CVD source reagents",
+   "verified_container": "Journal of Materials Chemistry",
+   "verified_year": 2003,
+   "verified_authors": "Ying-Hui Lai, Yao-Lun Chen, Yun Chi, Chao-Shiuan Liu, Arthur J. Carty, Shie-Ming Peng, Gene-Hsiang Lee"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/lai2003RuCVDSource.pdf",
+   "size_kb": 330,
+   "source": "NTU institutional repository copy",
+   "ext": "pdf"
+  },
+  "cited_by": [
+   "LITNEG-015"
+  ],
+  "evidence_for": [
+   "LITNEG-015"
+  ]
+ },
+ {
+  "id": "bradley1971NbDialkylamides",
+  "name": "Nb(IV) dialkylamides",
+  "year": 1971,
+  "authors": "D. C. Bradley, M. H. Chisholm",
+  "title": "Covalent compounds of quadrivalent transition metals. Part IV. Niobium(IV) dialkylamides",
+  "journal": "Journal of the Chemical Society A: Inorganic, Physical, Theoretical",
+  "volume": null,
+  "issue": null,
+  "pages": "1511",
+  "doi": "10.1039/j19710001511",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Covalent compounds of quadrivalent transition metals. Part IV. Niobium(IV) dialkylamides",
+   "verified_container": "Journal of the Chemical Society A: Inorganic, Physical, Theoretical",
+   "verified_year": 1971,
+   "verified_authors": "D. C. Bradley, M. H. Chisholm"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "RSC archive; no open-access copy found"
+  },
+  "cited_by": [
+   "LITNEG-001"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "adedeji1979DimethylamidoEnthalpies",
+  "name": "Enthalpies of M(NMe2)n",
+  "year": 1979,
+  "authors": "Festus A. Adedeji, Kingsley J. Cavell, Sue Cavell, Joseph A. Connor, Geoffrey Pilcher, Henry A. Skinner, Mohamed T. Zafarani-Moattar",
+  "title": "Enthalpies of formation of homoleptic dimethylamido compounds of tantlum (V), molybdenum (III), molybdenum (IV), tungsten (III) and tungsten (VI). Enthalpy contributions of metal–metal triple bonds",
+  "journal": "Journal of the Chemical Society, Faraday Transactions 1: Physical Chemistry in Condensed Phases",
+  "volume": "75",
+  "issue": "0",
+  "pages": "603",
+  "doi": "10.1039/f19797500603",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Enthalpies of formation of homoleptic dimethylamido compounds of tantlum (V), molybdenum (III), molybdenum (IV), tungsten (III) and tungsten (VI). Enthalpy contributions of metal–metal triple bonds",
+   "verified_container": "Journal of the Chemical Society, Faraday Transactions 1: Physical Chemistry in Condensed Phases",
+   "verified_year": 1979,
+   "verified_authors": "Festus A. Adedeji, Kingsley J. Cavell, Sue Cavell, Joseph A. Connor, Geoffrey Pilcher, Henry A. Skinner, Mohamed T. Zafarani-Moattar"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-002"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "martinson2011Fe2O3Ferrocene",
+  "name": "Fe2O3 ALD from ferrocene/O3",
+  "year": 2011,
+  "authors": "Alex B. F. Martinson, Michael J. DeVries, Joseph A. Libera, Steven T. Christensen, Joseph T. Hupp, Michael J. Pellin, Jeffrey W. Elam",
+  "title": "Atomic Layer Deposition of Fe2O3 Using Ferrocene and Ozone",
+  "journal": "The Journal of Physical Chemistry C",
+  "volume": "115",
+  "issue": "10",
+  "pages": "4333-4339",
+  "doi": "10.1021/jp110203x",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic Layer Deposition of Fe2O3 Using Ferrocene and Ozone",
+   "verified_container": "The Journal of Physical Chemistry C",
+   "verified_year": 2011,
+   "verified_authors": "Alex B. F. Martinson, Michael J. DeVries, Joseph A. Libera, Steven T. Christensen, Joseph T. Hupp, Michael J. Pellin, Jeffrey W. Elam"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-014"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "yu2021GdFeOxideALD",
+  "name": "Gd-Fe oxide ALD",
+  "year": 2021,
+  "authors": "Pengmei Yu, Sebastian M. J. Beer, Anjana Devi, Mariona Coll",
+  "title": "Fabrication of GdxFeyOz films using an atomic layer deposition-type approach",
+  "journal": "CrystEngComm",
+  "volume": "23",
+  "issue": "3",
+  "pages": "730-740",
+  "doi": "10.1039/d0ce01252a",
+  "download_url": "https://pubs.rsc.org/en/content/articlepdf/2021/ce/d0ce01252a",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Fabrication of GdxFeyOz films using an atomic layer deposition-type approach",
+   "verified_container": "CrystEngComm",
+   "verified_year": 2021,
+   "verified_authors": "Pengmei Yu, Sebastian M. J. Beer, Anjana Devi, Mariona Coll"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "open access at RSC, but pubs.rsc.org blocks automated downloads (bot check); download it in a browser"
+  },
+  "cited_by": [
+   "LITNEG-014"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "whitehorne2011Group11Amidinates",
+  "name": "Group 11 amidinates and guanidinates",
+  "year": 2011,
+  "authors": "Todd J. J. Whitehorne, Jason P. Coyle, Ahsan Mahmood, Wesley H. Monillas, Glenn P. A. Yap, Seán T. Barry",
+  "title": "Group 11 Amidinates and Guanidinates: Potential Precursors for Vapour Deposition",
+  "journal": "European Journal of Inorganic Chemistry",
+  "volume": "2011",
+  "issue": "21",
+  "pages": "3240-3247",
+  "doi": "10.1002/ejic.201100262",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Group 11 Amidinates and Guanidinates: Potential Precursors for Vapour Deposition",
+   "verified_container": "European Journal of Inorganic Chemistry",
+   "verified_year": 2011,
+   "verified_authors": "Todd J. J. Whitehorne, Jason P. Coyle, Ahsan Mahmood, Wesley H. Monillas, Glenn P. A. Yap, Seán T. Barry"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-018"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "parkhomenko2025AuDimethylgold",
+  "name": "Au ALD/CVD from a dimethylgold complex",
+  "year": 2025,
+  "authors": "Roman G. Parkhomenko, Igor K. Igumenov, Sebastien Elie Hadjadj, Sergey V. Trubin, Mato Knez",
+  "title": "ALD and CVD deposition of pure thin gold films from a stable dimethylgold( iii ) precursor",
+  "journal": "Nanoscale",
+  "volume": "17",
+  "issue": "4",
+  "pages": "2318-2325",
+  "doi": "10.1039/d4nr04765f",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "ALD and CVD deposition of pure thin gold films from a stable dimethylgold( iii ) precursor",
+   "verified_container": "Nanoscale",
+   "verified_year": 2025,
+   "verified_authors": "Roman G. Parkhomenko, Igor K. Igumenov, Sebastien Elie Hadjadj, Sergey V. Trubin, Mato Knez"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-019"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "griffiths2020AuFiguresOfMerit",
+  "name": "Au precursor thermal ranges (preprint of JVST A 39, 022401)",
+  "year": 2020,
+  "authors": "Matthew Griffiths, Zachary Dubrawski, Peter Gordon, Marcel Junige, Sean Barry",
+  "title": "Thermal Ranges and Figures of Merit for Gold-Containing Precursors For ALD",
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "doi": "10.26434/chemrxiv.13077386.v1",
+  "download_url": null,
+  "source_type": "Preprint",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Thermal Ranges and Figures of Merit for Gold-Containing Precursors For ALD",
+   "verified_container": "",
+   "verified_year": 2020,
+   "verified_authors": "Matthew Griffiths, Zachary Dubrawski, Peter Gordon, Marcel Junige, Sean Barry"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "ChemRxiv/figshare copy behind a bot check or moved; journal version doi:10.1116/6.0000707"
+  },
+  "cited_by": [
+   "LITNEG-019"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "xu1994AgHfacAdducts",
+  "name": "Lewis-base adducts of Ag(hfac)",
+  "year": 1994,
+  "authors": "Chongying Xu, Thomas S. Corbitt, Mark J. Hampden-Smith, Toivo T. Kodas, Eileen N. Duesler",
+  "title": "Synthesis and characterization of Lewis-base adducts of 1,1,1,5,5,5-hexafluoroacetylacetonatosilver(I)",
+  "journal": "Journal of the Chemical Society, Dalton Transactions",
+  "volume": null,
+  "issue": "19",
+  "pages": "2841",
+  "doi": "10.1039/dt9940002841",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis and characterization of Lewis-base adducts of 1,1,1,5,5,5-hexafluoroacetylacetonatosilver(I)",
+   "verified_container": "Journal of the Chemical Society, Dalton Transactions",
+   "verified_year": 1994,
+   "verified_authors": "Chongying Xu, Thomas S. Corbitt, Mark J. Hampden-Smith, Toivo T. Kodas, Eileen N. Duesler"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-024"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "darr1998AgHfacPolyether",
+  "name": "Polyether adducts of Ag(hfac)",
+  "year": 1998,
+  "authors": "Jawwad A. Darr, Martyn Poliakoff, Alexander J. Blake, Wan-Sheung Li",
+  "title": "Synthesis and Properties of Polyether Adducts of Hexafluoropentanedionatosilver(I)",
+  "journal": "Inorganic Chemistry",
+  "volume": "37",
+  "issue": "21",
+  "pages": "5491-5496",
+  "doi": "10.1021/ic971206c",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis and Properties of Polyether Adducts of Hexafluoropentanedionatosilver(I)",
+   "verified_container": "Inorganic Chemistry",
+   "verified_year": 1998,
+   "verified_authors": "Jawwad A. Darr, Martyn Poliakoff, Alexander J. Blake, Wan-Sheung Li"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-025"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "chi2005AgPyrazolate",
+  "name": "Ag films from [Ag(3,5-(CF3)2pz)]3",
+  "year": 2005,
+  "authors": "Y. Chi, E. Lay, T.‐Y. Chou, Y.‐H. Song, A. J. Carty",
+  "title": "Deposition of Silver Thin Films Using the Pyrazolate Complex [Ag(3,5‐(CF3)2C3HN2)]3",
+  "journal": "Chemical Vapor Deposition",
+  "volume": "11",
+  "issue": "4",
+  "pages": "206-212",
+  "doi": "10.1002/cvde.200406351",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Deposition of Silver Thin Films Using the Pyrazolate Complex [Ag(3,5‐(CF3)2C3HN2)]3",
+   "verified_container": "Chemical Vapor Deposition",
+   "verified_year": 2005,
+   "verified_authors": "Y. Chi, E. Lay, T.‐Y. Chou, Y.‐H. Song, A. J. Carty"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-026"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "roberts1981AgSaltsMS",
+  "name": "Mass spectra of Ag salts",
+  "year": 1981,
+  "authors": "Gerald D. Roberts, White V Edward",
+  "title": "The mass spectra of some silver salts",
+  "journal": "Organic Mass Spectrometry",
+  "volume": "16",
+  "issue": "12",
+  "pages": "546-550",
+  "doi": "10.1002/oms.1210161209",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "The mass spectra of some silver salts",
+   "verified_container": "Organic Mass Spectrometry",
+   "verified_year": 1981,
+   "verified_authors": "Gerald D. Roberts, White V Edward"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-027"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "panneerselvam2008Ag2SCVD",
+  "name": "Ag2S/Ag CVD single-source precursor",
+  "year": 2008,
+  "authors": "Arunkumar Panneerselvam, Mohammad A. Malik, Paul O'Brien, James Raftery",
+  "title": "The CVD of silver sulfide and silver thin films from a homoleptic crystalline single-source precursor",
+  "journal": "Journal of Materials Chemistry",
+  "volume": "18",
+  "issue": "27",
+  "pages": "3264",
+  "doi": "10.1039/b802616e",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "The CVD of silver sulfide and silver thin films from a homoleptic crystalline single-source precursor",
+   "verified_container": "Journal of Materials Chemistry",
+   "verified_year": 2008,
+   "verified_authors": "Arunkumar Panneerselvam, Mohammad A. Malik, Paul O'Brien, James Raftery"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-030"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "hofstee1976AgCpPPh3",
+  "name": "CpAg(PPh3)",
+  "year": 1976,
+  "authors": "H.K. Hofstee, J. Boersma, G.J.M. van der Kerk",
+  "title": "Synthesis and properties of h5-cyclopentadienyl-(triphenylphosphine)silver(I)",
+  "journal": "Journal of Organometallic Chemistry",
+  "volume": "120",
+  "issue": "2",
+  "pages": "313-317",
+  "doi": "10.1016/S0022-328X(00)98034-3",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis and properties of h5-cyclopentadienyl-(triphenylphosphine)silver(I)",
+   "verified_container": "Journal of Organometallic Chemistry",
+   "verified_year": 1976,
+   "verified_authors": "H.K. Hofstee, J. Boersma, G.J.M. van der Kerk"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-031"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "stammler1998AgCpPBu3",
+  "name": "(PBu3)Ag[C5H2(SiMe3)3]",
+  "year": 1998,
+  "authors": "H.-G. Stammler, P. Jutzi, W. Wieland, B. Neumann",
+  "title": "(Tributylphosphine-P)[1,2,4-tris(trimethylsilyl)cyclopentadienyl]silver(I)",
+  "journal": "Acta Crystallographica Section C Crystal Structure Communications",
+  "volume": "54",
+  "issue": "12",
+  "pages": "IUC9800064",
+  "doi": "10.1107/S0108270198099168",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "(Tributylphosphine-P)[1,2,4-tris(trimethylsilyl)cyclopentadienyl]silver(I)",
+   "verified_container": "Acta Crystallographica Section C Crystal Structure Communications",
+   "verified_year": 1998,
+   "verified_authors": "H.-G. Stammler, P. Jutzi, W. Wieland, B. Neumann"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-032"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "lettko2000AgCpPEt3",
+  "name": "Functionally substituted Cp complexes",
+  "year": 2000,
+  "authors": "Linda Lettko, Marvin D. Rausch",
+  "title": "Synthesis and Characterization of Functionally Substituted Cyclopentadienyl Derivatives of Silver and Copper",
+  "journal": "Organometallics",
+  "volume": "19",
+  "issue": "20",
+  "pages": "4060-4065",
+  "doi": "10.1021/om000618h",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis and Characterization of Functionally Substituted Cyclopentadienyl Derivatives of Silver and Copper",
+   "verified_container": "Organometallics",
+   "verified_year": 2000,
+   "verified_authors": "Linda Lettko, Marvin D. Rausch"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-033"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "miller1969PerfluoroPropenylAg",
+  "name": "Perfluoro-1-methylpropenylsilver",
+  "year": 1969,
+  "authors": "William Taylor Miller, Richard H. Snider, Robert J. Hummel",
+  "title": "Perfluoro-1-methylpropenylsilver",
+  "journal": "Journal of the American Chemical Society",
+  "volume": "91",
+  "issue": "23",
+  "pages": "6532-6534",
+  "doi": "10.1021/ja01051a086",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Perfluoro-1-methylpropenylsilver",
+   "verified_container": "Journal of the American Chemical Society",
+   "verified_year": 1969,
+   "verified_authors": "William Taylor Miller, Richard H. Snider, Robert J. Hummel"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-034"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "jayaratna2013AgTpCO",
+  "name": "Ag(I)/Cu(I) adducts of a fluorinated Tp",
+  "year": 2013,
+  "authors": "Naleen B. Jayaratna, Igor I. Gerus, Roman V. Mironets, Pavel K. Mykhailiuk, Muhammed Yousufuddin, H. V. Rasika Dias",
+  "title": "Silver(I) and Copper(I) Adducts of a Tris(pyrazolyl)borate Decorated with Nine Trifluoromethyl Groups",
+  "journal": "Inorganic Chemistry",
+  "volume": "52",
+  "issue": "4",
+  "pages": "1691-1693",
+  "doi": "10.1021/ic302715d",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Silver(I) and Copper(I) Adducts of a Tris(pyrazolyl)borate Decorated with Nine Trifluoromethyl Groups",
+   "verified_container": "Inorganic Chemistry",
+   "verified_year": 2013,
+   "verified_authors": "Naleen B. Jayaratna, Igor I. Gerus, Roman V. Mironets, Pavel K. Mykhailiuk, Muhammed Yousufuddin, H. V. Rasika Dias"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-036"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "macomber1977AgAlkoxides",
+  "name": "Instability of silver alkoxides",
+  "year": 1977,
+  "authors": "Roger S. Macomber, John C. Ford, Jeffrey H. Wenzel",
+  "title": "The Instability of Silver Alkoxides",
+  "journal": "Synthesis and Reactivity in Inorganic and Metal-Organic Chemistry",
+  "volume": "7",
+  "issue": "2",
+  "pages": "111-122",
+  "doi": "10.1080/00945717708055947",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "The Instability of Silver Alkoxides",
+   "verified_container": "Synthesis and Reactivity in Inorganic and Metal-Organic Chemistry",
+   "verified_year": 1977,
+   "verified_authors": "Roger S. Macomber, John C. Ford, Jeffrey H. Wenzel"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "closed access (OpenAlex: no open-access copy)"
+  },
+  "cited_by": [
+   "LITNEG-037"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "buttera2018InGuanidinate",
+  "name": "Thermal study of an In trisguanidinate",
+  "year": 2018,
+  "authors": "Sydney C. Buttera, Karl Rönnby, Henrik Pedersen, Lars Ojamäe, Seán T. Barry",
+  "title": "Thermal study of an indium trisguanidinate as a possible indium nitride precursor",
+  "journal": "Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",
+  "volume": "36",
+  "issue": "1",
+  "pages": "01A101",
+  "doi": "10.1116/1.5002634",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Thermal study of an indium trisguanidinate as a possible indium nitride precursor",
+   "verified_container": "Journal of Vacuum Science & Technology A: Vacuum, Surfaces, and Films",
+   "verified_year": 2018,
+   "verified_authors": "Sydney C. Buttera, Karl Rönnby, Henrik Pedersen, Lars Ojamäe, Seán T. Barry"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "green open-access copies (DiVA, ChemRxiv) behind a bot check"
+  },
+  "cited_by": [
+   "LITNEG-086"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "rushworth2007HfZrThermalStability",
+  "name": "Thermal stability of Hf/Zr ALD precursors",
+  "year": 2007,
+  "authors": "Simon Rushworth, Kathleen Coward, Hywel Davies, Peter Heys, Thomas Leese, Louis Kempster, Rajesh Odedra, Fuquan Song, Paul Williams",
+  "title": "Thermal stability studies for advanced Hafnium and Zirconium ALD precursors",
+  "journal": "Surface and Coatings Technology",
+  "volume": "201",
+  "issue": "22-23",
+  "pages": "9060-9065",
+  "doi": "10.1016/j.surfcoat.2007.04.050",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Thermal stability studies for advanced Hafnium and Zirconium ALD precursors",
+   "verified_container": "Surface and Coatings Technology",
+   "verified_year": 2007,
+   "verified_authors": "Simon Rushworth, Kathleen Coward, Hywel Davies, Peter Heys, Thomas Leese, Louis Kempster, Rajesh Odedra, Fuquan Song, Paul Williams"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "Elsevier; no open-access copy found"
+  },
+  "cited_by": [
+   "LITNEG-097"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "chen2006US20060013943",
+  "name": "US 2006/0013943 A1",
+  "year": 2006,
+  "authors": "Tianniu Chen, Chongying Xu, Thomas H. Baum",
+  "title": "Tantalum amide complexes for depositing tantalum-containing films, and method of making same",
+  "journal": null,
+  "patent_number": "US 2006/0013943 A1",
+  "assignee": "Advanced Technology Materials, Inc.",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US20060013943A1/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Tantalum amide complexes for depositing tantalum-containing films, and method of making same",
+   "verified_year": 2006
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/chen2006US20060013943.pdf",
+   "size_kb": 1073,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-003"
+  ],
+  "evidence_for": [
+   "LITNEG-003"
+  ]
+ },
+ {
+  "id": "shin2011US7985450",
+  "name": "US 7,985,450 B2",
+  "year": 2011,
+  "authors": "Hyun Koock Shin, Bum Soo Kim, Jin Sik Kim",
+  "title": "Method for thin film vapor deposition of a dialkyl amido dihydroaluminum compound",
+  "journal": null,
+  "patent_number": "US 7,985,450 B2",
+  "assignee": "UP Chemical Co., Ltd.",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US7985450B2/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Method for thin film vapor deposition of a dialkyl amido dihydroaluminum compound",
+   "verified_year": 2011
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/shin2011US7985450.pdf",
+   "size_kb": 822,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-004"
+  ],
+  "evidence_for": [
+   "LITNEG-004"
+  ]
+ },
+ {
+  "id": "koh2016US9255324",
+  "name": "US 9,255,324 B2",
+  "year": 2016,
+  "authors": "Wonyong Koh, Won Seok Han, Myeong-Ho Park",
+  "title": "Aluminum precursor composition",
+  "journal": null,
+  "patent_number": "US 9,255,324 B2",
+  "assignee": "UP Chemical Co., Ltd.",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US9255324B2/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Aluminum precursor composition",
+   "verified_year": 2016
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/koh2016US9255324.pdf",
+   "size_kb": 2224,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-004"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "bruneau2024US11859283",
+  "name": "US 11,859,283 B2",
+  "year": 2024,
+  "authors": "Antoine Bruneau, Takashi Ono, Christian Dussarrat",
+  "title": "Heteroalkylcyclopentadienyl indium-containing precursors and processes of using the same for deposition of indium-containing layers",
+  "journal": null,
+  "patent_number": "US 11,859,283 B2",
+  "assignee": "L'Air Liquide",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US11859283B2/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Heteroalkylcyclopentadienyl indium-containing precursors and processes of using the same for deposition of indium-containing layers",
+   "verified_year": 2024
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/bruneau2024US11859283.pdf",
+   "size_kb": 1154,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": "PDF has no text layer (scanned images).",
+  "cited_by": [
+   "LITNEG-005"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "nishimura2015US9126849",
+  "name": "US 9,126,849 B2",
+  "year": 2015,
+  "authors": "Hideki Nishimura, Kouji Sumiya, Yasuo Matsuki",
+  "title": "Container containing a cobalt carbonyl complex and cobalt carbonyl complex composition",
+  "journal": null,
+  "patent_number": "US 9,126,849 B2",
+  "assignee": "JSR Corporation",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US9126849B2/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Container containing a cobalt carbonyl complex and cobalt carbonyl complex composition",
+   "verified_year": 2015
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/nishimura2015US9126849.pdf",
+   "size_kb": 1287,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-006"
+  ],
+  "evidence_for": [
+   "LITNEG-006"
+  ]
+ },
+ {
+  "id": "barbee1996US5540777",
+  "name": "US 5,540,777 A",
+  "year": 1996,
+  "authors": "Steven G. Barbee, Jonathan D. Chapple-Sokol, Richard A. Conti",
+  "title": "Aluminum oxide LPCVD system",
+  "journal": null,
+  "patent_number": "US 5,540,777 A",
+  "assignee": "International Business Machines Corporation",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US5540777A/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Aluminum oxide LPCVD system",
+   "verified_year": 1996
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/barbee1996US5540777.pdf",
+   "size_kb": 1026,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-007"
+  ],
+  "evidence_for": [
+   "LITNEG-007"
+  ]
+ },
+ {
+  "id": "xu2010US20100270508",
+  "name": "US 2010/0270508 A1",
+  "year": 2010,
+  "authors": "Chongying Xu, Thomas M. Cameron, Bryan C. Hendrix, John N. Gregg",
+  "title": "Zirconium precursors useful in atomic layer deposition of zirconium-containing films",
+  "journal": null,
+  "patent_number": "US 2010/0270508 A1",
+  "assignee": "Advanced Technology Materials, Inc.",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US20100270508A1/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Zirconium precursors useful in atomic layer deposition of zirconium-containing films",
+   "verified_year": 2010
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/xu2010US20100270508.pdf",
+   "size_kb": 1292,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-008"
+  ],
+  "evidence_for": [
+   "LITNEG-008"
+  ]
+ },
+ {
+  "id": "barry2016US9273391",
+  "name": "US 9,273,391 B2",
+  "year": 2016,
+  "authors": "Sean T. Barry, Yamile A. M. Wasslen, Antti H. Rahtu",
+  "title": "ALD of zirconium-containing films using cyclopentadienyl compounds",
+  "journal": null,
+  "patent_number": "US 9,273,391 B2",
+  "assignee": "ASM IP Holding B.V.",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US9273391B2/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "ALD of zirconium-containing films using cyclopentadienyl compounds",
+   "verified_year": 2016
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/barry2016US9273391.pdf",
+   "size_kb": 1207,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-008"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "odedra2015US9028917",
+  "name": "US 9,028,917 B2",
+  "year": 2015,
+  "authors": "Rajesh Odedra, Neil Boag, Jeff Anthis, Ravi Kanjolia",
+  "title": "High molecular weight alkyl-allyl cobalttricarbonyl complexes and use thereof for preparing dielectric thin films",
+  "journal": null,
+  "patent_number": "US 9,028,917 B2",
+  "assignee": "Sigma-Aldrich Co. LLC",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US9028917B2/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "High molecular weight alkyl-allyl cobalttricarbonyl complexes and use thereof for preparing dielectric thin films",
+   "verified_year": 2015
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/odedra2015US9028917.pdf",
+   "size_kb": 1204,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-009"
+  ],
+  "evidence_for": [
+   "LITNEG-009"
+  ]
+ },
+ {
+  "id": "timmer1991EP0405634",
+  "name": "EP 0 405 634 A2",
+  "year": 1991,
+  "authors": "Klaas Timmer, Carolus I. M. A. Spee, Adrianus Mackor, Harmen A. Meinema",
+  "title": "Volatile organic barium, strontium and calcium compounds and method for the preparation of layered materials with barium, strontium or calcium oxides or fluorides from these compounds",
+  "journal": null,
+  "patent_number": "EP 0 405 634 A2",
+  "assignee": "Nederlandse Organisatie voor Toegepast-Natuurwetenschappelijk Onderzoek TNO",
+  "doi": null,
+  "download_url": "https://data.epo.org/publication-server/rest/v1.2/patents/EP0405634NWA2/document.pdf",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Volatile organic barium, strontium and calcium compounds and method for the preparation of layered materials with barium, strontium or calcium oxides or fluorides from these compounds",
+   "verified_year": 1991
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/timmer1991EP0405634.pdf",
+   "size_kb": 839,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-010"
+  ],
+  "evidence_for": [
+   "LITNEG-010"
+  ]
+ },
+ {
+  "id": "cameron2012US8168811",
+  "name": "US 8,168,811 B2",
+  "year": 2012,
+  "authors": "Thomas M. Cameron, Chongying Xu, Tianniu Chen",
+  "title": "Precursors for CVD/ALD of metal-containing films",
+  "journal": null,
+  "patent_number": "US 8,168,811 B2",
+  "assignee": "Advanced Technology Materials, Inc.",
+  "doi": null,
+  "download_url": "https://patents.google.com/patent/US8168811B2/en",
+  "source_type": "Patent",
+  "verification": {
+   "verified": true,
+   "verified_by": "patent document front page",
+   "verified_title": "Precursors for CVD/ALD of metal-containing films",
+   "verified_year": 2012
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/cameron2012US8168811.pdf",
+   "size_kb": 1234,
+   "source": "Google Patents / EPO publication server",
+   "ext": "pdf"
+  },
+  "note": null,
+  "cited_by": [
+   "LITNEG-011"
+  ],
+  "evidence_for": [
+   "LITNEG-011"
+  ]
+ },
+ {
+  "id": "burkmann2024ZrHfBoranatePoster",
+  "name": "Thermodynamic Study of Zirconium and Hafnium Boranate - Zr(B",
+  "year": 2024,
+  "authors": "Konrad Burkmann, Franziska Habermann, Jakob Kraus, Erik Schumann, Bianca Störr, Jürgen Seidel, Klaus Bohmhammel, Jens Kortus, Florian Mertens",
+  "title": "Thermodynamic Study of Zirconium and Hafnium Boranate - Zr(BH4)4 and Hf(BH4)4",
+  "journal": "Poster, TU Bergakademie Freiberg",
+  "doi": null,
+  "download_url": "https://tu-freiberg.de/sites/default/files/2024-10/Poster_Zr_Hf.pdf",
+  "source_type": "poster",
+  "verification": {
+   "verified": true,
+   "verified_by": "document itself",
+   "verified_title": "Thermodynamic Study of Zirconium and Hafnium Boranate - Zr(BH4)4 and Hf(BH4)4",
+   "verified_year": 2024
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/burkmann2024ZrHfBoranatePoster.pdf",
+   "size_kb": 1167,
+   "source": "direct download",
+   "ext": "pdf"
+  },
+  "note": "Year from the file path (2024-10); authors and title from the poster itself.",
+  "cited_by": [
+   "LITNEG-020"
+  ],
+  "evidence_for": [
+   "LITNEG-020"
+  ]
+ },
+ {
+  "id": "jayakodiarachchi2022ErDissertation",
+  "name": "Atomic Layer Deposition (ALD) of Lanthanide Oxide Films: Syn",
+  "year": 2022,
+  "authors": "Navoda Amali Jayakodiarachchi",
+  "title": "Atomic Layer Deposition (ALD) of Lanthanide Oxide Films: Synthesis, Characterization, and Precursor Property Evaluation of New Classes of Lanthanide Complexes and Thermal ALD of Erbium Oxide Thin Films",
+  "journal": "Wayne State University Dissertations 3734",
+  "doi": null,
+  "download_url": "https://digitalcommons.wayne.edu/oa_dissertations/3734",
+  "source_type": "phdthesis",
+  "verification": {
+   "verified": true,
+   "verified_by": "repository landing page",
+   "verified_title": "Atomic Layer Deposition (ALD) of Lanthanide Oxide Films: Synthesis, Characterization, and Precursor Property Evaluation of New Classes of Lanthanide Complexes and Thermal ALD of Erbium Oxide Thin Films",
+   "verified_year": 2022
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "open-access dissertation, but the PDF is behind a Cloudflare bot check; download it in a browser"
+  },
+  "note": "PDF behind a Cloudflare bot check; metadata from the repository landing page.",
+  "cited_by": [
+   "LITNEG-100",
+   "LITNEG-101",
+   "LITNEG-102"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "bradley1962NbDialkylamides",
+  "name": "Nb(V)/Nb(IV) dialkylamides",
+  "year": 1962,
+  "authors": "D. C. Bradley, I. M. Thomas",
+  "title": "METALLO-ORGANIC COMPOUNDS CONTAINING METAL–NITROGEN BONDS: PART II. SOME DIALKYLAMINO DERIVATIVES OF Nb(V) AND Nb(IV)",
+  "journal": "Canadian Journal of Chemistry",
+  "volume": "40",
+  "issue": "3",
+  "pages": "449-454",
+  "doi": "10.1139/v62-072",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "METALLO-ORGANIC COMPOUNDS CONTAINING METAL–NITROGEN BONDS: PART II. SOME DIALKYLAMINO DERIVATIVES OF Nb(V) AND Nb(IV)",
+   "verified_container": "Canadian Journal of Chemistry",
+   "verified_year": 1962,
+   "verified_authors": "D. C. Bradley, I. M. Thomas"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-001"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "bradley1962TaDialkylamides",
+  "name": "Ta(V) dialkylamides",
+  "year": 1962,
+  "authors": "D. C. Bradley, I. M. Thomas",
+  "title": "METALLO-ORGANIC COMPOUNDS CONTAINING METAL–NITROGEN BONDS: PART III. DIALKYLAMINO COMPOUNDS OF TANTALUM",
+  "journal": "Canadian Journal of Chemistry",
+  "volume": "40",
+  "issue": "7",
+  "pages": "1355-1360",
+  "doi": "10.1139/v62-207",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "METALLO-ORGANIC COMPOUNDS CONTAINING METAL–NITROGEN BONDS: PART III. DIALKYLAMINO COMPOUNDS OF TANTALUM",
+   "verified_container": "Canadian Journal of Chemistry",
+   "verified_year": 1962,
+   "verified_authors": "D. C. Bradley, I. M. Thomas"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-003"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "jun1998PDEATTaCN",
+  "name": "TaCN MOCVD from PDEAT",
+  "year": 1998,
+  "authors": "Gyu-Chang Jun, Sung-Lae Cho, Ki-Bum Kim, Hyun-Kook Shin, Do-Heyoung Kim",
+  "title": "Low Temperature Deposition of TaCN Films Using Pentakis(diethylamido)tantalum",
+  "journal": "Japanese Journal of Applied Physics",
+  "volume": "37",
+  "issue": "1A",
+  "pages": "L30",
+  "doi": "10.1143/jjap.37.l30",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Low Temperature Deposition of TaCN Films Using Pentakis(diethylamido)tantalum",
+   "verified_container": "Japanese Journal of Applied Physics",
+   "verified_year": 1998,
+   "verified_authors": "Gyu-Chang Jun, Sung-Lae Cho, Ki-Bum Kim, Hyun-Kook Shin, Do-Heyoung Kim"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-003"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "cho1998PDEATTaN",
+  "name": "TaN CVD from PDEAT + NH3",
+  "year": 1998,
+  "authors": "Sung-Lae Cho, Ki-Bum Kim, Seok-Hong Min, Hyun-Kook Shin",
+  "title": "Chemical Vapor Deposition of Tantalum Nitride Films Using Pentakis(Diethylamido)Tantalum and Ammonia",
+  "journal": "MRS Proceedings",
+  "volume": "514",
+  "issue": null,
+  "pages": "531",
+  "doi": "10.1557/proc-514-531",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Chemical Vapor Deposition of Tantalum Nitride Films Using Pentakis(Diethylamido)Tantalum and Ammonia",
+   "verified_container": "MRS Proceedings",
+   "verified_year": 1998,
+   "verified_authors": "Sung-Lae Cho, Ki-Bum Kim, Seok-Hong Min, Hyun-Kook Shin"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-003"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "dickson1996CoMOCVD",
+  "name": "Co complexes for MOCVD, incl. (allyl)Co(CO)3",
+  "year": 1996,
+  "authors": "Ron S. Dickson, Ping Yin, Mingzhe Ke, Julian Johnson, Glen B. Deacon",
+  "title": "The assessment of some cobalt and cobalt-tellurium complexes for MOCVD applications",
+  "journal": "Polyhedron",
+  "volume": "15",
+  "issue": "13",
+  "pages": "2237-2245",
+  "doi": "10.1016/0277-5387(95)00480-7",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "The assessment of some cobalt and cobalt-tellurium complexes for MOCVD applications",
+   "verified_container": "Polyhedron",
+   "verified_year": 1996,
+   "verified_authors": "Ron S. Dickson, Ping Yin, Mingzhe Ke, Julian Johnson, Glen B. Deacon"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "Elsevier; no open-access copy and no public abstract found"
+  },
+  "cited_by": [
+   "LITNEG-009"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "liu2017AgTriglymeAACVD",
+  "name": "Ag AA-MOCVD from Ag(hfac) triglyme adduct",
+  "year": 2017,
+  "authors": "H. Liu, S. Battiato, A. L. Pellegrino, P. Paoli, P. Rossi, C. Jiménez, G. Malandrino, D. Muñoz-Rojas",
+  "title": "Deposition of metallic silver coatings by Aerosol Assisted MOCVD using two new silver β-diketonate adduct metalorganic precursors",
+  "journal": "Dalton Transactions",
+  "volume": "46",
+  "issue": "33",
+  "pages": "10986-10995",
+  "doi": "10.1039/c7dt01647f",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Deposition of metallic silver coatings by Aerosol Assisted MOCVD using two new silver β-diketonate adduct metalorganic precursors",
+   "verified_container": "Dalton Transactions",
+   "verified_year": 2017,
+   "verified_authors": "H. Liu, S. Battiato, A. L. Pellegrino, P. Paoli, P. Rossi, C. Jiménez, G. Malandrino, D. Muñoz-Rojas"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-025"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "ghiyasi2022FeZnALD",
+  "name": "Fe-Zn ALD with DEZ; preliminary CuCl2 tests",
+  "year": 2022,
+  "authors": "Ramin Ghiyasi, Anish Philip, Ji Liu, Jaakko Julin, Timo Sajavaara, Michael Nolan, Maarit Karppinen",
+  "title": "Atomic Layer Deposition of Intermetallic Fe4Zn9 Thin Films from Diethyl Zinc",
+  "journal": "Chemistry of Materials",
+  "volume": "34",
+  "issue": "11",
+  "pages": "5241-5248",
+  "doi": "10.1021/acs.chemmater.2c00907",
+  "download_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9202305/",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic Layer Deposition of Intermetallic Fe4Zn9 Thin Films from Diethyl Zinc",
+   "verified_container": "Chemistry of Materials",
+   "verified_year": 2022,
+   "verified_authors": "Ramin Ghiyasi, Anish Philip, Ji Liu, Jaakko Julin, Timo Sajavaara, Michael Nolan, Maarit Karppinen"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; open-access full text read online (PMC9202305, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-051"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "fischerrivera2001Co3O4CVD",
+  "name": "Co3O4 CVD from Co(acac)2",
+  "year": 2001,
+  "authors": "E. Fischer Rivera, B. Atakan, K. Kohse-Höinghaus",
+  "title": "CVD deposition of cobalt oxide (CO3O4) from Co(acac)2",
+  "journal": "Le Journal de Physique IV",
+  "volume": "11",
+  "issue": "PR3",
+  "pages": "Pr3-629-Pr3-635",
+  "doi": "10.1051/jp4:2001380",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "CVD deposition of cobalt oxide (CO3O4) from Co(acac)2",
+   "verified_container": "Le Journal de Physique IV",
+   "verified_year": 2001,
+   "verified_authors": "E. Fischer Rivera, B. Atakan, K. Kohse-Höinghaus"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-062"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "minami1994ZnOAPCVD",
+  "name": "ZnO AP-CVD from Zn(acac)2",
+  "year": 1994,
+  "authors": "Tadatsugu Minami, Hideo Sonohara, Shinzo Takata, Hirotoshi Sato",
+  "title": "Transparent and Conductive ZnO Thin Films Prepared by Atmospheric-Pressure Chemical Vapor Deposition Using Zinc Acetylacetonate",
+  "journal": "Japanese Journal of Applied Physics",
+  "volume": "33",
+  "issue": "5B",
+  "pages": "L743",
+  "doi": "10.1143/jjap.33.l743",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Transparent and Conductive ZnO Thin Films Prepared by Atmospheric-Pressure Chemical Vapor Deposition Using Zinc Acetylacetonate",
+   "verified_container": "Japanese Journal of Applied Physics",
+   "verified_year": 1994,
+   "verified_authors": "Tadatsugu Minami, Hideo Sonohara, Shinzo Takata, Hirotoshi Sato"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-064"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "carden2019AuFEBID",
+  "name": "CF3AuCNR FEBID precursors; Me2Au(acac) comparison",
+  "year": 2019,
+  "authors": "Will G. Carden, Rachel M. Thorman, Ilyas Unlu, Khalil A. Abboud, D. Howard Fairbrother, Lisa McElwee-White",
+  "title": "Design, Synthesis, and Evaluation of CF3AuCNR Precursors for Focused Electron Beam-Induced Deposition of Gold",
+  "journal": "ACS Applied Materials & Interfaces",
+  "volume": "11",
+  "issue": "12",
+  "pages": "11976-11987",
+  "doi": "10.1021/acsami.8b18368",
+  "download_url": "https://par.nsf.gov/biblio/10295909",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Design, Synthesis, and Evaluation of CF3AuCNR Precursors for Focused Electron Beam-Induced Deposition of Gold",
+   "verified_container": "ACS Applied Materials & Interfaces",
+   "verified_year": 2019,
+   "verified_authors": "Will G. Carden, Rachel M. Thorman, Ilyas Unlu, Khalil A. Abboud, D. Howard Fairbrother, Lisa McElwee-White"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; open-access full text read online (NSF PAR accepted manuscript, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-019"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "tsarapkin2024AuCVD",
+  "name": "Area-selective Au CVD from Me2Au(acac)",
+  "year": 2024,
+  "authors": "Aleksei Tsarapkin, Krzysztof Maćkosz, Chinmai Sai Jureddy, Ivo Utke, Katja Höflich",
+  "title": "Area‐Selective Chemical Vapor Deposition of Gold by Electron Beam Seeding",
+  "journal": "Advanced Materials",
+  "volume": "36",
+  "issue": "23",
+  "pages": "2313571",
+  "doi": "10.1002/adma.202313571",
+  "download_url": "https://arxiv.org/abs/2312.00653",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Area‐Selective Chemical Vapor Deposition of Gold by Electron Beam Seeding",
+   "verified_container": "Advanced Materials",
+   "verified_year": 2024,
+   "verified_authors": "Aleksei Tsarapkin, Krzysztof Maćkosz, Chinmai Sai Jureddy, Ivo Utke, Katja Höflich"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; open-access full text read online (arXiv:2312.00653, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-019"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "tamm2017ErFeOALD",
+  "name": "Er-Fe-O ALD from Er(thd)3, FeCp2 and O3",
+  "year": 2017,
+  "authors": "Aile Tamm, Kristjan Kalam, Helina Seemen, Jekaterina Kozlova, Kaupo Kukli, Jaan Aarik, Joosep Link, Raivo Stern, Salvador Dueñas, Helena Castán",
+  "title": "Magnetic and Electrical Performance of Atomic Layer Deposited Iron Erbium Oxide Thin Films",
+  "journal": "ACS Omega",
+  "volume": "2",
+  "issue": "12",
+  "pages": "8836-8842",
+  "doi": "10.1021/acsomega.7b01394",
+  "download_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6645657/",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Magnetic and Electrical Performance of Atomic Layer Deposited Iron Erbium Oxide Thin Films",
+   "verified_container": "ACS Omega",
+   "verified_year": 2017,
+   "verified_authors": "Aile Tamm, Kristjan Kalam, Helina Seemen, Jekaterina Kozlova, Kaupo Kukli, Jaan Aarik, Joosep Link, Raivo Stern, Salvador Dueñas, Helena Castán"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; open-access full text read online (PMC6645657, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-101"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "kalam2018ZrFeOALD",
+  "name": "ZrO2/Fe2O3 ALD with FeCp2 and O3",
+  "year": 2018,
+  "authors": "Kristjan Kalam, Helina Seemen, Peeter Ritslaid, Mihkel Rähn, Aile Tamm, Kaupo Kukli, Aarne Kasikov, Joosep Link, Raivo Stern, Salvador Dueñas, Helena Castán, Héctor García",
+  "title": "Atomic layer deposition and properties of ZrO2/Fe2O3 thin films",
+  "journal": "Beilstein Journal of Nanotechnology",
+  "volume": "9",
+  "issue": null,
+  "pages": "119-128",
+  "doi": "10.3762/bjnano.9.14",
+  "download_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5789441/",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic layer deposition and properties of ZrO2/Fe2O3 thin films",
+   "verified_container": "Beilstein Journal of Nanotechnology",
+   "verified_year": 2018,
+   "verified_authors": "Kristjan Kalam, Helina Seemen, Peeter Ritslaid, Mihkel Rähn, Aile Tamm, Kaupo Kukli, Aarne Kasikov, Joosep Link, Raivo Stern, Salvador Dueñas, Helena Castán, Héctor García"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; open-access full text read online (PMC5789441, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-014"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "hatanpaa1999MgthdALD",
+  "name": "MgO ALD from [Mg2(thd)4]",
+  "year": 1999,
+  "authors": "Timo Hatanpää, Jarkko Ihanus, Jarno Kansikas, Ilpo Mutikainen, Mikko Ritala, Markku Leskelä",
+  "title": "Properties of [Mg2(thd)4] as a Precursor for Atomic Layer Deposition of MgO Thin Films and Crystal Structures of [Mg2(thd)4] and [Mg(thd)2(EtOH)2]",
+  "journal": "Chemistry of Materials",
+  "volume": "11",
+  "issue": "7",
+  "pages": "1846-1852",
+  "doi": "10.1021/cm991008e",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Properties of [Mg2(thd)4] as a Precursor for Atomic Layer Deposition of MgO Thin Films and Crystal Structures of [Mg2(thd)4] and [Mg(thd)2(EtOH)2]",
+   "verified_container": "Chemistry of Materials",
+   "verified_year": 1999,
+   "verified_authors": "Timo Hatanpää, Jarkko Ihanus, Jarno Kansikas, Ilpo Mutikainen, Mikko Ritala, Markku Leskelä"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-013"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "ostreng2014NaKALD",
+  "name": "Na/K precursor screening for ALD",
+  "year": 2014,
+  "authors": "E. Østreng, H. H. Sønsteby, S. Øien, O. Nilsen, H. Fjellvåg",
+  "title": "Atomic layer deposition of sodium and potassium oxides: evaluation of precursors and deposition of thin films",
+  "journal": "Dalton Trans.",
+  "volume": "43",
+  "issue": "44",
+  "pages": "16666-16672",
+  "doi": "10.1039/c4dt01930j",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Atomic layer deposition of sodium and potassium oxides: evaluation of precursors and deposition of thin films",
+   "verified_container": "Dalton Trans.",
+   "verified_year": 2014,
+   "verified_authors": "E. Østreng, H. H. Sønsteby, S. Øien, O. Nilsen, H. Fjellvåg"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-081"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "niinisto2008CpZrALD",
+  "name": "ZrO2 ALD from (CpMe)2ZrMe2 and ZMA",
+  "year": 2008,
+  "authors": "Jaakko Niinistö, Kaupo Kukli, Aile Tamm, Matti Putkonen, Charles L. Dezelah, Lauri Niinistö, Jun Lu, Fuquan Song, Paul Williams, Peter N. Heys, Mikko Ritala, Markku Leskelä",
+  "title": "Advanced cyclopentadienyl precursors for atomic layer deposition of ZrO2 thin films",
+  "journal": "Journal of Materials Chemistry",
+  "volume": "18",
+  "issue": "28",
+  "pages": "3385",
+  "doi": "10.1039/b802523a",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Advanced cyclopentadienyl precursors for atomic layer deposition of ZrO2 thin films",
+   "verified_container": "Journal of Materials Chemistry",
+   "verified_year": 2008,
+   "verified_authors": "Jaakko Niinistö, Kaupo Kukli, Aile Tamm, Matti Putkonen, Charles L. Dezelah, Lauri Niinistö, Jun Lu, Fuquan Song, Paul Williams, Peter N. Heys, Mikko Ritala, Markku Leskelä"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-097"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "jin2015TiO2TDMAT",
+  "name": "TiO2 ALD from TDMAT and O3",
+  "year": 2015,
+  "authors": "Chunyan Jin, Ben Liu, Zhongxiang Lei, Jiaming Sun",
+  "title": "Structure and photoluminescence of the TiO2 films grown by atomic layer deposition using tetrakis-dimethylamino titanium and ozone",
+  "journal": "Nanoscale Research Letters",
+  "volume": "10",
+  "issue": "1",
+  "pages": "95",
+  "doi": "10.1186/s11671-015-0790-x",
+  "download_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4385123/fullTextXML",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Structure and photoluminescence of the TiO2 films grown by atomic layer deposition using tetrakis-dimethylamino titanium and ozone",
+   "verified_container": "Nanoscale Research Letters",
+   "verified_year": 2015,
+   "verified_authors": "Chunyan Jin, Ben Liu, Zhongxiang Lei, Jiaming Sun"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/jin2015TiO2TDMAT.xml",
+   "size_kb": 98,
+   "source": "Europe PMC full-text XML (PMC4385123, CC BY 4.0)",
+   "ext": "xml"
+  },
+  "cited_by": [
+   "LITNEG-099"
+  ],
+  "evidence_for": [
+   "LITNEG-099"
+  ]
+ },
+ {
+  "id": "paivasaari2005ErAmidinateALD",
+  "name": "Er2O3 ALD from Er(tBu2amd)3 and O3",
+  "year": 2005,
+  "authors": "Jani Päiväsaari, Charles L. Dezelah, IV, Dwayne Back, Hani M. El-Kaderi, Mary Jane Heeg, Matti Putkonen, Lauri Niinistö, Charles H. Winter",
+  "title": "Synthesis, structure and properties of volatile lanthanide complexes containing amidinate ligands: application for Er2O3 thin film growth by atomic layer deposition",
+  "journal": "Journal of Materials Chemistry",
+  "volume": "15",
+  "issue": "39",
+  "pages": "4224",
+  "doi": "10.1039/b507351k",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis, structure and properties of volatile lanthanide complexes containing amidinate ligands: application for Er2O3 thin film growth by atomic layer deposition",
+   "verified_container": "Journal of Materials Chemistry",
+   "verified_year": 2005,
+   "verified_authors": "Jani Päiväsaari, Charles L. Dezelah, IV, Dwayne Back, Hani M. El-Kaderi, Mary Jane Heeg, Matti Putkonen, Lauri Niinistö, Charles H. Winter"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-100"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "jayakodiarachchi2021LnEnaminolates",
+  "name": "Ln enaminolates: volatility and stability",
+  "year": 2021,
+  "authors": "Navoda Jayakodiarachchi, Paul G. Evans, Cassandra L. Ward, Charles H. Winter",
+  "title": "Evaluation of Volatility and Thermal Stability in Monomeric and Dimeric Lanthanide(III) Complexes Containing Enaminolate Ligands",
+  "journal": "Organometallics",
+  "volume": "40",
+  "issue": "9",
+  "pages": "1270-1283",
+  "doi": "10.1021/acs.organomet.1c00076",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Evaluation of Volatility and Thermal Stability in Monomeric and Dimeric Lanthanide(III) Complexes Containing Enaminolate Ligands",
+   "verified_container": "Organometallics",
+   "verified_year": 2021,
+   "verified_authors": "Navoda Jayakodiarachchi, Paul G. Evans, Cassandra L. Ward, Charles H. Winter"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-102"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "jayakodiarachchi2023Er2O3ALD",
+  "name": "Er2O3 ALD from an Er enaminolate and water",
+  "year": 2023,
+  "authors": "Navoda Jayakodiarachchi, Rui Liu, Chamod D. Dharmadasa, Xiaobing Hu, Donald E. Savage, Cassandra L. Ward, Paul G. Evans, Charles H. Winter",
+  "title": "Thermal atomic layer deposition of Er2O3 films from a volatile, thermally stable enaminolate precursor",
+  "journal": "Dalton Transactions",
+  "volume": "52",
+  "issue": "32",
+  "pages": "11096-11103",
+  "doi": "10.1039/d3dt01824e",
+  "download_url": null,
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Thermal atomic layer deposition of Er2O3 films from a volatile, thermally stable enaminolate precursor",
+   "verified_container": "Dalton Transactions",
+   "verified_year": 2023,
+   "verified_authors": "Navoda Jayakodiarachchi, Rui Liu, Chamod D. Dharmadasa, Xiaobing Hu, Donald E. Savage, Cassandra L. Ward, Paul G. Evans, Charles H. Winter"
+  },
+  "pdf_status": {
+   "downloaded": false,
+   "file_path": null,
+   "size_kb": null,
+   "source": null,
+   "ext": null,
+   "reason": "no local copy; abstract read (OpenAlex/CrossRef, 2026-12-22)"
+  },
+  "cited_by": [
+   "LITNEG-102"
+  ],
+  "evidence_for": []
+ },
+ {
+  "id": "samii2021GeSnPbTriazenides",
+  "name": "Ge/Sn/Pb triazenides",
+  "year": 2021,
+  "authors": "Rouzbeh Samii, David Zanders, Anton Fransson, Goran Bačić, Sean T. Barry, Lars Ojamäe, Vadim Kessler, Henrik Pedersen, Nathan J. O’Brien",
+  "title": "Synthesis, Characterization, and Thermal Study of Divalent Germanium, Tin, and Lead Triazenides as Potential Vapor Deposition Precursors",
+  "journal": "Inorganic Chemistry",
+  "volume": "60",
+  "issue": "17",
+  "pages": "12759-12765",
+  "doi": "10.1021/acs.inorgchem.1c00695",
+  "download_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8424630/fullTextXML",
+  "source_type": "Journal",
+  "verification": {
+   "verified": true,
+   "verified_by": "CrossRef",
+   "verified_title": "Synthesis, Characterization, and Thermal Study of Divalent Germanium, Tin, and Lead Triazenides as Potential Vapor Deposition Precursors",
+   "verified_container": "Inorganic Chemistry",
+   "verified_year": 2021,
+   "verified_authors": "Rouzbeh Samii, David Zanders, Anton Fransson, Goran Bačić, Sean T. Barry, Lars Ojamäe, Vadim Kessler, Henrik Pedersen, Nathan J. O’Brien"
+  },
+  "pdf_status": {
+   "downloaded": true,
+   "file_path": "docs/literature/failed_precursors/pdf/samii2021GeSnPbTriazenides.xml",
+   "size_kb": 87,
+   "source": "Europe PMC full-text XML (PMC8424630, CC BY 4.0)",
+   "ext": "xml"
+  },
+  "cited_by": [
+   "LITNEG-103"
+  ],
+  "evidence_for": [
+   "LITNEG-103"
+  ]
+ }
+]
