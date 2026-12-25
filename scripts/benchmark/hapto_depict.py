@@ -234,6 +234,30 @@ def _ligand_coords(mol, frag, groups=()):
     return {i: np.array([c.GetAtomPosition(mp[i]).x, c.GetAtomPosition(mp[i]).y]) for i in idx}
 
 
+# 1,5-cyclooctadiene bound through both C=C, as the tub is usually drawn: both double bonds face the metal, one
+# CH2CH2 bridge runs behind them (outer contour), the other in front (inside the contour). Bond-length units; the
+# metal sits at (-1.2, 0). Order: inner and outer C of the first C=C, the far bridge, outer and inner C of the
+# second C=C, the near bridge.
+_COD_TUB = [(0.0, 0.45), (0.3, 1.3), (1.25, 0.6), (1.25, -0.6), (0.3, -1.3), (0.0, -0.45), (0.6, -0.35),
+            (0.6, 0.35)]
+
+
+def _cod_ring(mol, frag, gs):
+    """Ring order a1..a8 (a1=a2 and a5=a6 the bound C=C) for a 1,5-COD bound eta2,eta2 with no substituents."""
+    if len(gs) != 2 or any(len(g) != 2 for g in gs) or len(frag) != 8:
+        return None
+    ring = next((list(r) for r in mol.GetRingInfo().AtomRings() if len(r) == 8 and set(r) == set(frag)), None)
+    if ring is None:
+        return None
+    a, b = set(gs[0]), set(gs[1])
+    for k in range(8):
+        r = ring[k:] + ring[:k]
+        for rr in (r, r[::-1]):
+            if {rr[0], rr[1]} in (a, b) and {rr[4], rr[5]} in (a, b) and {rr[0], rr[1]} != {rr[4], rr[5]}:
+                return rr
+    return None
+
+
 def _rot(v, ang):
     c, s = math.cos(ang), math.sin(ang)
     return np.array([c * v[0] - s * v[1], s * v[0] + c * v[1]])
@@ -288,6 +312,14 @@ def layout(mol):
         elif len(ligs) == 1 and len(mp) == 1:
             dvec = np.array([0.0, -1.0])
         u = dvec / (np.linalg.norm(dvec) or 1.0)
+        cod = _cod_ring(mol, frag, gs)
+        if cod is not None:
+            ang = math.atan2(u[1], u[0])
+            for j, (x, y) in zip(cod, _COD_TUB):
+                P[j] = _rot(np.array([(x + 1.2) * 1.5, y * 1.5]), ang)
+            for g in ([cod[0], cod[1]], [cod[4], cod[5]]):
+                extras["lines"].append((m, np.mean([P[j] for j in g], axis=0)))
+            continue
         L = _ligand_coords(mol, frag, gs)
         cents = [np.mean([L[j] for j in g], axis=0) for g in gs]
         anchor = np.mean(cents, axis=0)
